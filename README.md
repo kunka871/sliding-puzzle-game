@@ -4,6 +4,7 @@ Các game mobile nhỏ viết bằng HTML5 + JavaScript, đóng gói thành APK 
 
 | Game | Thể loại | Trạng thái |
 |---|---|---|
+| [`games/tran-thu`](games/tran-thu) | Roguelike chiến thuật theo lượt, quái thú Á Đông. Thiết kế: [`docs/tran-thu/DESIGN.md`](docs/tran-thu/DESIGN.md) | Đang chốt thiết kế, bản thử 0.41 |
 | [`games/leo-thap`](games/leo-thap) | Roguelite đánh bài theo lượt: chỉ ra quyết định, không cần phản xạ | Bản chơi thử 0.1 |
 | [`games/chuon-chuon`](games/chuon-chuon) | Chạm để bay, né thân tre | 1.1 |
 

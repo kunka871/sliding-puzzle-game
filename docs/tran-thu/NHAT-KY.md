@@ -1,0 +1,36 @@
+# Nhật ký: Trận Thử
+
+Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + sửa `DESIGN.md`.
+
+## Quyết định thiết kế
+
+### 2026-12-12
+- Tạo bộ ghi nhớ chung trên repo: `CLAUDE.md`, `docs/tran-thu/DESIGN.md` (source of truth), `NHAT-KY.md`, `BAI-DO.md`.
+- Nhân vật = Tộc + Giống. Bỏ lớp chức nghiệp (bộ chiêu cố định, đồ random nên chức nghiệp vô nghĩa). Bỏ lớp thân phận riêng, gộp vào con đường phát triển của tộc. Bỏ danh hiệu theo build.
+- Đặt tên: danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: Hắc Hổ Blight.
+- 4 tộc: Nhân, Thú, Vũ, Linh. 3 trục Khởi đầu / Đa dạng / Tiềm năng. Mỗi tộc một con đường phát triển. Nhân tộc không có sở trường, không có điều kỵ.
+- Hồi máu có 4 dạng: hồi tràn thành Khiên, Tái sinh (triệt tiêu với Độc), Truyền khí, Hút máu.
+- Lửa = tích 3 tầng → bùng cháy → lan. Độc = DOT. Xuất huyết cất vào bãi đỗ.
+- Suy yếu −25%, Lộ sơ hở +25%, làm tròn xuống một lần.
+- Choáng không có kháng sau khi tỉnh (đó là nội tại riêng cho trùm). Khiên tồn tại tới khi vỡ, không giới hạn.
+- Khiêu khích: số lượt theo chiêu, hai phe đều dùng.
+- Ý định địch: biểu tượng nhỏ, bấm vào xem chi tiết.
+- Dòng thời gian (Tốc cao đi nhiều lần), không theo vòng. Phe mình Tốc chẵn, địch lẻ, thay đổi theo bước 2. Bảng lượt có khoảng cách thật.
+- 1 lượt = 1 hành động.
+- **Bỏ vị trí khỏi luật nền**: bỏ tầm đánh, ô đứng, đẩy/kéo. Chiều sâu đến từ combo cơ chế. Chiến ý cất vào bãi đỗ.
+- Bộ chiêu mỗi quân: 1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng.
+- Cấu trúc run: chọn 3 trong 5 quân ngẫu nhiên, quân chết mất luôn, bản đồ rẽ nhánh + vàng + shop, đồ build lại mỗi run, run dài chia chương.
+- Không có gì đi kèm: Ấn cũng random, không chọn trước.
+
+### 2026-12-08
+- Giá trị cốt lõi: tổ hợp là cái hay; random đầu vào, kết quả cố định; item chỉ sống trong run.
+
+## Phiên bản bản chơi thử
+
+| Bản | Ngày | Nội dung |
+|---|---|---|
+| 0.41 | 12/12 | Ấn nhận ngẫu nhiên 0–2 mỗi trận. **Vẫn dùng luật vị trí cũ, chưa theo DESIGN.md** |
+| 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
+| 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
+| 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |
+| 0.1 | 07/12 | Một trận trên lưới 7x5 |

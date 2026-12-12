@@ -1,0 +1,78 @@
+# Trận Thử: thiết kế hiện hành (source of truth)
+
+Cập nhật: 2026-12-12. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+
+Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử theo luật mới. Bản 0.41 vẫn dùng luật vị trí cũ.
+
+---
+
+## 1. Giá trị cốt lõi
+
+- **Tổ hợp là cái hay.** Không run nào giống run nào, mỗi trận một điều kiện thắng, người chơi tự do sáng tạo lối đánh.
+- **Random đầu vào, kết quả cố định.** Random quân, Ấn, địch, mục tiêu màn. Sát thương không trượt, không xúc xắc.
+- **Không có gì đi kèm** (tinh thần Slay the Spire). Ấn và đồ đều là phần thưởng ngẫu nhiên. Run không có Ấn vẫn phải thắng được.
+- **Mảnh nào cũng phải tương tác với mảnh khác.** Mảnh chỉ cộng số mà không tác động gì thì loại.
+- **Không đặt giới hạn cứng; để địch có cách phá.** Áp dụng cho khiên, choáng, tốc độ...
+
+## 2. Cấu trúc run
+
+- **Khởi đầu:** hiện 5 quân ngẫu nhiên, chọn 3.
+- **Quân chết** mất luôn trong run. Hồi sinh chỉ qua spell hoặc phần thưởng. Phải tuyển được quân mới giữa run.
+- **Bản đồ rẽ nhánh:** trận thường, trận khó, shop, hồi máu, sự kiện, trùm. Có vàng để mua ở shop.
+- **Phần thưởng nhiều loại:** buff, giảm sức địch, hồi máu, hồi sinh, đồ, Ấn, quân mới.
+- **Đồ:** mỗi run build lại từ đầu. Đồ có nội tại thiên về cơ chế hơn chỉ số, ghép được (chi tiết chưa chốt).
+- **Run dài nhưng phải thú vị:** lưu sau mỗi nút, chia chương, mỗi chương có bộ địch và trùm riêng.
+
+## 3. Luật chiến đấu nền
+
+- **Không có vị trí.** Không có ô đứng, tầm đánh, đổi chỗ, đẩy/kéo. Chiều sâu đến từ combo cơ chế.
+- **1 lượt = 1 hành động.**
+- **Dòng thời gian:** thời gian chờ = 100 ÷ Tốc. Tốc cao thì đi nhiều lần hơn. Cuộc đua Tốc được kiểm soát bằng nguồn cung Tốc, không bằng trần. Thay đổi Tốc có tác dụng ngay, tính theo tỉ lệ thời gian còn chờ. Không còn khái niệm "vòng".
+- **Tốc:** phe mình số chẵn, địch số lẻ. Mọi thay đổi Tốc theo bước 2. Hai lượt trùng thời điểm thì Tốc cao đi trước; cùng phe, cùng Tốc thì theo thứ tự đội.
+- **Hiển thị lượt:** thanh thời gian có khoảng cách thật, hiện 8 lượt tới. Chọn chiêu Nhanh/Chậm thì hiện bóng mờ vị trí mới. Bảng chi tiết hiện Tốc bằng vạch kèm câu so sánh.
+- **Hiệu ứng "n lượt"** giảm vào cuối lượt của con mang nó.
+- **Ý định địch:** biểu tượng nhỏ trên đầu, bấm vào thì hiện bảng chi tiết. Địch luôn làm đúng như đã báo; mục tiêu đổi thì ý định cập nhật.
+
+| Cơ chế | Luật |
+|---|---|
+| **Khiêu khích** | Đòn đơn mục tiêu của phe kia buộc phải nhắm vào con này. Đòn diện rộng không bị ảnh hưởng. Số lượt theo chiêu. Hai phe đều dùng được |
+| **Khiên** | Chặn sát thương trước máu, cộng dồn, tồn tại tới khi vỡ, không giới hạn. Địch có xuyên giáp, phá khiên, kháng khiêu khích |
+| **Choáng** | Mất lượt kế, không cộng dồn. "Kháng choáng sau khi tỉnh" là nội tại riêng cho trùm. Công cụ chống (Cứng cỏi, Tỉnh táo, Phản xạ) tinh chỉnh theo từng con |
+| **Suy yếu** | −25% sát thương gây ra. Không cộng dồn, số lượt theo chiêu |
+| **Lộ sơ hở** | +25% sát thương nhận vào. Không cộng dồn, số lượt theo chiêu |
+| **Nhanh / Chậm** | Nhanh: rút 50% thời gian chờ còn lại. Chậm: cộng 50% một thanh chờ đầy. Chiêu riêng có thể mạnh hơn |
+| **Thiêu đốt (lửa)** | Không phải DOT. Đòn lửa gắn tầng Bén lửa; đủ 3 tầng thì Bùng cháy: một cú sát thương, xoá tầng, lan 1 tầng sang mọi đồng bọn, có thể nổ dây chuyền. Khiên chặn được |
+| **Độc (DOT)** | Tầng cộng dồn; cuối mỗi lượt mất máu bằng số tầng rồi giảm 1. Khiên không chặn |
+| **Hồi máu** | Không vượt máu tối đa, không hồi sinh |
+| **Hồi tràn thành Khiên** | Phần hồi vượt máu tối đa chuyển thành Khiên (khởi điểm 50%) |
+| **Tái sinh** | Tầng cộng dồn, cuối lượt hồi máu bằng số tầng rồi giảm 1. Độc và Tái sinh triệt tiêu nhau theo tầng |
+| **Truyền khí** | Lấy máu con này cho con kia |
+| **Hút máu** | Gây sát thương thì hồi lại một phần |
+
+**Làm tròn:** tính hết các % rồi làm tròn xuống một lần.
+
+## 4. Nhân vật
+
+- **Nhân vật = Tộc + Giống.** Không có lớp chức nghiệp. Thân phận không phải lớp riêng mà là thứ đạt được giữa run.
+- **Giống** mang hình dáng, chỉ số và bộ chiêu cố định: **1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng** (mạnh hơn, thể hiện tính cách). Với Nhân tộc, nghề chính là giống (Kiếm Khách, Đạo Sĩ...).
+- **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
+- **4 tộc**, đo bằng 3 trục Khởi đầu / Đa dạng / Tiềm năng (hiện bằng sao ở màn chọn quân):
+
+| Tộc | Khởi đầu | Đa dạng | Tiềm năng | Sở trường / điều kỵ | Con đường phát triển |
+|---|---|---|---|---|---|
+| Nhân | ★ | ★★★★★ | ★★★★★ | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
+| Thú | ★★★★ | ★★ | ★★★★ | Máu cao, dùng đồ cơ thể / không dùng binh khí chế tác | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
+| Vũ | ★★★ | ★★★ | ★★★★ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
+| Linh | ★★ | ★★★★ | ★★★★ | Hợp Ấn, miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
+
+- **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
+
+## 5. Chưa chốt
+
+- Thiết kế từng nhân vật (đang làm: Hắc Hổ Blight).
+- Lên cấp (đề xuất: 3 cấp, mỗi cấp chọn 1 trong 2 nâng cấp).
+- Hệ thống ghép đồ (đề xuất: 6 mảnh cơ chế → 21 món); số món mỗi con mang (đề xuất 2).
+- Ấn ngũ hành theo luật mới (bản cũ dựa vào vị trí).
+- Địch và trùm theo luật mới.
+- Nguyên tắc hình ảnh cho AI.
+- Con số cụ thể (máu, sát thương, ngưỡng) sẽ chỉnh bằng bot.

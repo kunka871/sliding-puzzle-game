@@ -1,0 +1,15 @@
+# Bãi đỗ ý tưởng: Trận Thử
+
+Ý tưởng hay nhưng chưa làm. Chỉ mở lại khi chủ dự án đồng ý. Ghi kèm lý do cất.
+
+| Ý tưởng | Lý do cất | Ngày |
+|---|---|---|
+| **Chiến ý / tính cách địch** (Nhát bỏ chạy, Liều mạng, buff chiến ý cho nhau) | Chưa cân bằng được | 12/12 |
+| **Xuất huyết "tích đủ thì gục"**. Hai phương án dở dang: tầng theo số đòn trúng; "vạch đỏ" trên thanh máu (10/25/45/70%) | Chưa tìm được dạng hợp lý | 12/12 |
+| **Độc chặn hồi máu** | Giữ độc ở dạng cơ bản trước | 12/12 |
+| **Điều kiện trận** (Sương mù, Mưa, Trăng tròn...) áp cho cả bàn | Làm khi có bản đồ rẽ nhánh | 12/12 |
+| **Các kiểu tank khác:** chia sẻ sát thương, tank debuff, tank khống chế, tank phản đòn theo điều kiện | Dành cho nhân vật mới hoặc nhánh lên cấp | 12/12 |
+| **Không kích của Ưng quá mạnh với trùm đơn lẻ** | Chưa sửa | 08/12 |
+| **Đổi tên repo** (hiện là sliding-puzzle-game) | Chủ dự án tự làm trên GitHub | 08/12 |
+| **Lối chơi vị trí / địa hình** (tuyến trước-giữa-sau, ô thuộc tính) | Đã bỏ vị trí khỏi luật nền; giữ lại phòng khi cần | 12/12 |
+| **Bộ chủ đề thân phận:** tu luyện (Thành Tinh, Đắc Đạo, Nhập Ma, Hoá Long, Giáng Trần), bối cảnh Sơn Tinh – Thủy Tinh, thần thoại Việt (Nghê, Chim Lạc, Gà Chín Cựa...) | Dùng khi thiết kế con đường phát triển của tộc | 12/12 |
