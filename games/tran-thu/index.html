@@ -155,7 +155,7 @@ const AN={
  hoa:{n:'Hoả · Vùng cháy',e:'🔥',side:'E',slot:1,d:'Đốt 1 ô địch 3 vòng: đứng đó mất 3 máu mỗi lượt'},
  tho:{n:'Thổ · Ụ đất',e:'⛰',side:'A',d:'1 đồng đội +1 khoảng cách 2 vòng'},
 };
-let SETUP={team:['te','ho','ung'],lvl:1,pre:0,an:['kim','hoa','tho']};
+let SETUP={team:['te','ho','ung'],lvl:1,pre:0};
 const OPT={intent:true};
 
 /* ===================== LUẬT ===================== */
@@ -167,8 +167,9 @@ function mk(k,side,lvl){const u=UN[k];return{id:++uid,k,side,n:u.n,e:u.e,hp:u.hp
 function newGame(){
  uid=0;const A=SETUP.team.map(k=>mk(k,'A',SETUP.lvl)),E=[];
  for(const k of PRE[SETUP.pre].e){const u=mk(k,'E',1);E.push(u);if(u.size===2)E.push(u)}
- S={A,E,deadA:[],round:0,order:[],i:-1,over:null,busy:true,sel:null,burn:null,anUsed:{},anRound:false};
- if(!SIM){$('over').style.display='none';clearPanel();say(PRE[SETUP.pre].n+' — Khoảng cách = ô mình + ô địch − 1')}
+ const ak=Object.keys(AN);shuffle(ak);const r=Math.random(),cnt=r<.25?0:r<.75?1:2;
+ S={an:ak.slice(0,cnt),A,E,deadA:[],round:0,order:[],i:-1,over:null,busy:true,sel:null,burn:null,anUsed:{},anRound:false};
+ if(!SIM){$('over').style.display='none';clearPanel();say(PRE[SETUP.pre].n+' · Ấn nhận được: '+(S.an.length?S.an.map(k=>AN[k].e+' '+AN[k].n).join(', '):'không có gì'))}
  return startRound();
 }
 const opp=s=>s==='A'?'E':'A';
@@ -363,7 +364,7 @@ function render(){
 function dots(arr){return[1,2,3].map(n=>`<span class="d ${arr.includes(n)?'e':''}"></span>`).join('')}
 function showPanel(u){
  $('who').textContent=`Lượt của ${u.e} ${u.n} (ô ${slot(u)})`;
- $('ans').innerHTML=SETUP.an.map(k=>`<button class="an" ${S.anUsed[k]||S.anRound?'disabled':''} onclick="pick('an:${k}',this)">${AN[k].e} ${AN[k].n}</button>`).join('');
+ $('ans').innerHTML=S.an.map(k=>`<button class="an" ${S.anUsed[k]||S.anRound?'disabled':''} onclick="pick('an:${k}',this)">${AN[k].e} ${AN[k].n}</button>`).join('');
  let h='';
  for(const k of u.sk){const s=SK[k],ok=usable(u,k),cd=u.cd[k]>0;
   const why=cd?' — đang hồi':!ok?(s.fx&&s.fx.revive?' — chưa ai gục':' — ngoài tầm'):'';
@@ -413,13 +414,13 @@ function drawSetup(){
  <h3>Kiểu trận</h3>
  <div class="chips">${PRE.map((p,i)=>`<button class="chip ${SETUP.pre===i?'on':''}" onclick="SETUP.pre=${i};drawSetup()">${p.n}<br><small>${p.e.map(k=>UN[k].e).join(' ')}</small></button>`).join('')}</div>
  <small>${uniq(PRE[SETUP.pre].e).map(k=>`${UN[k].e} ${UN[k].n}: ${UN[k].d}`).join('<br>')}</small>
- <h3>Ấn ngũ hành <small>(chọn tối đa 3 · mỗi Ấn 1 lần/trận · 1 Ấn/vòng · không mất lượt)</small></h3>
- <div class="chips">${Object.keys(AN).map(k=>`<button class="chip ${SETUP.an.includes(k)?'on':''}" onclick="tog('an','${k}')">${AN[k].e} ${AN[k].n}<br><small>${AN[k].d}</small></button>`).join('')}</div>
+ <h3>Ấn ngũ hành <small>(không chọn được — vào trận nhận ngẫu nhiên 0–2 Ấn)</small></h3>
+ <small>${Object.keys(AN).map(k=>`${AN[k].e} ${AN[k].n}: ${AN[k].d}`).join('<br>')}</small>
  <div class="chips" style="margin-top:10px"><button class="btn" onclick="go()" ${T.length===3?'':'disabled'}>Vào trận</button><button class="btn g" onclick="rnd()">🎲 Ngẫu nhiên</button></div>`;
 }
 function tog(f,k){const a=SETUP[f],i=a.indexOf(k);if(i>=0)a.splice(i,1);else if(a.length<3)a.push(k);drawSetup()}
 function go(){$('setup').style.display='none';newGame()}
-function rnd(){const al=['te','ho','ung','holy','hac'],an=Object.keys(AN);shuffle(al);shuffle(an);SETUP.team=al.slice(0,3);SETUP.an=an.slice(0,3);SETUP.pre=Math.floor(Math.random()*PRE.length);drawSetup()}
+function rnd(){const al=['te','ho','ung','holy','hac'],an=Object.keys(AN);shuffle(al);shuffle(an);SETUP.team=al.slice(0,3);SETUP.pre=Math.floor(Math.random()*PRE.length);drawSetup()}
 
 /* ===================== HỘP CÁT: BOT ===================== */
 async function runSim(N,quiet){
