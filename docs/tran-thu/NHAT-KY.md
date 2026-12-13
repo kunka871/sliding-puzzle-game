@@ -55,6 +55,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 |---|---|---|
 | 0.41 | 12/12 | Ấn nhận ngẫu nhiên 0–2 mỗi trận. **Vẫn dùng luật vị trí cũ, chưa theo DESIGN.md** |
 | 0.5 | 13/12 | **Viết lại theo luật mới (DESIGN.md).** Sân thử Blight: Blight một mình đấu Sói Xám, Lợn Lòi, Tinh Linh Gió. Timeline lượt theo Tốc (8 lượt, khoảng cách thật), ý định quái, Thối rữa, tàng hình dính đòn diện rộng, Linh miễn Thối rữa và +20% nguyên tố. Ảnh Blight tách nền. Số liệu quái tạm; bot: chỉ đánh thường thì thua, đánh tối ưu thắng còn 8/30 máu. Bản 0.41 (luật cũ) còn trong lịch sử git |
+| 0.51 | 13/12 | Sân đấu 2.5D: nền trời đêm, mặt đất phối cảnh, nhân vật đứng trên đất có bóng đổ, xa nhỏ gần to. Blight lao tới chém từng mục tiêu (vệt chém tím), Lốc xoáy có hiệu ứng gió, rung màn hình khi trúng đòn. Quái dính Thối rữa có quầng tím loang dưới chân. Quái vẫn là emoji |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |
