@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Hình ảnh Blight: thú đứng hai chân kiểu người sói, thể hình bùng nổ như hổ thật, hơi khom rình rập. Quy trình: chốt thiết kế hình ảnh bằng lời trước, rồi mới tạo ảnh.
 - Hình ảnh Blight: hai dao găm cầm ngược, dáng đứng thẳng tự tin, gọn gàng (bản concept AI thứ 2 đạt hướng). Phong cách mẫu: tranh 2D tô màu kiểu game, viền rõ, nền tối.
 - Sát thương chia 2 loại: vật lý / nguyên tố. Linh tộc "Thể năng lượng": mọi đòn là nguyên tố, +20% sát thương nguyên tố; miễn Độc và Thối rữa là bản chất.
 - Tạm cất điểm yếu của tộc (vào bãi đỗ). Tộc hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh.

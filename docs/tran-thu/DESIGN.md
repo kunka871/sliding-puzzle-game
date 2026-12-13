@@ -87,7 +87,13 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 **Bản sắc:** thần chết đi săn. Tàn bạo, hung hăng, gieo sợ hãi bằng sự thối rữa. Vết thương nó để lại mục từ bên trong.
 
-**Hình ảnh:** hổ đen dáng người, đứng thẳng, tự tin như đao phủ tinh nhuệ (không khom, không hèn, không bẩn). Áo choàng trùm đầu gọn, sắc cạnh, dây da và giáp nhẹ; mắt tím phát sáng. **Hai dao găm cầm ngược ở hai tay**, lưỡi toả sương mục tím. Màu chủ đạo đen và tím, vằn sọc tím như vết mục. (Tham khảo tinh thần trang phục thợ săn có khăn trùm đầu, không sao chép.)
+**Hình ảnh** (đang chốt từng điểm, 13/12):
+- **Hình dáng:** thú đứng hai chân kiểu người sói: đầu hổ thật, lông khắp người, chân thú, có đuôi.
+- **Thể hình:** không gầy; vạm vỡ, thiên về sức bùng nổ như hổ thật (vai u, cẳng tay dày, lưng cuồn cuộn).
+- **Tư thế:** đứng thẳng nhưng hơi khom kiểu rình rập của thú săn mồi (tự tin, chực vồ; không phải dáng hèn, lấm lét).
+- **Vũ khí:** hai dao găm cầm ngược ở hai tay.
+- **Màu:** đen và tím, vằn sọc tím như vết mục, mắt tím phát sáng.
+- Còn chốt: trang phục, chi tiết hiệu ứng, phong cách vẽ chung.
 
 **Tộc:** Thú. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** hai dao găm cầm ngược.
 
