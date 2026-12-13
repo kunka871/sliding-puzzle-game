@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Tạm cất điểm yếu của tộc (vào bãi đỗ). Tộc hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh.
 - Tạm gác Ấn ra khỏi thiết kế (vào bãi đỗ) cho dễ cân bằng; bỏ "Linh hợp Ấn".
 - Khuôn tộc: 1 thế mạnh + 1 điểm yếu (trừ Nhân). Điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số.
 - Bỏ hẳn các trục sao đánh giá tộc (Khởi đầu / Đa dạng / Tiềm năng). Tộc thể hiện qua đặc tính và con đường phát triển.

@@ -68,9 +68,9 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Thú | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
-| Linh | Miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
+| Linh | Miễn Độc (điểm yếu "nửa hồi máu" tạm cất) | **Hấp thụ hành:** đổi và trộn hành |
 
-- **Khuôn đặc tính tộc:** 1 thế mạnh + 1 điểm yếu (Nhân tộc không có cả hai). Điểm yếu **không trừ chỉ số**, mà **hạn chế lợi ích từ một nguồn** (ví dụ Linh chỉ nhận nửa hồi máu).
+- **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
 
 ## 5. Cân bằng (nguyên lý chốt 13/12, con số tính sau)

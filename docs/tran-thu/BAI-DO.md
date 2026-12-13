@@ -16,3 +16,4 @@
 | **Gia vị cho Tàng hình của Blight:** (A) dính đòn diện rộng thì lộ diện và mất ×200%; (B) rình nhiều lượt, mỗi lượt +100%; (C) đánh dấu con mồi, đủ 3 tầng Thối rữa thì ×300% | Giữ chiêu đơn giản trước, chơi thử rồi tính | 13/12 |
 | **Thối rữa làm chậm / mục giáp / khiếp sợ** | Bỏ cho gọn, Thối rữa chỉ tập trung vào dồn sát thương và khoá chiêu | 13/12 |
 | **Ấn (phép ngũ hành)** | Tạm gác: thêm vào lúc này quá nhiều thứ khó cân bằng. Bỏ cả "Linh hợp Ấn" | 13/12 |
+| **Điểm yếu của tộc** (gồm "Linh nửa hồi máu") | Tạm cất, chơi thử rồi tính. Hướng đã loại cho Thú: nửa hiệu quả Ấn; nửa Khiên (chặn build tank); nửa chỉ số cộng thêm trong run; −25% sát thương lên Linh | 13/12 |
