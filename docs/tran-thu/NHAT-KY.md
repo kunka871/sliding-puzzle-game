@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Quái khắc chế một lối chơi, không nhắm vào một nhân vật cụ thể.
 - Quái phải thú vị; một số con cố tình gây ức chế (buộc đổi cách đánh), nhưng công bằng: hiện rõ và có cách khắc chế.
 - Nguyên tắc: chất lượng trải nghiệm trước số lượng; 30+ nhân vật là đích dài hạn, thêm dần từng con chỉn chu.
 - Lập kế hoạch tổng (`KE-HOACH.md`): giai đoạn 0 xong, đang ở giai đoạn 1 "Một trận hay". Mục tiêu 30+ nhân vật ở giai đoạn 3. PvP thử thách vào bãi đỗ.

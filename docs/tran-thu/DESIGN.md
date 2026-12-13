@@ -87,6 +87,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 - **Quái cũng phải thú vị**, không chỉ là bao cát. Một số con **cố tình gây ức chế** để buộc người chơi đổi cách đánh.
 - Ức chế nhưng **công bằng**: cơ chế luôn hiện rõ (ý định, mô tả khi chạm) và luôn có cách khắc chế.
+- Quái khắc chế **một lối chơi** (dồn sát thương, tích tầng hiệu ứng, khiên, hồi máu...), không nhắm vào một nhân vật cụ thể.
 
 ## 6. Nhân vật đã thiết kế
 
