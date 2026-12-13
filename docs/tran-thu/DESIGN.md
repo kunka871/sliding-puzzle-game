@@ -78,7 +78,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 **Hình ảnh:** hổ đen dáng thợ săn, khom sẵn sàng vồ. Khăn trùm đầu rách che nửa mặt, mắt tím phát sáng. Màu chủ đạo đen và tím, vằn sọc tím như vết mục. (Tham khảo tinh thần trang phục thợ săn có khăn trùm đầu, không sao chép.)
 
-**Tộc:** Thú. **Vũ khí:** dao găm.
+**Tộc:** Thú. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** dao găm.
 
 **Cơ chế độc quyền: Thối rữa**
 - Mỗi tầng: nhận thêm 10% sát thương từ mọi nguồn.
