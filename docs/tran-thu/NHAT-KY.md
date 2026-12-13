@@ -5,6 +5,8 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Cân bằng: chỉ số mua bằng 100 điểm (Máu 1 · Sát thương 5 · Tốc 10/2), mức chuẩn 40/6/6, có mức sàn. Mỗi chiêu có ngân sách riêng, combo không tính giá. Con số chi tiết tính sau.
+- Blight tạm ổn: tên Blight, nội tại Blighted, chiêu Hidden Threat, Clean Cuts; dao găm chỉ là hình ảnh; chỉ số tạm 25/7/8.
 - Khung bộ chiêu cho mọi nhân vật: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại**. Thêm chỉ số Sát thương cơ bản.
 - Nguyên tắc: cơ chế đơn giản thì mới mix dễ; mỗi nhân vật tối đa 1 cơ chế độc quyền; chiêu phải dùng có tính toán.
 - **Hắc Hổ Blight** chốt phần lõi: sát thủ khống chế, Thú tộc. Cơ chế độc quyền Thối rữa (+10% sát thương nhận vào mỗi tầng, không được hồi máu, đủ 3 tầng chỉ còn đánh thường; Linh thể miễn). Chiêu 1 tàng hình rồi ×200% (hồi 2). Chiêu 2 ba đòn 75% (hồi 4). Bỏ giảm tốc khỏi Thối rữa cho gọn.

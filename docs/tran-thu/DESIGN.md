@@ -70,7 +70,14 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
 
-## 5. Nhân vật đã thiết kế
+## 5. Cân bằng (nguyên lý chốt 13/12, con số tính sau)
+
+- **Chỉ số theo ngân sách:** mỗi nhân vật có **100 điểm** để đổi lấy chỉ số cơ bản. Tỉ giá: Máu 1 điểm/1 · Sát thương cơ bản 5 điểm/1 · Tốc 10 điểm/2. Mức chuẩn: Máu 40 · Sát thương 6 · Tốc 6. Mức sàn: Máu ≥ 10, Sát thương ≥ 2, Tốc ≥ 2.
+- **Mỗi chiêu có ngân sách riêng**, tiêu vào hiệu ứng theo bảng giá. Combo không tính giá: bùng nổ khi ghép là phần thưởng cho người chơi. Đề xuất ban đầu (chưa chốt): ngân sách = 25 × số lượt hồi chiêu; mốc 100% sát thương = 30 điểm.
+- **1 lượt = 1 hành động duy nhất** của 1 nhân vật. Đây là nền để mọi phép tính cân bằng đứng được.
+- Bot đo và chỉnh bảng giá; bảng giá đã chỉnh thì áp cho mọi nhân vật sau.
+
+## 6. Nhân vật đã thiết kế
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
 
@@ -93,9 +100,11 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 | **Chiêu 1** | **Hidden Threat** · hồi 2 | Tàng hình và bỏ lượt hiện tại. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt kế tiếp mọi sát thương Blight gây ra ×200% |
 | **Chiêu 2** | **Clean Cuts** · hồi 4 | 3 đòn, mỗi đòn 75% sát thương cơ bản. Chọn mục tiêu bằng 3 lần chạm: có thể 3 con khác nhau, hoặc dồn 1 con |
 
-**Còn mở:** con số Máu / Tốc (chẵn) / Sát thương cơ bản; "gia vị" cho Tàng hình (xem BAI-DO.md).
+**Chỉ số tạm (100 điểm):** Máu 25 · Sát thương 7 · Tốc 8.
 
-## 6. Chưa chốt
+**Trạng thái:** tạm ổn (13/12). **Còn mở:** con số trong chiêu theo bảng giá; "gia vị" cho Tàng hình (xem BAI-DO.md).
+
+## 7. Chưa chốt
 
 - Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).
 - Lên cấp (đề xuất: 3 cấp, mỗi cấp chọn 1 trong 2 nâng cấp).
