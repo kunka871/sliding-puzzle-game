@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Không đóng khung vai trò. Không gán hành cho nhân vật; tính chất nằm ở chiêu. Nhiều nhân vật có thể chung một tính chất (lửa dung nham, lửa phượng hoàng).
 - Cân bằng: chỉ số mua bằng 100 điểm (Máu 1 · Sát thương 5 · Tốc 10/2), mức chuẩn 40/6/6, có mức sàn. Mỗi chiêu có ngân sách riêng, combo không tính giá. Con số chi tiết tính sau.
 - Blight tạm ổn: tên Blight, nội tại Blighted, chiêu Hidden Threat, Clean Cuts; dao găm chỉ là hình ảnh; chỉ số tạm 25/7/8.
 - Khung bộ chiêu cho mọi nhân vật: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại**. Thêm chỉ số Sát thương cơ bản.

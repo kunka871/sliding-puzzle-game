@@ -59,6 +59,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Nhân vật = Tộc + Giống.** Không có lớp chức nghiệp. Thân phận không phải lớp riêng mà là thứ đạt được giữa run.
 - **Giống** mang hình dáng, chỉ số và bộ chiêu cố định: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại** (chốt 13/12, thay khung cũ 1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng). Với Nhân tộc, nghề chính là giống (Kiếm Khách, Đạo Sĩ...).
 - **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
+- **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
 - **4 tộc**, đo bằng 3 trục Khởi đầu / Đa dạng / Tiềm năng (hiện bằng sao ở màn chọn quân):
 
