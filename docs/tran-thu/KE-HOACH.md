@@ -1,0 +1,33 @@
+# Kế hoạch: Trận Thử
+
+Bức tranh lớn, chia theo giai đoạn. **Chỉ làm việc của giai đoạn hiện tại**; việc của giai đoạn sau ghi ở đây hoặc vào `BAI-DO.md`.
+Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi "đạt chưa".
+
+**Hiện tại: Giai đoạn 1.**
+
+## Các giai đoạn
+
+| # | Giai đoạn | Tiêu chí qua |
+|---|---|---|
+| 0 | **Nền móng** ✅ luật chiến đấu, khung nhân vật, tộc, cân bằng theo điểm, Blight, sân đấu thử (0.6x) | Xong |
+| 1 | **Một trận hay** | Đấu 3v3 nhiều trận liền vẫn thấy hay; mỗi đội hình đánh một kiểu |
+| 2 | **Một run ngắn** | Thua xong muốn chơi lại ngay |
+| 3 | **Chiều sâu** | Mỗi run một khác; sau 10 run vẫn còn thứ để khám phá |
+| Sau | PvP thử thách, phát hành | Tính khi tới |
+
+## Kho hạng mục
+
+| Mảng | GĐ1: một trận hay | GĐ2: một run | GĐ3: chiều sâu | Về sau |
+|---|---|---|---|---|
+| Hệ thống | Buff/debuff cơ bản, hai loại sát thương | Item cơ bản, phần thưởng, chiêu mộ, lưu game | Lên cấp, con đường phát triển của tộc, ghép item | |
+| Nhân vật phe mình | 4 (mỗi tộc 1) | ~12 | **30+** (đủ để random có ý nghĩa) | Thêm dần |
+| Quái, boss | 4–5 quái, 1 boss | Thêm quái, 1 chương | Thêm boss, chương 2–3 | |
+| Hình ảnh | Tranh nhân vật, quái, nền sân, giao diện trận | Bản đồ, biểu tượng item | Tranh boss, hiệu ứng chiêu | Tranh chính thức |
+| Hoạt ảnh | Mức 1: thở, lao, chém (đã có) | | Mức 2: cắt mảnh gắn xương | |
+| Âm thanh | Vài tiếng đánh cơ bản | Nhạc nền | Đầy đủ | |
+| Chế độ chơi | Một trận | Một run | Run dài nhiều chương | PvP thử thách |
+
+## Ghi chú vận hành
+
+- Mỗi buổi làm việc mở đầu bằng: đang ở giai đoạn mấy, việc gì tiếp.
+- Số nhân vật lớn (30+) ⇒ cần **dây chuyền làm nhân vật** nhanh: khuôn thiết kế, khuôn prompt ảnh, khuôn code. Làm Blight mất cả buổi; mục tiêu về sau vài con mỗi buổi.

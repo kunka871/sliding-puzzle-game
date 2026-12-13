@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Lập kế hoạch tổng (`KE-HOACH.md`): giai đoạn 0 xong, đang ở giai đoạn 1 "Một trận hay". Mục tiêu 30+ nhân vật ở giai đoạn 3. PvP thử thách vào bãi đỗ.
 - Trình bày trận: xoay ngang, mình trái quái phải, bỏ khung thẻ; nhân vật là tranh 2D có hoạt ảnh kiểu Slay the Spire (không làm 3D).
 - Chốt ảnh mẫu Blight, lưu `docs/tran-thu/art/blight.png`. Thiết kế Blight hoàn chỉnh (luật + hình ảnh).
 - Blight: lông xù khắp người trông phát phì → lông ngắn ôm sát thân, chỉ xù ở bờm cổ, vai, cẳng tay; eo thon.

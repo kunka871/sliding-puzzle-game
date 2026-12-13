@@ -13,6 +13,7 @@ Dự án chính hiện tại: **Trận Thử**, game roguelike chiến thuật t
 |---|---|---|
 | Thiết kế hiện hành | `docs/tran-thu/DESIGN.md` | **Nguồn chuẩn duy nhất.** Mâu thuẫn với chỗ khác thì file này đúng |
 | Nhật ký quyết định + phiên bản | `docs/tran-thu/NHAT-KY.md` | Ghi theo ngày, mới nhất ở trên |
+| Kế hoạch tổng, giai đoạn hiện tại | `docs/tran-thu/KE-HOACH.md` | Đọc để biết đang làm gì tiếp |
 | Bãi đỗ ý tưởng | `docs/tran-thu/BAI-DO.md` | Ý tưởng hay nhưng chưa làm; chỉ mở lại khi chủ dự án đồng ý |
 | GDD trình bày (Claude Doc) | link trong DESIGN.md | Bản đọc cho người; **có phần cũ đã lỗi thời**, luôn đối chiếu DESIGN.md |
 | Bản chơi thử | `games/tran-thu/index.html` | Có thể đi sau thiết kế; xem phiên bản trong NHAT-KY.md |

@@ -17,3 +17,4 @@
 | **Thối rữa làm chậm / mục giáp / khiếp sợ** | Bỏ cho gọn, Thối rữa chỉ tập trung vào dồn sát thương và khoá chiêu | 13/12 |
 | **Ấn (phép ngũ hành)** | Tạm gác: thêm vào lúc này quá nhiều thứ khó cân bằng. Bỏ cả "Linh hợp Ấn" | 13/12 |
 | **Điểm yếu của tộc** (gồm "Linh nửa hồi máu") | Tạm cất, chơi thử rồi tính. Hướng đã loại cho Thú: nửa hiệu quả Ấn; nửa Khiên (chặn build tank); nửa chỉ số cộng thêm trong run; −25% sát thương lên Linh | 13/12 |
+| **PvP thử thách:** người chơi dựng đội hình làm thử thách, người khác vào vượt | Cần đủ nhân vật, item và máy chủ lưu đội hình. Xếp "Về sau" trong KE-HOACH.md | 13/12 |
