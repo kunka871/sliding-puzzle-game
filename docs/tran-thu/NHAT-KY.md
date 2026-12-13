@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Blight: bỏ múi cơ kiểu người, lông dày xù hơn; sức mạnh thể hiện qua khối dáng.
 - Blight: thêm chất chết chóc bằng mục rữa lan ra quanh nó (đất héo dưới chân, giọt mục từ dao, bào tử từ áo choàng); bản thân không mục.
 - Blight: chọn ảnh ChatGPT làm gốc; giữ nguyên quần áo; chỉ sửa dáng (hơi khom), ngón tay, vằn mặt.
 - Phong cách vẽ chung: cách điệu, khối hình rõ, viền đậm vừa phải. Thiết kế hình ảnh Blight hoàn tất trên giấy; prompt viết lại theo bản chốt.

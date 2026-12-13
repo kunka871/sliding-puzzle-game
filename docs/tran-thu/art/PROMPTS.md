@@ -35,3 +35,13 @@ Keep this exact character, pose, face, outfit, hands, colors and art style. Do n
 3. Cape: a few small glowing violet spores drift down from the edge of his hood and shoulder mantle. Very subtle, no cloud or aura around the body.
 Keep the background dark and simple so the silhouette stays clear.
 ```
+
+### Câu sửa: lông xù, bớt cơ bắp kiểu người (13/12)
+
+```
+Keep this exact image: same pose, face, hands, daggers, outfit, colors, ground decay and art style. Only change the body fur and muscles:
+- Remove the human-like defined six-pack and sharply sculpted human muscles.
+- Cover the body in thick, shaggy, slightly ruffled tiger fur: a fuller fur ruff around the neck, shoulders and chest, fluffy fur on the forearms and the outside of the arms.
+- He still looks very powerful and broad, but the strength reads through the overall massive animal shape under the fur, like a real tiger, not like a bodybuilder.
+- Keep the glowing violet stripes, following the fur.
+```
