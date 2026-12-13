@@ -20,7 +20,7 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 | Mảng | GĐ1: một trận hay | GĐ2: một run | GĐ3: chiều sâu | Về sau |
 |---|---|---|---|---|
 | Hệ thống | Buff/debuff cơ bản, hai loại sát thương | Item cơ bản, phần thưởng, chiêu mộ, lưu game | Lên cấp, con đường phát triển của tộc, ghép item | |
-| Nhân vật phe mình | 4 (mỗi tộc 1) | ~12 | **30+** (đủ để random có ý nghĩa) | Thêm dần |
+| Nhân vật phe mình | 4 (mỗi tộc 1) | ~12 | Hướng tới 30+, thêm dần | Thêm dần |
 | Quái, boss | 4–5 quái, 1 boss | Thêm quái, 1 chương | Thêm boss, chương 2–3 | |
 | Hình ảnh | Tranh nhân vật, quái, nền sân, giao diện trận | Bản đồ, biểu tượng item | Tranh boss, hiệu ứng chiêu | Tranh chính thức |
 | Hoạt ảnh | Mức 1: thở, lao, chém (đã có) | | Mức 2: cắt mảnh gắn xương | |
@@ -30,4 +30,5 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 ## Ghi chú vận hành
 
 - Mỗi buổi làm việc mở đầu bằng: đang ở giai đoạn mấy, việc gì tiếp.
-- Số nhân vật lớn (30+) ⇒ cần **dây chuyền làm nhân vật** nhanh: khuôn thiết kế, khuôn prompt ảnh, khuôn code. Làm Blight mất cả buổi; mục tiêu về sau vài con mỗi buổi.
+- **Chất lượng trải nghiệm trước số lượng.** 30+ nhân vật là đích dài hạn, không phải hạn chót; mỗi con phải chỉn chu và chơi hay mới thêm con tiếp, không vẽ ra rồi để đó.
+- Dây chuyền làm nhân vật (khuôn thiết kế, khuôn prompt ảnh, khuôn code) dùng để bớt việc lặp lại, không phải để chạy số lượng.
