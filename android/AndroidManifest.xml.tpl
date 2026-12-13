@@ -7,7 +7,7 @@
       android:allowBackup="false" android:hardwareAccelerated="true"
       android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
     <activity android:name=".MainActivity" android:exported="true"
-        android:screenOrientation="portrait"
+        android:screenOrientation="__ORIENT__"
         android:configChanges="orientation|screenSize|keyboardHidden">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />

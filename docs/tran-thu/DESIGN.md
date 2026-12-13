@@ -61,6 +61,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
 - **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
+- **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
 - **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
 - **4 tộc**, không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):

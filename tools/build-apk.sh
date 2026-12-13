@@ -6,13 +6,13 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GAME="$(cd "$1" && pwd)"; NAME="$(basename "$GAME")"
-source "$GAME/game.conf"   # PKG, LABEL, VCODE, VNAME, BG
+source "$GAME/game.conf"   # PKG, LABEL, VCODE, VNAME, BG, ORIENT (mặc định portrait)
 AJAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 OUT="$ROOT/build/$NAME"; rm -rf "$OUT"; mkdir -p "$OUT"/{gen,classes,res/drawable,assets,src}
 
 cp -r "$GAME/." "$OUT/assets/" && rm -f "$OUT/assets/game.conf" "$OUT/assets/icon.png"
 cp "$GAME/icon.png" "$OUT/res/drawable/icon.png"
-sed -e "s|__PKG__|$PKG|; s|__VCODE__|$VCODE|; s|__VNAME__|$VNAME|; s|__LABEL__|$LABEL|" \
+sed -e "s|__PKG__|$PKG|; s|__VCODE__|$VCODE|; s|__VNAME__|$VNAME|; s|__LABEL__|$LABEL|; s|__ORIENT__|${ORIENT:-portrait}|" \
   "$ROOT/android/AndroidManifest.xml.tpl" > "$OUT/AndroidManifest.xml"
 mkdir -p "$OUT/src/${PKG//.//}"
 sed -e "s|__PKG__|$PKG|; s|__BG__|${BG:-0xFF000000}|" "$ROOT/android/MainActivity.java.tpl" \
