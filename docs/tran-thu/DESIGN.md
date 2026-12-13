@@ -88,6 +88,8 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Quái cũng phải thú vị**, không chỉ là bao cát. Một số con **cố tình gây ức chế** để buộc người chơi đổi cách đánh.
 - Ức chế nhưng **công bằng**: cơ chế luôn hiện rõ (ý định, mô tả khi chạm) và luôn có cách khắc chế.
 - Quái khắc chế **một lối chơi** (dồn sát thương, tích tầng hiệu ứng, khiên, hồi máu...), không nhắm vào một nhân vật cụ thể.
+- **Quái chia tộc như phe mình** (Nhân, Thú, Vũ, Linh), dùng chung luật tộc.
+- **Không dùng gia súc, gia cầm hay thú tầm thường** (lợn, gà, vịt...). Quái phải tử tế, có chất riêng. Sói Xám, Lợn Lòi, Tinh Linh Gió trong bản 0.6x chỉ là quái tạm.
 
 ## 6. Nhân vật đã thiết kế
 

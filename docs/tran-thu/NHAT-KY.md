@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Quái chia tộc như phe mình; không dùng gia súc, gia cầm, thú tầm thường. Danh sách kiểu quái khắc chế vào bãi đỗ (chưa duyệt).
 - Quái khắc chế một lối chơi, không nhắm vào một nhân vật cụ thể.
 - Quái phải thú vị; một số con cố tình gây ức chế (buộc đổi cách đánh), nhưng công bằng: hiện rõ và có cách khắc chế.
 - Nguyên tắc: chất lượng trải nghiệm trước số lượng; 30+ nhân vật là đích dài hạn, thêm dần từng con chỉn chu.
