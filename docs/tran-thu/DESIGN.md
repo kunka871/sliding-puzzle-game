@@ -70,6 +70,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 | Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
 | Linh | Hợp Ấn, miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
 
+- **Khuôn đặc tính tộc:** 1 thế mạnh + 1 điểm yếu (Nhân tộc không có cả hai). Điểm yếu **không trừ chỉ số**, mà **hạn chế lợi ích từ một nguồn** (ví dụ Linh chỉ nhận nửa hồi máu).
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
 
 ## 5. Cân bằng (nguyên lý chốt 13/12, con số tính sau)

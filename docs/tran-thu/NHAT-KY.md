@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Khuôn tộc: 1 thế mạnh + 1 điểm yếu (trừ Nhân). Điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số.
 - Bỏ hẳn các trục sao đánh giá tộc (Khởi đầu / Đa dạng / Tiềm năng). Tộc thể hiện qua đặc tính và con đường phát triển.
 - Thú tộc: Thể chất vượt trội, +20% Máu và Sát thương cơ bản (làm tròn xuống), không tăng Tốc. Nguyên tắc: đặc tính tộc phải đúng và có lợi cho mọi con trong tộc; không động vào lượt đi, không dùng ngưỡng máu làm điều kiện.
 - Không đóng khung vai trò. Không gán hành cho nhân vật; tính chất nằm ở chiêu. Nhiều nhân vật có thể chung một tính chất (lửa dung nham, lửa phượng hoàng).
