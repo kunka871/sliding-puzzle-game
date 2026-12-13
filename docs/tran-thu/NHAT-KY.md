@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
-- Bỏ trục Đa dạng của tộc; còn 2 trục Khởi đầu / Tiềm năng. Đa dạng nằm ở số lựa chọn trong game.
+- Bỏ hẳn các trục sao đánh giá tộc (Khởi đầu / Đa dạng / Tiềm năng). Tộc thể hiện qua đặc tính và con đường phát triển.
 - Thú tộc: Thể chất vượt trội, +20% Máu và Sát thương cơ bản (làm tròn xuống), không tăng Tốc. Nguyên tắc: đặc tính tộc phải đúng và có lợi cho mọi con trong tộc; không động vào lượt đi, không dùng ngưỡng máu làm điều kiện.
 - Không đóng khung vai trò. Không gán hành cho nhân vật; tính chất nằm ở chiêu. Nhiều nhân vật có thể chung một tính chất (lửa dung nham, lửa phượng hoàng).
 - Cân bằng: chỉ số mua bằng 100 điểm (Máu 1 · Sát thương 5 · Tốc 10/2), mức chuẩn 40/6/6, có mức sàn. Mỗi chiêu có ngân sách riêng, combo không tính giá. Con số chi tiết tính sau.
