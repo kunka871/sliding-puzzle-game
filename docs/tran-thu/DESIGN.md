@@ -68,7 +68,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Thú | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
-| Linh | Hợp Ấn, miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
+| Linh | Miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Khuôn đặc tính tộc:** 1 thế mạnh + 1 điểm yếu (Nhân tộc không có cả hai). Điểm yếu **không trừ chỉ số**, mà **hạn chế lợi ích từ một nguồn** (ví dụ Linh chỉ nhận nửa hồi máu).
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
@@ -112,7 +112,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).
 - Lên cấp (đề xuất: 3 cấp, mỗi cấp chọn 1 trong 2 nâng cấp).
 - Hệ thống ghép đồ (đề xuất: 6 mảnh cơ chế → 21 món); số món mỗi con mang (đề xuất 2).
-- Ấn ngũ hành theo luật mới (bản cũ dựa vào vị trí).
+- Ấn: **tạm gác khỏi thiết kế** (13/12, quá nhiều thứ khó cân bằng); xem BAI-DO.md. Các chỗ nhắc Ấn ở trên chỉ còn giá trị tham khảo.
 - Địch và trùm theo luật mới.
 - Nguyên tắc hình ảnh cho AI.
 - Con số cụ thể (máu, sát thương, ngưỡng) sẽ chỉnh bằng bot.
