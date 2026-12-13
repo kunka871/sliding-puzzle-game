@@ -15,6 +15,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Không đặt giới hạn cứng; để địch có cách phá.** Áp dụng cho khiên, choáng, tốc độ...
 - **Cơ chế đơn giản thì mới mix dễ.** Mỗi chiêu ghép từ các mảnh đã chốt; mỗi nhân vật được tối đa 1 cơ chế độc quyền.
 - **Chiêu phải là thứ dùng có tính toán**, không phải cứ hồi xong là bấm.
+- **Không đóng khung vai trò** (tank, sát thủ, hỗ trợ...). Thiết kế từ tính chất nhân vật; vai trò do người chơi và build quyết định. Đa dạng được kiểm tra bằng cơ chế mỗi con chạm tới, không bằng nhãn vai trò.
 
 ## 2. Cấu trúc run
 
