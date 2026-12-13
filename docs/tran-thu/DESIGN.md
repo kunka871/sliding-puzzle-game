@@ -91,6 +91,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 **Hình ảnh** (đang chốt từng điểm, 13/12):
 - **Hình dáng:** thú đứng hai chân kiểu người sói: đầu hổ thật, lông khắp người, chân thú, có đuôi.
 - **Thể hình:** không gầy; vạm vỡ, thiên về sức bùng nổ như hổ thật. Dáng chữ V: vai và ngực rất to, eo thon, tay dày, chân thú khoẻ như lò xo nén (tham khảo tinh thần dáng kiểu Tai Lung, không chép nhân vật).
+- **Ảnh mẫu:** bản tạo bằng ChatGPT (13/12) được chọn làm gốc vì "có thần": điềm tĩnh, lạnh lùng. Giữ nguyên quần áo vải vóc của bản này (mép rách cách điệu, toàn tông tím đen); chỉ sửa dáng hơi khom, ngón tay, vằn trên mặt.
 - **Trang phục tối giản:** thân trên gần như để trần; mũ trùm liền tấm choàng vai ngắn (điểm nhận diện thần chết); quần vải tối, đai lưng quấn đeo hai dao; băng quấn cẳng tay và cổ chân.
 - **Tư thế:** đứng thẳng nhưng hơi khom kiểu rình rập của thú săn mồi (tự tin, chực vồ; không phải dáng hèn, lấm lét).
 - **Vũ khí:** hai dao găm cầm ngược ở hai tay.
