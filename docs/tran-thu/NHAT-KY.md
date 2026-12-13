@@ -4,6 +4,11 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-13
+- Khung bộ chiêu cho mọi nhân vật: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại**. Thêm chỉ số Sát thương cơ bản.
+- Nguyên tắc: cơ chế đơn giản thì mới mix dễ; mỗi nhân vật tối đa 1 cơ chế độc quyền; chiêu phải dùng có tính toán.
+- **Hắc Hổ Blight** chốt phần lõi: sát thủ khống chế, Thú tộc. Cơ chế độc quyền Thối rữa (+10% sát thương nhận vào mỗi tầng, không được hồi máu, đủ 3 tầng chỉ còn đánh thường; Linh thể miễn). Chiêu 1 tàng hình rồi ×200% (hồi 2). Chiêu 2 ba đòn 75% (hồi 4). Bỏ giảm tốc khỏi Thối rữa cho gọn.
+
 ### 2026-12-12
 - Tạo bộ ghi nhớ chung trên repo: `CLAUDE.md`, `docs/tran-thu/DESIGN.md` (source of truth), `NHAT-KY.md`, `BAI-DO.md`.
 - Nhân vật = Tộc + Giống. Bỏ lớp chức nghiệp (bộ chiêu cố định, đồ random nên chức nghiệp vô nghĩa). Bỏ lớp thân phận riêng, gộp vào con đường phát triển của tộc. Bỏ danh hiệu theo build.

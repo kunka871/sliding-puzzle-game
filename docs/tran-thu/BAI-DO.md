@@ -13,3 +13,5 @@
 | **Đổi tên repo** (hiện là sliding-puzzle-game) | Chủ dự án tự làm trên GitHub | 08/12 |
 | **Lối chơi vị trí / địa hình** (tuyến trước-giữa-sau, ô thuộc tính) | Đã bỏ vị trí khỏi luật nền; giữ lại phòng khi cần | 12/12 |
 | **Bộ chủ đề thân phận:** tu luyện (Thành Tinh, Đắc Đạo, Nhập Ma, Hoá Long, Giáng Trần), bối cảnh Sơn Tinh – Thủy Tinh, thần thoại Việt (Nghê, Chim Lạc, Gà Chín Cựa...) | Dùng khi thiết kế con đường phát triển của tộc | 12/12 |
+| **Gia vị cho Tàng hình của Blight:** (A) dính đòn diện rộng thì lộ diện và mất ×200%; (B) rình nhiều lượt, mỗi lượt +100%; (C) đánh dấu con mồi, đủ 3 tầng Thối rữa thì ×300% | Giữ chiêu đơn giản trước, chơi thử rồi tính | 13/12 |
+| **Thối rữa làm chậm / mục giáp / khiếp sợ** | Bỏ cho gọn, Thối rữa chỉ tập trung vào dồn sát thương và khoá chiêu | 13/12 |

@@ -1,6 +1,6 @@
 # Trận Thử: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-12. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-13. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử theo luật mới. Bản 0.41 vẫn dùng luật vị trí cũ.
 
@@ -13,6 +13,8 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Không có gì đi kèm** (tinh thần Slay the Spire). Ấn và đồ đều là phần thưởng ngẫu nhiên. Run không có Ấn vẫn phải thắng được.
 - **Mảnh nào cũng phải tương tác với mảnh khác.** Mảnh chỉ cộng số mà không tác động gì thì loại.
 - **Không đặt giới hạn cứng; để địch có cách phá.** Áp dụng cho khiên, choáng, tốc độ...
+- **Cơ chế đơn giản thì mới mix dễ.** Mỗi chiêu ghép từ các mảnh đã chốt; mỗi nhân vật được tối đa 1 cơ chế độc quyền.
+- **Chiêu phải là thứ dùng có tính toán**, không phải cứ hồi xong là bấm.
 
 ## 2. Cấu trúc run
 
@@ -54,7 +56,8 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 ## 4. Nhân vật
 
 - **Nhân vật = Tộc + Giống.** Không có lớp chức nghiệp. Thân phận không phải lớp riêng mà là thứ đạt được giữa run.
-- **Giống** mang hình dáng, chỉ số và bộ chiêu cố định: **1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng** (mạnh hơn, thể hiện tính cách). Với Nhân tộc, nghề chính là giống (Kiếm Khách, Đạo Sĩ...).
+- **Giống** mang hình dáng, chỉ số và bộ chiêu cố định: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại** (chốt 13/12, thay khung cũ 1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng). Với Nhân tộc, nghề chính là giống (Kiếm Khách, Đạo Sĩ...).
+- **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
 - **4 tộc**, đo bằng 3 trục Khởi đầu / Đa dạng / Tiềm năng (hiện bằng sao ở màn chọn quân):
 
@@ -67,9 +70,34 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
 
-## 5. Chưa chốt
+## 5. Nhân vật đã thiết kế
 
-- Thiết kế từng nhân vật (đang làm: Hắc Hổ Blight).
+### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
+
+**Bản sắc:** thần chết đi săn. Tàn bạo, hung hăng, gieo sợ hãi bằng sự thối rữa. Vết thương nó để lại mục từ bên trong.
+
+**Hình ảnh:** hổ đen dáng thợ săn, khom sẵn sàng vồ. Khăn trùm đầu rách che nửa mặt, mắt tím phát sáng. Màu chủ đạo đen và tím, vằn sọc tím như vết mục. (Tham khảo tinh thần trang phục thợ săn có khăn trùm đầu, không sao chép.)
+
+**Tộc:** Thú.
+
+**Cơ chế độc quyền: Thối rữa**
+- Mỗi tầng: nhận thêm 10% sát thương từ mọi nguồn.
+- Từ 1 tầng: không được hồi máu.
+- Đủ 3 tầng: chỉ được dùng đánh thường.
+- Không tự mất. Linh thể miễn. Địch phá bằng Thanh tẩy.
+
+| | Tên | Hiệu ứng |
+|---|---|---|
+| **Nội tại** | (chưa đặt tên) | Đánh thường hoặc chiêu trúng mục tiêu thì gắn 1 tầng Thối rữa cho mỗi đòn trúng |
+| **Đánh thường** | | Sát thương 100% |
+| **Chiêu 1** | Bóng tử thần (tên tạm) · hồi 2 | Tàng hình và bỏ lượt hiện tại. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt kế tiếp mọi sát thương Blight gây ra ×200% |
+| **Chiêu 2** | Lưỡi hái (tên tạm) · hồi 4 | 3 đòn, mỗi đòn 75% sát thương cơ bản. Chọn mục tiêu bằng 3 lần chạm: có thể 3 con khác nhau, hoặc dồn 1 con |
+
+**Còn mở:** con số Máu / Tốc (chẵn) / Sát thương cơ bản; tên chính thức cho nội tại và 2 chiêu; "gia vị" cho Tàng hình (xem BAI-DO.md).
+
+## 6. Chưa chốt
+
+- Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).
 - Lên cấp (đề xuất: 3 cấp, mỗi cấp chọn 1 trong 2 nâng cấp).
 - Hệ thống ghép đồ (đề xuất: 6 mảnh cơ chế → 21 món); số món mỗi con mang (đề xuất 2).
 - Ấn ngũ hành theo luật mới (bản cũ dựa vào vị trí).
