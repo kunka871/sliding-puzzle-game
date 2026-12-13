@@ -61,14 +61,14 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
-- **4 tộc**, đo bằng 3 trục Khởi đầu / Đa dạng / Tiềm năng (hiện bằng sao ở màn chọn quân):
+- **4 tộc**, đo bằng 2 trục Khởi đầu / Tiềm năng (hiện bằng sao ở màn chọn quân). Bỏ trục Đa dạng: độ đa dạng đã thể hiện qua số lựa chọn trong game, không cần thành mục riêng.
 
-| Tộc | Khởi đầu | Đa dạng | Tiềm năng | Sở trường / điều kỵ | Con đường phát triển |
-|---|---|---|---|---|---|
-| Nhân | ★ | ★★★★★ | ★★★★★ | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
-| Thú | ★★★★ | ★★ | ★★★★ | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
-| Vũ | ★★★ | ★★★ | ★★★★ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
-| Linh | ★★ | ★★★★ | ★★★★ | Hợp Ấn, miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
+| Tộc | Khởi đầu | Tiềm năng | Sở trường / điều kỵ | Con đường phát triển |
+|---|---|---|---|---|
+| Nhân | ★ | ★★★★★ | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
+| Thú | ★★★★ | ★★★★ | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
+| Vũ | ★★★ | ★★★★ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
+| Linh | ★★ | ★★★★ | Hợp Ấn, miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
 
