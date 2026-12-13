@@ -21,7 +21,7 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 |---|---|---|---|---|
 | Hệ thống | Buff/debuff cơ bản, hai loại sát thương, bảng chữ song ngữ Việt–Anh | Item cơ bản, phần thưởng, chiêu mộ, lưu game | Lên cấp, con đường phát triển của tộc, ghép item | |
 | Nhân vật phe mình | 4 (mỗi tộc 1) | ~12 | Hướng tới 30+, thêm dần | Thêm dần |
-| Quái, boss | 4–5 quái, 1 boss | Thêm quái, 1 chương | Thêm boss, chương 2–3 | |
+| Quái, boss | 4–5 quái, 1 boss | Thêm quái, 1 chương | Thêm boss, chương 2–3 (đích 50–60 loại) | |
 | Hình ảnh | Tranh nhân vật, quái, nền sân, giao diện trận | Bản đồ, biểu tượng item | Tranh boss, hiệu ứng chiêu | Tranh chính thức |
 | Hoạt ảnh | Mức 1: thở, lao, chém (đã có) | | Mức 2: cắt mảnh gắn xương | |
 | Âm thanh | Vài tiếng đánh cơ bản | Nhạc nền | Đầy đủ | |

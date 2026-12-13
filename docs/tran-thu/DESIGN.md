@@ -90,6 +90,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - Ức chế nhưng **công bằng**: cơ chế luôn hiện rõ (ý định, mô tả khi chạm) và luôn có cách khắc chế.
 - Quái khắc chế **một lối chơi** (dồn sát thương, tích tầng hiệu ứng, khiên, hồi máu...), không nhắm vào một nhân vật cụ thể.
 - **Quái chia tộc như phe mình** (Nhân, Thú, Vũ, Linh), dùng chung luật tộc.
+- **Số lượng:** đích dài hạn 50–60 loại quái; đa dạng thêm nhờ ghép đội hình, bản tinh anh và quái theo chương. **Chia theo bậc** để quyết định độ phức tạp (chi tiết bậc đang bàn).
 - **Thế giới tự tạo, lấy cảm hứng phương Đông** (chốt 13/12): quái và nhân vật do mình nghĩ ra, không gắn truyền thuyết hay quốc gia nào (đỡ lo bản quyền, dễ có bản sắc). Đặt tên như Blight: danh xưng Hán-Việt + tên tiếng Anh.
 - **Không dùng gia súc, gia cầm hay thú tầm thường** (lợn, gà, vịt...). Quái phải tử tế, có chất riêng. Sói Xám, Lợn Lòi, Tinh Linh Gió trong bản 0.6x chỉ là quái tạm.
 
