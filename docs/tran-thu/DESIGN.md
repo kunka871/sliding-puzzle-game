@@ -91,7 +91,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 **Hình ảnh** (đang chốt từng điểm, 13/12):
 - **Hình dáng:** thú đứng hai chân kiểu người sói: đầu hổ thật, lông khắp người, chân thú, có đuôi.
 - **Thể hình:** không gầy; vạm vỡ, thiên về sức bùng nổ như hổ thật. Dáng chữ V: vai và ngực rất to, eo thon, tay dày, chân thú khoẻ như lò xo nén (tham khảo tinh thần dáng kiểu Tai Lung, không chép nhân vật). **Không lộ múi cơ kiểu người**: lông dày ngắn ôm sát thân (thấy được khối cơ lớn mà không ra múi), chỉ xù ở bờm cổ, vai và cẳng tay; eo thon giữ dáng chữ V. Tránh xù khắp người (trông phát phì).
-- **Ảnh mẫu:** bản tạo bằng ChatGPT (13/12) được chọn làm gốc vì "có thần": điềm tĩnh, lạnh lùng. Giữ nguyên quần áo vải vóc của bản này (mép rách cách điệu, toàn tông tím đen); chỉ sửa dáng hơi khom, ngón tay, vằn trên mặt.
+- **Ảnh mẫu chính thức (chốt 13/12):** `docs/tran-thu/art/blight.png` (ChatGPT, qua nhiều lần sửa). Đây cũng là mẫu phong cách cho các nhân vật sau. Ảnh do AI tạo: dùng được cho bản chơi thử; trước khi phát hành thương mại xem lại điều khoản và cân nhắc vẽ lại.
 - **Trang phục tối giản:** thân trên gần như để trần; mũ trùm liền tấm choàng vai ngắn (điểm nhận diện thần chết); quần vải tối, đai lưng quấn đeo hai dao; băng quấn cẳng tay và cổ chân.
 - **Tư thế:** đứng thẳng nhưng hơi khom kiểu rình rập của thú săn mồi (tự tin, chực vồ; không phải dáng hèn, lấm lét).
 - **Vũ khí:** hai dao găm cầm ngược ở hai tay.
