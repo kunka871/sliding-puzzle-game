@@ -59,6 +59,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Nhân vật = Tộc + Giống.** Không có lớp chức nghiệp. Thân phận không phải lớp riêng mà là thứ đạt được giữa run.
 - **Giống** mang hình dáng, chỉ số và bộ chiêu cố định: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại** (chốt 13/12, thay khung cũ 1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng). Với Nhân tộc, nghề chính là giống (Kiếm Khách, Đạo Sĩ...).
 - **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
+- **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
 - **4 tộc**, không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
@@ -68,7 +69,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Thú | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
-| Linh | Miễn Độc (điểm yếu "nửa hồi máu" tạm cất) | **Hấp thụ hành:** đổi và trộn hành |
+| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc, miễn Thối rữa | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
