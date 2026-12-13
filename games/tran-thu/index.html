@@ -61,11 +61,11 @@ html,body{width:100%;height:100%;background:#0d0b12;color:#e8e4d8;font-family:sy
 <script>
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
-const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,pos:[.24,.90],h:.66}; // gốc 25/7/8, Thú +20% Máu & ST
+const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,pos:[.25,.87],h:.54}; // gốc 25/7/8, Thú +20% Máu & ST
 const FOES=[
- {id:'soi',name:'Sói Xám',tribe:'Thú',emo:'🐺',hp:18,dmg:4,spd:9,pos:[.56,.86],h:.25,sk:{n:'Cắn xé',cd:3,d:'Gây 150% sát thương.'}},
- {id:'gio',name:'Tinh Linh Gió',tribe:'Linh',emo:'🌪️',hp:14,dmg:3,spd:7,pos:[.69,.62],h:.2,sk:{n:'Lốc xoáy',cd:3,d:'Đánh diện rộng 150% (trúng cả mục tiêu tàng hình).'}},
- {id:'lon',name:'Lợn Lòi',tribe:'Thú',emo:'🐗',hp:28,dmg:5,spd:5,pos:[.83,.71],h:.25,sk:{n:'Liếm vết thương',cd:3,d:'Hồi 8 máu khi đã mất từ 8 máu trở lên.'}},
+ {id:'soi',name:'Sói Xám',tribe:'Thú',emo:'🐺',hp:18,dmg:4,spd:9,pos:[.57,.86],h:.27,sk:{n:'Cắn xé',cd:3,d:'Gây 150% sát thương.'}},
+ {id:'gio',name:'Tinh Linh Gió',tribe:'Linh',emo:'🌪️',hp:14,dmg:3,spd:7,pos:[.70,.66],h:.25,sk:{n:'Lốc xoáy',cd:3,d:'Đánh diện rộng 150% (trúng cả mục tiêu tàng hình).'}},
+ {id:'lon',name:'Lợn Lòi',tribe:'Thú',emo:'🐗',hp:28,dmg:5,spd:5,pos:[.84,.75],h:.27,sk:{n:'Liếm vết thương',cd:3,d:'Hồi 8 máu khi đã mất từ 8 máu trở lên.'}},
 ];
 const SK={
  ht:{n:'Hidden Threat',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},
