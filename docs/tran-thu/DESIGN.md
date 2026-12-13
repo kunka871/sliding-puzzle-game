@@ -83,6 +83,11 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **1 lượt = 1 hành động duy nhất** của 1 nhân vật. Đây là nền để mọi phép tính cân bằng đứng được.
 - Bot đo và chỉnh bảng giá; bảng giá đã chỉnh thì áp cho mọi nhân vật sau.
 
+## 5b. Quái và boss (nguyên tắc, chốt 13/12)
+
+- **Quái cũng phải thú vị**, không chỉ là bao cát. Một số con **cố tình gây ức chế** để buộc người chơi đổi cách đánh.
+- Ức chế nhưng **công bằng**: cơ chế luôn hiện rõ (ý định, mô tả khi chạm) và luôn có cách khắc chế.
+
 ## 6. Nhân vật đã thiết kế
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
