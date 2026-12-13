@@ -45,3 +45,13 @@ Keep this exact image: same pose, face, hands, daggers, outfit, colors, ground d
 - He still looks very powerful and broad, but the strength reads through the overall massive animal shape under the fur, like a real tiger, not like a bodybuilder.
 - Keep the glowing violet stripes, following the fur.
 ```
+
+### Câu sửa: bớt phát phì (13/12)
+
+```
+Keep this exact image: same pose, face, hands, daggers, outfit, colors, ground decay and art style. He looks too fat and fluffy now. Fix the body:
+- Make the body lean and athletic like a real tiger: a short, dense, sleek fur coat hugging the body, so the large muscle shapes of the shoulders, chest and arms show through the fur, but no human six-pack.
+- Keep shaggy fur only as a ruff around the neck and shoulders and a little on the forearms.
+- Narrow, tight waist and flat belly, for a clear V-shape silhouette.
+- Keep the glowing violet stripes following the fur.
+```
