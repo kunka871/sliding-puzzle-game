@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Phong cách vẽ chung: cách điệu, khối hình rõ, viền đậm vừa phải. Thiết kế hình ảnh Blight hoàn tất trên giấy; prompt viết lại theo bản chốt.
 - Hình ảnh Blight: thối rữa thể hiện ở vằn tím phát sáng như mạch mục và dao rỉ sương tím; không hào quang.
 - Hình ảnh Blight: dáng chữ V bùng nổ; trang phục tối giản (để trần thân trên, mũ trùm liền choàng vai, quần, đai, băng quấn).
 - Hình ảnh Blight: thú đứng hai chân kiểu người sói, thể hình bùng nổ như hổ thật, hơi khom rình rập. Quy trình: chốt thiết kế hình ảnh bằng lời trước, rồi mới tạo ảnh.

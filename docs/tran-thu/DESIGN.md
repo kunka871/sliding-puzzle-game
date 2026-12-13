@@ -61,6 +61,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
 - **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
+- **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
 - **4 tộc**, không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
 
@@ -95,7 +96,6 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Vũ khí:** hai dao găm cầm ngược ở hai tay.
 - **Màu:** đen và tím, vằn sọc tím như vết mục, mắt tím phát sáng.
 - **Hiệu ứng thối rữa:** vằn tím trên lông phát sáng nhẹ như mạch mục chạy dưới da; lưỡi dao rỉ sương tím. Không có hào quang toả khắp người (giữ dáng rõ khi hiển thị nhỏ trên điện thoại).
-- Còn chốt: phong cách vẽ chung cho cả game.
 
 **Tộc:** Thú. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** hai dao găm cầm ngược.
 

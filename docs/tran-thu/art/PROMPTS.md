@@ -1,24 +1,27 @@
 # Prompt tạo ảnh nhân vật
 
-Ảnh AI chỉ để chốt hình dung. Chưa đưa ảnh vào repo khi chủ dự án chưa duyệt.
+Viết theo thiết kế đã chốt trong DESIGN.md. Ảnh AI chưa đưa vào repo khi chủ dự án chưa duyệt.
 
-## Hắc Hổ Blight (bản nháp 13/12, viết trước khi chốt thiết kế hình ảnh; sẽ viết lại theo DESIGN.md)
+## Phong cách chung (dán kèm mọi prompt)
 
 ```
-Create a premium fantasy game hero splash art, portrait 3:4, full body.
-
-Character: "Blight", a black tiger beast-man, a night hunter and assassin who spreads rot like a grim reaper.
-- Body: tall, lean and muscular, digitigrade tiger legs, long tail. Sleek black fur with glowing violet tiger stripes.
-- Face: fierce tiger head, bared fangs, burning purple eyes.
-- Outfit: dark hunter hood with slits for the tiger ears, fitted black mask over the lower face, layered dark leather armor with stitched panels and straps, belt with claw and fang trophies, flowing hooded cape. Clean, sharp and well-made, not ragged or dirty.
-- Weapons: two curved daggers, one in each hand, held in REVERSE GRIP (blades pointing down along the forearms), the blades leaking violet rot energy.
-- Pose: confident, lethal and proud, mid-pounce or poised to strike. Never crouching timidly.
-- Mood: brutal, menacing, elegant apex predator.
-- Setting: moonlit misty forest at night, violet decay particles drifting.
-- Palette: black and deep purple, cold moonlight-blue highlights.
-- Style: high-detail painterly digital illustration, dramatic rim lighting, strong readable silhouette, AAA game splash-art quality. No text, no watermark.
+Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, exaggerated heroic anatomy, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
 
-Sửa tiếp bằng câu ngắn, ví dụ:
-- "Keep everything, make the face more visible and fiercer."
-- "Same character, plain dark background, front view, for a character card."
+## Hắc Hổ Blight (bản chốt 13/12)
+
+```
+Create a full-body character illustration, portrait 3:4.
+
+Character: "Blight", a black tiger beast warrior, a werewolf-like bipedal tiger who hunts like a grim reaper spreading rot.
+- Anatomy: a true tiger standing on two legs: real tiger head, fur all over, digitigrade tiger legs, long tail. Powerful explosive build, not skinny: strong V-shape with huge shoulders and chest, narrow waist, thick forearms, springy powerful legs.
+- Pose: upright but slightly hunched forward like a stalking predator about to pounce. Confident and menacing, never timid or sneaky.
+- Fur: black, with violet tiger stripes that glow faintly like rotting veins under the skin. Glowing purple eyes.
+- Outfit (minimal, shows the muscles): bare upper body; a dark hood attached to a short shoulder mantle covering only head and shoulders; dark cloth pants; a wrapped sash belt; cloth wraps on forearms and ankles.
+- Weapons: two daggers, one in each hand, held in REVERSE GRIP (blades pointing down along the forearms), blades leaking a thin violet rot mist.
+- No aura around the body; the rot shows only in the glowing stripes and the dagger mist.
+- Palette: black and deep purple.
+- Background: plain dark gradient.
+
+Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, exaggerated heroic anatomy, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
