@@ -94,7 +94,8 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Tư thế:** đứng thẳng nhưng hơi khom kiểu rình rập của thú săn mồi (tự tin, chực vồ; không phải dáng hèn, lấm lét).
 - **Vũ khí:** hai dao găm cầm ngược ở hai tay.
 - **Màu:** đen và tím, vằn sọc tím như vết mục, mắt tím phát sáng.
-- Còn chốt: chi tiết hiệu ứng, phong cách vẽ chung.
+- **Hiệu ứng thối rữa:** vằn tím trên lông phát sáng nhẹ như mạch mục chạy dưới da; lưỡi dao rỉ sương tím. Không có hào quang toả khắp người (giữ dáng rõ khi hiển thị nhỏ trên điện thoại).
+- Còn chốt: phong cách vẽ chung cho cả game.
 
 **Tộc:** Thú. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** hai dao găm cầm ngược.
 
