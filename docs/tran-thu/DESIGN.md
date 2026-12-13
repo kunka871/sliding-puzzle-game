@@ -64,6 +64,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
 - **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
+- **Song ngữ Việt–Anh** (chốt 13/12): tên riêng tiếng Anh giữ cố định ở mọi ngôn ngữ, danh xưng thì dịch. Tiếng Việt: *Hắc Hổ Blight*; tiếng Anh: *Blight, the Black Tiger*. Mọi chữ trong game tách ra bảng hai ngôn ngữ.
 - **4 tộc**, không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
 
 | Tộc | Sở trường / điều kỵ | Con đường phát triển |

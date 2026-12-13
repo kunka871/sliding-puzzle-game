@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
+- Game song ngữ Việt–Anh. Tên riêng tiếng Anh cố định, danh xưng dịch (Hắc Hổ Blight / Blight, the Black Tiger).
 - Thế giới tự tạo lấy cảm hứng phương Đông, không gắn truyền thuyết hay quốc gia nào; bỏ hướng thần thoại Việt.
 - Quái chia tộc như phe mình; không dùng gia súc, gia cầm, thú tầm thường. Danh sách kiểu quái khắc chế vào bãi đỗ (chưa duyệt).
 - Quái khắc chế một lối chơi, không nhắm vào một nhân vật cụ thể.

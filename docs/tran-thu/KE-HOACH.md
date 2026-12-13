@@ -19,7 +19,7 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 
 | Mảng | GĐ1: một trận hay | GĐ2: một run | GĐ3: chiều sâu | Về sau |
 |---|---|---|---|---|
-| Hệ thống | Buff/debuff cơ bản, hai loại sát thương | Item cơ bản, phần thưởng, chiêu mộ, lưu game | Lên cấp, con đường phát triển của tộc, ghép item | |
+| Hệ thống | Buff/debuff cơ bản, hai loại sát thương, bảng chữ song ngữ Việt–Anh | Item cơ bản, phần thưởng, chiêu mộ, lưu game | Lên cấp, con đường phát triển của tộc, ghép item | |
 | Nhân vật phe mình | 4 (mỗi tộc 1) | ~12 | Hướng tới 30+, thêm dần | Thêm dần |
 | Quái, boss | 4–5 quái, 1 boss | Thêm quái, 1 chương | Thêm boss, chương 2–3 | |
 | Hình ảnh | Tranh nhân vật, quái, nền sân, giao diện trận | Bản đồ, biểu tượng item | Tranh boss, hiệu ứng chiêu | Tranh chính thức |
