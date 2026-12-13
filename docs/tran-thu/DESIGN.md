@@ -66,7 +66,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 | Tộc | Khởi đầu | Đa dạng | Tiềm năng | Sở trường / điều kỵ | Con đường phát triển |
 |---|---|---|---|---|---|
 | Nhân | ★ | ★★★★★ | ★★★★★ | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
-| Thú | ★★★★ | ★★ | ★★★★ | **Thể chất vượt trội:** ngân sách chỉ số 120 điểm (thay vì 100). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
+| Thú | ★★★★ | ★★ | ★★★★ | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Vũ | ★★★ | ★★★ | ★★★★ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
 | Linh | ★★ | ★★★★ | ★★★★ | Hợp Ấn, miễn Độc / chỉ nhận nửa hồi máu | **Hấp thụ hành:** đổi và trộn hành |
 

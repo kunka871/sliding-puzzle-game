@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-13
-- Thú tộc: Thể chất vượt trội, ngân sách chỉ số 120 điểm. Nguyên tắc: đặc tính tộc phải đúng và có lợi cho mọi con trong tộc; không động vào lượt đi, không dùng ngưỡng máu làm điều kiện.
+- Thú tộc: Thể chất vượt trội, +20% Máu và Sát thương cơ bản (làm tròn xuống), không tăng Tốc. Nguyên tắc: đặc tính tộc phải đúng và có lợi cho mọi con trong tộc; không động vào lượt đi, không dùng ngưỡng máu làm điều kiện.
 - Không đóng khung vai trò. Không gán hành cho nhân vật; tính chất nằm ở chiêu. Nhiều nhân vật có thể chung một tính chất (lửa dung nham, lửa phượng hoàng).
 - Cân bằng: chỉ số mua bằng 100 điểm (Máu 1 · Sát thương 5 · Tốc 10/2), mức chuẩn 40/6/6, có mức sàn. Mỗi chiêu có ngân sách riêng, combo không tính giá. Con số chi tiết tính sau.
 - Blight tạm ổn: tên Blight, nội tại Blighted, chiêu Hidden Threat, Clean Cuts; dao găm chỉ là hình ảnh; chỉ số tạm 25/7/8.
