@@ -96,7 +96,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Tư thế:** đứng thẳng nhưng hơi khom kiểu rình rập của thú săn mồi (tự tin, chực vồ; không phải dáng hèn, lấm lét).
 - **Vũ khí:** hai dao găm cầm ngược ở hai tay.
 - **Màu:** đen và tím, vằn sọc tím như vết mục, mắt tím phát sáng.
-- **Hiệu ứng thối rữa:** vằn tím trên lông phát sáng nhẹ như mạch mục chạy dưới da; lưỡi dao rỉ sương tím. Không có hào quang toả khắp người (giữ dáng rõ khi hiển thị nhỏ trên điện thoại).
+- **Hiệu ứng thối rữa:** nó *mang đến* mục rữa, bản thân không mục (cơ thể khoẻ, sạch). Vằn tím phát sáng; lưỡi dao rỉ sương tím nhỏ giọt, giọt rơi tới đâu đất đen héo tới đó; dưới chân đất nứt, cỏ lá héo đen, mạch tím loang như rễ mục; vài bào tử tím rơi nhẹ từ mép áo choàng. Không hào quang quanh người (giữ dáng rõ trên điện thoại).
 
 **Tộc:** Thú. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** hai dao găm cầm ngược.
 

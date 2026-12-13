@@ -25,3 +25,13 @@ Character: "Blight", a black tiger beast warrior, a werewolf-like bipedal tiger 
 
 Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, exaggerated heroic anatomy, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+### Câu sửa thêm chất chết chóc (13/12, dán vào ChatGPT trên ảnh mẫu)
+
+```
+Keep this exact character, pose, face, outfit, hands, colors and art style. Do not change the character's body: he stays healthy and powerful. Add death and decay AROUND him, not on him:
+1. Ground: the ground beneath his feet is cracked and dry, with blackened withered grass and dead leaves, and glowing violet veins spreading outward from his paws like rotting roots.
+2. Daggers: the violet rot mist on the blades drips down in a few drops; where the drops hit the ground, it turns black and withered.
+3. Cape: a few small glowing violet spores drift down from the edge of his hood and shoulder mantle. Very subtle, no cloud or aura around the body.
+Keep the background dark and simple so the silhouette stays clear.
+```
