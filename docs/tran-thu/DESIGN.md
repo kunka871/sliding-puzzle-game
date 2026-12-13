@@ -78,7 +78,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 **Hình ảnh:** hổ đen dáng thợ săn, khom sẵn sàng vồ. Khăn trùm đầu rách che nửa mặt, mắt tím phát sáng. Màu chủ đạo đen và tím, vằn sọc tím như vết mục. (Tham khảo tinh thần trang phục thợ săn có khăn trùm đầu, không sao chép.)
 
-**Tộc:** Thú.
+**Tộc:** Thú. **Vũ khí:** dao găm.
 
 **Cơ chế độc quyền: Thối rữa**
 - Mỗi tầng: nhận thêm 10% sát thương từ mọi nguồn.
@@ -88,12 +88,12 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 
 | | Tên | Hiệu ứng |
 |---|---|---|
-| **Nội tại** | (chưa đặt tên) | Đánh thường hoặc chiêu trúng mục tiêu thì gắn 1 tầng Thối rữa cho mỗi đòn trúng |
+| **Nội tại** | **Blighted** | Đánh thường hoặc chiêu trúng mục tiêu thì gắn 1 tầng Thối rữa cho mỗi đòn trúng |
 | **Đánh thường** | | Sát thương 100% |
-| **Chiêu 1** | Bóng tử thần (tên tạm) · hồi 2 | Tàng hình và bỏ lượt hiện tại. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt kế tiếp mọi sát thương Blight gây ra ×200% |
-| **Chiêu 2** | Lưỡi hái (tên tạm) · hồi 4 | 3 đòn, mỗi đòn 75% sát thương cơ bản. Chọn mục tiêu bằng 3 lần chạm: có thể 3 con khác nhau, hoặc dồn 1 con |
+| **Chiêu 1** | **Hidden Threat** · hồi 2 | Tàng hình và bỏ lượt hiện tại. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt kế tiếp mọi sát thương Blight gây ra ×200% |
+| **Chiêu 2** | **Clean Cuts** · hồi 4 | 3 đòn, mỗi đòn 75% sát thương cơ bản. Chọn mục tiêu bằng 3 lần chạm: có thể 3 con khác nhau, hoặc dồn 1 con |
 
-**Còn mở:** con số Máu / Tốc (chẵn) / Sát thương cơ bản; tên chính thức cho nội tại và 2 chiêu; "gia vị" cho Tàng hình (xem BAI-DO.md).
+**Còn mở:** con số Máu / Tốc (chẵn) / Sát thương cơ bản; "gia vị" cho Tàng hình (xem BAI-DO.md).
 
 ## 6. Chưa chốt
 
