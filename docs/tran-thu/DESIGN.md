@@ -250,7 +250,9 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 - Nhịp chơi: vào thế đứng chịu đòn, phản và hút máu; muốn tung Toái Cốt phải ra thế, và vì mỗi lượt chỉ đổi thế 1 lần nên nó kẹt ở thế công suốt lượt địch kế tiếp (không khiêu khích, không phản). Không cần luật khoá thêm.
 - Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
-- Còn mở: chỉ số; tên tướng.
+- **Chỉ số nháp (14/12):** Máu 45 · Sát thương 5 · Tốc 6 (Quỷ không cộng chỉ số). Ảnh: thế thường `art/huyetluyen.png` (khoanh tay), thế Bất Hoại `art/huyetluyen_the.png` (hạ tấn).
+- Thử bot (đội 3 tướng, 0.76): Bất Hoại rất mạnh trước Misthound (khiêu khích kéo nó cắn vào, phản 50% nhát cắn đang tăng dần, hút máu): bot khôn chỉ mất ~15% máu. Theo dõi khi chơi thật.
+- Còn mở: tên tướng.
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
