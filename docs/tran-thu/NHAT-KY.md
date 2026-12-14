@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt Quỷ Nha thành Yêu tộc. Chia lại 60 điểm: gốc 15/3/6 → sau Yêu 18/3.6/6 (chỉ Tốc giảm từ 6.8 xuống 6).
 - Chốt ảnh Misthound bản 1 (rõ, đồng bộ phong cách); chỉ số gốc 40/5/5 theo thử bot. Làm lại hiệu ứng sét Lục Thiểm vì chủ dự án thấy "cùi" và đánh thường giống Chưởng Tâm Lôi.
 - Chốt tên nội tại Misthound: Thị Huyết / Bloodthirst, Vụ Ảnh / Mistveil.
 - Chốt tinh anh 2: chó săn yêu **Mê Vụ Liệp Khuyển / Misthound**. Viết prompt ảnh. Tên nội tại đề xuất: Thị Huyết / Bloodthirst, Vụ Ảnh / Mistveil (chờ chốt).

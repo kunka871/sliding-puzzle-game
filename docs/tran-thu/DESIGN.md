@@ -160,8 +160,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - 80% chỉ số chuẩn, dồn vào Máu (nháp: gốc 45/4/3 → sau Yêu 54/4.8/3). Đánh thường 100% sát thương cơ bản.
 - **Chiêu (chốt 14/12):** mỗi 2 lượt, tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, mỗi khiên bằng 20% máu tối đa của người nhận. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
 
-**Mê Vụ Quỷ Nha** (迷霧鬼鴉) / **Mistbound Duskwing** · Lính 3 · tộc *(Vũ đã bỏ; chuyển tộc khi chốt Quỷ)* · quấy rối / gây sát thương · hình: **quạ xám tro**, ảnh `art/duskwing.png` (chốt 14/12; lông xám bạc ngấm sương, không đen để tách khỏi Blight; mắt trắng nhạt).
-- Chỉ số (chốt 14/12): 60% chuẩn dồn vào Tốc → Máu 18 · Sát thương 3.6 · Tốc 4.8 + Vũ 2 = 6.8. Đánh thường 100%.
+**Mê Vụ Quỷ Nha** (迷霧鬼鴉) / **Mistbound Duskwing** · Lính 3 · tộc Yêu (chuyển từ Vũ, chốt 14/12) · quấy rối / gây sát thương · hình: **quạ xám tro**, ảnh `art/duskwing.png` (chốt 14/12; lông xám bạc ngấm sương, không đen để tách khỏi Blight; mắt trắng nhạt).
+- Chỉ số (sửa 14/12 khi sang Yêu tộc): 60 điểm dồn vào Tốc, gốc Máu 15 · Sát thương 3 · Tốc 6 → sau Yêu +20%: 18 / 3.6 / 6 (Tốc từ 6.8 xuống 6, máu và sát thương giữ nguyên). Đánh thường 100%.
 - Không có chiêu, đổi lại tốc cao, ra lượt thường xuyên hơn. Hướng chung cho quái có cánh: nhanh, quấy rối liên tục hoặc gây sát thương tốt.
 
 **Mê Vụ Phong Linh** (迷霧風靈) / **Mistbound Razor** · Lính 4 · tộc Linh · hệ Phong (đòn mang tính chất gió) · chốt 14/12
