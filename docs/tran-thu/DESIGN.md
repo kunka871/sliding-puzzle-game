@@ -130,6 +130,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đánh thường, và **một chiêu duy nhất:** cứ mỗi lượt thứ 3 của nó (3, 6, 9...) tung đòn 200% sát thương cơ bản. Nhịp: thường, thường, mạnh.
 - Câu hỏi: đọc dòng lượt / chọn thời điểm (giết hoặc né trước lượt thứ 3 của nó).
 - Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
+- Hình (duyệt 14/12): lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
 
 ## 6. Nhân vật đã thiết kế
 

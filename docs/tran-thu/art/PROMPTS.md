@@ -55,3 +55,21 @@ Keep this exact image: same pose, face, hands, daggers, outfit, colors, ground d
 - Narrow, tight waist and flat belly, for a clear V-shape silhouette.
 - Keep the glowing violet stripes following the fur.
 ```
+
+## Mê Vụ Lữ Khách / Mistbound Wanderer (lính chương 1, bản 14/12)
+
+```
+Create a full-body character illustration, portrait 3:4.
+
+Character: "Mistbound Wanderer", a lone traveler who stopped walking long ago and was swallowed by an endless fog. Now half of him belongs to the mist. A common enemy in a fantasy roguelike, Eastern-inspired but not tied to any real country.
+- Body and pose: normal human size, gaunt, heavily hunched, shuffling slowly forward. He drags a heavy weapon behind him with one hand. He looks slow, tired, and dangerous only when he finally swings.
+- Head: a wide-brimmed woven bamboo traveler's hat that hides the face in deep shadow. Under the brim only two small pale white glowing eyes are visible. No other facial features.
+- Outfit: a long, tattered, layered travel cloak, torn at the hem; cloth wraps on arms and shins; an old cloth bundle tied across the back.
+- Weapon: one large, heavy, rusted single-edged broad blade (a big old traveler's dao/glaive). Its tip scrapes the ground behind him, leaving a faint trail.
+- Mist: thick grey-white mist pours from the hem of the cloak. His lower legs fade and dissolve into the mist, so he seems to rise out of the fog. No mist covering the face or hat silhouette.
+- View: three-quarter view, facing LEFT (he walks toward the left side of the image).
+- Palette: desaturated grey, off-white and pale cold blue; rust brown on the blade; pale glowing eyes. No purple.
+- Background: plain dark gradient, nothing else, so the figure can be cut out easily.
+
+Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
