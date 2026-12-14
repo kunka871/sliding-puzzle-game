@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt tinh anh 2 (chủ dự án đặt): tộc Yêu, máu vừa phải; nội tại 1 sau mỗi lượt +50% sát thương cơ bản cộng dồn; nội tại 2 đòn đầu tiên trúng nó giữa 2 lượt của nó chỉ gây 1 sát thương. Chống đòn to, sợ đòn nhiều nhát. Ý Thanh tẩy theo nhịp vào bãi đỗ.
 - Chốt Choáng: giữ luật mất 1 lượt nhưng là hàng hiếm, chỉ chiêu có điều kiện mới gây; không thêm luật kháng chung. Khống chế mới đề xuất (Phong ấn, Ngủ, Mê hoặc, Hoảng sợ, Trói) chưa chốt, mở khi thiết kế chiêu cần. Chuyển sang thiết kế tinh anh 2.
 - Chốt: "Linh chỉ nhận nửa Thối rữa" chuyển thành điều khoản trong chiêu Hủ Thực của Tử Nhận, không còn là đặc tính tộc Linh. Bản chất (miễn nhiễm) của Yêu để sau. Tạm hoãn sở trường Quỷ tộc; làm thêm các loại khống chế (CC) trước.
 - Chốt tộc: Thú đổi tên thành **Yêu** (chỉ đổi tên); bỏ **Vũ** (giống một nhánh của Yêu); thêm **Quỷ** tộc (sinh từ oán khí, máu là tài nguyên), đặc tính đang bàn. Bản chơi thử đổi chữ ở bản sau.

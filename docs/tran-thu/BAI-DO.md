@@ -25,3 +25,4 @@
 | **Bầy quạ:** hiệu ứng bầy đàn cho quạ (đi đông thì mạnh hơn) | Lính 3 giữ đơn giản trước; thêm khi làm bản nâng cấp hoặc quái chương sau | 14/12 |
 | **Đồng hồ đếm lượt:** sống đến lượt 7 thì tích tụ đòn 300% vào 1 mục tiêu ngẫu nhiên | Bỏ khỏi golem (tinh anh chỉ 1 cơ chế); dùng cho miniboss, nên báo trước mục tiêu cho dễ đọc | 14/12 |
 | **Tương sinh** (vd Mộc sinh Hoả) | Ấn hệ đã cho combo đồng đội; chỉ mở lại nếu cần thêm chiều sâu khi có nhiều nhân vật | 14/12 |
+- **Quái Thanh tẩy theo nhịp** (14/12): cứ 2 lượt xoá 1 tầng hiệu ứng xấu và bộ đếm hệ trên mọi đồng đội. Khắc chế lối tích tầng; để dành cho quái sau.
