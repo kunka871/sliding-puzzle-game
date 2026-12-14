@@ -130,7 +130,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đánh thường, và **một chiêu duy nhất:** cứ mỗi lượt thứ 3 của nó (3, 6, 9...) tung đòn 200% sát thương cơ bản. Nhịp: thường, thường, mạnh.
 - Câu hỏi: đọc dòng lượt / chọn thời điểm (giết hoặc né trước lượt thứ 3 của nó).
 - Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
-- Hình (duyệt 14/12): lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
+- Hình chốt 14/12: `art/wanderer.png` (đã lật ngang; sprite `games/tran-thu/wanderer.png`). Bản chốt đi thẳng lưng, đao cong; chất "bị sương trói" bù bằng hiệu ứng sương trong game. Phác ban đầu: lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
 
 **Mê Vụ Giáp Trùng** (迷霧甲蟲) / **Mistbound Shellbug** · Lính · tộc Thú · con đỡ đòn
 - Hình: bọ mai rùa phóng to; mai vòm lớn, vành mai trong mờ có sương cuộn bên trong; thân giữa sần như đá, xám xanh rêu (chất bọ giáp sắt); dáng thấp, rộng, bò chậm. Tạo khiên: vành mai sáng, sương đông thành khiên bay sang đồng đội.

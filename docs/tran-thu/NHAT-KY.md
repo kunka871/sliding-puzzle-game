@@ -91,6 +91,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.51 | 13/12 | Sân đấu 2.5D: nền trời đêm, mặt đất phối cảnh, nhân vật đứng trên đất có bóng đổ, xa nhỏ gần to. Blight lao tới chém từng mục tiêu (vệt chém tím), Lốc xoáy có hiệu ứng gió, rung màn hình khi trúng đòn. Quái dính Thối rữa có quầng tím loang dưới chân. Quái vẫn là emoji |
 | 0.6 | 13/12 | Màn hình xoay ngang, mình trái quái phải, bỏ khung thẻ; thanh máu nổi trên đầu, nút chiêu tròn. Ảnh Blight "sống": thở, đung đưa, mũ áo lay; ra đòn nén người rồi bật tới; trúng đòn nháy sáng, giật lùi. Quái (emoji) cũng thở/bay lơ lửng. Bộ build APK thêm tuỳ chọn ORIENT |
 | 0.61 | 13/12 | Cân lại kích thước: Blight nhỏ lại (54% chiều cao màn hình), quái to lên (25–27%) |
+| 0.62 | 14/12 | Thay Lợn Lòi bằng Mê Vụ Lữ Khách (ảnh thật, 24/3.6/3.6, mỗi lượt thứ 3 chém 200%). Linh không còn miễn Thối rữa, chỉ +5%/tầng |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |

@@ -65,7 +65,7 @@ const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:
 const FOES=[
  {id:'soi',name:'Sói Xám',tribe:'Thú',emo:'🐺',hp:18,dmg:4,spd:9,pos:[.57,.86],h:.27,sk:{n:'Cắn xé',cd:3,d:'Gây 150% sát thương.'}},
  {id:'gio',name:'Tinh Linh Gió',tribe:'Linh',emo:'🌪️',hp:14,dmg:3,spd:7,pos:[.70,.66],h:.25,sk:{n:'Lốc xoáy',cd:3,d:'Đánh diện rộng 150% (trúng cả mục tiêu tàng hình).'}},
- {id:'lon',name:'Lợn Lòi',tribe:'Thú',emo:'🐗',hp:28,dmg:5,spd:5,pos:[.84,.75],h:.27,sk:{n:'Liếm vết thương',cd:3,d:'Hồi 8 máu khi đã mất từ 8 máu trở lên.'}},
+ {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',emo:'🎋',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,pos:[.82,.74],h:.40,sk:{n:'Đòn nặng',cd:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1 chương 1: 60% chỉ số chuẩn
 ];
 const SK={
  ht:{n:'Hidden Threat',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},
@@ -74,7 +74,7 @@ const SK={
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 let S, FAST=false, busy=false, mode=null, picks=[];
 
-function mk(b,side){return {...b,side,max:b.hp,rot:0,cd:0,cd_ht:0,cd_cc:0,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
+function mk(b,side){return {...b,side,max:b.hp,rot:0,n:0,cd:b.id==='lukhach'?2:0,cd_ht:0,cd_cc:0,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
   an:{dx:0,dy:0,sx:1,sy:1,flash:0,alpha:1,ph:Math.random()*6}}}
 function newGame(){S={units:[mk(BLIGHT,'A'),...FOES.map(f=>mk(f,'E'))],turn:0,over:null,log:'Trận bắt đầu.'};mode=null;picks=[];busy=false;if(!FAST){buildHud();render();loop()}}
 const hero=()=>S.units[0], foes=()=>S.units.slice(1), alive=u=>!u.dead;
@@ -89,10 +89,10 @@ async function hit(src,tgt,mult,aoe){
   let d=src.dmg*mult;
   if(src.emp)d*=2;
   if(src.tribe==='Linh')d*=1.2;              // Thể năng lượng: mọi đòn là nguyên tố, +20%
-  d*=1+0.1*tgt.rot;                          // Thối rữa: +10%/tầng
+  d*=1+(tgt.tribe==='Linh'?0.05:0.1)*tgt.rot; // Thối rữa: +10%/tầng (Linh +5%)
   d=Math.max(1,Math.floor(d));               // làm tròn xuống 1 lần ở cuối
   tgt.hp=Math.max(0,tgt.hp-d);
-  if(src.id==='blight'&&tgt.tribe!=='Linh')tgt.rot++; // Blighted (Linh miễn)
+  if(src.id==='blight')tgt.rot++;            // Blighted
   if(tgt.hp<=0)tgt.dead=true;
   if(!FAST){impact(src,tgt,d,aoe);render();await W(200);await back(src)}
   return d;
@@ -106,9 +106,8 @@ const locked=u=>u.rot>=3; // 3 tầng Thối rữa: chỉ được đánh thư�
 function plan(u){
   const can=!hero().stealth, sk=!locked(u)&&u.cd===0;
   if(u.id==='gio'){if(sk)return {k:'sk',ic:'🌀'};return can?{k:'atk',ic:'🗡️'}:{k:'wait',ic:'💤'}}
-  if(u.id==='lon'&&sk&&u.rot===0&&u.max-u.hp>=8)return {k:'sk',ic:'💚'};
   if(!can)return {k:'wait',ic:'💤'};
-  if(u.id==='soi'&&sk)return {k:'sk',ic:'💥'};
+  if((u.id==='soi'||u.id==='lukhach')&&sk)return {k:'sk',ic:'💥'};
   return {k:'atk',ic:'🗡️'};
 }
 async function enemyTurn(u){
@@ -117,7 +116,7 @@ async function enemyTurn(u){
   else if(p.k==='atk'){const d=await hit(u,h,1);log(u.name+' đánh thường: '+d+' sát thương.')}
   else{u.cd=u.sk.cd+1;
     if(u.id==='soi'){const d=await hit(u,h,1.5);log('Sói Xám Cắn xé: '+d+' sát thương.')}
-    if(u.id==='lon'){log(heal(u,8)?'Lợn Lòi Liếm vết thương: hồi 8 máu.':'Lợn Lòi không hồi được máu: đang Thối rữa.')}
+    if(u.id==='lukhach'){const d=await hit(u,h,2);log('Mê Vụ Lữ Khách vung Đòn nặng: '+d+' sát thương.')}
     if(u.id==='gio'){const st=h.stealth,d=await hit(u,h,1.5,true);log('Tinh Linh Gió Lốc xoáy (diện rộng): '+d+' sát thương'+(st?', tàng hình không né được!':'.'))}}
 }
 async function heroAct(kind,targets){
@@ -129,7 +128,7 @@ async function heroAct(kind,targets){
 }
 async function endTurn(u){
   if(u.side==='A'){u.cd_ht=Math.max(0,u.cd_ht-1);u.cd_cc=Math.max(0,u.cd_cc-1);u.emp=false}
-  else u.cd=Math.max(0,u.cd-1);
+  else{u.cd=Math.max(0,u.cd-1);u.n++;if(u.id==='lukhach')u.cd=(3-(u.n+1)%3)%3}
   u.t+=100/u.spd;S.turn++;
   if(foes().every(f=>f.dead))S.over='win';else if(hero().dead)S.over='lose';
   busy=false;if(!FAST){render();loop()}
@@ -151,7 +150,7 @@ function resize(){DPR=Math.min(2.5,window.devicePixelRatio||1);VW=innerWidth;VH=
 addEventListener('resize',resize);
 const IMG={};
 function loadImg(){const im=new Image();im.src='blight.png';IMG.blight=im;
-  for(const f of FOES){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
+  for(const f of FOES){if(f.img){const m=new Image();m.src=f.img;m.onload=()=>{if(S)render()};IMG[f.id]=m;continue}const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
 loadImg();
 // vị trí chân và kích thước của từng nhân vật trên màn hình
 function geo(u){const img=IMG[u.id],ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:u.pos[1]*VH,w,h}}
@@ -223,8 +222,8 @@ function frame(now){
       if(ring){cx.strokeStyle=ring;cx.lineWidth=3;cx.globalAlpha=mode&&u.side==='E'?.55+.45*Math.sin(t*8):1;cx.beginPath();cx.ellipse(x,y,g.w*.5,g.h*.07,0,0,7);cx.stroke();cx.globalAlpha=1}
       if(u.emp){const eg=cx.createRadialGradient(x,y-g.h*.5,10,x,y-g.h*.5,g.h*.6);eg.addColorStop(0,'#b77bff55');eg.addColorStop(1,'#0000');cx.fillStyle=eg;cx.fillRect(x-g.h,y-g.h*1.1,g.h*2,g.h*1.2)}
       cx.globalAlpha=u.stealth?.28:1;
-      drawLiving(IMG[u.id],x,y,g.w,g.h,t,a.ph,a,u.id==='blight'?'hero':u.tribe==='Linh'?'float':'beast');
-      if(a.flash>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a.flash*.6;drawLiving(IMG[u.id],x,y,g.w,g.h,t,a.ph,a,'still');cx.globalCompositeOperation='source-over'}
+      drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y,g.w,g.h,t,a.ph,a,u.id==='blight'||u.id==='lukhach'?'hero':u.tribe==='Linh'?'float':'beast');
+      if(a.flash>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a.flash*.6;drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y,g.w,g.h,t,a.ph,a,'still');cx.globalCompositeOperation='source-over'}
       cx.globalAlpha=1;
     }
     for(let i=FX.length-1;i>=0;i--){const f=FX[i],p=(now-f.t0)/(f.k==='gust'?500:280);if(p>=1){FX.splice(i,1);continue}
@@ -246,11 +245,11 @@ function float(u,txt,col){const [x,y]=headPos(u),f=document.createElement('div')
 function render(){
   const cur=S.over?null:nextActor(), h=hero();
   const pv=preview(8),t0=pv[0].t,span=Math.max(1,pv[7].t-t0),bw=$('bar').clientWidth-38;
-  $('bar').innerHTML=pv.map((p,i)=>'<div class="chip '+(p.u.side==='A'?'A':'E')+(i===0?' now':'')+(pv.slice(0,i).some(q=>q.u===p.u)?' ghost':'')+'" style="left:'+(4+(p.t-t0)/span*bw)+'px">'+(p.u.side==='E'?p.u.emo:'')+'</div>').join('');
+  $('bar').innerHTML=pv.map((p,i)=>'<div class="chip '+(p.u.side==='A'?'A':'E')+(i===0?' now':'')+(pv.slice(0,i).some(q=>q.u===p.u)?' ghost':'')+'" style="left:'+(4+(p.t-t0)/span*bw)+'px'+(p.u.img?';background:#26202f url('+p.u.img+') 30% 4%/260% no-repeat':'')+'">'+(p.u.side==='E'&&!p.u.img?p.u.emo:'')+'</div>').join('');
   for(const u of S.units){const el=$('h_'+u.id),[x,y]=headPos(u);el.style.left=x+'px';el.style.top=y+'px';el.style.display=u.dead?'none':'flex';
     if(u.side==='E'){const p=plan(u),np=picks.filter(q=>q===u).length;
       el.innerHTML=(np?'<div class="picks">×'+np+'</div>':'')+'<div class="intent">'+p.ic+'</div><div class="hpb"><i style="width:'+(u.hp/u.max*100)+'%"></i></div><div class="hpt">'+u.hp+'/'+u.max+'</div>'+
-        '<div class="rot">'+(u.tribe==='Linh'?'<span style="color:#6fb6d6">miễn Thối rữa</span>':'🟣'.repeat(u.rot)+(u.rot>=3?' khoá chiêu':''))+'</div>'}
+        '<div class="rot">'+'🟣'.repeat(u.rot)+(u.rot>=3?' khoá chiêu':'')+'</div>'}
     else el.innerHTML='<div class="st">'+(u.stealth?'👁️‍🗨️ Tàng hình ':'')+(u.empNext?'⏳ Lượt sau ×2':'')+(u.emp?'⚡ ×2':'')+'</div><div class="hpb"><i style="width:'+(u.hp/u.max*100)+'%"></i></div><div class="hpt">'+u.hp+'/'+u.max+'</div>'}
   const my=cur===h&&!busy&&!S.over;
   const btn=(k,ic,lb,cd,big)=>'<button class="sk'+(mode===k?' on':'')+(big?' big':'')+'" '+(my&&!cd&&!(k==='ht'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic">'+ic+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>';
@@ -277,13 +276,13 @@ function tapUnit(id){
 function info(id){
   const u=S.units.find(x=>x.id===id);let h;
   if(u.side==='A'){h='<h3>Hắc Hổ Blight</h3><p>Thú tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+' (Thú tộc: +20% Máu và Sát thương, đã cộng).</p>'+
-    '<p><b>Nội tại Blighted:</b> mỗi đòn trúng gây 1 tầng <b>Thối rữa</b>: +10% sát thương nhận vào mỗi tầng; từ 1 tầng không được hồi máu; 3 tầng chỉ được đánh thường; không tự mất; Linh tộc miễn.</p>'+
+    '<p><b>Nội tại Blighted:</b> mỗi đòn trúng gây 1 tầng <b>Thối rữa</b>: +10% sát thương nhận vào mỗi tầng; từ 1 tầng không được hồi máu; 3 tầng chỉ được đánh thường; không tự mất; Linh tộc chỉ nhận +5% mỗi tầng.</p>'+
     '<p><b>Hidden Threat</b> (hồi 2): '+SK.ht.d+'</p><p><b>Clean Cuts</b> (hồi 4): '+SK.cc.d+'</p>';}
   else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk.n,wait:'Đứng chờ (không có mục tiêu)'};
-    h='<h3>'+u.emo+' '+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
-    (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%. Miễn Thối rữa.</p>':'')+
+    h='<h3>'+(u.img?'':u.emo+' ')+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
+    (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%. Thối rữa chỉ +5%/tầng.</p>':'')+
     '<p><b>'+u.sk.n+'</b> (hồi '+u.sk.cd+'): '+u.sk.d+(u.cd?' Còn '+u.cd+' lượt.':'')+'</p>'+
-    (u.rot?'<p><b>Thối rữa '+u.rot+' tầng:</b> nhận +'+u.rot*10+'% sát thương, không hồi máu'+(u.rot>=3?', chỉ được đánh thường':'')+'.</p>':'')+
+    (u.rot?'<p><b>Thối rữa '+u.rot+' tầng:</b> nhận +'+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương, không hồi máu'+(u.rot>=3?', chỉ được đánh thường':'')+'.</p>':'')+
     (p?'<p>Ý định: '+p.ic+' '+nm[p.k]+'</p>':'');}
   $('mbox').innerHTML=h+'<button onclick="closeM()">Đóng</button>';$('modal').style.display='flex';
 }
