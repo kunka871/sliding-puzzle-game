@@ -107,7 +107,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 |---|---|---|
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Yêu | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
-| Quỷ | *(đang bàn)* Sinh từ oán khí và cái chết; hướng: máu là tài nguyên | *(đang bàn)* |
+| Quỷ | **Hấp thụ sinh khí** (chốt 14/12, chủ dự án đặt): mọi lượng máu hồi (kể cả hút máu) và Khiên mà con Quỷ nhận vào được +20% (nhân lượng, không phải cộng chỉ số hút máu; khiên nó tạo cho đồng đội không được cộng). Quy ước: mỗi con Quỷ có ít nhất 1 nguồn hồi máu hoặc khiên trong bộ chiêu. Bản chất (miễn nhiễm) để sau | *(đang bàn)* |
 | Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc (Thối rữa với Linh ghi trong chiêu của Tử Nhận) | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
