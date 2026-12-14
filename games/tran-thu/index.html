@@ -126,7 +126,7 @@ async function enemyTurn(u){
     if(u.id==='lukhach'){const d=await hit(u,h,2);log('Mê Vụ Lữ Khách vung Đòn nặng: '+d+' sát thương.')}
     if(u.id==='phonglinh'){u.ch=0;const st=h.stealth,d=await hit(u,h,1,true);log('Mê Vụ Phong Linh tung Phong Nhận (diện rộng): '+d+' sát thương'+(st?', tàng hình không né được!':'.'))}
     if(u.id==='giaptrung'){const al=foes().filter(f=>alive(f)&&f!==u).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
-      if(!FAST){u.an.flash=1;tween(u.an,{flash:0},400)}
+      if(!FAST)u.an.fl={t0:NOW(),ms:400};
       shield(u,Math.floor(u.max*.2));if(al)shield(al,Math.floor(al.max*.2));
       log('Mê Vụ Giáp Trùng dựng Vỏ sương: Khiên cho chính nó'+(al?' và '+al.name:'')+'.')}}
 }
@@ -142,7 +142,7 @@ async function endTurn(u){
   else{u.n++;if(u.sk&&u.sk.every){const e=u.sk.every;u.cd=(e-(u.n+1)%e)%e}}
   u.t+=100/u.spd;S.turn++;
   if(foes().every(f=>f.dead))S.over='win';else if(hero().dead)S.over='lose';
-  busy=false;if(!FAST){settle();render();loop()}
+  busy=false;if(!FAST){render();loop()}
 }
 function startHeroTurn(u){if(u.stealth)u.stealth=false;if(u.empNext){u.emp=true;u.empNext=false}}
 async function loop(){
@@ -151,7 +151,6 @@ async function loop(){
   const u=nextActor();
   if(u.side==='A'){startHeroTurn(u);render();return}
   busy=true;render();await W(650);if(g!==S||FAST)return;
-  snap(u);
   await enemyTurn(u);if(g!==S)return;await endTurn(u);
 }
 
@@ -168,27 +167,33 @@ loadImg();
 function geo(u){const img=IMG[u.id],ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:(u.pos[1]-(u.lift||0))*VH,w,h}}
 const FX=[];let shakeT=0;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-// tween theo từng thuộc tính: tween mới trên cùng thuộc tính sẽ huỷ tween cũ (tránh hai tween giành nhau làm kẹt vị trí)
-let TWID=0;
-function tween(o,to,ms){const from={},id=++TWID;o._tw=o._tw||{};for(const k in to){from[k]=o[k];o._tw[k]=id}const t0=performance.now();
-  return new Promise(r=>{(function st(){const p=Math.min(1,(performance.now()-t0)/ms),e=ease(p);let live=0;for(const k in to)if(o._tw[k]===id){o[k]=from[k]+(to[k]-from[k])*e;live=1}
-    (p<1&&live)?requestAnimationFrame(st):r()})()})}
-// chốt an toàn: cuối mỗi lượt, ai còn lệch khỏi chỗ đứng thì kéo về
-function snap(u){const a=u.an,id=++TWID;a._tw=a._tw||{};for(const k of ['dx','dy','sx','sy'])a._tw[k]=id;a.dx=a.dy=0;a.sx=a.sy=1}
-function settle(){for(const u of S.units){const a=u.an;if(Math.abs(a.dx)>.5||Math.abs(a.dy)>.5||Math.abs(a.sx-1)>.01||Math.abs(a.sy-1)>.01)tween(a,{dx:0,dy:0,sx:1,sy:1},160)}}
-async function lunge(src,tgt,aoe){
-  const a=src.an,gs=geo(src),gt=geo(tgt),dir=Math.sign(gt.x-gs.x)||1;
-  await tween(a,{sx:1.08,sy:.9},90);                              // nén người
-  const tx=gt.x-gs.x-dir*(gt.w*.5+gs.w*.25),ty=gt.y-gs.y;
-  const k=aoe?.25:1;
-  await tween(a,{dx:tx*k,dy:ty*k,sx:.94,sy:1.06},150);           // bật tới
+// Hoạt ảnh di chuyển tính thẳng từ đồng hồ mỗi khung hình (không dùng chuỗi tween):
+// hết thời gian là tự về chỗ, không thể kẹt dù khung hình bị trễ hay mất.
+const NOW=()=>performance.now();
+function pose(u,now){
+  const a=u.an;let dx=0,dy=0,sx=1,sy=1;
+  const m=a.mv;
+  if(m){const e=now-m.t0;
+    if(e>2500)a.mv=null;                                              // chốt an toàn
+    else if(m.bk!=null){const q=Math.min(1,(now-m.bk)/180),k=1-ease(q);dx=m.tx*k;dy=m.ty*k;sx=1-.06*k;sy=1+.06*k;if(q>=1)a.mv=null}
+    else if(e<90){const q=ease(e/90);sx=1+.08*q;sy=1-.1*q}            // nén người
+    else{const q=ease(Math.min(1,(e-90)/150));dx=m.tx*q;dy=m.ty*q;sx=1.08-.14*q;sy=.9+.16*q} // bật tới
+  }
+  const kb=a.kb;
+  if(kb){const e=now-kb.t0;if(e<70)dx+=kb.d*ease(e/70);else if(e<230)dx+=kb.d*(1-ease((e-70)/160));else a.kb=null} // giật lùi khi trúng đòn
+  a.dx=dx;a.dy=dy;a.sx=sx;a.sy=sy;
+  a.flash=a.fl?Math.max(0,1-(now-a.fl.t0)/a.fl.ms):0;
 }
-async function back(src){await tween(src.an,{dx:0,dy:0,sx:1,sy:1},180)}
+async function lunge(src,tgt,aoe){
+  const gs=geo(src),gt=geo(tgt),dir=Math.sign(gt.x-gs.x)||1,k=aoe?.25:1;
+  src.an.mv={t0:NOW(),tx:(gt.x-gs.x-dir*(gt.w*.5+gs.w*.25))*k,ty:(gt.y-gs.y)*k,bk:null};
+  await W(240);
+}
+async function back(src){if(src.an.mv)src.an.mv.bk=NOW();await W(190);src.an.mv=null}
 function impact(src,tgt,d,aoe,ab){
   const g=geo(tgt),y=g.y-g.h*.55;
   FX.push({k:aoe?'gust':(src.id==='blight'?'slash':'claw'),x:g.x,y,t0:performance.now(),ang:-0.5-Math.random()*0.6,r:g.h*.6});
-  tgt.an.flash=1;tween(tgt.an,{flash:0},260);
-  const dir=src.side==='A'?1:-1;tween(tgt.an,{dx:dir*14},70).then(()=>tween(tgt.an,{dx:0},160));
+  tgt.an.fl={t0:NOW(),ms:260};tgt.an.kb={t0:NOW(),d:(src.side==='A'?1:-1)*14};
   shakeT=performance.now();
   float(tgt,(ab?'🛡️-'+ab+' ':'')+'-'+d,src.side==='A'?'#e2c6ff':'#ff6b6b');
 }
@@ -243,7 +248,10 @@ function drawBG(t){
     const fg=cx.createRadialGradient(x+w/2,y,4,x+w/2,y,w/2);fg.addColorStop(0,'rgba(200,215,208,'+(.07-i*.008)+')');fg.addColorStop(1,'rgba(200,215,208,0)');
     cx.fillStyle=fg;cx.beginPath();cx.ellipse(x+w/2,y,w/2,VH*.06,0,0,7);cx.fill()}
 }
-function frame(now){
+function frame(){
+  const now=performance.now();try{frame1(now)}catch(e){console.error(e)}requestAnimationFrame(frame); // lỗi vẽ một khung không được làm chết vòng vẽ
+}
+function frame1(now){
   const t=now/1000;
   cx.setTransform(DPR,0,0,DPR,0,0);
   const sk=Math.max(0,1-(now-shakeT)/250);cx.translate(sk?Math.sin(now/18)*5*sk:0,0);
@@ -251,7 +259,7 @@ function frame(now){
   if(S){
     const cur=S.over?null:nextActor();
     const order=[...S.units].sort((a,b)=>a.pos[1]-b.pos[1]);
-    for(const u of order){if(u.dead)continue;const g=geo(u),a=u.an,x=g.x+a.dx,y=g.y+a.dy;
+    for(const u of order){if(u.dead)continue;pose(u,now);const g=geo(u),a=u.an,x=g.x+a.dx,y=g.y+a.dy;
       const gy=y+(u.lift||0)*VH;cx.fillStyle=u.lift?'#0005':'#0008';cx.beginPath();cx.ellipse(x,gy,g.w*(u.lift?.25:.42),g.h*.05,0,0,7);cx.fill();
       const by=u.lift?Math.sin(t*3+a.ph)*VH*.015:0;
       if(u.rot){const rr=g.w*(.4+u.rot*.18);const rg=cx.createRadialGradient(x,y,2,x,y,rr);rg.addColorStop(0,'#b464ffaa');rg.addColorStop(.5,'#7a2fc455');rg.addColorStop(1,'#0000');cx.fillStyle=rg;cx.beginPath();cx.ellipse(x,y,rr,rr*.28,0,0,7);cx.fill()}
@@ -263,7 +271,7 @@ function frame(now){
       if(a.flash>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a.flash*.6;drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y+by,g.w,g.h,t,a.ph,a,'still');cx.globalCompositeOperation='source-over'}
       cx.globalAlpha=1;
     }
-    for(let i=FX.length-1;i>=0;i--){const f=FX[i],p=(now-f.t0)/(f.k==='gust'?500:280);if(p>=1){FX.splice(i,1);continue}
+    for(let i=FX.length-1;i>=0;i--){const f=FX[i],p=Math.max(0,(now-f.t0)/(f.k==='gust'?500:280));if(p>=1){FX.splice(i,1);continue}
       cx.save();cx.translate(f.x,f.y);
       if(f.k==='gust'){cx.rotate(p*4);cx.strokeStyle='rgba(170,220,240,'+(1-p)+')';cx.lineWidth=4;cx.setLineDash([8,10]);cx.beginPath();cx.arc(0,0,f.r*(.3+p),0,7);cx.stroke()}
       else{cx.rotate(f.ang);const len=f.r*1.4,col=f.k==='slash'?'200,140,255':'255,120,110';
@@ -271,7 +279,6 @@ function frame(now){
         cx.fillStyle=gr;cx.beginPath();cx.ellipse(0,0,len/2*Math.min(1,p*3),5*(1-p)+1,0,0,7);cx.fill()}
       cx.restore()}
   }
-  requestAnimationFrame(frame);
 }
 
 // ===== Giao diện phủ =====

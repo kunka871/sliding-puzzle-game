@@ -111,6 +111,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.68 | 14/12 | Ảnh thật cho Mê Vụ Phong Linh / Mistbound Razor |
 | 0.69 | 14/12 | Nền trận đổi sang rừng sương (vẽ bằng code, tạm thời): tông xám xanh rêu dịu mắt, sương trôi chậm |
 | 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
+| 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |
