@@ -118,7 +118,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 
 Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm điểm, chốt lần lượt:
 1. **Lý do tồn tại:** mỗi quái là một câu hỏi kiểm tra một kỹ năng của người chơi (chọn mục tiêu, chọn thời điểm, đọc dòng lượt, giữ máu, thích ứng build). Không nói được nó kiểm tra gì thì không làm.
-2. **Đơn vị thiết kế:** thiết kế từng con (mảnh, một câu hỏi), cân bằng theo trận. Mỗi loại trận có ngân sách trận; mỗi con thêm vào trả "phí hành động". Mỗi chương có danh sách trận soạn sẵn, bot kiểm tra, không ghép ngẫu nhiên hoàn toàn. Trước mắt 4 lính cho chương 1; về sau thêm quái để có nhiều tổ hợp hơn.
+2. **Đơn vị thiết kế:** thiết kế từng con (mảnh, một câu hỏi), cân bằng theo trận. Mỗi loại trận có ngân sách trận; mỗi con thêm vào trả "phí hành động". **Đội hình quái ghép ngẫu nhiên trong ngân sách trận** (chốt 14/12, thay ý cũ "trận soạn sẵn"): mỗi trận một tổ hợp khác nhau là gia vị của game. Khi thiết kế, không cần ghép thử từng con; bot chỉ kiểm tra tổng thể là không có tổ hợp nào vô lý. Trước mắt 4 lính cho chương 1; về sau thêm quái để có nhiều tổ hợp hơn.
 3. **Tương tác với phe mình:** mỗi quái chạm đúng 1 hệ thống của người chơi (Miniboss/Boss được chạm nhiều hơn). Lính chạm nhẹ (làm tốn hơn), Tinh anh khắc chế rõ (buộc đổi cách đánh). **Gây khó, không vô hiệu:** không gì chặn đứng hoàn toàn một lối chơi. **Không nhắm vào hiệu ứng riêng của một nhân vật** (vd Blighted), chỉ nhắm hệ thống chung. **Đa dạng kiểu kích hoạt** (theo nhịp, theo sự kiện, theo tích luỹ); quái trong cùng một trận nên khác kiểu, để trận không thành bài đếm lượt. Mỗi chương phủ đều các hệ thống: dồn sát thương, tích tầng, tàng hình/né, dòng lượt, vật lý/nguyên tố (sau thêm hồi máu, khiên, khống chế).
 4. **Đọc hiểu:** 3 lớp. Dáng nói vai trò (dưới 1 giây); biểu tượng đặc điểm cạnh thanh máu + ý định trên đầu (~2 giây); chạm giữ ra 1 câu ngắn ≤ ~15 chữ kèm số. Đặc điểm kích hoạt thì hiện ngay (chữ nổi/hiệu ứng). Một biểu tượng = một nghĩa trong toàn game.
 5. **Nhịp:** độ dài trận theo bậc. Bàn khi ghép trận.
@@ -152,7 +152,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đọc hiểu: 4 chấm đốm gió cạnh thanh máu.
 
 **Golem đá** (tên chưa đặt) · Tinh anh 1 · tộc Linh · hệ Thổ · chốt 14/12
-- Hướng: chậm, máu to, nhiều khiên, sát thương to. Chỉ số chưa chốt.
+- Hướng: chậm, máu to, nhiều khiên, sát thương to. Chỉ số nháp: Máu 60 · Sát thương 8 (×1.2 nguyên tố tộc Linh) · Tốc 2.5.
 - **Nội tại Giáp sinh mệnh:** mỗi lượt của nó nhận 7 Khiên, khiên từ nguồn này tối đa 7 (tức hồi đầy về 7).
 - **Địa chấn:** khi khiên của nó bị vỡ, gây sát thương diện rộng 45% sát thương cơ bản lên mọi kẻ địch.
 - Câu hỏi: đánh nó là phải trả giá. Dồn sát thương phá khiên rồi đánh vào máu trong khoảng giữa 2 lượt của nó, hay dọn con khác trước. Chạm hệ thống chung: cách phân bổ sát thương.
