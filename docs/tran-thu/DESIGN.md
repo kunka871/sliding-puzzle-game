@@ -215,10 +215,11 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 **Trạng thái:** tạm ổn (13/12). **Còn mở:** con số trong chiêu theo bảng giá; "gia vị" cho Tàng hình (xem BAI-DO.md).
 
-### Tướng 2 (đang thiết kế, 14/12)
+### Tướng 2: Lôi (đang thiết kế, 14/12)
 
 - Linh tộc, hệ Lôi. Mọi đòn mang hệ Lôi nên tạo Ấn Lôi cho đội.
-- **Hình tượng (chốt 14/12): Lôi Đồng** (雷童, tên tạm), lấy cảm hứng từ Lôi thần dân gian Nhật nhưng là thiết kế riêng: tiểu quỷ cỡ đứa trẻ, sừng nhỏ, tóc dựng như tia điện, ngồi xếp bằng trên đám mây giông; sau lưng một vòng 6 trống taiko bay như hào quang; da xanh trắng phát sáng, mắt vàng điện. Tránh: da hổ (trùng Blight), dáng người đứng lực lưỡng. Prompt trong `art/PROMPTS.md`.
+- **Tên (chốt 14/12): Lôi** (雷). Lưu ý: trùng tên hệ Lôi, chữ trong game cần phân biệt.
+- **Hình tượng (chốt 14/12): Lôi Đồng** (雷童, mô tả hình), lấy cảm hứng từ Lôi thần dân gian Nhật nhưng là thiết kế riêng: tiểu quỷ cỡ đứa trẻ, sừng nhỏ, tóc dựng như tia điện, ngồi xếp bằng trên đám mây giông; sau lưng một vòng 6 trống taiko bay như hào quang; da xanh trắng phát sáng, mắt vàng điện. Tránh: da hổ (trùng Blight), dáng người đứng lực lưỡng. Prompt trong `art/PROMPTS.md`.
 - Chỉ số, chiêu: đang bàn. Gợi ý từ hình: gõ từng trống là một tia sét; vai hỗ trợ, trống thúc nhịp.
 
 ## 7. Chưa chốt

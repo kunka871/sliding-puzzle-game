@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Đặt tên tướng 2: Lôi.
 - Chốt thứ tự: làm đủ 3 tướng thành một đội rồi mới quay lại thiết kế quái.
 - Chốt hình tượng tướng 2: Lôi Đồng (tên tạm), tiểu quỷ sấm ngồi trên mây với vòng 6 trống taiko. Viết prompt.
 - Bắt đầu tướng 2: Linh tộc, hệ Lôi, sinh vật sấm sét.
