@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt tinh anh 1: golem đá tộc Linh hệ Thổ; nội tại Giáp sinh mệnh (hồi 7 khiên mỗi lượt) + Địa chấn (vỡ khiên gây AoE 45%). Bỏ chiêu lượt 7, đưa vào bãi đỗ cho miniboss.
 - Chốt nguyên tắc 6: độ khó tính theo cả run (hao mòn, hồi phục, kinh tế), từng trận không cần chật vật.
 - Cảm nhận trận 4 lính (0.71): thắng ngay lần đầu nhờ ưu tiên giết Quỷ Nha và Phong Linh trước, cảm giác khá tốt. Trận đã đặt ra câu hỏi chọn mục tiêu.
 - Ghi rõ đội hình 3 nhân vật; Blighted solo còn 4 máu là hợp lý, độ khó trận lính sẽ cân lại khi đủ đội.

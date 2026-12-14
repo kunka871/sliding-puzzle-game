@@ -23,3 +23,4 @@
 | **Cameo cuối game:** con mèo của chủ dự án xuất hiện thoáng qua, như dấu ấn cá nhân | Làm khi viết phần kết câu chuyện | 14/12 |
 | **Sương che** (khi còn sống, đồng đội nhận ít hơn 30% sát thương) | Bỏ khỏi lính 1 cho đơn giản; dùng cho quái khác sau | 14/12 |
 | **Bầy quạ:** hiệu ứng bầy đàn cho quạ (đi đông thì mạnh hơn) | Lính 3 giữ đơn giản trước; thêm khi làm bản nâng cấp hoặc quái chương sau | 14/12 |
+| **Đồng hồ đếm lượt:** sống đến lượt 7 thì tích tụ đòn 300% vào 1 mục tiêu ngẫu nhiên | Bỏ khỏi golem (tinh anh chỉ 1 cơ chế); dùng cho miniboss, nên báo trước mục tiêu cho dễ đọc | 14/12 |

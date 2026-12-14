@@ -151,6 +151,13 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Câu hỏi: kiểm soát nhịp đánh của chính mình (đòn nhiều nhát cho nó tích nhanh), giết nó trước hay lờ đi, tàng hình lúc nào. Chạm hệ thống chung: tàng hình và đòn nhiều nhát.
 - Đọc hiểu: 4 chấm đốm gió cạnh thanh máu.
 
+**Golem đá** (tên chưa đặt) · Tinh anh 1 · tộc Linh · hệ Thổ · chốt 14/12
+- Hướng: chậm, máu to, nhiều khiên, sát thương to. Chỉ số chưa chốt.
+- **Nội tại Giáp sinh mệnh:** mỗi lượt của nó nhận 7 Khiên, khiên từ nguồn này tối đa 7 (tức hồi đầy về 7).
+- **Địa chấn:** khi khiên của nó bị vỡ, gây sát thương diện rộng 45% sát thương cơ bản lên mọi kẻ địch.
+- Câu hỏi: đánh nó là phải trả giá. Dồn sát thương phá khiên rồi đánh vào máu trong khoảng giữa 2 lượt của nó, hay dọn con khác trước. Chạm hệ thống chung: cách phân bổ sát thương.
+- Đã bỏ: chiêu tích tụ đến lượt 7 tung 300% (quá tải bậc tinh anh, để dành cho miniboss, xem BAI-DO).
+
 ## 6. Nhân vật đã thiết kế
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
