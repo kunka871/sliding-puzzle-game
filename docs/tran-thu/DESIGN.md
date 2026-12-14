@@ -88,8 +88,8 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
     | Lôi | Phóng tia sét: 25% sát thương của đòn đó sang các kẻ địch khác (cách chọn "bên cạnh" đang bàn, vì game không có luật vị trí) |
     | Mộc | Người ra đòn hồi máu (Hút máu), nháp 25% sát thương gây ra; Thối rữa chặn như mọi hồi máu |
     | Thuỷ | Mục tiêu bị Chậm (cộng 50% một thanh chờ, theo luật Chậm đã chốt) |
-    | Kim | Đòn bỏ qua Khiên |
-    | Thổ | Choáng: mục tiêu mất lượt kế (mạnh nhất bảng, cần bot đo) |
+    | Kim | Đòn bỏ qua Khiên; nếu mục tiêu không có khiên thì đổi sang hiệu ứng khác (đang bàn) |
+    | Thổ | Người ra đòn nhận Khiên, nháp bằng 50% sát thương gây ra (đổi từ Choáng, 14/12) |
     | Phong | Người ra đòn được Nhanh (rút 50% thời gian chờ còn lại) |
   - Sát thương thêm từ Ấn (tia sét Lôi) không tính vào bộ đếm 3 đòn, để Ấn không tự đẻ Ấn.
   - Tương khắc: không làm (phòng thủ không mang hệ; đội hình ngẫu nhiên thì khắc cứng thành may rủi).
