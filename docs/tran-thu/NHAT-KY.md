@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chủ dự án: Nhân tộc để dành cho một nhân vật đặc biệt, không dùng cho tướng hồi máu/đỡ đòn. Chủ dự án thấy Vũ tộc chưa đủ đặc biệt để thành một tộc; đang bàn.
 - Giữ nguyên tốc tích trống Lôi Kiếp (hiện nổ ~1 lần/trận, lượt 3–4 của Lục Thiểm), chơi thêm rồi tính. Thứ tự: tướng 3 → thiết kế UX/UI → quái chương 1.
 - Tự quyết (chờ chủ dự án duyệt): quái nhắm tướng ít máu nhất còn nhắm được (không tàng hình); trận tinh anh ghép thêm 1 lính khi đội 2 tướng. Hệ quả: quái dồn Lục Thiểm (máu 25), cần tướng 3 đỡ đòn/khiêu khích.
 - Chốt tên tiếng Anh: Lôi Kiếp = Thunder Tribulation, Lôi Thần Thủ Hộ = Thunder God's Aegis. Bắt đầu đưa Lục Thiểm vào game kèm hiệu ứng sét.
