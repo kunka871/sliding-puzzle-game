@@ -132,6 +132,9 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
 - Hình (duyệt 14/12): lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
 
+**Lính 2** (đang thiết kế) · tộc Thú · con đỡ đòn, một con bọ lớn
+- 80% chỉ số chuẩn, dồn vào Máu; một chiêu liên quan Khiên. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
+
 ## 6. Nhân vật đã thiết kế
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
