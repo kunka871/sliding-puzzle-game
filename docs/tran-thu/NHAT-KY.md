@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt Lôi Kiếp là nội tại, không bị khoá; đủ 6 tự kích ngay, trong lượt địch thì sau đòn địch. Sửa định nghĩa nội tại: có thể tự kích, nhãn do từng chiêu ghi rõ.
 - Chốt Nhất Thiểm: phần nảy = 25% sát thương của đòn chính.
 - Chốt tên quốc tế tướng 2: Rokusen (六閃). Thêm mục việc trước phát hành: tra nhãn hiệu các tên.
 - Chốt Lôi Thần Thủ Hộ: khiên 20% máu tối đa người nhận, phản 50% sát thương cơ bản Lục Thiểm khi khiên còn.

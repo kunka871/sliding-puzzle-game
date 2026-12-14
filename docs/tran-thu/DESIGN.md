@@ -77,7 +77,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Ba loại kỹ năng** (chốt 14/12, dùng cho cả nhân vật và quái; ghi nhãn rõ trong bảng thông tin):
   - *Chủ động:* dùng trong lượt của mình (đánh thường không tính).
   - *Phản ứng:* tự kích khi điều kiện xảy ra, kể cả ngoài lượt (vd Địa chấn khi vỡ khiên).
-  - *Nội tại:* luôn có hiệu lực (vd Blighted, Giáp sinh mệnh).
+  - *Nội tại:* luôn có hiệu lực, có thể tự kích khi đủ điều kiện (vd Blighted, Giáp sinh mệnh, Lôi Kiếp). Một hiệu ứng tự kích là nội tại hay phản ứng do thiết kế từng chiêu ghi rõ.
   - Cấm chiêu (vd 3 tầng Thối rữa) khoá chủ động và phản ứng; nội tại không bị khoá.
 - **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
 - **Hệ nguyên tố (chốt khung 14/12):** 7 hệ = ngũ hành (Kim, Mộc, Thuỷ, Hoả, Thổ) + Phong, Lôi. Luật chung, giữ đơn giản: đủ 3 đòn cùng hệ lên một mục tiêu thì **phe gây đòn nhận 1 Ấn hệ đó**; **mỗi phe giữ tối đa 1 Ấn, dùng chủ động** (chốt 14/12): đến lượt, người chơi bấm Ấn để gắn vào đòn sắp đánh; đòn đó được cường hoá theo hệ (bảng dưới), rồi Ấn mất. Không bấm thì Ấn nằm chờ. Quái dùng Ấn tự động theo luật đơn giản, đọc được. **Kho chứa được 2 Ấn** (chốt 14/12): Ấn mới không mất; đến lượt một quân của phe mình mà kho đang có 2 Ấn thì người chơi phải chọn bỏ Ấn không dùng, để kho về 1. Dùng 1 Ấn trong lượt đó cũng tính (giữ cái còn lại). Gọn lại: **hết lượt của bạn, kho còn tối đa 1 Ấn; dùng hay bỏ tuỳ bạn.** Hướng chung: luật Ấn đơn giản, chiều người chơi. Hai phe đều dùng luật này. Người chơi được chọn chỗ đặt hiệu ứng: chiều sâu combo đồng đội, không cần bảng tương sinh tương khắc. **Chỉ đòn nguyên tố tạo Ấn, nhưng đòn nào cũng mang được Ấn** (vật lý hay nguyên tố, chốt 14/12): nhân vật vật lý vẫn có vai "kết liễu combo". Điều kiện tạo Ấn dễ nên hiệu ứng không được quá mạnh; con số chỉnh bằng bot và chơi thử. (Thay ý cũ "Ấn chỉ là công cụ" và ý "+30% chung".)
@@ -227,7 +227,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
   - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì phóng 6 tia sét, mỗi tia 35% sát thương cơ bản vào 1 mục tiêu ngẫu nhiên. Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
   - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Khiên hệ Lôi cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
   - **Chiêu 2, Nhất Thiểm** (hồi 1): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác: 25% sát thương của đòn chính (chốt 14/12, ăn theo mọi cộng thêm của đòn chính như Ấn Hoả, ×2).
-  - Còn bàn: Lôi Kiếp là nội tại hay phản ứng (có bị cấm chiêu khoá không); chỉ số.
+  - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
+  - Còn bàn: chỉ số.
 
 ## 7. Chưa chốt
 
