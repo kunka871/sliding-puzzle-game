@@ -32,3 +32,9 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 - Mỗi buổi làm việc mở đầu bằng: đang ở giai đoạn mấy, việc gì tiếp.
 - **Chất lượng trải nghiệm trước số lượng.** 30+ nhân vật là đích dài hạn, không phải hạn chót; mỗi con phải chỉn chu và chơi hay mới thêm con tiếp, không vẽ ra rồi để đó.
 - Dây chuyền làm nhân vật (khuôn thiết kế, khuôn prompt ảnh, khuôn code) dùng để bớt việc lặp lại, không phải để chạy số lượng.
+
+## Thứ tự việc (chốt 14/12)
+
+1. Đủ đội 3 tướng trước: tướng 2 Lôi Đồng (đang làm) → tướng 3.
+2. Rồi mới quay lại quái chương 1: tinh anh 2, 2 miniboss, 2 boss; cân lại độ khó với đội đủ 3.
+3. Ý tưởng mới giữa chừng vào BAI-DO.md, trừ khi nó chặn việc đang làm.
