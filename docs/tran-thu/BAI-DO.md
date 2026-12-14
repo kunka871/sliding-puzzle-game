@@ -15,7 +15,7 @@
 | **Bộ chủ đề thân phận:** tu luyện (Thành Tinh, Đắc Đạo, Nhập Ma, Hoá Long, Giáng Trần), bối cảnh Sơn Tinh – Thủy Tinh, thần thoại Việt (Nghê, Chim Lạc, Gà Chín Cựa...) | Dùng khi thiết kế con đường phát triển của tộc | 12/12 |
 | **Gia vị cho Tàng hình của Blight:** (A) dính đòn diện rộng thì lộ diện và mất ×200%; (B) rình nhiều lượt, mỗi lượt +100%; (C) đánh dấu con mồi, đủ 3 tầng Thối rữa thì ×300% | Giữ chiêu đơn giản trước, chơi thử rồi tính | 13/12 |
 | **Thối rữa làm chậm / mục giáp / khiếp sợ** | Bỏ cho gọn, Thối rữa chỉ tập trung vào dồn sát thương và khoá chiêu | 13/12 |
-| **Ấn (phép ngũ hành)** | Tạm gác: thêm vào lúc này quá nhiều thứ khó cân bằng. Bỏ cả "Linh hợp Ấn" | 13/12 |
+| ~~Ấn (phép ngũ hành)~~ | Đã thay bằng Ấn hệ (14/12), bỏ hẳn | 13/12 |
 | **Điểm yếu của tộc** (gồm "Linh nửa hồi máu") | Tạm cất, chơi thử rồi tính. Hướng đã loại cho Thú: nửa hiệu quả Ấn; nửa Khiên (chặn build tank); nửa chỉ số cộng thêm trong run; −25% sát thương lên Linh | 13/12 |
 | **PvP gián tiếp: một bên tạo map, một bên vượt map.** Người tạo xếp quái/trận theo ngân sách; người khác mang đội vào vượt. 14/12: chủ dự án nghiêng về làm trụ cột chơi dài hơi. Ngân sách quái/trận là giới hạn duy nhất (không bắt người tạo tự vượt); map khó không ai qua được thì lên top bảng xếp hạng người tạo | Cần đủ nhân vật, item và máy chủ lưu đội hình. Xếp "Về sau" trong KE-HOACH.md | 13/12 |
 | **Kiểu quái khắc chế lối chơi (nháp, chưa duyệt):** Lột xác (rũ hiệu ứng xấu định kỳ) vs tích tầng; Da đá (chỉ đòn đầu mỗi lượt ăn đủ) vs dồn sát thương; Xé giáp vs khiên; Gieo hoại huyết vs hồi máu; Cuồng nộ vs khống chế | Hướng đúng, chi tiết chưa duyệt; dùng khi thiết kế quái | 13/12 |
@@ -24,3 +24,4 @@
 | **Sương che** (khi còn sống, đồng đội nhận ít hơn 30% sát thương) | Bỏ khỏi lính 1 cho đơn giản; dùng cho quái khác sau | 14/12 |
 | **Bầy quạ:** hiệu ứng bầy đàn cho quạ (đi đông thì mạnh hơn) | Lính 3 giữ đơn giản trước; thêm khi làm bản nâng cấp hoặc quái chương sau | 14/12 |
 | **Đồng hồ đếm lượt:** sống đến lượt 7 thì tích tụ đòn 300% vào 1 mục tiêu ngẫu nhiên | Bỏ khỏi golem (tinh anh chỉ 1 cơ chế); dùng cho miniboss, nên báo trước mục tiêu cho dễ đọc | 14/12 |
+| **Tương sinh** (vd Mộc sinh Hoả) | Ấn hệ đã cho combo đồng đội; chỉ mở lại nếu cần thêm chiều sâu khi có nhiều nhân vật | 14/12 |

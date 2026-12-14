@@ -80,7 +80,18 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
   - *Nội tại:* luôn có hiệu lực (vd Blighted, Giáp sinh mệnh).
   - Cấm chiêu (vd 3 tầng Thối rữa) khoá chủ động và phản ứng; nội tại không bị khoá.
 - **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
-- **Hệ nguyên tố (chốt khung 14/12):** 7 hệ = ngũ hành (Kim, Mộc, Thuỷ, Hoả, Thổ) + Phong, Lôi. Luật chung, giữ đơn giản: **chịu 3 đòn của cùng một hệ thì dính 1 hiệu ứng xấu tương ứng với hệ đó.** Bảng hiệu ứng từng hệ: đang bàn.
+- **Hệ nguyên tố (chốt khung 14/12):** 7 hệ = ngũ hành (Kim, Mộc, Thuỷ, Hoả, Thổ) + Phong, Lôi. Luật chung, giữ đơn giản: **chịu 3 đòn của cùng một hệ thì dính 1 hiệu ứng xấu tương ứng với hệ đó.** (Thay cho luật hiệu ứng dính ngay, chốt 14/12:) đủ 3 đòn cùng hệ lên một mục tiêu thì **phe gây đòn nhận 1 Ấn hệ đó**; đòn tiếp theo của đội mang Ấn đi, mục tiêu trúng đòn dính hiệu ứng của hệ, rồi Ấn mất. Hai phe đều dùng luật này. Người chơi được chọn chỗ đặt hiệu ứng: chiều sâu combo đồng đội, không cần bảng tương sinh tương khắc. Còn bàn: đòn vật lý có mang Ấn được không.
+  - Bảng hiệu ứng (nháp "vừa vừa": mỗi hiệu ứng đáng khoảng nửa đòn thường, 1 lượt):
+    | Hệ | Hiệu ứng |
+    |---|---|
+    | Hoả | Bùng cháy: một cú 50% sát thương cơ bản của kẻ gây, không lan (lan dây chuyền chỉ ở chiêu riêng ghi rõ) |
+    | Thuỷ | Chậm nhẹ: lượt kế lùi 25% thanh chờ |
+    | Lôi | Tê liệt: lượt kế không dùng chiêu chủ động (thay cho Choáng) |
+    | Mộc | Độc 2 tầng |
+    | Kim | Mẻ khiên: mất 50% khiên hiện có |
+    | Thổ | Suy yếu 1 lượt |
+    | Phong | Lộ sơ hở 1 lượt |
+  - Tương khắc: không làm (phòng thủ không mang hệ; đội hình ngẫu nhiên thì khắc cứng thành may rủi).
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
 - **Bố cục sân (chốt 14/12):** mỗi bên tối đa **5 ô, 2 hàng ngang**: hàng trước 3 ô, hàng sau 2 ô so le, hàng sau nhỏ hơn chút cho có chiều sâu. Quái bay lơ lửng trên ô của mình. **Chỉ để hiển thị**, chưa có luật vị trí (luật vị trí vẫn trong bãi đỗ). Nhân vật cỡ khoảng một nửa bản 0.64 (Blight ~27% chiều cao màn hình).
@@ -207,7 +218,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).
 - Lên cấp (đề xuất: 3 cấp, mỗi cấp chọn 1 trong 2 nâng cấp).
 - Hệ thống ghép đồ (đề xuất: 6 mảnh cơ chế → 21 món); số món mỗi con mang (đề xuất 2).
-- Ấn: **tạm gác khỏi thiết kế** (13/12, quá nhiều thứ khó cân bằng); xem BAI-DO.md. Các chỗ nhắc Ấn ở trên chỉ còn giá trị tham khảo.
+- Ấn: từ 14/12 nghĩa là **Ấn hệ** (mục 4, hệ nguyên tố). "Ấn (phép ngũ hành)" cũ đã bị thay thế, bỏ hẳn. Chỗ nhắc Ấn là phần thưởng ở mục 1–2 cần xem lại.
 - Địch và trùm theo luật mới.
 - Nguyên tắc hình ảnh cho AI.
 - Con số cụ thể (máu, sát thương, ngưỡng) sẽ chỉnh bằng bot.
