@@ -133,7 +133,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Hình (duyệt 14/12): lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
 
 **Lính 2** (đang thiết kế) · tộc Thú · con đỡ đòn, một con bọ lớn
-- 80% chỉ số chuẩn, dồn vào Máu; một chiêu liên quan Khiên. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
+- 80% chỉ số chuẩn, dồn vào Máu (nháp: gốc 45/4/3 → sau Thú 54/4.8/3). Đánh thường 100% sát thương cơ bản.
+- **Chiêu (chốt 14/12):** mỗi 2 lượt, tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, mỗi khiên bằng 20% máu tối đa của người nhận. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
 
 ## 6. Nhân vật đã thiết kế
 
