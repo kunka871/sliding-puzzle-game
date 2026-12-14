@@ -117,7 +117,7 @@ Keep this exact image: same dome shell, stone texture, moss colors, the semi-tra
 ```
 Create a full-body creature illustration, landscape 4:3.
 
-Creature: "Mistbound Crow", a crow living in an endless fog. A common enemy in a fantasy roguelike, Eastern-inspired. Fast, restless, harassing: it never stops pecking at you.
+Creature: "Mistbound Ghostcrow", a ghostly crow living in an endless fog. A common enemy in a fantasy roguelike, Eastern-inspired. Fast, restless, harassing: it never stops pecking at you.
 - Size and build: a large crow, about the size of an eagle, lean and sharp. Caught mid-dive with wings spread wide, body angled down toward the left, talons forward, beak open in a harsh cry.
 - Feathers: ash grey and silver, as if soaked by the fog, NOT black. Slightly ragged, uneven feather edges. Wing tips long and sharp like blades.
 - Eyes: small pale white glowing eyes.
