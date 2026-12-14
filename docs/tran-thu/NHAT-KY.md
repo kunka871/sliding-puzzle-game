@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt: đến lượt có 2 Ấn thì được dùng 1 thay cho bỏ; hết lượt kho còn tối đa 1 Ấn. Luật Ấn hệ đã đủ để làm.
 - Chốt: kho chứa 2 Ấn; đến lượt mà có 2 Ấn thì người chơi phải bỏ Ấn không dùng.
 - Chốt: mỗi phe giữ tối đa 1 Ấn, người chơi chủ động chọn lúc dùng.
 - Chốt Ấn Kim: có khiên thì bỏ qua khiên, không có khiên thì Lộ sơ hở 1 lượt. Bảng 7 Ấn hệ đã đủ.
