@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt danh hiệu tướng 2: Lôi Chỉ Lục Thiểm / Rokusen, the Thunderborn. Chủ dự án muốn Blight cũng có tên tiếng Việt.
 - Chốt danh hiệu tiếng Anh tướng 2: Rokusen, the Thunderborn (linh tính sinh từ sấm sét trời đất). Hán-Việt còn bàn.
 - Đổi tên chiêu 2 của Lục Thiểm: Nhất Thiểm → Chưởng Tâm Lôi.
 - Chốt chỉ số Lục Thiểm: Máu 25, Sát thương 9, Tốc 6. Bộ chiêu tướng 2 đã đủ.
