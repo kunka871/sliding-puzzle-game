@@ -63,9 +63,10 @@ html,body{width:100%;height:100%;background:#0d0b12;color:#e8e4d8;font-family:sy
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
 const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,pos:[.25,.87],h:.54}; // gốc 25/7/8, Thú +20% Máu & ST
 const FOES=[
- {id:'soi',name:'Sói Xám',tribe:'Thú',emo:'🐺',hp:18,dmg:4,spd:9,pos:[.57,.86],h:.27,sk:{n:'Cắn xé',cd:3,d:'Gây 150% sát thương.'}},
- {id:'gio',name:'Tinh Linh Gió',tribe:'Linh',emo:'🌪️',hp:14,dmg:3,spd:7,pos:[.70,.66],h:.25,sk:{n:'Lốc xoáy',cd:3,d:'Đánh diện rộng 150% (trúng cả mục tiêu tàng hình).'}},
- {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',emo:'🎋',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,pos:[.82,.74],h:.40,sk:{n:'Đòn nặng',cd:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1 chương 1: 60% chỉ số chuẩn
+ {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Thú',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,pos:[.55,.90],h:.27,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
+ {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.56,.86],lift:.37,h:.24,sk:null}, // lính 3: 60% chuẩn dồn Tốc, Vũ +2 Tốc, không chiêu
+ {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.72,.86],lift:.25,h:.24,sk:null}, // 2 quạ để giữ độ khó (bot đo)
+ {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,pos:[.87,.74],h:.40,sk:{n:'Đòn nặng',every:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1: 60% chỉ số chuẩn
 ];
 const SK={
  ht:{n:'Hidden Threat',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},
@@ -74,9 +75,9 @@ const SK={
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 let S, FAST=false, busy=false, mode=null, picks=[];
 
-function mk(b,side){return {...b,side,max:b.hp,rot:0,n:0,cd:b.id==='lukhach'?2:0,cd_ht:0,cd_cc:0,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
+function mk(b,side){return {...b,side,max:b.hp,rot:0,sh:0,n:0,cd:b.sk&&b.sk.every?b.sk.every-1:0,cd_ht:0,cd_cc:0,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
   an:{dx:0,dy:0,sx:1,sy:1,flash:0,alpha:1,ph:Math.random()*6}}}
-function newGame(){S={units:[mk(BLIGHT,'A'),...FOES.map(f=>mk(f,'E'))],turn:0,over:null,log:'Trận bắt đầu.'};mode=null;picks=[];busy=false;if(!FAST){buildHud();render();loop()}}
+function newGame(){S={units:[mk(BLIGHT,'A'),...FOES.map(f=>mk(f,'E'))],turn:0,over:null,log:'Trận bắt đầu.'};S.units.forEach((u,i)=>u.uid='u'+i);mode=null;picks=[];busy=false;if(!FAST){buildHud();render();loop()}}
 const hero=()=>S.units[0], foes=()=>S.units.slice(1), alive=u=>!u.dead;
 function nextActor(){const c=S.units.filter(alive);c.sort((a,b)=>a.t-b.t||b.spd-a.spd);return c[0]}
 function preview(n=8){const ts=S.units.filter(alive).map(u=>({u,t:u.t})),out=[];for(let i=0;i<n;i++){ts.sort((a,b)=>a.t-b.t||b.u.spd-a.u.spd);out.push({u:ts[0].u,t:ts[0].t});ts[0].t+=100/ts[0].u.spd}return out}
@@ -91,11 +92,12 @@ async function hit(src,tgt,mult,aoe){
   if(src.tribe==='Linh')d*=1.2;              // Thể năng lượng: mọi đòn là nguyên tố, +20%
   d*=1+(tgt.tribe==='Linh'?0.05:0.1)*tgt.rot; // Thối rữa: +10%/tầng (Linh +5%)
   d=Math.max(1,Math.floor(d));               // làm tròn xuống 1 lần ở cuối
-  tgt.hp=Math.max(0,tgt.hp-d);
+  let ab=0;if(tgt.sh>0){ab=Math.min(tgt.sh,d);tgt.sh-=ab}
+  tgt.hp=Math.max(0,tgt.hp-(d-ab));
   if(src.id==='blight')tgt.rot++;            // Blighted
   if(tgt.hp<=0)tgt.dead=true;
-  if(!FAST){impact(src,tgt,d,aoe);render();await W(200);await back(src)}
-  return d;
+  if(!FAST){impact(src,tgt,d-ab,aoe,ab);render();await W(200);await back(src)}
+  return d-ab;
 }
 function heal(u,n){
   if(u.rot>0){if(!FAST)float(u,'chặn hồi','#c58cff');return false}
@@ -104,20 +106,23 @@ function heal(u,n){
 const locked=u=>u.rot>=3; // 3 tầng Thối rữa: chỉ được đánh thường
 
 function plan(u){
-  const can=!hero().stealth, sk=!locked(u)&&u.cd===0;
-  if(u.id==='gio'){if(sk)return {k:'sk',ic:'🌀'};return can?{k:'atk',ic:'🗡️'}:{k:'wait',ic:'💤'}}
+  const can=!hero().stealth, sk=u.sk&&!locked(u)&&u.cd===0;
+  if(u.id==='giaptrung'&&sk)return {k:'sk',ic:'🛡️'};   // tạo khiên không cần thấy Blight
   if(!can)return {k:'wait',ic:'💤'};
-  if((u.id==='soi'||u.id==='lukhach')&&sk)return {k:'sk',ic:'💥'};
+  if(u.id==='lukhach'&&sk)return {k:'sk',ic:'💥'};
   return {k:'atk',ic:'🗡️'};
 }
+function shield(u,n){u.sh+=n;if(!FAST)float(u,'🛡️+'+n,'#9fd3ff')}
 async function enemyTurn(u){
   const p=plan(u),h=hero();
   if(p.k==='wait'){log(u.name+' mất dấu Blight, đứng chờ.');if(!FAST)float(u,'?','#c9c0d8')}
   else if(p.k==='atk'){const d=await hit(u,h,1);log(u.name+' đánh thường: '+d+' sát thương.')}
-  else{u.cd=u.sk.cd+1;
-    if(u.id==='soi'){const d=await hit(u,h,1.5);log('Sói Xám Cắn xé: '+d+' sát thương.')}
+  else{
     if(u.id==='lukhach'){const d=await hit(u,h,2);log('Mê Vụ Lữ Khách vung Đòn nặng: '+d+' sát thương.')}
-    if(u.id==='gio'){const st=h.stealth,d=await hit(u,h,1.5,true);log('Tinh Linh Gió Lốc xoáy (diện rộng): '+d+' sát thương'+(st?', tàng hình không né được!':'.'))}}
+    if(u.id==='giaptrung'){const al=foes().filter(f=>alive(f)&&f!==u).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+      if(!FAST){u.an.flash=1;tween(u.an,{flash:0},400)}
+      shield(u,Math.floor(u.max*.2));if(al)shield(al,Math.floor(al.max*.2));
+      log('Mê Vụ Giáp Trùng dựng Vỏ sương: Khiên cho chính nó'+(al?' và '+al.name:'')+'.')}}
 }
 async function heroAct(kind,targets){
   const h=hero();busy=true;mode=null;picks=[];if(!FAST){log(kind==='ht'?'':'Blight ra đòn…');render()}
@@ -128,7 +133,7 @@ async function heroAct(kind,targets){
 }
 async function endTurn(u){
   if(u.side==='A'){u.cd_ht=Math.max(0,u.cd_ht-1);u.cd_cc=Math.max(0,u.cd_cc-1);u.emp=false}
-  else{u.cd=Math.max(0,u.cd-1);u.n++;if(u.id==='lukhach')u.cd=(3-(u.n+1)%3)%3}
+  else{u.n++;if(u.sk&&u.sk.every){const e=u.sk.every;u.cd=(e-(u.n+1)%e)%e}}
   u.t+=100/u.spd;S.turn++;
   if(foes().every(f=>f.dead))S.over='win';else if(hero().dead)S.over='lose';
   busy=false;if(!FAST){render();loop()}
@@ -153,7 +158,7 @@ function loadImg(){const im=new Image();im.src='blight.png';IMG.blight=im;
   for(const f of FOES){if(f.img){const m=new Image();m.src=f.img;m.onload=()=>{if(S)render()};IMG[f.id]=m;continue}const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
 loadImg();
 // vị trí chân và kích thước của từng nhân vật trên màn hình
-function geo(u){const img=IMG[u.id],ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:u.pos[1]*VH,w,h}}
+function geo(u){const img=IMG[u.id],ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:(u.pos[1]-(u.lift||0))*VH,w,h}}
 const FX=[];let shakeT=0;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 function tween(o,to,ms){const from={};for(const k in to)from[k]=o[k];const t0=performance.now();
@@ -166,13 +171,13 @@ async function lunge(src,tgt,aoe){
   await tween(a,{dx:tx*k,dy:ty*k,sx:.94,sy:1.06},150);           // bật tới
 }
 async function back(src){await tween(src.an,{dx:0,dy:0,sx:1,sy:1},180)}
-function impact(src,tgt,d,aoe){
+function impact(src,tgt,d,aoe,ab){
   const g=geo(tgt),y=g.y-g.h*.55;
   FX.push({k:aoe?'gust':(src.id==='blight'?'slash':'claw'),x:g.x,y,t0:performance.now(),ang:-0.5-Math.random()*0.6,r:g.h*.6});
   tgt.an.flash=1;tween(tgt.an,{flash:0},260);
   const dir=src.side==='A'?1:-1;tween(tgt.an,{dx:dir*14},70).then(()=>tween(tgt.an,{dx:0},160));
   shakeT=performance.now();
-  float(tgt,'-'+d,src.side==='A'?'#e2c6ff':'#ff6b6b');
+  float(tgt,(ab?'🛡️-'+ab+' ':'')+'-'+d,src.side==='A'?'#e2c6ff':'#ff6b6b');
 }
 // Vẽ ảnh "sống": cắt thành dải ngang, mỗi dải co giãn/lệch theo thời gian (thở, đung đưa, áo choàng bay)
 function drawLiving(img,x,y,w,h,t,ph,an,kind){
@@ -216,14 +221,15 @@ function frame(now){
     const cur=S.over?null:nextActor();
     const order=[...S.units].sort((a,b)=>a.pos[1]-b.pos[1]);
     for(const u of order){if(u.dead)continue;const g=geo(u),a=u.an,x=g.x+a.dx,y=g.y+a.dy;
-      cx.fillStyle='#0008';cx.beginPath();cx.ellipse(x,y,g.w*.42,g.h*.05,0,0,7);cx.fill();
+      const gy=y+(u.lift||0)*VH;cx.fillStyle=u.lift?'#0005':'#0008';cx.beginPath();cx.ellipse(x,gy,g.w*(u.lift?.25:.42),g.h*.05,0,0,7);cx.fill();
+      const by=u.lift?Math.sin(t*3+a.ph)*VH*.015:0;
       if(u.rot){const rr=g.w*(.4+u.rot*.18);const rg=cx.createRadialGradient(x,y,2,x,y,rr);rg.addColorStop(0,'#b464ffaa');rg.addColorStop(.5,'#7a2fc455');rg.addColorStop(1,'#0000');cx.fillStyle=rg;cx.beginPath();cx.ellipse(x,y,rr,rr*.28,0,0,7);cx.fill()}
       const ring=(cur===u&&!busy)?'#f3c94d':(mode&&u.side==='E')?'#b77bff':null;
       if(ring){cx.strokeStyle=ring;cx.lineWidth=3;cx.globalAlpha=mode&&u.side==='E'?.55+.45*Math.sin(t*8):1;cx.beginPath();cx.ellipse(x,y,g.w*.5,g.h*.07,0,0,7);cx.stroke();cx.globalAlpha=1}
       if(u.emp){const eg=cx.createRadialGradient(x,y-g.h*.5,10,x,y-g.h*.5,g.h*.6);eg.addColorStop(0,'#b77bff55');eg.addColorStop(1,'#0000');cx.fillStyle=eg;cx.fillRect(x-g.h,y-g.h*1.1,g.h*2,g.h*1.2)}
       cx.globalAlpha=u.stealth?.28:1;
-      drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y,g.w,g.h,t,a.ph,a,u.id==='blight'||u.id==='lukhach'?'hero':u.tribe==='Linh'?'float':'beast');
-      if(a.flash>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a.flash*.6;drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y,g.w,g.h,t,a.ph,a,'still');cx.globalCompositeOperation='source-over'}
+      drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y+by,g.w,g.h,t,a.ph,a,u.id==='blight'||u.id==='lukhach'?'hero':u.tribe==='Linh'||u.lift?'float':'beast');
+      if(a.flash>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a.flash*.6;drawLiving(IMG[u.id],x+(.5-(u.ax||.5))*g.w,y+by,g.w,g.h,t,a.ph,a,'still');cx.globalCompositeOperation='source-over'}
       cx.globalAlpha=1;
     }
     for(let i=FX.length-1;i>=0;i--){const f=FX[i],p=(now-f.t0)/(f.k==='gust'?500:280);if(p>=1){FX.splice(i,1);continue}
@@ -239,16 +245,16 @@ function frame(now){
 
 // ===== Giao diện phủ =====
 const $=id=>document.getElementById(id);
-function buildHud(){$('huds').innerHTML=S.units.map(u=>'<div class="hud '+u.side+'" id="h_'+u.id+'"></div>').join('')}
+function buildHud(){$('huds').innerHTML=S.units.map(u=>'<div class="hud '+u.side+'" id="h_'+u.uid+'"></div>').join('')}
 function headPos(u){const g=geo(u);return [g.x,g.y-g.h*(u.id==='blight'?.98:1)-4]}
 function float(u,txt,col){const [x,y]=headPos(u),f=document.createElement('div');f.className='flt';f.textContent=txt;f.style.color=col;f.style.left=(x+u.an.dx-18)+'px';f.style.top=(y+u.an.dy+20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
 function render(){
   const cur=S.over?null:nextActor(), h=hero();
   const pv=preview(8),t0=pv[0].t,span=Math.max(1,pv[7].t-t0),bw=$('bar').clientWidth-38;
-  $('bar').innerHTML=pv.map((p,i)=>'<div class="chip '+(p.u.side==='A'?'A':'E')+(i===0?' now':'')+(pv.slice(0,i).some(q=>q.u===p.u)?' ghost':'')+'" style="left:'+(4+(p.t-t0)/span*bw)+'px'+(p.u.img?';background:#26202f url('+p.u.img+') 30% 4%/260% no-repeat':'')+'">'+(p.u.side==='E'&&!p.u.img?p.u.emo:'')+'</div>').join('');
-  for(const u of S.units){const el=$('h_'+u.id),[x,y]=headPos(u);el.style.left=x+'px';el.style.top=y+'px';el.style.display=u.dead?'none':'flex';
+  $('bar').innerHTML=pv.map((p,i)=>'<div class="chip '+(p.u.side==='A'?'A':'E')+(i===0?' now':'')+(pv.slice(0,i).some(q=>q.u===p.u)?' ghost':'')+'" style="left:'+(4+(p.t-t0)/span*bw)+'px'+(p.u.img?';background:#26202f url('+p.u.img+') '+(p.u.cp||'30% 4%/260%')+' no-repeat':'')+'">'+(p.u.side==='E'&&!p.u.img?p.u.emo:'')+'</div>').join('');
+  for(const u of S.units){const el=$('h_'+u.uid),[x,y]=headPos(u);el.style.left=x+'px';el.style.top=y+'px';el.style.display=u.dead?'none':'flex';
     if(u.side==='E'){const p=plan(u),np=picks.filter(q=>q===u).length;
-      el.innerHTML=(np?'<div class="picks">×'+np+'</div>':'')+'<div class="intent">'+p.ic+'</div><div class="hpb"><i style="width:'+(u.hp/u.max*100)+'%"></i></div><div class="hpt">'+u.hp+'/'+u.max+'</div>'+
+      el.innerHTML=(np?'<div class="picks">×'+np+'</div>':'')+'<div class="intent">'+p.ic+'</div><div class="hpb"><i style="width:'+(u.hp/u.max*100)+'%"></i></div><div class="hpt">'+u.hp+'/'+u.max+(u.sh?' <span style="color:#9fd3ff">🛡️'+u.sh+'</span>':'')+'</div>'+
         '<div class="rot">'+'🟣'.repeat(u.rot)+(u.rot>=3?' khoá chiêu':'')+'</div>'}
     else el.innerHTML='<div class="st">'+(u.stealth?'👁️‍🗨️ Tàng hình ':'')+(u.empNext?'⏳ Lượt sau ×2':'')+(u.emp?'⚡ ×2':'')+'</div><div class="hpb"><i style="width:'+(u.hp/u.max*100)+'%"></i></div><div class="hpt">'+u.hp+'/'+u.max+'</div>'}
   const my=cur===h&&!busy&&!S.over;
@@ -265,23 +271,23 @@ function pick(k){
 }
 cv.addEventListener('click',e=>{
   if(!S)return;const order=[...S.units].filter(alive).sort((a,b)=>b.pos[1]-a.pos[1]);
-  for(const u of order){const g=geo(u);if(Math.abs(e.clientX-g.x)<g.w*.5&&e.clientY<g.y&&e.clientY>g.y-g.h){tapUnit(u.id);return}}
+  for(const u of order){const g=geo(u);if(Math.abs(e.clientX-g.x)<g.w*.5&&e.clientY<g.y&&e.clientY>g.y-g.h){tapUnit(u.uid);return}}
 });
 function tapUnit(id){
-  const u=S.units.find(x=>x.id===id);
+  const u=S.units.find(x=>x.uid===id);
   if(u.side==='A'||!mode||u.dead){info(id);return}
   if(mode==='atk'){heroAct('atk',[u]);return}
   if(mode==='cc'){picks.push(u);if(picks.length>=3)heroAct('cc',picks.slice());else render()}
 }
 function info(id){
-  const u=S.units.find(x=>x.id===id);let h;
+  const u=S.units.find(x=>x.uid===id);let h;
   if(u.side==='A'){h='<h3>Hắc Hổ Blight</h3><p>Thú tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+' (Thú tộc: +20% Máu và Sát thương, đã cộng).</p>'+
     '<p><b>Nội tại Blighted:</b> mỗi đòn trúng gây 1 tầng <b>Thối rữa</b>: +10% sát thương nhận vào mỗi tầng; từ 1 tầng không được hồi máu; 3 tầng chỉ được đánh thường; không tự mất; Linh tộc chỉ nhận +5% mỗi tầng.</p>'+
     '<p><b>Hidden Threat</b> (hồi 2): '+SK.ht.d+'</p><p><b>Clean Cuts</b> (hồi 4): '+SK.cc.d+'</p>';}
-  else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk.n,wait:'Đứng chờ (không có mục tiêu)'};
+  else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk?u.sk.n:'',wait:'Đứng chờ (không có mục tiêu)'};
     h='<h3>'+(u.img?'':u.emo+' ')+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
     (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%. Thối rữa chỉ +5%/tầng.</p>':'')+
-    '<p><b>'+u.sk.n+'</b> (hồi '+u.sk.cd+'): '+u.sk.d+(u.cd?' Còn '+u.cd+' lượt.':'')+'</p>'+
+    (u.sk?'<p><b>'+u.sk.n+'</b>: '+u.sk.d+(u.cd?' Còn '+u.cd+' lượt nữa.':' Lượt này!')+'</p>':'<p>Không có chiêu; tốc cao, ra lượt dày.</p>')+(u.sh?'<p>Khiên: '+u.sh+' (chặn sát thương trước máu).</p>':'')+
     (u.rot?'<p><b>Thối rữa '+u.rot+' tầng:</b> nhận +'+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương, không hồi máu'+(u.rot>=3?', chỉ được đánh thường':'')+'.</p>':'')+
     (p?'<p>Ý định: '+p.ic+' '+nm[p.k]+'</p>':'');}
   $('mbox').innerHTML=h+'<button onclick="closeM()">Đóng</button>';$('modal').style.display='flex';
