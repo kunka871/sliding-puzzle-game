@@ -15,6 +15,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Không đặt giới hạn cứng; để địch có cách phá.** Áp dụng cho khiên, choáng, tốc độ...
 - **Cơ chế đơn giản thì mới mix dễ.** Mỗi chiêu ghép từ các mảnh đã chốt; mỗi nhân vật được tối đa 1 cơ chế độc quyền.
 - **Độ phức tạp do người chơi chọn.** Luật có chiều sâu, nhưng bề mặt dễ: chơi đơn giản (đánh thường, dùng chiêu khi có) vẫn được; ai muốn thì đào sâu (tích tầng, canh nhịp, combo). Mỗi mảnh đơn giản, phức tạp nằm ở cách người chơi ghép chúng.
+- **Ít chi phí: dồn tài nguyên vào thứ tốn thời gian nhưng không tốn tiền** (thiết kế, hệ thống, tổ hợp, câu chữ, quest). Hạn chế thứ tốn tiền (tranh vẽ nhiều, lồng tiếng, cảnh động).
 - **Chiêu phải là thứ dùng có tính toán**, không phải cứ hồi xong là bấm.
 - **Không đóng khung vai trò** (tank, sát thủ, hỗ trợ...). Thiết kế từ tính chất nhân vật; vai trò do người chơi và build quyết định. Đa dạng được kiểm tra bằng cơ chế mỗi con chạm tới, không bằng nhãn vai trò.
 
@@ -30,6 +31,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 ## 2b. Câu chuyện (chốt hướng 14/12)
 
 - Có **cốt truyện đủ hay**, không chỉ một câu mở đầu.
+- Gu: **dễ hiểu, không xoắn não, nhưng bí ẩn khó đoán.** Kể chủ yếu bằng chữ (rẻ), hé lộ dần.
 - Có **questline**: hoàn thành bằng **một số tổ hợp đội nhất định** và **phá một số map cụ thể** (ví dụ: vượt vùng X với đội có Y). Câu chuyện mở dần qua quest, đồng thời đẩy người chơi thử những tổ hợp mới.
 - Chủ đề và tiền đề: chưa chốt (đã loại: hành trình hoá thân, tai ương lan tràn, vòng lặp, vì chưa đủ thú vị).
 
