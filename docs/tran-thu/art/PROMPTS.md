@@ -146,3 +146,20 @@ Creature: "Mistbound Razor", a small spirit of wind living in an endless fog. A 
 
 Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+## Nền trận chương 1: rừng sương (bản 14/12)
+
+```
+Create a wide landscape background for a side-view turn-based battle in a mobile game, aspect 2:1 (landscape).
+
+Scene: a quiet, misty forest clearing at dusk in an endless fog. Eastern-inspired fantasy, not tied to any real country.
+- Layout: an open, flat, empty clearing of mossy earth and short dark grass across the middle and lower half of the image, where characters will stand (left and right). Keep the whole lower-middle area clear: no rocks, no objects, no characters.
+- Background: layers of tall pine and old broad-leaf trees fading into thick grey-green fog with distance; the farthest trees are only pale silhouettes.
+- Framing: a few dark tree trunks in the near foreground at the far left and far right edges only.
+- Faint pale light from a hidden moon behind the fog, soft and diffuse. Low mist drifting just above the ground.
+- Mood: calm, mysterious, a little melancholic. Low contrast and muted so characters stand out on top of it.
+- Palette: desaturated grey-green, moss green, slate grey, pale fog white. No purple, no bright colors.
+- No characters, no creatures, no text, no UI.
+
+Style: stylized painted fantasy game background, soft painterly brushwork, clean shapes, matching a dark fantasy roguelike. Not photorealistic. No text, no watermark.
+```
