@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Đưa Thạch Tâm vào bản 0.72. Bot đo: đứng riêng thì Blight mất ~43% máu (đúng mức tinh anh); thêm 1 lính thắng 68%; thêm 2 lính thua hết. Ghép 2 lính để dành khi đủ đội 3 người.
 - Đặt tên tinh anh 1: Thạch Tâm / Stoneheart, không mang "Mê Vụ" vì dùng được ở nhiều vùng. Viết prompt hình (golem đá, lõi cầu xanh lá).
 - Đổi nguyên tắc 2: đội hình quái ghép ngẫu nhiên trong ngân sách trận, không soạn trận sẵn. Golem chỉ số nháp 60/8/2.5.
 - Chốt tinh anh 1: golem đá tộc Linh hệ Thổ; nội tại Giáp sinh mệnh (hồi 7 khiên mỗi lượt) + Địa chấn (vỡ khiên gây AoE 45%). Bỏ chiêu lượt 7, đưa vào bãi đỗ cho miniboss.
@@ -119,6 +120,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.69 | 14/12 | Nền trận đổi sang rừng sương (vẽ bằng code, tạm thời): tông xám xanh rêu dịu mắt, sương trôi chậm |
 | 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
 | 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
+| 0.72 | 14/12 | Thêm tinh anh 1 Thạch Tâm (khiên hồi 7 mỗi lượt, Địa chấn khi vỡ khiên, bị khoá bởi 3 tầng Thối rữa). Đội hình ngẫu nhiên: 50% trận 4 lính, 50% trận tinh anh (tạm để Thạch Tâm đứng riêng vì Blight đánh một mình). Bot: trận tinh anh thắng 400/400, còn ~17/30 máu |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |
