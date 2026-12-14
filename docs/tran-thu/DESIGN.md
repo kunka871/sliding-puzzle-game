@@ -120,7 +120,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 3. **Tương tác với phe mình:** quái chạm vào hệ thống nào của người chơi. Đang bàn.
 4. **Đọc hiểu:** người chơi hiểu nó qua dáng, ý định, mô tả, trong mấy giây. Đang bàn.
 5. **Nhịp:** độ dài trận theo bậc. Đang bàn.
-- **Cân bằng:** quái dùng ngân sách tài nguyên riêng để cấp chỉ số và cơ chế. Cách tính đang bàn.
+- **Cân bằng:** quái dùng **chung bảng giá** với phe mình (chỉ số, đặc điểm, cơ chế đều trả từ ngân sách); chỉ khác tổng ngân sách từng con, chỉnh về sau. Nháp: Lính ~60, Tinh anh ~100, Miniboss ~200, Boss ~350 (chia theo giai đoạn).
 
 ## 6. Nhân vật đã thiết kế
 

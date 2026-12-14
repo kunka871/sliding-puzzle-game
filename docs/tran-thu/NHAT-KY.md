@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Quái dùng chung bảng giá với phe mình; ngân sách từng con chỉnh về sau.
 - Thiết kế quái từ nguyên tắc, từng con một. Chốt 5 điểm nguyên tắc; điểm 1: mỗi quái là một câu hỏi kiểm tra kỹ năng người chơi. Quái có ngân sách tài nguyên riêng để cân bằng. Bộ 4 lính nháp (Kẻ Lạc Sương, Vụ Hồ, Cú Mờ, Đom Sương) chưa duyệt.
 - Đổi thang bậc quái: Lính / Tinh anh (1 cơ chế, thay "Đặc biệt") / Miniboss (thay "Tinh anh" cũ) / Boss. Nhãn bậc chỉ dùng nội bộ.
 - Chương 1 là vùng sương mù. Nội dung tối thiểu để chơi được: 4 lính, 2 tinh anh, 2 miniboss, 2 boss.
