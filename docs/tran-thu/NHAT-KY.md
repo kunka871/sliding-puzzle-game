@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt tên chiêu 2 tướng 3: Bất Hoại (khiêu khích kèm khiên); đi cặp với Toái Cốt (mày gãy xương, tao không vỡ).
 - Chốt tên chiêu tướng 3: nội tại Chiến Huyết (chủ dự án đặt), chiêu 1 Toái Cốt (thế thủ cứng đối cứng). Tên tướng tạm Huyết Luyện Quỷ.
 - Chốt hình tượng tướng 3: quỷ võ sư Tu La bốn tay, 2 ảnh (thế thường / thế phản đòn), phản đòn có hoạt ảnh. Bỏ ý chuông đồng. Viết prompt 2 ảnh.
 - Chốt bộ chiêu tướng 3 (chủ dự án đặt): Quỷ tộc, đấu sĩ kéo đòn. Nội tại hút máu 20%; Thế phản đòn (hồi 4, phản 50% đến hết lượt thứ 2 tiếp theo, vẫn hành động bình thường); Khiêu khích kèm khiên 2 lượt.

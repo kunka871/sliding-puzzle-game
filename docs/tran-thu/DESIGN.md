@@ -246,7 +246,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 |---|---|---|
 | **Nội tại** | **Chiến Huyết** (戰血) / **War Blood** | Hút máu 20% mọi sát thương nó gây ra (sau Quỷ tộc +20% thành 24%) |
 | **Chiêu 1** | **Toái Cốt** (碎骨) / **Bonebreaker** (chốt 14/12) · hồi 4 | Dùng là kết thúc lượt. Thế đứng kéo dài từ lúc dùng đến hết lượt thứ 2 tiếp theo của nó; trong 2 lượt đó nó vẫn hành động bình thường. Mỗi đòn địch đánh trúng nó bị phản 50% sát thương của đòn đó |
-| **Chiêu 2** | **Khiêu khích** (tên tạm) · hồi *(chưa chốt)* | Tự tạo Khiên *(lượng chưa chốt)*, Khiêu khích địch trong 2 lượt kế |
+| **Chiêu 2** | **Bất Hoại** (不壞) / **Unbreakable** (chốt 14/12) · hồi *(chưa chốt)* | Tự tạo Khiên *(lượng chưa chốt)*, Khiêu khích địch trong 2 lượt kế |
 
 - Nhịp chơi: Khiêu khích có khiên → Thế phản đòn → địch tự đánh vào gai; phần phản đòn cũng được hút máu.
 - Còn mở: lượng khiên và hồi chiêu của Khiêu khích; phản đòn tính theo sát thương trước hay sau khiên; chỉ số.
