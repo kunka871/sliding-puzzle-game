@@ -20,3 +20,4 @@
 | **PvP thử thách:** người chơi dựng đội hình làm thử thách, người khác vào vượt | Cần đủ nhân vật, item và máy chủ lưu đội hình. Xếp "Về sau" trong KE-HOACH.md | 13/12 |
 | **Kiểu quái khắc chế lối chơi (nháp, chưa duyệt):** Lột xác (rũ hiệu ứng xấu định kỳ) vs tích tầng; Da đá (chỉ đòn đầu mỗi lượt ăn đủ) vs dồn sát thương; Xé giáp vs khiên; Gieo hoại huyết vs hồi máu; Cuồng nộ vs khống chế | Hướng đúng, chi tiết chưa duyệt; dùng khi thiết kế quái | 13/12 |
 | **Đổi tên game** ("Trận Thử" chỉ là tên tạm) | Chọn sau khi chốt chủ đề và tiền đề câu chuyện | 14/12 |
+| **Cameo cuối game:** con mèo của chủ dự án xuất hiện thoáng qua, như dấu ấn cá nhân | Làm khi viết phần kết câu chuyện | 14/12 |
