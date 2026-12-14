@@ -68,7 +68,7 @@ html,body{width:100%;height:100%;background:#0d0b12;color:#e8e4d8;font-family:sy
 <script>
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
-const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,slot:1,h:.27}; // gốc 25/7/8, Thú +20% Máu & ST
+const BLIGHT={id:'blight',name:'Hắc Hổ Tử Nhận',tribe:'Thú',hp:30,dmg:8,spd:8,slot:1,h:.27}; // gốc 25/7/8, Thú +20% Máu & ST
 const FOES=[
  {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Thú',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
  {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,slot:3,lift:.08,h:.12,sk:null}, // lính 3: 60% chuẩn dồn Tốc, Vũ +2 Tốc, không chiêu
@@ -94,8 +94,8 @@ function lineup(){
 const SLOTS={E:[[.56,.74],[.70,.74],[.84,.74],[.63,.58],[.77,.58]],A:[[.44,.74],[.30,.74],[.16,.74],[.37,.58],[.23,.58]]};
 const BACK=.88; // hàng sau nhỏ hơn chút cho có chiều sâu
 const SK={
- ht:{n:'Hidden Threat',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},
- cc:{n:'Clean Cuts',cd:4,d:'3 nhát, mỗi nhát 75% sát thương. Chạm 3 lần để chọn mục tiêu (được chọn trùng).'},
+ ht:{n:'Sát Cơ',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},
+ cc:{n:'Tất Sát',cd:4,d:'3 nhát, mỗi nhát 75% sát thương. Chạm 3 lần để chọn mục tiêu (được chọn trùng).'},
 };
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 let S, FAST=false, busy=false, mode=null, picks=[], armed=-1;
@@ -167,7 +167,7 @@ async function enemyTurn(u){
   if(u.gs&&u.shg<u.gs){shield(u,u.gs-u.shg);u.shg=u.gs}  // Giáp sinh mệnh (nội tại, không bị khoá)
   const p=plan(u),h=hero();
   if(S.marks.E.length&&(p.k==='atk'||(p.k==='sk'&&u.id!=='giaptrung')))u.mark=S.marks.E.shift(); // quái dùng Ấn ngay ở đòn kế tiếp
-  if(p.k==='wait'){log(u.name+' mất dấu Blight, đứng chờ.');if(!FAST)float(u,'?','#c9c0d8')}
+  if(p.k==='wait'){log(u.name+' mất dấu Tử Nhận, đứng chờ.');if(!FAST)float(u,'?','#c9c0d8')}
   else if(p.k==='atk'){const d=await hit(u,h,1);log(u.name+' đánh thường: '+d+' sát thương.')}
   else{
     if(u.id==='lukhach'){const d=await hit(u,h,2);log('Mê Vụ Lữ Khách vung Đòn nặng: '+d+' sát thương.')}
@@ -180,10 +180,10 @@ async function enemyTurn(u){
 async function heroAct(kind,targets){
   const h=hero();busy=true;mode=null;picks=[];
   if(armed>=0&&kind!=='ht'){h.mark=S.marks.A.splice(armed,1)[0];armed=-1}
- if(!FAST){log(kind==='ht'?'':'Blight ra đòn…');render()}
-  if(kind==='atk'){const t=targets[0],e=h.emp,d=await hit(h,t,1);log('Blight đánh thường '+t.name+': '+d+(e?' (×2)':'')+'.')}
-  if(kind==='ht'){h.cd_ht=SK.ht.cd+1;h.stealth=true;h.empNext=true;log('Blight tàng hình, bỏ lượt. Lượt sau mọi sát thương ×2.')}
-  if(kind==='cc'){h.cd_cc=SK.cc.cd+1;let tot=0;const e=h.emp;for(const t of targets){if(!t.dead)tot+=await hit(h,t,0.75)}log('Clean Cuts: tổng '+tot+' sát thương'+(e?' (×2)':'')+'.')}
+ if(!FAST){log(kind==='ht'?'':'Tử Nhận ra đòn…');render()}
+  if(kind==='atk'){const t=targets[0],e=h.emp,d=await hit(h,t,1);log('Tử Nhận đánh thường '+t.name+': '+d+(e?' (×2)':'')+'.')}
+  if(kind==='ht'){h.cd_ht=SK.ht.cd+1;h.stealth=true;h.empNext=true;log('Tử Nhận dùng Sát Cơ: tàng hình, bỏ lượt. Lượt sau mọi sát thương ×2.')}
+  if(kind==='cc'){h.cd_cc=SK.cc.cd+1;let tot=0;const e=h.emp;for(const t of targets){if(!t.dead)tot+=await hit(h,t,0.75)}log('Tất Sát: tổng '+tot+' sát thương'+(e?' (×2)':'')+'.')}
   await endTurn(h);
 }
 async function endTurn(u){
@@ -354,7 +354,7 @@ function render(){
   const btn=(k,ic,lb,cd,big)=>'<button class="sk'+(mode===k?' on':'')+(big?' big':'')+'" '+(my&&!cd&&!(k==='ht'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic">'+ic+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>';
   const mb=S.marks.A.map((e,i)=>'<button class="sk mk'+(armed===i?' on':'')+'" '+(my?'':'disabled')+' onclick="arm('+i+')"><div class="ic">'+ELI[e]+'</div><div class="lb">Ấn '+e+'</div></button>').join('');
   $('emk').style.display=S.marks.E.length?'block':'none';$('emk').innerHTML='Địch giữ: '+S.marks.E.map(e=>ELI[e]+' Ấn '+e).join(', ');
-  $('acts').innerHTML=mb+btn('ht','👁️','Hidden Threat',h.cd_ht)+btn('cc','⚔️',mode==='cc'?'Chọn '+picks.length+'/3':'Clean Cuts',h.cd_cc)+btn('atk','🗡️','Đánh thường',0,true);
+  $('acts').innerHTML=mb+btn('ht','👁️','Sát Cơ',h.cd_ht)+btn('cc','⚔️',mode==='cc'?'Chọn '+picks.length+'/3':'Tất Sát',h.cd_cc)+btn('atk','🗡️','Đánh thường',0,true);
   $('log').textContent=armed>=0&&!mode?'Ấn '+S.marks.A[armed]+' sẽ gắn vào đòn sắp đánh: '+MARKD[S.marks.A[armed]]+'.':mode==='atk'?'Chạm 1 quái để đánh. Chạm lại nút để huỷ.':mode==='cc'?'Chạm quái 3 lần để chọn mục tiêu ('+picks.length+'/3). Chạm lại nút để huỷ.':S.log;
   $('log').style.display=$('log').textContent?'block':'none';
 }
@@ -378,9 +378,9 @@ function tapUnit(id){
 }
 function info(id){
   const u=S.units.find(x=>x.uid===id);let h;
-  if(u.side==='A'){h='<h3>Hắc Hổ Blight</h3><p>Thú tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+' (Thú tộc: +20% Máu và Sát thương, đã cộng).</p>'+
-    '<p><b>Nội tại Blighted:</b> mỗi đòn trúng gây 1 tầng <b>Thối rữa</b>: +10% sát thương nhận vào mỗi tầng; từ 1 tầng không được hồi máu; 3 tầng chỉ được đánh thường; không tự mất; Linh tộc chỉ nhận +5% mỗi tầng.</p>'+
-    '<p><b>Hidden Threat</b> (hồi 2): '+SK.ht.d+'</p><p><b>Clean Cuts</b> (hồi 4): '+SK.cc.d+'</p>';}
+  if(u.side==='A'){h='<h3>Hắc Hổ Tử Nhận</h3><p>Thú tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+' (Thú tộc: +20% Máu và Sát thương, đã cộng).</p>'+
+    '<p><b>Nội tại Hủ Thực:</b> mỗi đòn trúng gây 1 tầng <b>Thối rữa</b>: +10% sát thương nhận vào mỗi tầng; từ 1 tầng không được hồi máu; 3 tầng chỉ được đánh thường; không tự mất; Linh tộc chỉ nhận +5% mỗi tầng.</p>'+
+    '<p><b>Sát Cơ</b> (hồi 2): '+SK.ht.d+'</p><p><b>Tất Sát</b> (hồi 4): '+SK.cc.d+'</p>';}
   else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk?u.sk.n:'',wait:'Đứng chờ (không có mục tiêu)'};
     h='<h3>'+(u.img?'':u.emo+' ')+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
     (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%. Thối rữa chỉ +5%/tầng.</p>':'')+(u.el?'<p>Hệ '+ELI[u.el]+' '+u.el+': đánh trúng một mục tiêu đủ 3 lần thì phe nó nhận Ấn '+u.el+' ('+MARKD[u.el]+').</p>':'')+
@@ -392,7 +392,7 @@ function info(id){
 function closeM(){$('modal').style.display='none'}
 function showEnd(){
   render();const w=S.over==='win';
-  $('mbox').innerHTML='<h3>'+(w?'Thắng!':'Thua…')+'</h3><p>'+(w?'Blight còn '+hero().hp+'/'+hero().max+' máu sau '+S.turn+' lượt.':'Blight đã gục.')+'</p><button onclick="closeM();newGame()">Chơi lại</button>';
+  $('mbox').innerHTML='<h3>'+(w?'Thắng!':'Thua…')+'</h3><p>'+(w?'Tử Nhận còn '+hero().hp+'/'+hero().max+' máu sau '+S.turn+' lượt.':'Tử Nhận đã gục.')+'</p><button onclick="closeM();newGame()">Chơi lại</button>';
   $('modal').style.display='flex';
 }
 

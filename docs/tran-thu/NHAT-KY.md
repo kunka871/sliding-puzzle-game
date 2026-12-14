@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt tên tiếng Việt chiêu Tử Nhận: Hủ Thực (Blighted), Sát Cơ (Hidden Threat), Tất Sát (Clean Cuts). Đổi chữ trong bản chơi thử sang tên Việt.
 - Chốt tên tiếng Việt cho Blight: Hắc Hổ Tử Nhận. Đổi quy ước song ngữ: mỗi tướng có tên Hán-Việt (bản Việt) và tên tiếng Anh (bản quốc tế).
 - Chốt danh hiệu tướng 2: Lôi Chỉ Lục Thiểm / Rokusen, the Thunderborn. Chủ dự án muốn Blight cũng có tên tiếng Việt.
 - Chốt danh hiệu tiếng Anh tướng 2: Rokusen, the Thunderborn (linh tính sinh từ sấm sét trời đất). Hán-Việt còn bàn.
