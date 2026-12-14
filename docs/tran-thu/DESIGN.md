@@ -215,6 +215,10 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 **Trạng thái:** tạm ổn (13/12). **Còn mở:** con số trong chiêu theo bảng giá; "gia vị" cho Tàng hình (xem BAI-DO.md).
 
+### Tướng 2 (đang thiết kế, 14/12)
+
+- Linh tộc, hệ Lôi: một sinh vật sấm sét. Mọi đòn mang hệ Lôi nên tạo Ấn Lôi cho đội. Hình dạng, chỉ số, chiêu: đang bàn.
+
 ## 7. Chưa chốt
 
 - Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).
