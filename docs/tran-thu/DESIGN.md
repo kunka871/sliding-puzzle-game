@@ -225,9 +225,9 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
 - **Bộ chiêu (khung do chủ dự án đặt, 14/12):**
   - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì phóng 6 tia sét, mỗi tia 35% sát thương cơ bản vào 1 mục tiêu ngẫu nhiên. Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
-  - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Khiên hệ Lôi cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi.
+  - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Khiên hệ Lôi cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
   - **Chiêu 2, Nhất Thiểm** (hồi 1): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác 25%.
-  - Còn bàn: số liệu Khiên và phản đòn của chiêu 1; 25% nảy tính theo gốc nào; Lôi Kiếp là nội tại hay phản ứng (có bị cấm chiêu khoá không); chỉ số.
+  - Còn bàn: 25% nảy tính theo gốc nào; Lôi Kiếp là nội tại hay phản ứng (có bị cấm chiêu khoá không); chỉ số.
 
 ## 7. Chưa chốt
 

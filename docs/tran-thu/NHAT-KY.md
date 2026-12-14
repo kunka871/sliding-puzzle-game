@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt Lôi Thần Thủ Hộ: khiên 20% máu tối đa người nhận, phản 50% sát thương cơ bản Lục Thiểm khi khiên còn.
 - Chốt Lôi Kiếp: chỉ 6 tia sét, giật xong đội nhận 1 Ấn Lôi; tia sét không tích tầng, không tính bộ đếm Ấn.
 - Chủ dự án đặt khung bộ chiêu Lục Thiểm: nội tại Lôi Kiếp (6 tầng → 6 tia sét 35%), chiêu 1 Lôi Thần Thủ Hộ (khiên phản sét), chiêu 2 Nhất Thiểm (150% + nảy 25%). Tự thêm: 6 tia sét không tích tầng để chặn vòng lặp.
 - Chốt Lục Thiểm: tay sát thương diện rộng; đòn đặc trưng 6 nhát sét liên hoàn sau khi tích đủ 6 trống. Tên lấy cảm hứng 'Nhất Thiểm' (Issen), chỉ lấy tinh thần.
