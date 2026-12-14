@@ -184,8 +184,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 **Mê Vụ Liệp Khuyển** (迷霧獵犬) / **Misthound** · Tinh anh 2 · tộc Yêu · do chủ dự án đặt cơ chế, chốt 14/12
 - Hình: chó săn yêu gầy, chân dài, lông xám tro tan vào sương, mắt trắng viền đỏ, vòng cổ da đứt (chó của kẻ đi săn lạc trong sương). Tên tiếng Anh Misthound là ngoại lệ của mẫu "Mistbound X". Prompt ở `art/PROMPTS.md`.
 - Hướng: sát thương to, tăng theo thời gian; **không quá trâu** (máu vừa phải).
-- **Nội tại 1 (đề xuất Thị Huyết 嗜血 / Bloodthirst):** sau mỗi lượt của nó, sát thương cơ bản +50% (cộng dồn, không giới hạn; mỗi tầng +50% của gốc).
-- **Nội tại 2 (đề xuất Vụ Ảnh 霧影 / Mistveil):** đầu mỗi lượt của nó dựng lại lá chắn: đòn sát thương đầu tiên trúng nó sau đó chỉ gây 1 sát thương.
+- **Nội tại 1: Thị Huyết** (嗜血) / **Bloodthirst**: sau mỗi lượt của nó, sát thương cơ bản +50% (cộng dồn, không giới hạn; mỗi tầng +50% của gốc).
+- **Nội tại 2: Vụ Ảnh** (霧影) / **Mistveil**: đầu mỗi lượt của nó dựng lại lá chắn: đòn sát thương đầu tiên trúng nó sau đó chỉ gây 1 sát thương.
 - Câu hỏi: chống dồn một đòn to (vd Sát Cơ ×200%), sợ đòn nhiều nhát (Tất Sát, Lôi Kiếp, đòn nảy, tia lan Ấn Lôi). Áp lực thời gian khiến lối tích tầng phải tính nhanh. Hai nội tại cùng một chủ đề nên vẫn tính là 1 cơ chế bậc tinh anh.
 - Đọc hiểu: số tầng nộ cạnh thanh máu; biểu tượng lá chắn sáng khi còn, vỡ khi đã gạt.
 

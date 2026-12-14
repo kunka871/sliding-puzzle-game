@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt tên nội tại Misthound: Thị Huyết / Bloodthirst, Vụ Ảnh / Mistveil.
 - Chốt tinh anh 2: chó săn yêu **Mê Vụ Liệp Khuyển / Misthound**. Viết prompt ảnh. Tên nội tại đề xuất: Thị Huyết / Bloodthirst, Vụ Ảnh / Mistveil (chờ chốt).
 - Chốt tinh anh 2 (chủ dự án đặt): tộc Yêu, máu vừa phải; nội tại 1 sau mỗi lượt +50% sát thương cơ bản cộng dồn; nội tại 2 đòn đầu tiên trúng nó giữa 2 lượt của nó chỉ gây 1 sát thương. Chống đòn to, sợ đòn nhiều nhát. Ý Thanh tẩy theo nhịp vào bãi đỗ.
 - Chốt Choáng: giữ luật mất 1 lượt nhưng là hàng hiếm, chỉ chiêu có điều kiện mới gây; không thêm luật kháng chung. Khống chế mới đề xuất (Phong ấn, Ngủ, Mê hoặc, Hoảng sợ, Trói) chưa chốt, mở khi thiết kế chiêu cần. Chuyển sang thiết kế tinh anh 2.
