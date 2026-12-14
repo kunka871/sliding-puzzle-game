@@ -56,7 +56,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 |---|---|
 | **Khiêu khích** | Đòn đơn mục tiêu của phe kia buộc phải nhắm vào con này. Đòn diện rộng không bị ảnh hưởng. Số lượt theo chiêu. Hai phe đều dùng được |
 | **Khiên** | Chặn sát thương trước máu, cộng dồn, tồn tại tới khi vỡ, không giới hạn. Địch có xuyên giáp, phá khiên, kháng khiêu khích |
-| **Choáng** | Mất lượt kế, không cộng dồn. "Kháng choáng sau khi tỉnh" là nội tại riêng cho trùm. Công cụ chống (Cứng cỏi, Tỉnh táo, Phản xạ) tinh chỉnh theo từng con |
+| **Choáng** | Mất lượt kế, không cộng dồn. "Kháng choáng sau khi tỉnh" là nội tại riêng cho trùm. Công cụ chống (Cứng cỏi, Tỉnh táo, Phản xạ) tinh chỉnh theo từng con **Choáng là hàng hiếm (chốt 14/12):** mất 1 lượt trong CTB rất nặng, nên chỉ chiêu có điều kiện kích hoạt mới gây choáng; không có choáng từ đánh thường, Ấn hay chiêu dùng thoải mái. Không thêm luật kháng chung |
 | **Suy yếu** | −25% sát thương gây ra. Không cộng dồn, số lượt theo chiêu |
 | **Lộ sơ hở** | +25% sát thương nhận vào. Không cộng dồn, số lượt theo chiêu |
 | **Nhanh / Chậm** | Nhanh: rút 50% thời gian chờ còn lại. Chậm: cộng 50% một thanh chờ đầy. Chiêu riêng có thể mạnh hơn |
