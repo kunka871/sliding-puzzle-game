@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt tên tiếng Anh: Lôi Kiếp = Thunder Tribulation, Lôi Thần Thủ Hộ = Thunder God's Aegis. Bắt đầu đưa Lục Thiểm vào game kèm hiệu ứng sét.
 - Chốt tên tiếng Anh Chưởng Tâm Lôi: Lightning Strike.
 - Chốt tên tiếng Việt chiêu Tử Nhận: Hủ Thực (Blighted), Sát Cơ (Hidden Threat), Tất Sát (Clean Cuts). Đổi chữ trong bản chơi thử sang tên Việt.
 - Chốt tên tiếng Việt cho Blight: Hắc Hổ Tử Nhận. Đổi quy ước song ngữ: mỗi tướng có tên Hán-Việt (bản Việt) và tên tiếng Anh (bản quốc tế).
