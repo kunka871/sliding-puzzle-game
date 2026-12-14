@@ -21,3 +21,4 @@
 | **Kiểu quái khắc chế lối chơi (nháp, chưa duyệt):** Lột xác (rũ hiệu ứng xấu định kỳ) vs tích tầng; Da đá (chỉ đòn đầu mỗi lượt ăn đủ) vs dồn sát thương; Xé giáp vs khiên; Gieo hoại huyết vs hồi máu; Cuồng nộ vs khống chế | Hướng đúng, chi tiết chưa duyệt; dùng khi thiết kế quái | 13/12 |
 | **Đổi tên game** ("Trận Thử" chỉ là tên tạm) | Chọn sau khi chốt chủ đề và tiền đề câu chuyện | 14/12 |
 | **Cameo cuối game:** con mèo của chủ dự án xuất hiện thoáng qua, như dấu ấn cá nhân | Làm khi viết phần kết câu chuyện | 14/12 |
+| **Sương che** (khi còn sống, đồng đội nhận ít hơn 30% sát thương) | Bỏ khỏi lính 1 cho đơn giản; dùng cho quái khác sau | 14/12 |

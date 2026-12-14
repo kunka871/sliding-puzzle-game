@@ -124,12 +124,12 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 ### Quái đã thiết kế: chương 1 (vùng sương mù)
 
-**Mê Vụ Lữ Khách** (迷霧旅客) / **Mistbound Wanderer** · Lính · tộc Nhân · chốt 14/12
-- Nguồn gốc: kẻ lang thang đã dừng bước và bị sương nuốt. Sương đặc tuôn từ người nó, che chở thứ quanh nó. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
-- Chỉ số: Máu 22 · Sát thương 2 · Tốc 3 (~47 điểm) + đặc điểm ~13 điểm ≈ 60.
-- **Sương che:** khi nó còn sống, đồng đội nhận ít hơn 30% sát thương; bản thân không được che.
-- Câu hỏi: chọn mục tiêu (phá sương trước hay dồn con nguy hiểm). Chạm nhẹ hệ thống dồn sát thương. Đi kèm con gây sát thương; một mình vô hại.
-- Đọc hiểu: người to, gù, sương trắng tuôn từ áo choàng phủ sang đồng đội. Biểu tượng đám mây. Nổi chữ "Sương che −30%" khi chém đồng đội nó.
+**Mê Vụ Lữ Khách** (迷霧旅客) / **Mistbound Wanderer** · Lính · tộc Nhân (không điểm cộng tộc) · chốt 14/12
+- Nguồn gốc: kẻ lang thang đã dừng bước và bị sương nuốt. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
+- Chỉ số: 60% mức chuẩn → Máu 24 · Sát thương 3.6 · Tốc 3.6 (làm tròn khi cài).
+- Đánh thường, và **một chiêu duy nhất:** vào lượt thứ 3 của nó tung đòn 200% sát thương cơ bản (lặp lại hay chỉ một lần: đang hỏi).
+- Câu hỏi: đọc dòng lượt / chọn thời điểm (giết hoặc né trước lượt thứ 3 của nó).
+- Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
 
 ## 6. Nhân vật đã thiết kế
 
