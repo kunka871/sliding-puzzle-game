@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Làm Ấn hệ vào bản 0.73 để dò lỗi sớm. Chi tiết tự quyết: Ấn Thổ tính khiên theo toàn bộ sát thương đòn (kể cả phần khiên địch đỡ), Ấn Mộc hút theo máu thật trừ được; Ấn chỉ cường hoá nhát đầu của chiêu nhiều nhát.
 - Chốt: đến lượt có 2 Ấn thì được dùng 1 thay cho bỏ; hết lượt kho còn tối đa 1 Ấn. Luật Ấn hệ đã đủ để làm.
 - Chốt: kho chứa 2 Ấn; đến lượt mà có 2 Ấn thì người chơi phải bỏ Ấn không dùng.
 - Chốt: mỗi phe giữ tối đa 1 Ấn, người chơi chủ động chọn lúc dùng.
@@ -132,6 +133,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
 | 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
 | 0.72 | 14/12 | Thêm tinh anh 1 Thạch Tâm (khiên hồi 7 mỗi lượt, Địa chấn khi vỡ khiên, bị khoá bởi 3 tầng Thối rữa). Đội hình ngẫu nhiên: 50% trận 4 lính, 50% trận tinh anh (tạm để Thạch Tâm đứng riêng vì Blight đánh một mình). Bot: trận tinh anh thắng 400/400, còn ~17/30 máu |
+| 0.73 | 14/12 | Thêm hệ nguyên tố và Ấn hệ: đếm đòn cùng hệ trên đầu mỗi con (vd 🌪️2/3), đủ 3 thì phe gây đòn nhận Ấn; người chơi bấm nút Ấn để gắn vào đòn sắp đánh; hết lượt còn 2 Ấn thì hiện bảng chọn giữ 1; quái dùng Ấn ngay đòn kế tiếp, hiện "Địch giữ" góc phải. Phong Linh hệ Phong, Thạch Tâm hệ Thổ. Nút thử 🧪 cho Blight nhận 1 Ấn ngẫu nhiên (Blight vật lý nên tự không tạo được) |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |

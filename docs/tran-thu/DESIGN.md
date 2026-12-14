@@ -92,6 +92,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
     | Thổ | Người ra đòn nhận Khiên, nháp bằng 50% sát thương gây ra (đổi từ Choáng, 14/12) |
     | Phong | Người ra đòn được Nhanh (rút 50% thời gian chờ còn lại) |
   - Sát thương thêm từ Ấn (tia sét Lôi) không tính vào bộ đếm 3 đòn, để Ấn không tự đẻ Ấn.
+  - Chi tiết (14/12): Ấn chỉ cường hoá nhát đầu của chiêu nhiều nhát (vd Clean Cuts). Ấn Thổ tính theo toàn bộ sát thương đòn, kể cả phần khiên địch đỡ; Ấn Mộc tính theo máu thật trừ được. Quái dùng Ấn ngay ở đòn kế tiếp.
   - Tương khắc: không làm (phòng thủ không mang hệ; đội hình ngẫu nhiên thì khắc cứng thành may rủi).
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
