@@ -26,3 +26,4 @@
 | **Đồng hồ đếm lượt:** sống đến lượt 7 thì tích tụ đòn 300% vào 1 mục tiêu ngẫu nhiên | Bỏ khỏi golem (tinh anh chỉ 1 cơ chế); dùng cho miniboss, nên báo trước mục tiêu cho dễ đọc | 14/12 |
 | **Tương sinh** (vd Mộc sinh Hoả) | Ấn hệ đã cho combo đồng đội; chỉ mở lại nếu cần thêm chiều sâu khi có nhiều nhân vật | 14/12 |
 - **Quái Thanh tẩy theo nhịp** (14/12): cứ 2 lượt xoá 1 tầng hiệu ứng xấu và bộ đếm hệ trên mọi đồng đội. Khắc chế lối tích tầng; để dành cho quái sau.
+- **Hình tượng để dành cho Miniboss/Boss** (14/12, chủ dự án): **vượn khổng lồ** (cảm hứng khí thế Sơn Nhạc Cự Viên, chỉ lấy tinh thần, tên và thiết kế phải riêng) và **bọ ngựa yêu** (càng đao, đỡ đòn).
