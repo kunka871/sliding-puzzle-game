@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Câu chuyện: cốt truyện đủ hay; questline yêu cầu tổ hợp đội và map cụ thể. Chủ đề chưa chốt (loại 3 hướng: hoá thân, tai ương, vòng lặp).
 - Tên game sẽ đổi; chốt chủ đề và tiền đề câu chuyện trước, đặt tên sau.
 - Quái 4 bậc: Lính (đơn giản nhưng có đặc điểm ảnh hưởng trận) / Đặc biệt / Tinh anh / Boss.
 - Giá trị cốt lõi mới: luật có chiều sâu nhưng độ phức tạp do người chơi chọn (chơi đơn giản vẫn được, đào sâu thì có combo).

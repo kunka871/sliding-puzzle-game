@@ -27,6 +27,12 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Đồ:** mỗi run build lại từ đầu. Đồ có nội tại thiên về cơ chế hơn chỉ số, ghép được (chi tiết chưa chốt).
 - **Run dài nhưng phải thú vị:** lưu sau mỗi nút, chia chương, mỗi chương có bộ địch và trùm riêng.
 
+## 2b. Câu chuyện (chốt hướng 14/12)
+
+- Có **cốt truyện đủ hay**, không chỉ một câu mở đầu.
+- Có **questline**: hoàn thành bằng **một số tổ hợp đội nhất định** và **phá một số map cụ thể** (ví dụ: vượt vùng X với đội có Y). Câu chuyện mở dần qua quest, đồng thời đẩy người chơi thử những tổ hợp mới.
+- Chủ đề và tiền đề: chưa chốt (đã loại: hành trình hoá thân, tai ương lan tràn, vòng lặp, vì chưa đủ thú vị).
+
 ## 3. Luật chiến đấu nền
 
 - **Không có vị trí.** Không có ô đứng, tầm đánh, đổi chỗ, đẩy/kéo. Chiều sâu đến từ combo cơ chế.
