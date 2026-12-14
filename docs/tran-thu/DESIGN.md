@@ -127,7 +127,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 **Mê Vụ Lữ Khách** (迷霧旅客) / **Mistbound Wanderer** · Lính · tộc Nhân (không điểm cộng tộc) · chốt 14/12
 - Nguồn gốc: kẻ lang thang đã dừng bước và bị sương nuốt. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
 - Chỉ số: 60% mức chuẩn → Máu 24 · Sát thương 3.6 · Tốc 3.6 (làm tròn khi cài).
-- Đánh thường, và **một chiêu duy nhất:** vào lượt thứ 3 của nó tung đòn 200% sát thương cơ bản (lặp lại hay chỉ một lần: đang hỏi).
+- Đánh thường, và **một chiêu duy nhất:** cứ mỗi lượt thứ 3 của nó (3, 6, 9...) tung đòn 200% sát thương cơ bản. Nhịp: thường, thường, mạnh.
 - Câu hỏi: đọc dòng lượt / chọn thời điểm (giết hoặc né trước lượt thứ 3 của nó).
 - Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
 
