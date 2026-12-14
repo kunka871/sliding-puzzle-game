@@ -101,3 +101,13 @@ Creature: "Mistbound Shellbug", a giant armored beetle living in an endless fog.
 
 Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+### Câu sửa: bớt giống rùa (14/12, dán vào ChatGPT trên ảnh bọ)
+
+```
+Keep this exact image: same dome shell, stone texture, moss colors, the semi-transparent frosted rim with mist swirling inside, lighting, background and art style. It currently looks too much like a turtle. Make it clearly an insect:
+- Replace the thick stumpy turtle legs with six clearly visible INSECT legs: thin, jointed, segmented, angular, with small spikes and hooked tips, the same stone-grey armored texture. Legs bend outward like a beetle's.
+- Replace the turtle-like head with a beetle head: small and armored, two pale glowing compound eyes, a pair of short curved mandibles, and two short segmented antennae.
+- Keep the split line down the middle of the shell (beetle wing cases).
+- No toes, no turtle feet, no scales on the legs.
+```
