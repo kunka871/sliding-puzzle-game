@@ -143,7 +143,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Không có chiêu, đổi lại tốc cao, ra lượt thường xuyên hơn. Hướng chung cho quái có cánh: nhanh, quấy rối liên tục hoặc gây sát thương tốt.
 
 **Mê Vụ Phong Linh** (迷霧風靈) / **Mistbound Razor** · Lính 4 · tộc Linh · hệ Phong (đòn mang tính chất gió) · chốt 14/12
-- Hình: một cơn lốc nhỏ hình người. Chiêu tạo những lưỡi dao gió. (Đang dùng ảnh tạm 🌪️.)
+- Hình: một cơn lốc nhỏ hình người. Chiêu tạo những lưỡi dao gió. Ảnh chốt 14/12: `art/razor.png`.
 - Chỉ số nháp: 60% chuẩn → Máu 20 · Sát thương 3.6 · Tốc 4. Mọi đòn là nguyên tố (+20% của tộc Linh).
 - **Chiêu Phong Nhận (tên tạm), kích hoạt theo tích luỹ:** mỗi khi phe nó bị đánh trúng (kể cả chính nó) tích 1 đốm gió; đủ 4 đốm thì lượt kế tung lưỡi dao gió diện rộng 100%, trúng cả mục tiêu tàng hình, rồi xoá đốm. Đứng một mình vẫn nguy hiểm.
 - Câu hỏi: kiểm soát nhịp đánh của chính mình (đòn nhiều nhát cho nó tích nhanh), giết nó trước hay lờ đi, tàng hình lúc nào. Chạm hệ thống chung: tàng hình và đòn nhiều nhát.
