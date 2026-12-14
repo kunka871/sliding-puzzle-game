@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt Ấn Kim: có khiên thì bỏ qua khiên, không có khiên thì Lộ sơ hở 1 lượt. Bảng 7 Ấn hệ đã đủ.
 - Chốt Ấn Lôi: sét lan 25% sang toàn bộ địch khác; mạnh khi địch đông, yếu khi ít.
 - Đổi Ấn Thổ từ Choáng sang tạo Khiên cho người ra đòn (nháp 50% sát thương gây ra). Ấn Kim: không có khiên thì đổi hiệu ứng khác (đang bàn).
 - Chốt bảng Ấn do chủ dự án đặt: Hoả +50% ST, Lôi tia sét 25% lan, Mộc hút máu, Thuỷ Chậm, Kim bỏ qua khiên, Thổ Choáng, Phong Nhanh. Bỏ ý 'Ấn chỉ là công cụ' và '+30% chung'. Còn bàn: Lôi lan sang ai.

@@ -88,7 +88,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
     | Lôi | Sét lan: 25% sát thương của đòn đó sang **toàn bộ** kẻ địch khác. Mạnh khi địch đông, yếu khi ít (chốt 14/12). Còn ngỏ: trận chỉ 1 địch (boss) thì Lôi không có tác dụng |
     | Mộc | Người ra đòn hồi máu (Hút máu), nháp 25% sát thương gây ra; Thối rữa chặn như mọi hồi máu |
     | Thuỷ | Mục tiêu bị Chậm (cộng 50% một thanh chờ, theo luật Chậm đã chốt) |
-    | Kim | Đòn bỏ qua Khiên; nếu mục tiêu không có khiên thì đổi sang hiệu ứng khác (đang bàn) |
+    | Kim | Có khiên: đòn bỏ qua Khiên. Không có khiên: mục tiêu bị Lộ sơ hở (+25% sát thương nhận từ mọi nguồn) 1 lượt (chốt 14/12) |
     | Thổ | Người ra đòn nhận Khiên, nháp bằng 50% sát thương gây ra (đổi từ Choáng, 14/12) |
     | Phong | Người ra đòn được Nhanh (rút 50% thời gian chờ còn lại) |
   - Sát thương thêm từ Ấn (tia sét Lôi) không tính vào bộ đếm 3 đòn, để Ấn không tự đẻ Ấn.
