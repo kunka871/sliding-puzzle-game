@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Lính 4: Mê Vụ Phong Linh, tộc Linh, hệ Phong, cơn lốc nhỏ hình người; chiêu tích đốm khi phe nó bị đánh, đủ 4 thì dao gió diện rộng. Nguyên tắc mới: đa dạng kiểu kích hoạt chiêu.
 - Kỹ thuật: giữ HTML5 Canvas + JS thuần, đóng gói WebView. Xét đổi engine (Phaser hoặc Godot) khi game cho thấy tiềm năng, sớm nhất cuối giai đoạn 2.
 - Bố cục sân: mỗi bên tối đa 5 ô, 2 hàng ngang (trước 3, sau 2); chỉ hiển thị, chưa thành luật. Thu nhỏ mọi nhân vật một nửa.
 - Chốt ảnh Quỷ Nha bản mới (mỏ quạ thẳng, khói sương; bản trước giống đại bàng). Trận thử dùng 2 Quỷ Nha để giữ độ khó: 3 lính thì bot còn 19/30 máu, quá dễ.
@@ -105,6 +106,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.64 | 14/12 | Thay ảnh Quỷ Nha bản mới (mỏ quạ thẳng hơn, khói sương) |
 | 0.65 | 14/12 | Thu nhỏ mọi nhân vật còn một nửa (Blight 27% chiều cao màn hình), sắp lại đội hình giữa sân |
 | 0.66 | 14/12 | Bố cục sân 5 ô, 2 hàng ngang mỗi bên (chỉ hiển thị) |
+| 0.67 | 14/12 | Thêm Mê Vụ Phong Linh (ảnh tạm). Trận thử: mỗi lính 1 con (Giáp Trùng, Lữ Khách, Phong Linh hàng trước; Quỷ Nha hàng sau). Bot: đánh thường 0/300; có chiến thuật 300/300, còn trung bình 8/30 máu. 5 con thì bot có chiến thuật thua 300/300 |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |
