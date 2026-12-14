@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Ghi rõ đội hình 3 nhân vật; Blighted solo còn 4 máu là hợp lý, độ khó trận lính sẽ cân lại khi đủ đội.
 - Chơi thử 0.71: hết lỗi kẹt hình; chủ dự án dùng Blight thắng được trận 4 lính, còn 4/30 máu (bot có chiến thuật còn ~8).
 - Nền trận chương 1: rừng sương, tông xám xanh rêu dịu mắt (thay nền tím lưới). Bản vẽ bằng code tạm thời; prompt tranh nền ở `art/PROMPTS.md`.
 - Lính 4: Mê Vụ Phong Linh / Mistbound Razor, tộc Linh, hệ Phong, cơn lốc nhỏ hình người; chiêu tích đốm khi phe nó bị đánh, đủ 4 thì dao gió diện rộng. Nguyên tắc mới: đa dạng kiểu kích hoạt chiêu.

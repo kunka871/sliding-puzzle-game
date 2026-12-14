@@ -22,6 +22,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 ## 2. Cấu trúc run
 
 - **Khởi đầu:** hiện 5 quân ngẫu nhiên, chọn 3.
+- **Đội hình:** 3 nhân vật mỗi trận. Các trận lính hiện tại đang đo bằng Blighted đánh một mình, khi đủ 3 người phải cân lại độ khó.
 - **Quân chết** mất luôn trong run. Hồi sinh chỉ qua spell hoặc phần thưởng. Phải tuyển được quân mới giữa run.
 - **Bản đồ rẽ nhánh:** trận thường, trận khó, shop, hồi máu, sự kiện, trùm. Có vàng để mua ở shop.
 - **Phần thưởng nhiều loại:** buff, giảm sức địch, hồi máu, hồi sinh, đồ, Ấn, quân mới.
