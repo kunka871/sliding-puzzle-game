@@ -14,6 +14,7 @@ Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử
 - **Mảnh nào cũng phải tương tác với mảnh khác.** Mảnh chỉ cộng số mà không tác động gì thì loại.
 - **Không đặt giới hạn cứng; để địch có cách phá.** Áp dụng cho khiên, choáng, tốc độ...
 - **Cơ chế đơn giản thì mới mix dễ.** Mỗi chiêu ghép từ các mảnh đã chốt; mỗi nhân vật được tối đa 1 cơ chế độc quyền.
+- **Độ phức tạp do người chơi chọn.** Luật có chiều sâu, nhưng bề mặt dễ: chơi đơn giản (đánh thường, dùng chiêu khi có) vẫn được; ai muốn thì đào sâu (tích tầng, canh nhịp, combo). Mỗi mảnh đơn giản, phức tạp nằm ở cách người chơi ghép chúng.
 - **Chiêu phải là thứ dùng có tính toán**, không phải cứ hồi xong là bấm.
 - **Không đóng khung vai trò** (tank, sát thủ, hỗ trợ...). Thiết kế từ tính chất nhân vật; vai trò do người chơi và build quyết định. Đa dạng được kiểm tra bằng cơ chế mỗi con chạm tới, không bằng nhãn vai trò.
 

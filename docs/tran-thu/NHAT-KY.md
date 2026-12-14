@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-14
+- Giá trị cốt lõi mới: luật có chiều sâu nhưng độ phức tạp do người chơi chọn (chơi đơn giản vẫn được, đào sâu thì có combo).
+
 ### 2026-12-13
 - Quái: đích 50–60 loại, chia theo bậc để quyết định độ phức tạp.
 - Game song ngữ Việt–Anh. Tên riêng tiếng Anh cố định, danh xưng dịch (Hắc Hổ Blight / Blight, the Black Tiger).
