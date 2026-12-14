@@ -221,7 +221,9 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - **Tên (chốt 14/12): Lục Thiểm** (六閃, sáu tia chớp), khớp vòng 6 trống. Tên tiếng Anh: chưa đặt.
 - **Hình tượng (chốt 14/12): Lôi Đồng** (雷童, mô tả hình), lấy cảm hứng từ Lôi thần dân gian Nhật nhưng là thiết kế riêng: tiểu quỷ cỡ đứa trẻ, sừng nhỏ, tóc dựng như tia điện, ngồi xếp bằng trên đám mây giông; sau lưng một vòng 6 trống taiko bay như hào quang; da xanh trắng phát sáng, mắt vàng điện. Tránh: da hổ (trùng Blight), dáng người đứng lực lưỡng. Prompt trong `art/PROMPTS.md`.
 - **Vai (chốt 14/12): gánh sát thương (damage carry).** Hệ quả: tướng 3 nên là hỗ trợ hoặc đỡ đòn để đội cân.
-- Chỉ số, chiêu: đang bàn. Gợi ý từ hình: 6 trống = 6 tia chớp, tích dần rồi tung đòn lớn.
+- **Kiểu sát thương (chốt 14/12): diện rộng, lan sét**, bù cho Blight đơn mục tiêu.
+- **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
+- Còn bàn (từng điểm): cách tích trống, sát thương mỗi nhát, chiêu còn lại, nội tại, chỉ số.
 
 ## 7. Chưa chốt
 
