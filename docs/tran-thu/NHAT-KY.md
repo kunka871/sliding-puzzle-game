@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Tên lính 3: Mê Vụ Quỷ Nha.
 - Chốt ảnh Mê Vụ Giáp Trùng (bản chân côn trùng). Viết prompt quạ xám tro.
 - Lính 3 là quạ. Hiệu ứng bầy đàn cho quạ vào bãi đỗ.
 - Lính 3: chỉ số 18 / 3.6 / 6.8 (đã cộng Vũ).
