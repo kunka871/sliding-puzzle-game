@@ -122,6 +122,15 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 5. **Nhịp:** độ dài trận theo bậc. Bàn khi ghép trận.
 - **Cân bằng:** quái dùng **chung bảng giá** với phe mình (chỉ số, đặc điểm, cơ chế đều trả từ ngân sách); chỉ khác tổng ngân sách từng con, chỉnh về sau. Nháp: Lính ~60, Tinh anh ~100, Miniboss ~200, Boss ~350 (chia theo giai đoạn).
 
+### Quái đã thiết kế: chương 1 (vùng sương mù)
+
+**Mistbound Wanderer** (tên Việt đang chốt) · Lính · tộc Nhân · chốt 14/12
+- Nguồn gốc: kẻ lang thang đã dừng bước và bị sương nuốt. Sương đặc tuôn từ người nó, che chở thứ quanh nó. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
+- Chỉ số: Máu 22 · Sát thương 2 · Tốc 3 (~47 điểm) + đặc điểm ~13 điểm ≈ 60.
+- **Sương che:** khi nó còn sống, đồng đội nhận ít hơn 30% sát thương; bản thân không được che.
+- Câu hỏi: chọn mục tiêu (phá sương trước hay dồn con nguy hiểm). Chạm nhẹ hệ thống dồn sát thương. Đi kèm con gây sát thương; một mình vô hại.
+- Đọc hiểu: người to, gù, sương trắng tuôn từ áo choàng phủ sang đồng đội. Biểu tượng đám mây. Nổi chữ "Sương che −30%" khi chém đồng đội nó.
+
 ## 6. Nhân vật đã thiết kế
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
