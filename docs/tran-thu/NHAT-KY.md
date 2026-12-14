@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt 3 loại kỹ năng: chủ động, phản ứng, nội tại; cấm chiêu khoá chủ động và phản ứng, không khoá nội tại. Đồng ý 3 chi tiết luật của Thạch Tâm. Bảng thông tin trong game ghi nhãn loại chiêu.
 - Đưa Thạch Tâm vào bản 0.72. Bot đo: đứng riêng thì Blight mất ~43% máu (đúng mức tinh anh); thêm 1 lính thắng 68%; thêm 2 lính thua hết. Ghép 2 lính để dành khi đủ đội 3 người.
 - Đặt tên tinh anh 1: Thạch Tâm / Stoneheart, không mang "Mê Vụ" vì dùng được ở nhiều vùng. Viết prompt hình (golem đá, lõi cầu xanh lá).
 - Đổi nguyên tắc 2: đội hình quái ghép ngẫu nhiên trong ngân sách trận, không soạn trận sẵn. Golem chỉ số nháp 60/8/2.5.

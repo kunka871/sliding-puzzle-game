@@ -74,6 +74,11 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Nhân vật = Tộc + Giống.** Không có lớp chức nghiệp. Thân phận không phải lớp riêng mà là thứ đạt được giữa run.
 - **Giống** mang hình dáng, chỉ số và bộ chiêu cố định: **đánh thường + 2 chiêu có hồi chiêu + 1 nội tại** (chốt 13/12, thay khung cũ 1 nội tại + 1 chiêu thường + 1 chiêu đặc trưng). Với Nhân tộc, nghề chính là giống (Kiếm Khách, Đạo Sĩ...).
 - **Chỉ số nhân vật:** Máu, Tốc, Sát thương cơ bản (các chiêu tính theo % của nó).
+- **Ba loại kỹ năng** (chốt 14/12, dùng cho cả nhân vật và quái; ghi nhãn rõ trong bảng thông tin):
+  - *Chủ động:* dùng trong lượt của mình (đánh thường không tính).
+  - *Phản ứng:* tự kích khi điều kiện xảy ra, kể cả ngoài lượt (vd Địa chấn khi vỡ khiên).
+  - *Nội tại:* luôn có hiệu lực (vd Blighted, Giáp sinh mệnh).
+  - Cấm chiêu (vd 3 tầng Thối rữa) khoá chủ động và phản ứng; nội tại không bị khoá.
 - **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
@@ -154,7 +159,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 **Thạch Tâm** (石心) / **Stoneheart** · Tinh anh 1 · tộc Linh · hệ Thổ · chốt 14/12
 - Không mang tiền tố "Mê Vụ" vì có thể xuất hiện ở nhiều vùng. Quy ước: "Mê Vụ" chỉ dành cho quái riêng của vùng sương mù.
 - Hình: golem đá, lõi nhỏ hình cầu phát sáng xanh lá giữa ngực, ảnh `art/stoneheart.png` (chốt 14/12).
-- Chi tiết luật: vào trận đã có sẵn 7 Khiên. Địa chấn là chiêu nên bị khoá khi dính 3 tầng Thối rữa; Giáp sinh mệnh là nội tại, không bị khoá.
+- Chi tiết luật: vào trận đã có sẵn 7 Khiên. Địa chấn là chiêu *phản ứng* nên bị khoá khi dính 3 tầng Thối rữa; Giáp sinh mệnh là *nội tại*, không bị khoá. Mọi đòn (cả Địa chấn) là nguyên tố, +20% của tộc Linh.
 - Hướng: chậm, máu to, nhiều khiên, sát thương to. Chỉ số nháp: Máu 60 · Sát thương 8 (×1.2 nguyên tố tộc Linh) · Tốc 2.5.
 - **Nội tại Giáp sinh mệnh:** mỗi lượt của nó nhận 7 Khiên, khiên từ nguồn này tối đa 7 (tức hồi đầy về 7).
 - **Địa chấn:** khi khiên của nó bị vỡ, gây sát thương diện rộng 45% sát thương cơ bản lên mọi kẻ địch.
