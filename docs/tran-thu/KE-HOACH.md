@@ -38,3 +38,8 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 1. Đủ đội 3 tướng trước: tướng 2 Lôi Đồng (đang làm) → tướng 3.
 2. Rồi mới quay lại quái chương 1: tinh anh 2, 2 miniboss, 2 boss; cân lại độ khó với đội đủ 3.
 3. Ý tưởng mới giữa chừng vào BAI-DO.md, trừ khi nó chặn việc đang làm.
+
+## Trước khi phát hành thương mại
+
+- Tra nhãn hiệu cho các tên quan trọng (tên game, tên tướng như Blight, Rokusen) trên WIPO Global Brand Database.
+- Xem lại điều khoản dùng ảnh AI, cân nhắc vẽ lại.
