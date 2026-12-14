@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Tự quyết (chờ chủ dự án duyệt): quái nhắm tướng ít máu nhất còn nhắm được (không tàng hình); trận tinh anh ghép thêm 1 lính khi đội 2 tướng. Hệ quả: quái dồn Lục Thiểm (máu 25), cần tướng 3 đỡ đòn/khiêu khích.
 - Chốt tên tiếng Anh: Lôi Kiếp = Thunder Tribulation, Lôi Thần Thủ Hộ = Thunder God's Aegis. Bắt đầu đưa Lục Thiểm vào game kèm hiệu ứng sét.
 - Chốt tên tiếng Anh Chưởng Tâm Lôi: Lightning Strike.
 - Chốt tên tiếng Việt chiêu Tử Nhận: Hủ Thực (Blighted), Sát Cơ (Hidden Threat), Tất Sát (Clean Cuts). Đổi chữ trong bản chơi thử sang tên Việt.
@@ -154,6 +155,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
 | 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
 | 0.72 | 14/12 | Thêm tinh anh 1 Thạch Tâm (khiên hồi 7 mỗi lượt, Địa chấn khi vỡ khiên, bị khoá bởi 3 tầng Thối rữa). Đội hình ngẫu nhiên: 50% trận 4 lính, 50% trận tinh anh (tạm để Thạch Tâm đứng riêng vì Blight đánh một mình). Bot: trận tinh anh thắng 400/400, còn ~17/30 máu |
+| 0.74 | 14/12 | Đội 2 tướng: thêm Lôi Chỉ Lục Thiểm (ảnh tạm bản 1). Đủ bộ chiêu: Lôi Kiếp (thanh 6 trống, đủ thì 6 tia sét + đội nhận Ấn Lôi), Lôi Thần Thủ Hộ (khiên phản sét, chạm đồng minh để chọn), Chưởng Tâm Lôi (150% + nảy 25%). Hiệu ứng sét: tia zigzag phát sáng có nhánh, chớp màn hình khi Lôi Kiếp, tia lửa khi trúng, bong bóng khiên. Quái nhắm tướng ít máu nhất (hiện →biểu tượng trong ý định). Trận tinh anh ghép thêm 1 lính |
 | 0.73 | 14/12 | Thêm hệ nguyên tố và Ấn hệ: đếm đòn cùng hệ trên đầu mỗi con (vd 🌪️2/3), đủ 3 thì phe gây đòn nhận Ấn; người chơi bấm nút Ấn để gắn vào đòn sắp đánh; hết lượt còn 2 Ấn thì hiện bảng chọn giữ 1; quái dùng Ấn ngay đòn kế tiếp, hiện "Địch giữ" góc phải. Phong Linh hệ Phong, Thạch Tâm hệ Thổ. Nút thử 🧪 cho Blight nhận 1 Ấn ngẫu nhiên (Blight vật lý nên tự không tạo được) |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |

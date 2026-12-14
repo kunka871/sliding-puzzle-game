@@ -50,6 +50,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Hiển thị lượt:** thanh thời gian có khoảng cách thật, hiện 8 lượt tới. Chọn chiêu Nhanh/Chậm thì hiện bóng mờ vị trí mới. Bảng chi tiết hiện Tốc bằng vạch kèm câu so sánh.
 - **Hiệu ứng "n lượt"** giảm vào cuối lượt của con mang nó.
 - **Ý định địch:** biểu tượng nhỏ trên đầu, bấm vào thì hiện bảng chi tiết. Địch luôn làm đúng như đã báo; mục tiêu đổi thì ý định cập nhật.
+- **Địch chọn mục tiêu (tạm, chờ duyệt):** đòn đơn nhắm tướng ít máu nhất còn nhắm được (bỏ qua tàng hình; Khiêu khích ghi đè). Ý định hiện →biểu tượng của mục tiêu.
 
 | Cơ chế | Luật |
 |---|---|
