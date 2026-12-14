@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Đặt tên tinh anh 1: Thạch Tâm / Stoneheart, không mang "Mê Vụ" vì dùng được ở nhiều vùng. Viết prompt hình (golem đá, lõi cầu xanh lá).
 - Đổi nguyên tắc 2: đội hình quái ghép ngẫu nhiên trong ngân sách trận, không soạn trận sẵn. Golem chỉ số nháp 60/8/2.5.
 - Chốt tinh anh 1: golem đá tộc Linh hệ Thổ; nội tại Giáp sinh mệnh (hồi 7 khiên mỗi lượt) + Địa chấn (vỡ khiên gây AoE 45%). Bỏ chiêu lượt 7, đưa vào bãi đỗ cho miniboss.
 - Chốt nguyên tắc 6: độ khó tính theo cả run (hao mòn, hồi phục, kinh tế), từng trận không cần chật vật.

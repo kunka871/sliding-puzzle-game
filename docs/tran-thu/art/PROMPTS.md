@@ -163,3 +163,21 @@ Scene: a quiet, misty forest clearing at dusk in an endless fog. Eastern-inspire
 
 Style: stylized painted fantasy game background, soft painterly brushwork, clean shapes, matching a dark fantasy roguelike. Not photorealistic. No text, no watermark.
 ```
+
+## Thạch Tâm / Stoneheart (tinh anh 1, bản 14/12)
+
+```
+Create a full-body creature illustration, portrait 3:4.
+
+Creature: "Stoneheart", a stone golem. An elite enemy in a fantasy roguelike, Eastern-inspired, not tied to any real country. It is an ancient construct of rock brought to life by a small living core.
+- Body: massive, heavy and broad, about twice human height, hunched forward. Built from rough grey boulders and slabs fitted together, with deep cracks between them. Huge shoulders and very large fists that almost touch the ground; short thick legs. A small head sunk low between the shoulders.
+- Core: in the middle of its chest, visible through a gap in the stone, a small glowing sphere of soft green light, about the size of a fist. Faint green light leaks out through the nearby cracks. This core is the only bright point on the body.
+- Face: no mouth or features, only two small dim green glowing eye slits.
+- Surface: patches of dark moss and a few small ferns growing on the shoulders and back; some loose pebbles and dust falling from the joints.
+- A few thick stone plates on the forearms and chest suggest protective armor.
+- View: three-quarter view, facing LEFT.
+- Palette: slate grey, dark grey-brown stone, muted moss green; the core and eyes glow soft bright green. No purple, no black.
+- Background: plain dark gradient, nothing else, so the creature can be cut out easily.
+
+Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
