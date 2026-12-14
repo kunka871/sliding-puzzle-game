@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
-- Tên lính 3: Mê Vụ Quỷ Nha / Mistbound Ghostcrow. Quy ước tên Anh: từ ghép một chữ mang đặc trưng (Shellbug, Ghostcrow).
+- Tên lính 3: Mê Vụ Quỷ Nha / Mistbound Duskwing. Quy ước tên Anh: từ ghép một chữ kiểu "đặc điểm + bộ phận" (Shellbug, Duskwing).
 - Chốt ảnh Mê Vụ Giáp Trùng (bản chân côn trùng). Viết prompt quạ xám tro.
 - Lính 3 là quạ. Hiệu ứng bầy đàn cho quạ vào bãi đỗ.
 - Lính 3: chỉ số 18 / 3.6 / 6.8 (đã cộng Vũ).
