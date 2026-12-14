@@ -213,3 +213,14 @@ Revise this character to match a darker, semi-realistic painted dark fantasy sty
 - View: three-quarter view, body and face turned to the RIGHT.
 - Moderately thick outlines, rich painted texture, clean readable silhouette. Plain dark gradient background. No text, no watermark.
 ```
+
+### Câu sửa Lục Thiểm lần 2: bớt gớm (14/12, dán trên ảnh bản 2)
+
+```
+Keep this exact art style, palette, lighting, pose and composition, but make the character more likable and youthful:
+- Face: a young boy's face (about 10 years old), smooth skin, rounder cheeks, no wrinkles, no gaunt or sunken look. Bigger, bright glowing yellow eyes.
+- Expression: a confident, cheeky, playful smirk, like a mischievous prankster. Only two small fangs, not a mouth full of sharp teeth. Charming, not creepy.
+- Body: slim but healthy, smooth skin with only the thin glowing lightning veins; no cracked or rocky skin texture, no visible ribs.
+- Drums: the floating ring behind its back must have EXACTLY 6 drums, evenly spaced around the full circle (add one drum at the bottom behind the cloud if needed).
+- Everything else unchanged. Plain dark background. No text, no watermark.
+```
