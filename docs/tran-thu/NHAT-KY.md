@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chủ dự án đặt khung bộ chiêu Lục Thiểm: nội tại Lôi Kiếp (6 tầng → 6 tia sét 35%), chiêu 1 Lôi Thần Thủ Hộ (khiên phản sét), chiêu 2 Nhất Thiểm (150% + nảy 25%). Tự thêm: 6 tia sét không tích tầng để chặn vòng lặp.
 - Chốt Lục Thiểm: tay sát thương diện rộng; đòn đặc trưng 6 nhát sét liên hoàn sau khi tích đủ 6 trống. Tên lấy cảm hứng 'Nhất Thiểm' (Issen), chỉ lấy tinh thần.
 - Chốt vai Lục Thiểm: gánh sát thương. Tướng 3 nên là hỗ trợ/đỡ đòn.
 - Đặt tên tướng 2: Lục Thiểm (六閃, sáu tia chớp).

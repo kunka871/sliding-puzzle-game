@@ -223,7 +223,11 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - **Vai (chốt 14/12): gánh sát thương (damage carry).** Hệ quả: tướng 3 nên là hỗ trợ hoặc đỡ đòn để đội cân.
 - **Kiểu sát thương (chốt 14/12): diện rộng, lan sét**, bù cho Blight đơn mục tiêu.
 - **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
-- Còn bàn (từng điểm): cách tích trống, sát thương mỗi nhát, chiêu còn lại, nội tại, chỉ số.
+- **Bộ chiêu (khung do chủ dự án đặt, 14/12):**
+  - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì phóng 6 tia sét, mỗi tia 35% sát thương cơ bản vào 1 mục tiêu ngẫu nhiên. Tia sét để lại "ấn ký lôi điện", kích hoạt ở đòn đánh kế tiếp. 6 tia sét **không** tích tầng (chặn vòng lặp vô hạn).
+  - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Khiên hệ Lôi cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi.
+  - **Chiêu 2, Nhất Thiểm** (hồi 1): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác 25%.
+  - Còn bàn: ấn ký lôi điện làm gì; số liệu Khiên và phản đòn của chiêu 1; 25% nảy tính theo gốc nào; Lôi Kiếp là nội tại hay phản ứng (có bị cấm chiêu khoá không); chỉ số.
 
 ## 7. Chưa chốt
 
