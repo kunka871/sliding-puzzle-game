@@ -34,8 +34,9 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - Gu: **dễ hiểu, không xoắn não, nhưng bí ẩn khó đoán.** Kể chủ yếu bằng chữ (rẻ), hé lộ dần.
 - Có **questline**: hoàn thành bằng **một số tổ hợp đội nhất định** và **phá một số map cụ thể** (ví dụ: vượt vùng X với đội có Y). Câu chuyện mở dần qua quest, đồng thời đẩy người chơi thử những tổ hợp mới.
 - **Tiền đề (chốt 14/12):** các nhân vật là **những kẻ lang thang vô định trong một thế giới nguy hiểm**. Tộc khác nhau, người lạ gặp trên đường, nhưng **không có lựa chọn nào khác** ngoài kết hợp để vượt qua. Giải thích tự nhiên vì sao đội hình ngẫu nhiên, người chết mất hẳn, người mới gia nhập dọc đường.
+- **Không áp lực thời gian.** Động lực là **tiến về phía trước để thoát khỏi tình cảnh mù mịt** trước mắt, không phải bị thứ gì đuổi.
 - Còn mở: vì sao họ lang thang, thế giới này là gì (phần bí ẩn).
-- Đã loại: hành trình hoá thân, tai ương lan tràn, vòng lặp.
+- Đã loại: hành trình hoá thân, tai ương lan tràn, vòng lặp, có thứ đuổi phía sau (gây áp lực thời gian).
 
 ## 3. Luật chiến đấu nền
 

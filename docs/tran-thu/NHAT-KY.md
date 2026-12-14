@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Câu chuyện không áp lực thời gian; động lực là tiến lên để thoát cảnh mù mịt.
 - Tiền đề câu chuyện: những kẻ lang thang vô định trong thế giới nguy hiểm, buộc phải kết hợp với người lạ khác tộc.
 - Giá trị cốt lõi: ít chi phí, dồn vào thứ tốn thời gian không tốn tiền. Gu cốt truyện: dễ hiểu nhưng bí ẩn khó đoán, kể bằng chữ.
 - Câu chuyện: cốt truyện đủ hay; questline yêu cầu tổ hợp đội và map cụ thể. Chủ đề chưa chốt (loại 3 hướng: hoá thân, tai ương, vòng lặp).
