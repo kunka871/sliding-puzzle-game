@@ -142,7 +142,7 @@ async function endTurn(u){
   else{u.n++;if(u.sk&&u.sk.every){const e=u.sk.every;u.cd=(e-(u.n+1)%e)%e}}
   u.t+=100/u.spd;S.turn++;
   if(foes().every(f=>f.dead))S.over='win';else if(hero().dead)S.over='lose';
-  busy=false;if(!FAST){render();loop()}
+  busy=false;if(!FAST){settle();render();loop()}
 }
 function startHeroTurn(u){if(u.stealth)u.stealth=false;if(u.empNext){u.emp=true;u.empNext=false}}
 async function loop(){
@@ -151,6 +151,7 @@ async function loop(){
   const u=nextActor();
   if(u.side==='A'){startHeroTurn(u);render();return}
   busy=true;render();await W(650);if(g!==S||FAST)return;
+  snap(u);
   await enemyTurn(u);if(g!==S)return;await endTurn(u);
 }
 
@@ -167,8 +168,14 @@ loadImg();
 function geo(u){const img=IMG[u.id],ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:(u.pos[1]-(u.lift||0))*VH,w,h}}
 const FX=[];let shakeT=0;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-function tween(o,to,ms){const from={};for(const k in to)from[k]=o[k];const t0=performance.now();
-  return new Promise(r=>{(function st(){const p=Math.min(1,(performance.now()-t0)/ms),e=ease(p);for(const k in to)o[k]=from[k]+(to[k]-from[k])*e;p<1?requestAnimationFrame(st):r()})()})}
+// tween theo từng thuộc tính: tween mới trên cùng thuộc tính sẽ huỷ tween cũ (tránh hai tween giành nhau làm kẹt vị trí)
+let TWID=0;
+function tween(o,to,ms){const from={},id=++TWID;o._tw=o._tw||{};for(const k in to){from[k]=o[k];o._tw[k]=id}const t0=performance.now();
+  return new Promise(r=>{(function st(){const p=Math.min(1,(performance.now()-t0)/ms),e=ease(p);let live=0;for(const k in to)if(o._tw[k]===id){o[k]=from[k]+(to[k]-from[k])*e;live=1}
+    (p<1&&live)?requestAnimationFrame(st):r()})()})}
+// chốt an toàn: cuối mỗi lượt, ai còn lệch khỏi chỗ đứng thì kéo về
+function snap(u){const a=u.an,id=++TWID;a._tw=a._tw||{};for(const k of ['dx','dy','sx','sy'])a._tw[k]=id;a.dx=a.dy=0;a.sx=a.sy=1}
+function settle(){for(const u of S.units){const a=u.an;if(Math.abs(a.dx)>.5||Math.abs(a.dy)>.5||Math.abs(a.sx-1)>.01||Math.abs(a.sy-1)>.01)tween(a,{dx:0,dy:0,sx:1,sy:1},160)}}
 async function lunge(src,tgt,aoe){
   const a=src.an,gs=geo(src),gt=geo(tgt),dir=Math.sign(gt.x-gs.x)||1;
   await tween(a,{sx:1.08,sy:.9},90);                              // nén người
