@@ -84,3 +84,20 @@ Keep this exact image: same character, pose, hat, glowing eyes, cloak, bundle, m
 ```
 
 Nếu ChatGPT sửa lan: `Change ONLY the hand and the handle. Everything else must stay pixel-identical.`
+
+## Mê Vụ Giáp Trùng / Mistbound Shellbug (lính chương 1, bản 14/12)
+
+```
+Create a full-body creature illustration, landscape 4:3.
+
+Creature: "Mistbound Shellbug", a giant armored beetle living in an endless fog. A common enemy in a fantasy roguelike, Eastern-inspired. It is the slow, tough protector of its group.
+- Size and build: about the size of a large boar, low and very wide, heavy, crawling slowly on six thick short legs.
+- Shell: based on a tortoise beetle: a huge rounded dome shell that covers the whole body like a shield, with a wide flat rim that extends beyond the body. The rim is semi-transparent like frosted glass, and grey-white mist swirls slowly inside it.
+- Body: the central part of the shell and the legs are rough and bumpy like weathered stone (inspired by the ironclad beetle), grey with mossy blue-green tones. Small head tucked under the front of the shell, with two small pale glowing eyes and short stubby mandibles.
+- A little mist leaks from the edges of the shell rim and drifts down to the ground.
+- View: three-quarter side view, facing LEFT (head toward the left side of the image).
+- Palette: stone grey, mossy blue-green, pale misty white; pale glowing eyes. No purple.
+- Background: plain dark gradient, nothing else, so the creature can be cut out easily.
+
+Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```

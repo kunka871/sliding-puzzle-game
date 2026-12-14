@@ -132,7 +132,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
 - Hình (duyệt 14/12): lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
 
-**Mê Vụ Giáp Trùng** (迷霧甲蟲) / tên Anh đang chốt · Lính · tộc Thú · con đỡ đòn
+**Mê Vụ Giáp Trùng** (迷霧甲蟲) / **Mistbound Shellbug** · Lính · tộc Thú · con đỡ đòn
 - Hình: bọ mai rùa phóng to; mai vòm lớn, vành mai trong mờ có sương cuộn bên trong; thân giữa sần như đá, xám xanh rêu (chất bọ giáp sắt); dáng thấp, rộng, bò chậm. Tạo khiên: vành mai sáng, sương đông thành khiên bay sang đồng đội.
 - 80% chỉ số chuẩn, dồn vào Máu (nháp: gốc 45/4/3 → sau Thú 54/4.8/3). Đánh thường 100% sát thương cơ bản.
 - **Chiêu (chốt 14/12):** mỗi 2 lượt, tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, mỗi khiên bằng 20% máu tối đa của người nhận. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
