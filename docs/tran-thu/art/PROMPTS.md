@@ -181,3 +181,22 @@ Creature: "Stoneheart", a stone golem. An elite enemy in a fantasy roguelike, Ea
 
 Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+## Lôi Đồng (tên tạm, tướng 2, bản 14/12)
+
+```
+Create a full-body character illustration, portrait 3:4.
+
+Character: "Thunder Child", a small spirit of thunder, the child of a storm god, inspired by the Japanese thunder god folklore motif (horned oni with a ring of drums), but an original design. A playable hero in an Eastern-inspired fantasy roguelike. It is made of living storm energy.
+- Body: child-sized, slightly chubby and mischievous, with a big head. Two small curved horns. Wild spiky hair standing up like crackling lightning. Grinning, playful but a little cheeky, not scary.
+- Skin: pale blue-white with a soft inner glow; thin bright yellow lightning lines run across the skin like veins. Bright golden glowing eyes.
+- Pose: sitting cross-legged on a small dark storm cloud that floats above the ground, leaning forward eagerly, one arm raised with a drumstick ready to strike.
+- Drums: behind its back, a floating circular ring of 6 small taiko drums, like a halo, connected by a thin crackling band of lightning. Drums are dark red lacquer with gold rims and a simple swirl emblem on the drumheads. It holds two short wooden drumsticks.
+- Outfit: minimal, a simple dark indigo cloth wrapped around the waist and a short sash; NO tiger skin, no tiger pattern anywhere.
+- Small sparks and tiny lightning arcs jump between the drums and the cloud.
+- View: three-quarter view, facing RIGHT.
+- Palette: pale blue-white, bright electric yellow and gold, dark storm-grey cloud, deep red drums, a touch of indigo. No purple.
+- Background: plain dark gradient, nothing else, so the character can be cut out easily.
+
+Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```

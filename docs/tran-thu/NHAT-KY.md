@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt hình tượng tướng 2: Lôi Đồng (tên tạm), tiểu quỷ sấm ngồi trên mây với vòng 6 trống taiko. Viết prompt.
 - Bắt đầu tướng 2: Linh tộc, hệ Lôi, sinh vật sấm sét.
 - Làm Ấn hệ vào bản 0.73 để dò lỗi sớm. Chi tiết tự quyết: Ấn Thổ tính khiên theo toàn bộ sát thương đòn (kể cả phần khiên địch đỡ), Ấn Mộc hút theo máu thật trừ được; Ấn chỉ cường hoá nhát đầu của chiêu nhiều nhát.
 - Chốt: đến lượt có 2 Ấn thì được dùng 1 thay cho bỏ; hết lượt kho còn tối đa 1 Ấn. Luật Ấn hệ đã đủ để làm.
