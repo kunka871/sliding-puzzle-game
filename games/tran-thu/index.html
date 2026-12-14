@@ -61,12 +61,12 @@ html,body{width:100%;height:100%;background:#0d0b12;color:#e8e4d8;font-family:sy
 <script>
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
-const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,pos:[.25,.87],h:.54}; // gốc 25/7/8, Thú +20% Máu & ST
+const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,pos:[.25,.80],h:.27}; // gốc 25/7/8, Thú +20% Máu & ST
 const FOES=[
- {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Thú',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,pos:[.55,.90],h:.27,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
- {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.56,.86],lift:.37,h:.24,sk:null}, // lính 3: 60% chuẩn dồn Tốc, Vũ +2 Tốc, không chiêu
- {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.72,.86],lift:.25,h:.24,sk:null}, // 2 quạ để giữ độ khó (bot đo)
- {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,pos:[.87,.74],h:.40,sk:{n:'Đòn nặng',every:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1: 60% chỉ số chuẩn
+ {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Thú',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,pos:[.55,.80],h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
+ {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.59,.73],lift:.22,h:.12,sk:null}, // lính 3: 60% chuẩn dồn Tốc, Vũ +2 Tốc, không chiêu
+ {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.72,.76],lift:.18,h:.12,sk:null}, // 2 quạ để giữ độ khó (bot đo)
+ {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,pos:[.86,.66],h:.20,sk:{n:'Đòn nặng',every:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1: 60% chỉ số chuẩn
 ];
 const SK={
  ht:{n:'Hidden Threat',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},

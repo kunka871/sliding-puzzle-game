@@ -101,6 +101,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.62 | 14/12 | Thay Lợn Lòi bằng Mê Vụ Lữ Khách (ảnh thật, 24/3.6/3.6, mỗi lượt thứ 3 chém 200%). Linh không còn miễn Thối rữa, chỉ +5%/tầng |
 | 0.63 | 14/12 | Trận thử toàn lính chương 1: Giáp Trùng + 2 Quỷ Nha + Lữ Khách (bỏ Sói, Lốc xoáy). Cài Khiên (chặn sát thương trước máu, cộng dồn). Bot: đánh thường 0/300; bot có chiến thuật thắng 300/300, còn trung bình 6/30 máu |
 | 0.64 | 14/12 | Thay ảnh Quỷ Nha bản mới (mỏ quạ thẳng hơn, khói sương) |
+| 0.65 | 14/12 | Thu nhỏ mọi nhân vật còn một nửa (Blight 27% chiều cao màn hình), sắp lại đội hình giữa sân |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |
