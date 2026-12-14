@@ -104,11 +104,11 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - Ức chế nhưng **công bằng**: cơ chế luôn hiện rõ (ý định, mô tả khi chạm) và luôn có cách khắc chế.
 - Quái khắc chế **một lối chơi** (dồn sát thương, tích tầng hiệu ứng, khiên, hồi máu...), không nhắm vào một nhân vật cụ thể.
 - **Quái chia tộc như phe mình** (Nhân, Thú, Vũ, Linh), dùng chung luật tộc.
-- **Số lượng:** đích dài hạn 50–60 loại quái; đa dạng thêm nhờ ghép đội hình, bản tinh anh và quái theo chương. **Chia theo 4 bậc** (chốt 14/12):
+- **Số lượng:** đích dài hạn 50–60 loại quái; đa dạng thêm nhờ ghép đội hình, bản tinh anh và quái theo chương. **Chia theo 4 bậc** (chốt 14/12, đổi tên bậc cùng ngày). Bậc là nhãn nội bộ để định độ phức tạp, không hiện cho người chơi:
   - **Lính:** đơn giản, đọc trong 2 giây, nhưng có 1 đặc điểm nhỏ thật sự ảnh hưởng trận (che chắn, bầy đàn, tế phẩm...), tạo câu hỏi về thứ tự đánh. Mỗi chương 5–7 loại.
-  - **Đặc biệt:** 1 cơ chế riêng; chỗ cho quái gây ức chế, khắc chế lối chơi. Mỗi trận 1–2 con. Mỗi chương 5–8 loại.
-  - **Tinh anh:** 2 cơ chế hoặc 1 cơ chế mạnh; trận khó tự chọn, thưởng lớn. Mỗi chương 3–4 loại.
-  - **Boss:** nhiều giai đoạn, cơ chế độc quyền, kháng choáng sau tỉnh. Mỗi chương 2–3.
+  - **Tinh anh:** 1 cơ chế riêng; chỗ cho quái gây ức chế, khắc chế lối chơi. Xen vào trận thường, mỗi trận 1 con. Mỗi chương 5–8 loại.
+  - **Miniboss:** 2 cơ chế hoặc 1 cơ chế mạnh; canh giữa chương, trận khó tự chọn, thưởng lớn. Mỗi chương 3–4 loại.
+  - **Boss:** nhiều giai đoạn, cơ chế độc quyền, kháng choáng sau tỉnh. Cuối chương; mỗi chương 2–3, mỗi run gặp 1.
 - **Thế giới tự tạo, lấy cảm hứng phương Đông** (chốt 13/12): quái và nhân vật do mình nghĩ ra, không gắn truyền thuyết hay quốc gia nào (đỡ lo bản quyền, dễ có bản sắc). Đặt tên như Blight: danh xưng Hán-Việt + tên tiếng Anh.
 - **Không dùng gia súc, gia cầm hay thú tầm thường** (lợn, gà, vịt...). Quái phải tử tế, có chất riêng. Sói Xám, Lợn Lòi, Tinh Linh Gió trong bản 0.6x chỉ là quái tạm.
 
