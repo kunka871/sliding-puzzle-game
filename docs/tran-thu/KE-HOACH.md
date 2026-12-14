@@ -35,9 +35,10 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 
 ## Thứ tự việc (chốt 14/12)
 
-1. Đủ đội 3 tướng trước: tướng 2 Lôi Đồng (đang làm) → tướng 3.
-2. Rồi mới quay lại quái chương 1: tinh anh 2, 2 miniboss, 2 boss; cân lại độ khó với đội đủ 3.
-3. Ý tưởng mới giữa chừng vào BAI-DO.md, trừ khi nó chặn việc đang làm.
+1. Đủ đội 3 tướng trước: tướng 2 Lục Thiểm (xong, bản 0.74) → tướng 3 (đang bàn).
+2. Thiết kế UX/UI một vòng (chốt 14/12, sau tướng 3).
+3. Rồi mới quay lại quái chương 1: tinh anh 2, 2 miniboss, 2 boss; cân lại độ khó với đội đủ 3.
+4. Ý tưởng mới giữa chừng vào BAI-DO.md, trừ khi nó chặn việc đang làm.
 
 ## Trước khi phát hành thương mại
 
