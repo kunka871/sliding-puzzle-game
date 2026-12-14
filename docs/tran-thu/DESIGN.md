@@ -240,18 +240,19 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
   - **Chỉ số (chốt 14/12, 100 điểm):** Máu 25 · Sát thương 9 (mọi đòn nguyên tố ×1.2 của Linh tộc) · Tốc 6. Sát thương cao nhất đội, chậm hơn Blight, giòn.
 
-### Tướng 3 (tên tạm Huyết Luyện Quỷ, đang bàn) · Quỷ tộc · đấu sĩ kéo đòn, phản đòn, hút máu (chủ dự án đặt bộ chiêu, chốt 14/12)
+### Tướng 3 (tên tạm Huyết Luyện Quỷ, đang bàn) · Quỷ tộc · đấu sĩ kéo đòn, phản đòn, hút máu (chủ dự án đặt bộ chiêu, bản gọn chốt 14/12)
 
 | | Tên | Hiệu ứng |
 |---|---|---|
-| **Nội tại** | **Chiến Huyết** (戰血) / **War Blood** | Hút máu 20% mọi sát thương nó gây ra (sau Quỷ tộc +20% thành 24%) |
-| **Chiêu 1** | **Toái Cốt** (碎骨) / **Bonebreaker** (chốt 14/12) · hồi 4 | Dùng là kết thúc lượt. Thế đứng kéo dài từ lúc dùng đến hết lượt thứ 2 tiếp theo của nó; trong 2 lượt đó nó vẫn hành động bình thường. Mỗi đòn địch đánh trúng nó bị phản 50% sát thương của đòn đó |
-| **Chiêu 2** | **Bất Hoại** (不壞) / **Unbreakable** (chốt 14/12) · hồi *(chưa chốt)* | Tự tạo Khiên *(lượng chưa chốt)*, Khiêu khích địch trong 2 lượt kế |
+| **Nội tại** | **Chiến Huyết** (戰血) / **War Blood** | Hút máu 20% mọi sát thương nó gây ra, kể cả phản đòn (sau Quỷ tộc +20% thành 24%) |
+| **Chiêu 1** | **Bất Hoại** (不壞) / **Unbreakable** · thế, bật/tắt, không hồi chiêu | Mỗi lượt của nó được đổi thế 1 lần, **không mất lượt**. Trong thế Bất Hoại: Khiêu khích, phản 50% sát thương mỗi đòn địch đánh trúng nó, đánh thường chỉ còn 50%. Ngoài thế: không có gì đặc biệt. Đổi thế thì đổi ảnh (thế thường / hạ tấn) |
+| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 2 | Chỉ dùng được ngoài thế. Một đòn 200% sát thương cơ bản |
 
-- Nhịp chơi: Khiêu khích có khiên → Thế phản đòn → địch tự đánh vào gai; phần phản đòn cũng được hút máu.
-- Còn mở: lượng khiên và hồi chiêu của Khiêu khích; phản đòn tính theo sát thương trước hay sau khiên; chỉ số.
-- **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
+- Nhịp chơi: vào thế đứng chịu đòn, phản và hút máu; muốn tung Toái Cốt phải ra thế, và vì mỗi lượt chỉ đổi thế 1 lần nên nó kẹt ở thế công suốt lượt địch kế tiếp (không khiêu khích, không phản). Không cần luật khoá thêm.
+- Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
+- Còn mở: chỉ số; tên tướng.
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
+- **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
 ## 7. Chưa chốt
 
