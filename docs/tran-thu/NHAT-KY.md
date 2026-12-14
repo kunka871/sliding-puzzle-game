@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Linh với Thối rữa: chỉ giảm sát thương cộng thêm còn +5%/tầng; tích tầng và khoá chiêu như thường.
 - Nguyên tắc quái điểm 3: mỗi quái chạm 1 hệ thống người chơi, gây khó không vô hiệu, phủ đều trong chương. Theo đó Linh không còn miễn Thối rữa, chỉ chịu 50% hiệu quả.
 - Nguyên tắc quái điểm 2: thiết kế từng con, cân bằng theo trận (ngân sách trận, phí hành động, trận soạn sẵn). Trước mắt 4 lính, sau thêm.
 - Quái dùng chung bảng giá với phe mình; ngân sách từng con chỉnh về sau.

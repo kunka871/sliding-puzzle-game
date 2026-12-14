@@ -86,7 +86,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Thú | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
-| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc; Thối rữa chỉ còn 50% hiệu quả (cách tính đang bàn) | **Hấp thụ hành:** đổi và trộn hành |
+| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc; Thối rữa chỉ còn nửa sát thương cộng thêm (+5%/tầng thay vì +10%); tích tầng và khoá chiêu giữ nguyên | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
@@ -144,7 +144,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Mỗi tầng: nhận thêm 10% sát thương từ mọi nguồn.
 - Từ 1 tầng: không được hồi máu.
 - Đủ 3 tầng: chỉ được dùng đánh thường.
-- Không tự mất. Linh thể chỉ chịu 50% hiệu quả (cách tính đang bàn). Địch phá bằng Thanh tẩy.
+- Không tự mất. Linh thể chỉ nhận +5%/tầng thay vì +10%; tích tầng và khoá chiêu khi đủ 3 tầng giữ nguyên. Địch phá bằng Thanh tẩy.
 
 | | Tên | Hiệu ứng |
 |---|---|---|
