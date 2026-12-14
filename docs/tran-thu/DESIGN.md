@@ -1,8 +1,8 @@
 # Trận Thử: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-13. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-14. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
-Trạng thái: **đang chốt thiết kế**, chưa làm lại bản chơi thử theo luật mới. Bản 0.41 vẫn dùng luật vị trí cũ.
+Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
 ---
 
