@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Nguyên tắc quái điểm 3: mỗi quái chạm 1 hệ thống người chơi, gây khó không vô hiệu, phủ đều trong chương. Theo đó Linh không còn miễn Thối rữa, chỉ chịu 50% hiệu quả.
 - Nguyên tắc quái điểm 2: thiết kế từng con, cân bằng theo trận (ngân sách trận, phí hành động, trận soạn sẵn). Trước mắt 4 lính, sau thêm.
 - Quái dùng chung bảng giá với phe mình; ngân sách từng con chỉnh về sau.
 - Thiết kế quái từ nguyên tắc, từng con một. Chốt 5 điểm nguyên tắc; điểm 1: mỗi quái là một câu hỏi kiểm tra kỹ năng người chơi. Quái có ngân sách tài nguyên riêng để cân bằng. Bộ 4 lính nháp (Kẻ Lạc Sương, Vụ Hồ, Cú Mờ, Đom Sương) chưa duyệt.

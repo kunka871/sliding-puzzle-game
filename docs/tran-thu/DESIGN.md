@@ -86,7 +86,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Thú | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
-| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc, miễn Thối rữa | **Hấp thụ hành:** đổi và trộn hành |
+| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc; Thối rữa chỉ còn 50% hiệu quả (cách tính đang bàn) | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
@@ -117,7 +117,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm điểm, chốt lần lượt:
 1. **Lý do tồn tại:** mỗi quái là một câu hỏi kiểm tra một kỹ năng của người chơi (chọn mục tiêu, chọn thời điểm, đọc dòng lượt, giữ máu, thích ứng build). Không nói được nó kiểm tra gì thì không làm.
 2. **Đơn vị thiết kế:** thiết kế từng con (mảnh, một câu hỏi), cân bằng theo trận. Mỗi loại trận có ngân sách trận; mỗi con thêm vào trả "phí hành động". Mỗi chương có danh sách trận soạn sẵn, bot kiểm tra, không ghép ngẫu nhiên hoàn toàn. Trước mắt 4 lính cho chương 1; về sau thêm quái để có nhiều tổ hợp hơn.
-3. **Tương tác với phe mình:** quái chạm vào hệ thống nào của người chơi. Đang bàn.
+3. **Tương tác với phe mình:** mỗi quái chạm đúng 1 hệ thống của người chơi (Miniboss/Boss được chạm nhiều hơn). Lính chạm nhẹ (làm tốn hơn), Tinh anh khắc chế rõ (buộc đổi cách đánh). **Gây khó, không vô hiệu:** không gì chặn đứng hoàn toàn một lối chơi. Mỗi chương phủ đều các hệ thống: dồn sát thương, tích tầng, tàng hình/né, dòng lượt, vật lý/nguyên tố (sau thêm hồi máu, khiên, khống chế).
 4. **Đọc hiểu:** người chơi hiểu nó qua dáng, ý định, mô tả, trong mấy giây. Đang bàn.
 5. **Nhịp:** độ dài trận theo bậc. Đang bàn.
 - **Cân bằng:** quái dùng **chung bảng giá** với phe mình (chỉ số, đặc điểm, cơ chế đều trả từ ngân sách); chỉ khác tổng ngân sách từng con, chỉnh về sau. Nháp: Lính ~60, Tinh anh ~100, Miniboss ~200, Boss ~350 (chia theo giai đoạn).
@@ -144,7 +144,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Mỗi tầng: nhận thêm 10% sát thương từ mọi nguồn.
 - Từ 1 tầng: không được hồi máu.
 - Đủ 3 tầng: chỉ được dùng đánh thường.
-- Không tự mất. Linh thể miễn. Địch phá bằng Thanh tẩy.
+- Không tự mất. Linh thể chỉ chịu 50% hiệu quả (cách tính đang bàn). Địch phá bằng Thanh tẩy.
 
 | | Tên | Hiệu ứng |
 |---|---|---|
