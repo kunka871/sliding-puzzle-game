@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
-- Lính 4: Mê Vụ Phong Linh, tộc Linh, hệ Phong, cơn lốc nhỏ hình người; chiêu tích đốm khi phe nó bị đánh, đủ 4 thì dao gió diện rộng. Nguyên tắc mới: đa dạng kiểu kích hoạt chiêu.
+- Lính 4: Mê Vụ Phong Linh / Mistbound Razor, tộc Linh, hệ Phong, cơn lốc nhỏ hình người; chiêu tích đốm khi phe nó bị đánh, đủ 4 thì dao gió diện rộng. Nguyên tắc mới: đa dạng kiểu kích hoạt chiêu.
 - Kỹ thuật: giữ HTML5 Canvas + JS thuần, đóng gói WebView. Xét đổi engine (Phaser hoặc Godot) khi game cho thấy tiềm năng, sớm nhất cuối giai đoạn 2.
 - Bố cục sân: mỗi bên tối đa 5 ô, 2 hàng ngang (trước 3, sau 2); chỉ hiển thị, chưa thành luật. Thu nhỏ mọi nhân vật một nửa.
 - Chốt ảnh Quỷ Nha bản mới (mỏ quạ thẳng, khói sương; bản trước giống đại bàng). Trận thử dùng 2 Quỷ Nha để giữ độ khó: 3 lính thì bot còn 19/30 máu, quá dễ.
