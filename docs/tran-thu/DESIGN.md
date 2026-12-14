@@ -36,7 +36,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Tiền đề (chốt 14/12):** các nhân vật là **những kẻ lang thang vô định trong một thế giới nguy hiểm**. Tộc khác nhau, người lạ gặp trên đường, nhưng **không có lựa chọn nào khác** ngoài kết hợp để vượt qua. Giải thích tự nhiên vì sao đội hình ngẫu nhiên, người chết mất hẳn, người mới gia nhập dọc đường.
 - **Không áp lực thời gian.** Động lực là **tiến về phía trước để thoát khỏi tình cảnh mù mịt** trước mắt, không phải bị thứ gì đuổi.
 - **Câu chuyện phải có ý nghĩa, truyền tải một thông điệp**; không phải thứ người chơi bấm bỏ qua. Thông điệp: chưa vội, để nảy ra tự nhiên (đã loại: duyên khởi, vô thường, thuận tự nhiên, phi lý; "dù mất mát vẫn bước tiếp").
-- **Chương 1: vùng sương mù** (chốt 14/12). Vượt qua thì sương tan, lộ đường và một mảnh sự thật. Quái chương 1 thiết kế theo bối cảnh này.
+- **Chương 1: vùng sương mù** (chốt 14/12). Sương chỉ tượng trưng cho sự bí ẩn; sinh vật trong sương để ngỏ nhiều hướng giải thích, không chốt một đáp án. Vượt qua thì sương tan, lộ đường và một mảnh sự thật. Quái chương 1 thiết kế theo bối cảnh này.
 - Còn mở: vì sao họ lang thang, thế giới này là gì (phần bí ẩn).
 - Đã loại: hành trình hoá thân, tai ương lan tràn, vòng lặp, có thứ đuổi phía sau (gây áp lực thời gian).
 
@@ -125,7 +125,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 ### Quái đã thiết kế: chương 1 (vùng sương mù)
 
 **Mê Vụ Lữ Khách** (迷霧旅客) / **Mistbound Wanderer** · Lính · tộc Nhân (không điểm cộng tộc) · chốt 14/12
-- Nguồn gốc: kẻ lang thang đã dừng bước và bị sương nuốt. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
+- Nguồn gốc (một trong nhiều cách hiểu, để ngỏ): kẻ lang thang đã dừng bước và bị sương nuốt. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
 - Chỉ số: 60% mức chuẩn → Máu 24 · Sát thương 3.6 · Tốc 3.6 (làm tròn khi cài).
 - Đánh thường, và **một chiêu duy nhất:** cứ mỗi lượt thứ 3 của nó (3, 6, 9...) tung đòn 200% sát thương cơ bản. Nhịp: thường, thường, mạnh.
 - Câu hỏi: đọc dòng lượt / chọn thời điểm (giết hoặc né trước lượt thứ 3 của nó).

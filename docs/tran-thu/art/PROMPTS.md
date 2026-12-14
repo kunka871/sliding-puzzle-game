@@ -73,3 +73,14 @@ Character: "Mistbound Wanderer", a lone traveler who stopped walking long ago an
 
 Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+### Câu sửa: tay cầm đao bị ngược (14/12, dán vào ChatGPT trên ảnh 1)
+
+```
+Keep this exact image: same character, pose, hat, glowing eyes, cloak, bundle, mist, colors, lighting and art style. Only fix the weapon hand:
+- He holds the blade in a normal forward grip: the hand wraps around the handle with the thumb side toward the blade, the blade extending forward and down from the bottom of his fist, its tip dragging on the ground behind/beside him.
+- The hand should look natural and relaxed, like a tired man dragging a heavy blade: correct anatomy, five fingers, fingers curled around the wrapped handle.
+- Do not change anything else.
+```
+
+Nếu ChatGPT sửa lan: `Change ONLY the hand and the handle. Everything else must stay pixel-identical.`

@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Sương mù chỉ tượng trưng cho sự bí ẩn; sinh vật trong sương để ngỏ nhiều hướng giải thích. Ảnh Lữ Khách: chọn bản gù kéo đao, đang sửa tay cầm.
 - Lính 1 Mê Vụ Lữ Khách / Mistbound Wanderer: làm đơn giản, 60% chỉ số chuẩn, tộc Nhân, một chiêu: mỗi lượt thứ 3 (lặp lại) tung đòn 200%. Bỏ đặc điểm Sương che (cất bãi đỗ).
 - Nguyên tắc quái điểm 4 (đọc hiểu 3 lớp: dáng, biểu tượng + ý định, mô tả khi chạm). Điểm 5 (nhịp) để khi ghép trận. Bắt đầu thiết kế lính chương 1.
 - Linh với Thối rữa: chỉ giảm sát thương cộng thêm còn +5%/tầng; tích tầng và khoá chiêu như thường.
