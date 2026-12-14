@@ -27,3 +27,5 @@
 | **Tương sinh** (vd Mộc sinh Hoả) | Ấn hệ đã cho combo đồng đội; chỉ mở lại nếu cần thêm chiều sâu khi có nhiều nhân vật | 14/12 |
 - **Quái Thanh tẩy theo nhịp** (14/12): cứ 2 lượt xoá 1 tầng hiệu ứng xấu và bộ đếm hệ trên mọi đồng đội. Khắc chế lối tích tầng; để dành cho quái sau.
 - **Hình tượng để dành cho Miniboss/Boss** (14/12, chủ dự án): **vượn khổng lồ** (cảm hứng khí thế Sơn Nhạc Cự Viên, chỉ lấy tinh thần, tên và thiết kế phải riêng) và **bọ ngựa yêu** (càng đao, đỡ đòn).
+- **Cân bằng Tử Nhận** (14/12): ứng viên sửa: Sát Cơ chỉ ×2 đòn đầu tiên của lượt sau (khớp luật Ấn chỉ cường hoá nhát đầu); phương án phụ Tốc 8 → 6. Làm khi có run để đo đúng bối cảnh.
+

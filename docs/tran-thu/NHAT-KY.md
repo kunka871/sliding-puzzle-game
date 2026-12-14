@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chủ dự án thấy game dễ vì Tử Nhận quá mạnh (dồn sát thương giết trước khi địch kịp đánh). Số đo bot: Lục Thiểm chiếm ~50% tổng sát thương, Tử Nhận ~30% nhưng nhiều lượt nhất và combo Sát Cơ → Tất Sát ~36–40 vào 1 mục tiêu. Chưa chốt cách sửa (đề xuất: Sát Cơ chỉ ×2 đòn đầu). Có thể do quái còn yếu hoặc chưa có bối cảnh run; cân bằng lại khi có run. Huyết Luyện sát thương quá thấp.
 - Chốt ảnh tướng 3 (khoanh tay / hạ tấn, cùng bộ), chỉ số nháp 45/5/6. Đủ đội 3 tướng: trận lính tăng lên 5 con, tinh anh kèm 3 lính (tự chỉnh theo bot). Tiếp theo: UI/UX.
 - Chốt bản gọn tướng 3 (chủ dự án đặt): Bất Hoại thành thế bật/tắt (đổi thế 1 lần/lượt không mất lượt; trong thế khiêu khích, phản 50%, đánh thường 50%); Toái Cốt thành đòn 200% chỉ dùng ngoài thế, hồi 2. Đổi tên hai chiêu cho nhau. Bỏ luật khoá thế.
 - Chốt tên chiêu 2 tướng 3: Bất Hoại (khiêu khích kèm khiên); đi cặp với Toái Cốt (mày gãy xương, tao không vỡ).
