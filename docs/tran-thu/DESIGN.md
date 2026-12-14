@@ -240,6 +240,18 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
   - **Chỉ số (chốt 14/12, 100 điểm):** Máu 25 · Sát thương 9 (mọi đòn nguyên tố ×1.2 của Linh tộc) · Tốc 6. Sát thương cao nhất đội, chậm hơn Blight, giòn.
 
+### Tướng 3 (tên đang bàn) · Quỷ tộc · đấu sĩ kéo đòn, phản đòn, hút máu (chủ dự án đặt bộ chiêu, chốt 14/12)
+
+| | Tên | Hiệu ứng |
+|---|---|---|
+| **Nội tại** | *(tên chưa đặt)* | Hút máu 20% mọi sát thương nó gây ra (sau Quỷ tộc +20% thành 24%) |
+| **Chiêu 1** | **Thế phản đòn** (tên tạm) · hồi 4 | Dùng là kết thúc lượt. Thế đứng kéo dài từ lúc dùng đến hết lượt thứ 2 tiếp theo của nó; trong 2 lượt đó nó vẫn hành động bình thường. Mỗi đòn địch đánh trúng nó bị phản 50% sát thương của đòn đó |
+| **Chiêu 2** | **Khiêu khích** (tên tạm) · hồi *(chưa chốt)* | Tự tạo Khiên *(lượng chưa chốt)*, Khiêu khích địch trong 2 lượt kế |
+
+- Nhịp chơi: Khiêu khích có khiên → Thế phản đòn → địch tự đánh vào gai; phần phản đòn cũng được hút máu.
+- Còn mở: lượng khiên và hồi chiêu của Khiêu khích; phản đòn tính theo sát thương trước hay sau khiên; chỉ số.
+- Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
+
 ## 7. Chưa chốt
 
 - Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).

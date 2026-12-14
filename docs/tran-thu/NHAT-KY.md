@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt bộ chiêu tướng 3 (chủ dự án đặt): Quỷ tộc, đấu sĩ kéo đòn. Nội tại hút máu 20%; Thế phản đòn (hồi 4, phản 50% đến hết lượt thứ 2 tiếp theo, vẫn hành động bình thường); Khiêu khích kèm khiên 2 lượt.
 - Chốt sở trường Quỷ tộc (chủ dự án đặt): mọi máu hồi, hút máu và Khiên con Quỷ nhận vào +20% (nhân lượng). Bỏ đề xuất Oán khí. Chủ dự án không mê Quỷ phòng ngự thuần; bỏ ý cánh cổng (sáo mòn: Naruto, Braum).
 - Chốt Quỷ Nha thành Yêu tộc. Chia lại 60 điểm: gốc 15/3/6 → sau Yêu 18/3.6/6 (chỉ Tốc giảm từ 6.8 xuống 6).
 - Chốt ảnh Misthound bản 1 (rõ, đồng bộ phong cách); chỉ số gốc 40/5/5 theo thử bot. Làm lại hiệu ứng sét Lục Thiểm vì chủ dự án thấy "cùi" và đánh thường giống Chưởng Tâm Lôi.
