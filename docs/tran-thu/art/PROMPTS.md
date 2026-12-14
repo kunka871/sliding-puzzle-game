@@ -225,3 +225,16 @@ Keep this exact art style, palette, lighting, pose and composition, but make the
 - Drums: the floating ring behind its back must have EXACTLY 6 drums, evenly spaced around the full circle (add one drum at the bottom behind the cloud if needed).
 - Everything else unchanged. Plain dark background. No text, no watermark.
 ```
+
+### Câu sửa Lục Thiểm lần 3: giữ bản 1, sửa nhẹ (14/12, dán trên ảnh bản 1)
+
+Chủ dự án thích chất tròn trịa, tinh nghịch của bản 1; hai bản tối hơn (bản 2 "gớm", bản 3) bị loại.
+
+```
+Keep this exact character, art style, proportions, face, expression, pose and composition. Only make these small changes:
+- Drums: the floating ring behind its back must have EXACTLY 6 drums, evenly spaced around the full circle (add one drum at the bottom, partly behind the cloud).
+- Drumsticks: make them clearly recognizable taiko drum mallets: a short thick wooden handle with a big round padded head wrapped in red cloth, and a small red cord tassel at the end of the handle. They must not look like plain sticks.
+- Colors: slightly less saturated and less bright overall, so it fits a darker fantasy game: skin a soft pale blue-grey instead of pure white, lightning glow a warmer, softer gold, drums a deeper red. Keep the same cute style.
+- Turn the body and face slightly to the RIGHT (three-quarter view facing right).
+- Plain dark background. No text, no watermark.
+```
