@@ -111,3 +111,21 @@ Keep this exact image: same dome shell, stone texture, moss colors, the semi-tra
 - Keep the split line down the middle of the shell (beetle wing cases).
 - No toes, no turtle feet, no scales on the legs.
 ```
+
+## Lính 3: quạ xám tro (tên đề xuất Mê Vụ Hàn Nha / Mistbound Crow, bản 14/12)
+
+```
+Create a full-body creature illustration, landscape 4:3.
+
+Creature: "Mistbound Crow", a crow living in an endless fog. A common enemy in a fantasy roguelike, Eastern-inspired. Fast, restless, harassing: it never stops pecking at you.
+- Size and build: a large crow, about the size of an eagle, lean and sharp. Caught mid-dive with wings spread wide, body angled down toward the left, talons forward, beak open in a harsh cry.
+- Feathers: ash grey and silver, as if soaked by the fog, NOT black. Slightly ragged, uneven feather edges. Wing tips long and sharp like blades.
+- Eyes: small pale white glowing eyes.
+- Beak and talons: dark slate grey, hooked and sharp.
+- A thin trail of grey-white mist streams behind its wings and tail, showing its speed.
+- View: three-quarter view, flying toward the LEFT side of the image.
+- Palette: ash grey, silver, pale cold blue, off-white mist; pale glowing eyes. No purple, no pure black.
+- Background: plain dark gradient, nothing else, so the creature can be cut out easily.
+
+Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
