@@ -129,3 +129,20 @@ Creature: "Mistbound Duskwing", a ghostly crow living in an endless fog. A commo
 
 Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+## Mê Vụ Phong Linh / Mistbound Razor (lính chương 1, bản 14/12)
+
+```
+Create a full-body creature illustration, portrait 3:4.
+
+Creature: "Mistbound Razor", a small spirit of wind living in an endless fog. A common enemy in a fantasy roguelike, Eastern-inspired. It is made of pure energy, not flesh.
+- Form: a small whirlwind shaped like a human figure, about child height, floating just above the ground. The upper body is a recognizable humanoid silhouette (head, shoulders, two arms) made of tightly spinning wind and fog; from the waist down it narrows into a twisting funnel tip that does not touch the ground.
+- Face: no features except two small pale glowing white eyes.
+- Wind blades: several thin, sharp, crescent-shaped blades of compressed wind orbit around its body and arms, glinting like pale steel. One arm is raised, ready to fling a blade.
+- Grey-white mist and a few dry leaves are caught in the spinning air around it.
+- View: three-quarter view, facing LEFT.
+- Palette: pale grey, off-white, faint cold cyan; pale glowing eyes. No purple, no black.
+- Background: plain dark gradient, nothing else, so the creature can be cut out easily.
+
+Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
