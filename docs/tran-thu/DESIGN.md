@@ -80,17 +80,18 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
   - *Nội tại:* luôn có hiệu lực (vd Blighted, Giáp sinh mệnh).
   - Cấm chiêu (vd 3 tầng Thối rữa) khoá chủ động và phản ứng; nội tại không bị khoá.
 - **Hai loại sát thương:** *vật lý* (đánh thường, nanh vuốt, binh khí) và *nguyên tố* (chiêu mang tính chất lửa, băng, lôi, độc...). Mỗi chiêu mang nhãn một loại.
-- **Hệ nguyên tố (chốt khung 14/12):** 7 hệ = ngũ hành (Kim, Mộc, Thuỷ, Hoả, Thổ) + Phong, Lôi. Luật chung, giữ đơn giản: **chịu 3 đòn của cùng một hệ thì dính 1 hiệu ứng xấu tương ứng với hệ đó.** (Thay cho luật hiệu ứng dính ngay, chốt 14/12:) đủ 3 đòn cùng hệ lên một mục tiêu thì **phe gây đòn nhận 1 Ấn hệ đó**; đòn tiếp theo của đội mang Ấn đi, mục tiêu trúng đòn dính hiệu ứng của hệ, rồi Ấn mất. Hai phe đều dùng luật này. Người chơi được chọn chỗ đặt hiệu ứng: chiều sâu combo đồng đội, không cần bảng tương sinh tương khắc. **Chỉ đòn nguyên tố tạo Ấn, nhưng đòn nào cũng mang được Ấn** (vật lý hay nguyên tố, chốt 14/12): nhân vật vật lý vẫn có vai "kết liễu combo". **Ấn là công cụ, không phải nguồn sát thương** (chốt 14/12): điều kiện tạo dễ nên hiệu ứng thiên về điều khiển, phá, hỗ trợ.
-  - Bảng hiệu ứng (nháp "vừa vừa": mỗi hiệu ứng đáng khoảng nửa đòn thường, 1 lượt):
-    | Hệ | Hiệu ứng |
+- **Hệ nguyên tố (chốt khung 14/12):** 7 hệ = ngũ hành (Kim, Mộc, Thuỷ, Hoả, Thổ) + Phong, Lôi. Luật chung, giữ đơn giản: đủ 3 đòn cùng hệ lên một mục tiêu thì **phe gây đòn nhận 1 Ấn hệ đó**; đòn tiếp theo của đội mang Ấn đi, đòn đó được cường hoá theo hệ (bảng dưới), rồi Ấn mất. Hai phe đều dùng luật này. Người chơi được chọn chỗ đặt hiệu ứng: chiều sâu combo đồng đội, không cần bảng tương sinh tương khắc. **Chỉ đòn nguyên tố tạo Ấn, nhưng đòn nào cũng mang được Ấn** (vật lý hay nguyên tố, chốt 14/12): nhân vật vật lý vẫn có vai "kết liễu combo". Điều kiện tạo Ấn dễ nên hiệu ứng không được quá mạnh; con số chỉnh bằng bot và chơi thử. (Thay ý cũ "Ấn chỉ là công cụ" và ý "+30% chung".)
+  - **Bảng Ấn (chốt 14/12, do chủ dự án đặt):**
+    | Hệ | Đòn mang Ấn |
     |---|---|
-    | Hoả | Bùng cháy: một cú 50% sát thương cơ bản của kẻ gây, không lan (lan dây chuyền chỉ ở chiêu riêng ghi rõ) |
-    | Thuỷ | Chậm nhẹ: lượt kế lùi 25% thanh chờ |
-    | Lôi | Tê liệt: lượt kế không dùng chiêu chủ động (thay cho Choáng) |
-    | Mộc | Độc 2 tầng |
-    | Kim | Mẻ khiên: mất 50% khiên hiện có |
-    | Thổ | Suy yếu 1 lượt |
-    | Phong | Lộ sơ hở 1 lượt |
+    | Hoả | +50% sát thương |
+    | Lôi | Phóng tia sét: 25% sát thương của đòn đó sang các kẻ địch khác (cách chọn "bên cạnh" đang bàn, vì game không có luật vị trí) |
+    | Mộc | Người ra đòn hồi máu (Hút máu), nháp 25% sát thương gây ra; Thối rữa chặn như mọi hồi máu |
+    | Thuỷ | Mục tiêu bị Chậm (cộng 50% một thanh chờ, theo luật Chậm đã chốt) |
+    | Kim | Đòn bỏ qua Khiên |
+    | Thổ | Choáng: mục tiêu mất lượt kế (mạnh nhất bảng, cần bot đo) |
+    | Phong | Người ra đòn được Nhanh (rút 50% thời gian chờ còn lại) |
+  - Sát thương thêm từ Ấn (tia sét Lôi) không tính vào bộ đếm 3 đòn, để Ấn không tự đẻ Ấn.
   - Tương khắc: không làm (phòng thủ không mang hệ; đội hình ngẫu nhiên thì khắc cứng thành may rủi).
 - **Không gán hành (ngũ hành) cho nhân vật.** Tính chất lửa, nước... nằm ở chiêu thức. Cùng một tính chất có thể có nhiều nhân vật khác nhau về tính cách (ví dụ lửa dung nham = phá huỷ, lửa phượng hoàng = biến ảo, tái sinh). Con đường "Hấp thụ hành" của Linh tộc cần thiết kế lại cho hợp điều này.
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
