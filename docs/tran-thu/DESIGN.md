@@ -112,6 +112,16 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Thế giới tự tạo, lấy cảm hứng phương Đông** (chốt 13/12): quái và nhân vật do mình nghĩ ra, không gắn truyền thuyết hay quốc gia nào (đỡ lo bản quyền, dễ có bản sắc). Đặt tên như Blight: danh xưng Hán-Việt + tên tiếng Anh.
 - **Không dùng gia súc, gia cầm hay thú tầm thường** (lợn, gà, vịt...). Quái phải tử tế, có chất riêng. Sói Xám, Lợn Lòi, Tinh Linh Gió trong bản 0.6x chỉ là quái tạm.
 
+### Nguyên tắc thiết kế quái (chốt 14/12)
+
+Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm điểm, chốt lần lượt:
+1. **Lý do tồn tại:** mỗi quái là một câu hỏi kiểm tra một kỹ năng của người chơi (chọn mục tiêu, chọn thời điểm, đọc dòng lượt, giữ máu, thích ứng build). Không nói được nó kiểm tra gì thì không làm.
+2. **Đơn vị thiết kế:** từng con hay theo trận (tổ hợp quái). Đang bàn.
+3. **Tương tác với phe mình:** quái chạm vào hệ thống nào của người chơi. Đang bàn.
+4. **Đọc hiểu:** người chơi hiểu nó qua dáng, ý định, mô tả, trong mấy giây. Đang bàn.
+5. **Nhịp:** độ dài trận theo bậc. Đang bàn.
+- **Cân bằng:** quái dùng ngân sách tài nguyên riêng để cấp chỉ số và cơ chế. Cách tính đang bàn.
+
 ## 6. Nhân vật đã thiết kế
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
