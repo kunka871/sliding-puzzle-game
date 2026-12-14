@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Kỹ thuật: giữ HTML5 Canvas + JS thuần, đóng gói WebView. Xét đổi engine (Phaser hoặc Godot) khi game cho thấy tiềm năng, sớm nhất cuối giai đoạn 2.
 - Bố cục sân: mỗi bên tối đa 5 ô, 2 hàng ngang (trước 3, sau 2); chỉ hiển thị, chưa thành luật. Thu nhỏ mọi nhân vật một nửa.
 - Chốt ảnh Quỷ Nha bản mới (mỏ quạ thẳng, khói sương; bản trước giống đại bàng). Trận thử dùng 2 Quỷ Nha để giữ độ khó: 3 lính thì bot còn 19/30 máu, quá dễ.
 - Hướng dài hơi (chưa chốt): game gần như không có điểm kết thúc nhưng không theo kiểu màn làm tay của Candy Crush; chủ dự án nghiêng về **PvP gián tiếp (một bên tạo map, một bên vượt map)** làm trụ cột vì vui và thoả sức sáng tạo. Các lớp khác (bậc thử thách, vô tận, thử thách ngày) để cân nhắc.
