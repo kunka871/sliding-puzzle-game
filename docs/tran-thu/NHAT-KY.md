@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chương 1 là vùng sương mù. Nội dung tối thiểu để chơi được: 4 lính, 2 tinh anh, 2 miniboss, 2 boss.
 - Thông điệp câu chuyện: chưa chốt, không vội. Cameo con mèo của chủ dự án cuối game vào bãi đỗ.
 - Câu chuyện phải có ý nghĩa, truyền tải thông điệp. Vùng sương mù: cân nhắc cho map đầu tiên.
 - Câu chuyện không áp lực thời gian; động lực là tiến lên để thoát cảnh mù mịt.
