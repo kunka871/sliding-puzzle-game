@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Lính 3: chỉ số 18 / 3.6 / 6.8 (đã cộng Vũ).
 - Quái không nhắm vào hiệu ứng riêng của nhân vật (bỏ ý Rỉa lông xoá Thối rữa). Lính 3: tộc Vũ, không chiêu, tốc cao; quái có cánh = nhanh, quấy rối hoặc gây sát thương tốt.
 - Lính 2: Mê Vụ Giáp Trùng / Mistbound Shellbug. Quy ước: tiền tố "Mê Vụ" = "Mistbound" cho họ quái vùng sương; hình bọ mai rùa có sương trong vành mai.
 - Lính 2 (bọ): mỗi 2 lượt tạo Khiên cho mình và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa người nhận; đánh thường 100%.

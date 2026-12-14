@@ -138,6 +138,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - **Chiêu (chốt 14/12):** mỗi 2 lượt, tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, mỗi khiên bằng 20% máu tối đa của người nhận. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
 
 **Lính 3** (đang thiết kế) · tộc Vũ · quấy rối / gây sát thương
+- Chỉ số (chốt 14/12): 60% chuẩn dồn vào Tốc → Máu 18 · Sát thương 3.6 · Tốc 4.8 + Vũ 2 = 6.8. Đánh thường 100%.
 - Không có chiêu, đổi lại tốc cao, ra lượt thường xuyên hơn. Hướng chung cho quái có cánh: nhanh, quấy rối liên tục hoặc gây sát thương tốt.
 
 ## 6. Nhân vật đã thiết kế
