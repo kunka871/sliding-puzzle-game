@@ -220,7 +220,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Linh tộc, hệ Lôi. Mọi đòn mang hệ Lôi nên tạo Ấn Lôi cho đội.
 - **Tên (chốt 14/12): Lục Thiểm** (六閃, sáu tia chớp), khớp vòng 6 trống. Tên tiếng Anh: chưa đặt.
 - **Hình tượng (chốt 14/12): Lôi Đồng** (雷童, mô tả hình), lấy cảm hứng từ Lôi thần dân gian Nhật nhưng là thiết kế riêng: tiểu quỷ cỡ đứa trẻ, sừng nhỏ, tóc dựng như tia điện, ngồi xếp bằng trên đám mây giông; sau lưng một vòng 6 trống taiko bay như hào quang; da xanh trắng phát sáng, mắt vàng điện. Tránh: da hổ (trùng Blight), dáng người đứng lực lưỡng. Prompt trong `art/PROMPTS.md`.
-- Chỉ số, chiêu: đang bàn. Gợi ý từ hình: gõ từng trống là một tia sét; vai hỗ trợ, trống thúc nhịp.
+- **Vai (chốt 14/12): gánh sát thương (damage carry).** Hệ quả: tướng 3 nên là hỗ trợ hoặc đỡ đòn để đội cân.
+- Chỉ số, chiêu: đang bàn. Gợi ý từ hình: 6 trống = 6 tia chớp, tích dần rồi tung đòn lớn.
 
 ## 7. Chưa chốt
 

@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt vai Lục Thiểm: gánh sát thương. Tướng 3 nên là hỗ trợ/đỡ đòn.
 - Đặt tên tướng 2: Lục Thiểm (六閃, sáu tia chớp).
 - Huỷ tên "Lôi" cho tướng 2 (chủ dự án đùa: "lôi thôi"); tên còn đang bàn.
 - Chốt thứ tự: làm đủ 3 tướng thành một đội rồi mới quay lại thiết kế quái.
