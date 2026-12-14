@@ -238,3 +238,22 @@ Keep this exact character, art style, proportions, face, expression, pose and co
 - Turn the body and face slightly to the RIGHT (three-quarter view facing right).
 - Plain dark background. No text, no watermark.
 ```
+
+## Mê Vụ Liệp Khuyển / Misthound (tinh anh 2, bản 14/12)
+
+```
+Create a full-body creature illustration, portrait 3:4.
+
+Creature: "Misthound", a hunting hound swallowed by the mist. An elite enemy in a fantasy roguelike, Eastern-inspired, not tied to any real country. Once the hound of a hunter who got lost in the fog; now a feral demon-beast that hunts the weak.
+- Body: a large lean hunting hound, bigger than a wolf but NOT bulky: long legs, deep narrow chest, tucked waist, visible ribs and sinewy muscles. Built for speed and vicious bites, not for toughness.
+- Pose: low stalking crouch, head lowered and pushed forward, hackles raised along the spine, lips pulled back showing long sharp fangs, a little drool. Ready to lunge.
+- Fur: short, ash-grey to pale silver, damp and clumped by the mist. Along the back, tail and lower legs the fur frays and dissolves into curling grey-white mist, so the paws seem to fade into fog.
+- Eyes: pale white glowing eyes with a faint thin red rim, hungry and furious.
+- Details: an old broken leather collar with a frayed rope end around its neck (memory of its lost master); a few old scars on the muzzle and shoulder; long dark claws.
+- View: three-quarter side view, facing LEFT.
+- Palette: cold ash grey, pale silver, misty blue-grey; only small accents of dull red (eye rims, gums). No purple, no black fur.
+- Background: plain dark gradient, nothing else, so the creature can be cut out easily.
+
+Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
+
