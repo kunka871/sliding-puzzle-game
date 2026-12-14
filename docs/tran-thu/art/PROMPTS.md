@@ -200,3 +200,16 @@ Character: "Thunder Child", a small spirit of thunder, the child of a storm god,
 
 Style: stylized fantasy game character art with clear, bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
+
+### Câu sửa Lục Thiểm: bớt tươi (14/12, dán vào ChatGPT trên ảnh bản 1)
+
+```
+Revise this character to match a darker, semi-realistic painted dark fantasy style (less cute, less chibi), keeping the same concept and composition:
+- Proportions: an older child spirit (about 10 years old), leaner and more athletic, smaller head relative to body, no chubby baby look.
+- Expression: a sly, mischievous, slightly dangerous grin with narrowed glowing eyes, like a little thunder demon about to cause trouble. Not innocent, not cartoonish.
+- Exactly 6 drums in the floating ring behind its back, evenly spaced, connected by crackling lightning.
+- Palette: more muted and moody. Skin pale grey-blue instead of bright white; lightning veins and eyes still glowing yellow but less saturated; drums dark weathered red lacquer with dull bronze rims; storm cloud dark slate grey. Dim stormy lighting with strong rim light from the lightning.
+- Keep the waist cloth dark indigo, not purple.
+- View: three-quarter view, body and face turned to the RIGHT.
+- Moderately thick outlines, rich painted texture, clean readable silhouette. Plain dark gradient background. No text, no watermark.
+```
