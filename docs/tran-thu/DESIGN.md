@@ -250,6 +250,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 - Nhịp chơi: Khiêu khích có khiên → Thế phản đòn → địch tự đánh vào gai; phần phản đòn cũng được hút máu.
 - Còn mở: lượng khiên và hồi chiêu của Khiêu khích; phản đòn tính theo sát thương trước hay sau khiên; chỉ số.
+- **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 
 ## 7. Chưa chốt

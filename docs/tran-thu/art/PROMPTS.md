@@ -257,3 +257,32 @@ Creature: "Misthound", a hunting hound swallowed by the mist. An elite enemy in 
 Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
 
+## Tướng 3: quỷ võ sư Tu La bốn tay (tên đang bàn, bản 14/12)
+
+### Ảnh 1: thế thường
+
+```
+Create a full-body character illustration, portrait 3:4.
+
+Character: a four-armed asura demon martial artist. A playable hero in an Eastern-inspired fantasy roguelike, not tied to any real country. A battle-obsessed demon who lives only to fight; confident, mocking, dangerous.
+- Body: tall, lean and hard-muscled like a fighter (NOT a bulky giant). FOUR arms: two upper arms from the shoulders and two lower arms just below them, all clearly attached and readable.
+- Skin: deep bronze-red, like heated copper. Two curved dark horns. Long white hair tied high in a warrior's topknot, loose strands falling down the back. Sharp fangs, golden eyes with a cruel grin.
+- Outfit: bare chest with a few old scars, loose black martial-arts trousers, a long dark crimson cloth sash around the waist, simple straw sandals. All four hands and forearms wrapped in cloth bandages stained with dried blood.
+- Pose (normal stance): relaxed but arrogant fighting stance; one upper hand raised forward beckoning the enemy to come ("come at me"), the other upper arm resting loosely; the two lower hands are loose fists at hip height. Weight on the back leg.
+- A faint dark crimson aura around the fists.
+- View: three-quarter view, facing RIGHT.
+- Palette: bronze-red skin, white hair, black and dark crimson cloth, small golden accents. No purple.
+- Avoid: no spiky red hair, no black karate gi, no big prayer beads, no glowing kanji or letters, no extra faces or heads.
+- Background: plain dark gradient, nothing else, so the character can be cut out easily.
+
+Style: stylized fantasy game character art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
+```
+
+### Ảnh 2: thế phản đòn (dán vào ChatGPT/Gemini cùng ảnh 1 đã chọn)
+
+```
+Keep exactly the same character as in this image: same face, horns, white hair, skin color, outfit, bandages, art style, size and plain background. Still facing RIGHT. Only change the pose and add an aura.
+
+New pose (counter stance): a low, wide, rooted horse stance, perfectly balanced. Upper front arm raised vertically in front of the face as a guard; upper back arm extended forward with an open palm, ready to parry. The two lower arms pulled back to the hips with tightly clenched fists, coiled and ready to strike back. Eyes half-closed, calm and focused, no grin. A swirling dark crimson aura wraps around the whole body like a shield, brighter around the four hands.
+```
+
