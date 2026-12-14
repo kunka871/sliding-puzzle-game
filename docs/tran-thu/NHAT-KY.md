@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Lính 2: Mê Vụ Giáp Trùng, hình bọ mai rùa có sương trong vành mai.
 - Lính 2 (bọ): mỗi 2 lượt tạo Khiên cho mình và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa người nhận; đánh thường 100%.
 - Không thêm chỉ số Giáp; con đỡ đòn dùng Máu + Khiên. Lính 2: tộc Thú, bọ lớn đỡ đòn, 80% chỉ số chuẩn dồn vào Máu.
 - Sương mù chỉ tượng trưng cho sự bí ẩn; sinh vật trong sương để ngỏ nhiều hướng giải thích. Ảnh Lữ Khách: chọn bản gù kéo đao, đang sửa tay cầm.
