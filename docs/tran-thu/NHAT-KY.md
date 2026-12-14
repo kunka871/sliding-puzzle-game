@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt ảnh Misthound bản 1 (rõ, đồng bộ phong cách); chỉ số gốc 40/5/5 theo thử bot. Làm lại hiệu ứng sét Lục Thiểm vì chủ dự án thấy "cùi" và đánh thường giống Chưởng Tâm Lôi.
 - Chốt tên nội tại Misthound: Thị Huyết / Bloodthirst, Vụ Ảnh / Mistveil.
 - Chốt tinh anh 2: chó săn yêu **Mê Vụ Liệp Khuyển / Misthound**. Viết prompt ảnh. Tên nội tại đề xuất: Thị Huyết / Bloodthirst, Vụ Ảnh / Mistveil (chờ chốt).
 - Chốt tinh anh 2 (chủ dự án đặt): tộc Yêu, máu vừa phải; nội tại 1 sau mỗi lượt +50% sát thương cơ bản cộng dồn; nội tại 2 đòn đầu tiên trúng nó giữa 2 lượt của nó chỉ gây 1 sát thương. Chống đòn to, sợ đòn nhiều nhát. Ý Thanh tẩy theo nhịp vào bãi đỗ.
@@ -163,6 +164,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
 | 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
 | 0.72 | 14/12 | Thêm tinh anh 1 Thạch Tâm (khiên hồi 7 mỗi lượt, Địa chấn khi vỡ khiên, bị khoá bởi 3 tầng Thối rữa). Đội hình ngẫu nhiên: 50% trận 4 lính, 50% trận tinh anh (tạm để Thạch Tâm đứng riêng vì Blight đánh một mình). Bot: trận tinh anh thắng 400/400, còn ~17/30 máu |
+| 0.75 | 14/12 | Thêm tinh anh 2 Mê Vụ Liệp Khuyển (Misthound): Thị Huyết (mỗi lượt +50% sát thương, quầng đỏ lớn dần, 🩸×n), Vụ Ảnh (đòn đầu chỉ 1 sát thương, sương dưới chân, loé bóng mờ khi gạt). Trận tinh anh chọn ngẫu nhiên Thạch Tâm hoặc Misthound. Sét Lục Thiểm làm lại: đánh thường = gõ trống + cầu sét bay; Chưởng Tâm Lôi = tụ sét lòng bàn tay rồi tia sét to nhiều luồng, nổ sáng, rung mạnh; Lôi Kiếp = cột sét từ trời, tia lửa văng. Đổi chữ Thú → Yêu; Quỷ Nha tạm "Chưa xếp" tộc |
 | 0.74 | 14/12 | Đội 2 tướng: thêm Lôi Chỉ Lục Thiểm (ảnh tạm bản 1). Đủ bộ chiêu: Lôi Kiếp (thanh 6 trống, đủ thì 6 tia sét + đội nhận Ấn Lôi), Lôi Thần Thủ Hộ (khiên phản sét, chạm đồng minh để chọn), Chưởng Tâm Lôi (150% + nảy 25%). Hiệu ứng sét: tia zigzag phát sáng có nhánh, chớp màn hình khi Lôi Kiếp, tia lửa khi trúng, bong bóng khiên. Quái nhắm tướng ít máu nhất (hiện →biểu tượng trong ý định). Trận tinh anh ghép thêm 1 lính |
 | 0.73 | 14/12 | Thêm hệ nguyên tố và Ấn hệ: đếm đòn cùng hệ trên đầu mỗi con (vd 🌪️2/3), đủ 3 thì phe gây đòn nhận Ấn; người chơi bấm nút Ấn để gắn vào đòn sắp đánh; hết lượt còn 2 Ấn thì hiện bảng chọn giữ 1; quái dùng Ấn ngay đòn kế tiếp, hiện "Địch giữ" góc phải. Phong Linh hệ Phong, Thạch Tâm hệ Thổ. Nút thử 🧪 cho Blight nhận 1 Ấn ngẫu nhiên (Blight vật lý nên tự không tạo được) |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
