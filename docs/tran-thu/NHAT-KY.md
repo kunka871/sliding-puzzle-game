@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt danh hiệu tiếng Anh tướng 2: Rokusen, the Thunderborn (linh tính sinh từ sấm sét trời đất). Hán-Việt còn bàn.
 - Đổi tên chiêu 2 của Lục Thiểm: Nhất Thiểm → Chưởng Tâm Lôi.
 - Chốt chỉ số Lục Thiểm: Máu 25, Sát thương 9, Tốc 6. Bộ chiêu tướng 2 đã đủ.
 - Chốt Lôi Kiếp là nội tại, không bị khoá; đủ 6 tự kích ngay, trong lượt địch thì sau đòn địch. Sửa định nghĩa nội tại: có thể tự kích, nhãn do từng chiêu ghi rõ.

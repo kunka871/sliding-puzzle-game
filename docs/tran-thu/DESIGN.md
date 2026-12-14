@@ -218,7 +218,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 ### Tướng 2: Lục Thiểm (đang thiết kế, 14/12)
 
 - Linh tộc, hệ Lôi. Mọi đòn mang hệ Lôi nên tạo Ấn Lôi cho đội.
-- **Tên (chốt 14/12): Lục Thiểm** (六閃, sáu tia chớp), khớp vòng 6 trống. Tên quốc tế: **Rokusen** (cách đọc tiếng Nhật của 六閃; đối với Issen 一閃). Không nhắc Onimusha trong mô tả, quảng cáo.
+- **Tên (chốt 14/12): Lục Thiểm** (六閃, sáu tia chớp), khớp vòng 6 trống. Danh hiệu (chốt 14/12): linh tính tự sinh từ sấm sét của trời đất, không phải thần hay con của thần. Tiếng Anh: **Rokusen, the Thunderborn**; danh hiệu Hán-Việt: đang bàn (đã loại Lôi Tinh, Lôi Đồng). Tên quốc tế: **Rokusen** (cách đọc tiếng Nhật của 六閃; đối với Issen 一閃). Không nhắc Onimusha trong mô tả, quảng cáo.
 - **Hình tượng (chốt 14/12): Lôi Đồng** (雷童, mô tả hình), lấy cảm hứng từ Lôi thần dân gian Nhật nhưng là thiết kế riêng: tiểu quỷ cỡ đứa trẻ, sừng nhỏ, tóc dựng như tia điện, ngồi xếp bằng trên đám mây giông; sau lưng một vòng 6 trống taiko bay như hào quang; da xanh trắng phát sáng, mắt vàng điện. Tránh: da hổ (trùng Blight), dáng người đứng lực lưỡng. Prompt trong `art/PROMPTS.md`.
 - **Vai (chốt 14/12): gánh sát thương (damage carry).** Hệ quả: tướng 3 nên là hỗ trợ hoặc đỡ đòn để đội cân.
 - **Kiểu sát thương (chốt 14/12): diện rộng, lan sét**, bù cho Blight đơn mục tiêu.
