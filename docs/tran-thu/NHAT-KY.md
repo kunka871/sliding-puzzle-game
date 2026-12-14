@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Bố cục sân: mỗi bên tối đa 5 ô, 2 hàng ngang (trước 3, sau 2); chỉ hiển thị, chưa thành luật. Thu nhỏ mọi nhân vật một nửa.
 - Chốt ảnh Quỷ Nha bản mới (mỏ quạ thẳng, khói sương; bản trước giống đại bàng). Trận thử dùng 2 Quỷ Nha để giữ độ khó: 3 lính thì bot còn 19/30 máu, quá dễ.
 - Hướng dài hơi (chưa chốt): game gần như không có điểm kết thúc nhưng không theo kiểu màn làm tay của Candy Crush; chủ dự án nghiêng về **PvP gián tiếp (một bên tạo map, một bên vượt map)** làm trụ cột vì vui và thoả sức sáng tạo. Các lớp khác (bậc thử thách, vô tận, thử thách ngày) để cân nhắc.
 - Tên lính 3: Mê Vụ Quỷ Nha / Mistbound Duskwing. Quy ước tên Anh: từ ghép một chữ kiểu "đặc điểm + bộ phận" (Shellbug, Duskwing).
@@ -102,6 +103,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 | 0.63 | 14/12 | Trận thử toàn lính chương 1: Giáp Trùng + 2 Quỷ Nha + Lữ Khách (bỏ Sói, Lốc xoáy). Cài Khiên (chặn sát thương trước máu, cộng dồn). Bot: đánh thường 0/300; bot có chiến thuật thắng 300/300, còn trung bình 6/30 máu |
 | 0.64 | 14/12 | Thay ảnh Quỷ Nha bản mới (mỏ quạ thẳng hơn, khói sương) |
 | 0.65 | 14/12 | Thu nhỏ mọi nhân vật còn một nửa (Blight 27% chiều cao màn hình), sắp lại đội hình giữa sân |
+| 0.66 | 14/12 | Bố cục sân 5 ô, 2 hàng ngang mỗi bên (chỉ hiển thị) |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |

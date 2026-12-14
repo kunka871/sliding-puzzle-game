@@ -61,13 +61,16 @@ html,body{width:100%;height:100%;background:#0d0b12;color:#e8e4d8;font-family:sy
 <script>
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
-const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,pos:[.25,.80],h:.27}; // gốc 25/7/8, Thú +20% Máu & ST
+const BLIGHT={id:'blight',name:'Hắc Hổ Blight',tribe:'Thú',hp:30,dmg:8,spd:8,slot:1,h:.27}; // gốc 25/7/8, Thú +20% Máu & ST
 const FOES=[
- {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Thú',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,pos:[.55,.80],h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
- {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.59,.73],lift:.22,h:.12,sk:null}, // lính 3: 60% chuẩn dồn Tốc, Vũ +2 Tốc, không chiêu
- {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,pos:[.72,.76],lift:.18,h:.12,sk:null}, // 2 quạ để giữ độ khó (bot đo)
- {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,pos:[.86,.66],h:.20,sk:{n:'Đòn nặng',every:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1: 60% chỉ số chuẩn
+ {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Thú',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
+ {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,slot:1,lift:.08,h:.12,sk:null}, // lính 3: 60% chuẩn dồn Tốc, Vũ +2 Tốc, không chiêu
+ {id:'quynha',name:'Mê Vụ Quỷ Nha',tribe:'Vũ',img:'duskwing.png',cp:'12% 66%/380%',hp:18,dmg:3.6,spd:6.8,slot:2,lift:.08,h:.12,sk:null}, // 2 quạ để giữ độ khó (bot đo)
+ {id:'lukhach',name:'Mê Vụ Lữ Khách',tribe:'Nhân',img:'wanderer.png',ax:.3,hp:24,dmg:3.6,spd:3.6,slot:3,h:.20,sk:{n:'Đòn nặng',every:3,d:'Cứ mỗi lượt thứ 3 của nó (3, 6, 9...): chém 200% sát thương.'}}, // lính 1: 60% chỉ số chuẩn
 ];
+// Bố cục (chỉ hiển thị, chưa có luật vị trí): mỗi bên 5 ô, hàng trước 3 ô (0-2), hàng sau 2 ô (3-4) so le
+const SLOTS={E:[[.56,.74],[.70,.74],[.84,.74],[.63,.58],[.77,.58]],A:[[.44,.74],[.30,.74],[.16,.74],[.37,.58],[.23,.58]]};
+const BACK=.88; // hàng sau nhỏ hơn chút cho có chiều sâu
 const SK={
  ht:{n:'Hidden Threat',cd:2,d:'Tàng hình và bỏ lượt này. Không thể bị chỉ định, nhưng vẫn dính đòn diện rộng. Lượt sau mọi sát thương ×200%.'},
  cc:{n:'Clean Cuts',cd:4,d:'3 nhát, mỗi nhát 75% sát thương. Chạm 3 lần để chọn mục tiêu (được chọn trùng).'},
@@ -75,7 +78,7 @@ const SK={
 const W=ms=>new Promise(r=>setTimeout(r,ms));
 let S, FAST=false, busy=false, mode=null, picks=[];
 
-function mk(b,side){return {...b,side,max:b.hp,rot:0,sh:0,n:0,cd:b.sk&&b.sk.every?b.sk.every-1:0,cd_ht:0,cd_cc:0,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
+function mk(b,side){const sl=SLOTS[side][b.slot],bk=b.slot>=3;return {...b,side,pos:sl,h:b.h*(bk?BACK:1),lift:(b.lift||0)*(bk?BACK:1),max:b.hp,rot:0,sh:0,n:0,cd:b.sk&&b.sk.every?b.sk.every-1:0,cd_ht:0,cd_cc:0,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
   an:{dx:0,dy:0,sx:1,sy:1,flash:0,alpha:1,ph:Math.random()*6}}}
 function newGame(){S={units:[mk(BLIGHT,'A'),...FOES.map(f=>mk(f,'E'))],turn:0,over:null,log:'Trận bắt đầu.'};S.units.forEach((u,i)=>u.uid='u'+i);mode=null;picks=[];busy=false;if(!FAST){buildHud();render();loop()}}
 const hero=()=>S.units[0], foes=()=>S.units.slice(1), alive=u=>!u.dead;
