@@ -101,13 +101,13 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
 - **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
 - **Song ngữ Việt–Anh** (sửa 14/12, thay quy ước 13/12): mỗi tướng có **tên Hán-Việt cho bản tiếng Việt** và **tên tiếng Anh cho bản quốc tế**; danh hiệu cũng mỗi bản một cái. Tiếng Việt: *Hắc Hổ Tử Nhận* (死刃, lưỡi dao tử thần); tiếng Anh: *Blight, the Black Tiger*. Tướng 2: *Lôi Chỉ Lục Thiểm* / *Rokusen, the Thunderborn*. Tên chiêu cũng có hai bản. Tử Nhận (chốt 14/12): Blighted = **Hủ Thực**, Hidden Threat = **Sát Cơ**, Clean Cuts = **Tất Sát**. Lục Thiểm: Chưởng Tâm Lôi = **Lightning Strike** (chốt 14/12); Lôi Kiếp = **Thunder Tribulation**, Lôi Thần Thủ Hộ = **Thunder God's Aegis** (chốt 14/12). Mọi chữ trong game tách ra bảng hai ngôn ngữ.
-- **4 tộc**, không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
+- **4 tộc: Nhân, Yêu, Quỷ, Linh** (sửa 14/12: Thú đổi tên thành Yêu; bỏ Vũ vì giống một nhánh của Yêu, thay bằng Quỷ), không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
 
 | Tộc | Sở trường / điều kỵ | Con đường phát triển |
 |---|---|---|
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
-| Thú | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
-| Vũ | Tốc +2, đồ Lông vũ / máu thấp, không mang giáp nặng | **Hoá hình:** mỗi mốc chọn 1 trong 2 nhánh |
+| Yêu | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
+| Quỷ | *(đang bàn)* Sinh từ oán khí và cái chết; hướng: máu là tài nguyên | *(đang bàn)* |
 | Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc; Thối rữa chỉ còn nửa sát thương cộng thêm (+5%/tầng thay vì +10%); tích tầng và khoá chiêu giữ nguyên | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
@@ -125,7 +125,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Quái cũng phải thú vị**, không chỉ là bao cát. Một số con **cố tình gây ức chế** để buộc người chơi đổi cách đánh.
 - Ức chế nhưng **công bằng**: cơ chế luôn hiện rõ (ý định, mô tả khi chạm) và luôn có cách khắc chế.
 - Quái khắc chế **một lối chơi** (dồn sát thương, tích tầng hiệu ứng, khiên, hồi máu...), không nhắm vào một nhân vật cụ thể.
-- **Quái chia tộc như phe mình** (Nhân, Thú, Vũ, Linh), dùng chung luật tộc.
+- **Quái chia tộc như phe mình** (Nhân, Yêu, Quỷ, Linh), dùng chung luật tộc.
 - **Số lượng:** đích dài hạn 50–60 loại quái; đa dạng thêm nhờ ghép đội hình, bản tinh anh và quái theo chương. **Chia theo 4 bậc** (chốt 14/12, đổi tên bậc cùng ngày). Bậc là nhãn nội bộ để định độ phức tạp, không hiện cho người chơi:
   - **Lính:** đơn giản, đọc trong 2 giây, nhưng có 1 đặc điểm nhỏ thật sự ảnh hưởng trận (che chắn, bầy đàn, tế phẩm...), tạo câu hỏi về thứ tự đánh. Mỗi chương 5–7 loại.
   - **Tinh anh:** 1 cơ chế riêng; chỗ cho quái gây ức chế, khắc chế lối chơi. Xen vào trận thường, mỗi trận 1 con. Mỗi chương 5–8 loại.
@@ -155,12 +155,12 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đọc hiểu: ý định đòn mạnh hiện trên đầu trước lượt ra đòn.
 - Hình chốt 14/12: `art/wanderer.png` (đã lật ngang; sprite `games/tran-thu/wanderer.png`). Bản chốt đi thẳng lưng, đao cong; chất "bị sương trói" bù bằng hiệu ứng sương trong game. Phác ban đầu: lữ khách gù, lê bước, kéo lê đại đao gỉ; nón tre rộng vành che mặt, chỉ thấy hai mắt trắng; áo choàng rách, tay nải; sương xám trắng tuôn từ gấu áo, cẳng chân tan vào sương; tông xám trắng, xanh lạnh; cỡ người thường, nhỏ hơn Blight. Prompt ở `art/PROMPTS.md`.
 
-**Mê Vụ Giáp Trùng** (迷霧甲蟲) / **Mistbound Shellbug** · Lính · tộc Thú · con đỡ đòn
+**Mê Vụ Giáp Trùng** (迷霧甲蟲) / **Mistbound Shellbug** · Lính · tộc Yêu · con đỡ đòn
 - Hình chốt 14/12: `art/shellbug.png` (sprite `games/tran-thu/shellbug.png`). Phác: bọ mai rùa phóng to; mai vòm lớn, vành mai trong mờ có sương cuộn bên trong; thân giữa sần như đá, xám xanh rêu (chất bọ giáp sắt); dáng thấp, rộng, bò chậm. Tạo khiên: vành mai sáng, sương đông thành khiên bay sang đồng đội.
-- 80% chỉ số chuẩn, dồn vào Máu (nháp: gốc 45/4/3 → sau Thú 54/4.8/3). Đánh thường 100% sát thương cơ bản.
+- 80% chỉ số chuẩn, dồn vào Máu (nháp: gốc 45/4/3 → sau Yêu 54/4.8/3). Đánh thường 100% sát thương cơ bản.
 - **Chiêu (chốt 14/12):** mỗi 2 lượt, tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, mỗi khiên bằng 20% máu tối đa của người nhận. Không thêm chỉ số Giáp: con đỡ đòn dựng bằng Máu + Khiên (chốt 14/12).
 
-**Mê Vụ Quỷ Nha** (迷霧鬼鴉) / **Mistbound Duskwing** · Lính 3 · tộc Vũ · quấy rối / gây sát thương · hình: **quạ xám tro**, ảnh `art/duskwing.png` (chốt 14/12; lông xám bạc ngấm sương, không đen để tách khỏi Blight; mắt trắng nhạt).
+**Mê Vụ Quỷ Nha** (迷霧鬼鴉) / **Mistbound Duskwing** · Lính 3 · tộc *(Vũ đã bỏ; chuyển tộc khi chốt Quỷ)* · quấy rối / gây sát thương · hình: **quạ xám tro**, ảnh `art/duskwing.png` (chốt 14/12; lông xám bạc ngấm sương, không đen để tách khỏi Blight; mắt trắng nhạt).
 - Chỉ số (chốt 14/12): 60% chuẩn dồn vào Tốc → Máu 18 · Sát thương 3.6 · Tốc 4.8 + Vũ 2 = 6.8. Đánh thường 100%.
 - Không có chiêu, đổi lại tốc cao, ra lượt thường xuyên hơn. Hướng chung cho quái có cánh: nhanh, quấy rối liên tục hoặc gây sát thương tốt.
 
@@ -197,7 +197,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - **Màu:** đen và tím, vằn sọc tím như vết mục, mắt tím phát sáng.
 - **Hiệu ứng thối rữa:** nó *mang đến* mục rữa, bản thân không mục (cơ thể khoẻ, sạch). Vằn tím phát sáng; lưỡi dao rỉ sương tím nhỏ giọt, giọt rơi tới đâu đất đen héo tới đó; dưới chân đất nứt, cỏ lá héo đen, mạch tím loang như rễ mục; vài bào tử tím rơi nhẹ từ mép áo choàng. Không hào quang quanh người (giữ dáng rõ trên điện thoại).
 
-**Tộc:** Thú. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** hai dao găm cầm ngược.
+**Tộc:** Yêu. **Vũ khí (chỉ là hình ảnh, không phải luật chơi):** hai dao găm cầm ngược.
 
 **Cơ chế độc quyền: Thối rữa**
 - Mỗi tầng: nhận thêm 10% sát thương từ mọi nguồn.
