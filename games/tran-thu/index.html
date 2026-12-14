@@ -464,7 +464,7 @@ function info(id){
     '<p><b>Lôi Thần Thủ Hộ</b> (hồi 3): '+SK.ag.d+'</p><p><b>Chưởng Tâm Lôi</b> (hồi 1): '+SK.pl.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk?u.sk.n:'',wait:'Đứng chờ (không có mục tiêu)'};
     h='<h3>'+(u.img?'':u.emo+' ')+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
-    (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%. Thối rữa chỉ +5%/tầng.</p>':'')+(u.el?'<p>Hệ '+ELI[u.el]+' '+u.el+': đánh trúng một mục tiêu đủ 3 lần thì phe nó nhận Ấn '+u.el+' ('+MARKD[u.el]+').</p>':'')+
+    (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%.</p>':'')+(u.el?'<p>Hệ '+ELI[u.el]+' '+u.el+': đánh trúng một mục tiêu đủ 3 lần thì phe nó nhận Ấn '+u.el+' ('+MARKD[u.el]+').</p>':'')+
     (u.pas?'<p><b>'+u.pas.n+'</b> (nội tại): '+u.pas.d+'</p>':'')+(u.sk?'<p><b>'+u.sk.n+'</b> ('+(u.sk.kind||'chủ động')+'): '+u.sk.d+(u.sk.quake?(locked(u)?' Đang bị khoá.':''):u.sk.charge?' Đã tích '+u.ch+'/'+u.sk.charge+' đốm.':u.cd?' Còn '+u.cd+' lượt nữa.':' Lượt này!')+'</p>':'<p>Không có chiêu; tốc cao, ra lượt dày.</p>')+(u.sh?'<p>Khiên: '+u.sh+' (chặn sát thương trước máu).</p>':'')+
     (u.rot?'<p><b>Thối rữa '+u.rot+' tầng:</b> nhận +'+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương, không hồi máu'+(u.rot>=3?', chỉ được đánh thường':'')+'.</p>':'')+
     (p?'<p>Ý định: '+p.ic+' '+nm[p.k]+(p.t?' vào '+p.t.sn+' (địch nhắm tướng máu thấp nhất chỉ định được)':'')+'</p>':'');}

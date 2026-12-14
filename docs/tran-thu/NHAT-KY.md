@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Chốt: "Linh chỉ nhận nửa Thối rữa" chuyển thành điều khoản trong chiêu Hủ Thực của Tử Nhận, không còn là đặc tính tộc Linh. Bản chất (miễn nhiễm) của Yêu để sau. Tạm hoãn sở trường Quỷ tộc; làm thêm các loại khống chế (CC) trước.
 - Chốt tộc: Thú đổi tên thành **Yêu** (chỉ đổi tên); bỏ **Vũ** (giống một nhánh của Yêu); thêm **Quỷ** tộc (sinh từ oán khí, máu là tài nguyên), đặc tính đang bàn. Bản chơi thử đổi chữ ở bản sau.
 - Chủ dự án: Nhân tộc để dành cho một nhân vật đặc biệt, không dùng cho tướng hồi máu/đỡ đòn. Chủ dự án thấy Vũ tộc chưa đủ đặc biệt để thành một tộc; đang bàn.
 - Giữ nguyên tốc tích trống Lôi Kiếp (hiện nổ ~1 lần/trận, lượt 3–4 của Lục Thiểm), chơi thêm rồi tính. Thứ tự: tướng 3 → thiết kế UX/UI → quái chương 1.
