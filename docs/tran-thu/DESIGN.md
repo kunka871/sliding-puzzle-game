@@ -118,8 +118,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 1. **Lý do tồn tại:** mỗi quái là một câu hỏi kiểm tra một kỹ năng của người chơi (chọn mục tiêu, chọn thời điểm, đọc dòng lượt, giữ máu, thích ứng build). Không nói được nó kiểm tra gì thì không làm.
 2. **Đơn vị thiết kế:** thiết kế từng con (mảnh, một câu hỏi), cân bằng theo trận. Mỗi loại trận có ngân sách trận; mỗi con thêm vào trả "phí hành động". Mỗi chương có danh sách trận soạn sẵn, bot kiểm tra, không ghép ngẫu nhiên hoàn toàn. Trước mắt 4 lính cho chương 1; về sau thêm quái để có nhiều tổ hợp hơn.
 3. **Tương tác với phe mình:** mỗi quái chạm đúng 1 hệ thống của người chơi (Miniboss/Boss được chạm nhiều hơn). Lính chạm nhẹ (làm tốn hơn), Tinh anh khắc chế rõ (buộc đổi cách đánh). **Gây khó, không vô hiệu:** không gì chặn đứng hoàn toàn một lối chơi. Mỗi chương phủ đều các hệ thống: dồn sát thương, tích tầng, tàng hình/né, dòng lượt, vật lý/nguyên tố (sau thêm hồi máu, khiên, khống chế).
-4. **Đọc hiểu:** người chơi hiểu nó qua dáng, ý định, mô tả, trong mấy giây. Đang bàn.
-5. **Nhịp:** độ dài trận theo bậc. Đang bàn.
+4. **Đọc hiểu:** 3 lớp. Dáng nói vai trò (dưới 1 giây); biểu tượng đặc điểm cạnh thanh máu + ý định trên đầu (~2 giây); chạm giữ ra 1 câu ngắn ≤ ~15 chữ kèm số. Đặc điểm kích hoạt thì hiện ngay (chữ nổi/hiệu ứng). Một biểu tượng = một nghĩa trong toàn game.
+5. **Nhịp:** độ dài trận theo bậc. Bàn khi ghép trận.
 - **Cân bằng:** quái dùng **chung bảng giá** với phe mình (chỉ số, đặc điểm, cơ chế đều trả từ ngân sách); chỉ khác tổng ngân sách từng con, chỉnh về sau. Nháp: Lính ~60, Tinh anh ~100, Miniboss ~200, Boss ~350 (chia theo giai đoạn).
 
 ## 6. Nhân vật đã thiết kế
