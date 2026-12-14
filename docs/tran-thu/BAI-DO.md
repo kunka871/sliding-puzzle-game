@@ -22,3 +22,4 @@
 | **Đổi tên game** ("Trận Thử" chỉ là tên tạm) | Chọn sau khi chốt chủ đề và tiền đề câu chuyện | 14/12 |
 | **Cameo cuối game:** con mèo của chủ dự án xuất hiện thoáng qua, như dấu ấn cá nhân | Làm khi viết phần kết câu chuyện | 14/12 |
 | **Sương che** (khi còn sống, đồng đội nhận ít hơn 30% sát thương) | Bỏ khỏi lính 1 cho đơn giản; dùng cho quái khác sau | 14/12 |
+| **Bầy quạ:** hiệu ứng bầy đàn cho quạ (đi đông thì mạnh hơn) | Lính 3 giữ đơn giản trước; thêm khi làm bản nâng cấp hoặc quái chương sau | 14/12 |
