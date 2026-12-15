@@ -140,7 +140,7 @@ body.onmap #map{display:block}
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
 const BLIGHT={id:'blight',name:'Hắc Hổ Tử Nhận',sn:'Tử Nhận',av:'🐯',tribe:'Yêu',hp:30,dmg:8,spd:8,slot:1,h:.27};
-const LT={id:'lucthiem',name:'Lôi Chỉ Lục Thiểm',sn:'Lục Thiểm',av:'🥁',tribe:'Linh',el:'Lôi',img:'rokusen.png',cp:'50% 38%/210%',hp:25,dmg:9,spd:6,slot:4,lift:.05,h:.27,kiep:6}; // tướng 2, chỉ số chốt 14/12
+const LT={id:'lucthiem',name:'Lục Thiểm',sn:'Lục Thiểm',av:'🥁',tribe:'Linh',el:'Lôi',img:'rokusen.png',cp:'50% 38%/210%',hp:25,dmg:9,spd:6,slot:4,lift:.05,h:.27,kiep:6}; // tướng 2, chỉ số chốt 14/12
 const HL={id:'huyetluyen',name:'Huyết Luyện Quỷ',sn:'Huyết Luyện',av:'👹',tribe:'Quỷ',img:'huyetluyen.png',img2:'huyetluyen_the.png',cp:'50% 14%/240%',hp:40,dmg:6,spd:6,slot:0,h:.29,ls:.2}; // tướng 3 (tên tạm), chỉ số nháp 14/12
 const TEAM=[HL,BLIGHT,LT]; // gốc 25/7/8, Thú +20% Máu & ST
 const FOES=[
@@ -614,7 +614,7 @@ function info(id){
     '<p><b>Sát Cơ</b> (hồi 2): '+SK.ht.d+'</p><p><b>Tất Sát</b> (hồi 4): '+SK.cc.d+'</p>';}
   else if(u.id==='huyetluyen'){h='<h3>Huyết Luyện Quỷ <small>(tên tạm)</small></h3><p>Quỷ tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Quỷ tộc: máu hồi và Khiên nhận vào +20%.</p>'+
     '<p><b>Nội tại Chiến Huyết:</b> hút máu 20% sát thương gây ra, kể cả phản đòn.</p><p><b>Bất Hoại</b> (thế): '+SK.bh.d+' Đang '+(u.stance?'trong thế.':'ngoài thế.')+'</p><p><b>Toái Cốt</b> (hồi 2): '+SK.tc.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
-  else if(u.id==='lucthiem'){h='<h3>Lôi Chỉ Lục Thiểm</h3><p>Linh tộc · hệ ⚡ Lôi · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Mọi đòn là nguyên tố Lôi, +20%.</p>'+
+  else if(u.id==='lucthiem'){h='<h3>Lục Thiểm</h3><p>Linh tộc · hệ ⚡ Lôi · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Mọi đòn là nguyên tố Lôi, +20%.</p>'+
     '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống. Đủ 6 trống thì giáng 6 tia sét, mỗi tia 35% vào 1 kẻ địch ngẫu nhiên; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
     '<p><b>Lôi Thần Thủ Hộ</b> (hồi 3): '+SK.ag.d+'</p><p><b>Chưởng Tâm Lôi</b> (hồi 1): '+SK.pl.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk?u.sk.n:'',wait:'Đứng chờ (không có mục tiêu)'};

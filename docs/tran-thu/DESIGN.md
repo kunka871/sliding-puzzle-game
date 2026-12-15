@@ -110,8 +110,8 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
 - **Bố cục sân (chốt 14/12):** mỗi bên tối đa **5 ô, 2 hàng ngang**: hàng trước 3 ô, hàng sau 2 ô so le, hàng sau nhỏ hơn chút cho có chiều sâu. Quái bay lơ lửng trên ô của mình. **Chỉ để hiển thị**, chưa có luật vị trí (luật vị trí vẫn trong bãi đỗ). Nhân vật cỡ khoảng một nửa bản 0.64 (Blight ~27% chiều cao màn hình).
 - **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
-- **Đặt tên:** danh xưng Hán-Việt + tên riêng tiếng Anh, nghĩ riêng từng cái. Mẫu: **Hắc Hổ Blight** (Black + Tiger; blight = tai ương, thối rữa).
-- **Song ngữ Việt–Anh** (sửa 14/12, thay quy ước 13/12): mỗi tướng có **tên Hán-Việt cho bản tiếng Việt** và **tên tiếng Anh cho bản quốc tế**; danh hiệu cũng mỗi bản một cái. Tiếng Việt: *Hắc Hổ Tử Nhận* (死刃, lưỡi dao tử thần); tiếng Anh: *Blight, the Black Tiger*. Tướng 2: *Lôi Chỉ Lục Thiểm* / *Rokusen, the Thunderborn*. Tên chiêu cũng có hai bản. Tử Nhận (chốt 14/12): Blighted = **Hủ Thực**, Hidden Threat = **Sát Cơ**, Clean Cuts = **Tất Sát**. Lục Thiểm: Chưởng Tâm Lôi = **Lightning Strike** (chốt 14/12); Lôi Kiếp = **Thunder Tribulation**, Lôi Thần Thủ Hộ = **Thunder God's Aegis** (chốt 14/12). Mọi chữ trong game tách ra bảng hai ngôn ngữ.
+- **Đặt tên (sửa 15/12, bỏ danh hiệu):** mỗi nhân vật chỉ có **một tên tiếng Việt và một tên tiếng Anh**, không danh xưng, không danh hiệu kiểu ", the ...". Tên Anh không bắt buộc cùng nghĩa với tên Việt. Muốn mô tả nhân vật thì viết một dòng giới thiệu trong bảng thông tin. Hiện có: **Lục Thiểm / Rokusen**, **Vô Ảnh / (chưa chốt)**, Huyết Luyện Quỷ (tên tạm).
+- **Song ngữ Việt–Anh:** tên chiêu cũng có hai bản; mọi chữ trong game tách ra bảng hai ngôn ngữ. (Quy ước danh xưng + danh hiệu 13–14/12 đã bỏ ngày 15/12.)
 - **4 tộc: Nhân, Yêu, Quỷ, Linh** (sửa 14/12: Thú đổi tên thành Yêu; bỏ Vũ vì giống một nhánh của Yêu, thay bằng Quỷ), không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
 
 | Tộc | Sở trường / điều kỵ | Con đường phát triển |
@@ -205,8 +205,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 ## 6. Nhân vật đã thiết kế
 
-### 🐺 Bạch Lang Vô Ảnh (白狼無影) · sát thủ (làm lại, chốt 15/12) · Yêu tộc · thay Hắc Hổ Blight
-- **Tên (chốt 15/12):** Bạch Lang Vô Ảnh, gọi tắt **Vô Ảnh**. Tên tiếng Anh chưa chốt.
+### 🐺 Vô Ảnh (無影) · sói trắng · sát thủ (làm lại, chốt 15/12) · Yêu tộc · thay Hắc Hổ Blight
+- **Tên (chốt 15/12):** **Vô Ảnh**. Tên tiếng Anh chưa chốt.
 - **Chỉ số (chốt 15/12, máu giấy):** gốc 15/9/8 (Máu/Sát thương/Tốc) → sau Yêu +20%: **18 / 10,8 / 8**. Máu thấp nhất đội, sát thương cao nhất, nhanh nhất.
 Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng hình bỏ lượt rồi nổ) và quá mạnh (combo 450% + khoá chiêu ngay). Sát thủ đầu tiên phải trực diện: lượt nào cũng ra đòn. Hình hổ để dành cho nhân vật khác. Hình tượng mới: sói trắng; tên chưa chốt.
 
@@ -254,7 +254,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 **Trạng thái:** tạm ổn (13/12). **Còn mở:** con số trong chiêu theo bảng giá; "gia vị" cho Tàng hình (xem BAI-DO.md).
 
-### ⚡ Lôi Chỉ Lục Thiểm / Rokusen, the Thunderborn (chốt 14/12)
+### ⚡ Lục Thiểm / Rokusen (chốt 14/12; bỏ danh xưng "Lôi Chỉ" và danh hiệu 15/12)
 
 - Linh tộc, hệ Lôi. Mọi đòn mang hệ Lôi nên tạo Ấn Lôi cho đội.
 - **Tên (chốt 14/12): Lục Thiểm** (六閃, sáu tia chớp), khớp vòng 6 trống. Danh hiệu (chốt 14/12): linh tính tự sinh từ sấm sét của trời đất, không phải thần hay con của thần. Tiếng Anh: **Rokusen, the Thunderborn**; danh hiệu Hán-Việt: **Lôi Chỉ** (雷旨, ý chỉ của trời giáng bằng sấm sét). Tên đầy đủ: **Lôi Chỉ Lục Thiểm** / **Rokusen, the Thunderborn**. Tên quốc tế: **Rokusen** (cách đọc tiếng Nhật của 六閃; đối với Issen 一閃). Không nhắc Onimusha trong mô tả, quảng cáo.
