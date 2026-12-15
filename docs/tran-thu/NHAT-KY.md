@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Tên tiếng Anh của Vô Ảnh: **Nihan** (Ba Tư, "ẩn giấu"). Đã loại Mukage (quá Nhật), Wuying (phiên âm xấu), và các tên ghép với veil.
 - **Bỏ danh hiệu:** mỗi nhân vật một tên Việt + một tên Anh. Lục Thiểm / Rokusen; sói trắng tên Vô Ảnh.
 - Sát thủ đặt tên **Bạch Lang Vô Ảnh** (gọi tắt Vô Ảnh); chỉ số máu giấy 18 / 10,8 / 8.
 - Sát thủ: kết liễu dưới 10%; khi tàng hình cả 2 nhát Kill Secured đều chí mạng; điểm yếu máu giấy; hình tượng **sói trắng**.

@@ -110,7 +110,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Trình bày trận đấu (chốt 13/12):** màn hình **xoay ngang**, phe mình bên trái, quái bên phải trên cùng một sân. Không dùng khung thẻ; thanh máu nổi trên đầu, nút chiêu hình tròn. Nhân vật là **tranh 2D có hoạt ảnh** (kiểu Slay the Spire), không phải 3D: bước 1 cho ảnh co giãn nhẹ (thở, đung đưa, nén rồi bật khi ra đòn); bước 2 (sau) cắt ảnh thành từng mảnh gắn xương.
 - **Bố cục sân (chốt 14/12):** mỗi bên tối đa **5 ô, 2 hàng ngang**: hàng trước 3 ô, hàng sau 2 ô so le, hàng sau nhỏ hơn chút cho có chiều sâu. Quái bay lơ lửng trên ô của mình. **Chỉ để hiển thị**, chưa có luật vị trí (luật vị trí vẫn trong bãi đỗ). Nhân vật cỡ khoảng một nửa bản 0.64 (Blight ~27% chiều cao màn hình).
 - **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
-- **Đặt tên (sửa 15/12, bỏ danh hiệu):** mỗi nhân vật chỉ có **một tên tiếng Việt và một tên tiếng Anh**, không danh xưng, không danh hiệu kiểu ", the ...". Tên Anh không bắt buộc cùng nghĩa với tên Việt. Muốn mô tả nhân vật thì viết một dòng giới thiệu trong bảng thông tin. Hiện có: **Lục Thiểm / Rokusen**, **Vô Ảnh / (chưa chốt)**, Huyết Luyện Quỷ (tên tạm).
+- **Đặt tên (sửa 15/12, bỏ danh hiệu):** mỗi nhân vật chỉ có **một tên tiếng Việt và một tên tiếng Anh**, không danh xưng, không danh hiệu kiểu ", the ...". Tên Anh không bắt buộc cùng nghĩa với tên Việt. Tên Anh phải đẹp và thuận tai khi viết bằng chữ Latin; không dùng phiên âm Trung kiểu Wuying (xấu mặt chữ); được lấy từ bất kỳ tiếng nào. Muốn mô tả nhân vật thì viết một dòng giới thiệu trong bảng thông tin. Hiện có: **Lục Thiểm / Rokusen**, **Vô Ảnh / Nihan**, Huyết Luyện Quỷ (tên tạm).
 - **Song ngữ Việt–Anh:** tên chiêu cũng có hai bản; mọi chữ trong game tách ra bảng hai ngôn ngữ. (Quy ước danh xưng + danh hiệu 13–14/12 đã bỏ ngày 15/12.)
 - **4 tộc: Nhân, Yêu, Quỷ, Linh** (sửa 14/12: Thú đổi tên thành Yêu; bỏ Vũ vì giống một nhánh của Yêu, thay bằng Quỷ), không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
 
@@ -206,7 +206,7 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 ## 6. Nhân vật đã thiết kế
 
 ### 🐺 Vô Ảnh (無影) · sói trắng · sát thủ (làm lại, chốt 15/12) · Yêu tộc · thay Hắc Hổ Blight
-- **Tên (chốt 15/12):** **Vô Ảnh**. Tên tiếng Anh chưa chốt.
+- **Tên (chốt 15/12):** **Vô Ảnh**. Tên tiếng Anh **Nihan** (tiếng Ba Tư نهان, "ẩn giấu"; đọc "ni-han"). Lưu ý: ở Thổ Nhĩ Kỳ cũng là tên nữ.
 - **Chỉ số (chốt 15/12, máu giấy):** gốc 15/9/8 (Máu/Sát thương/Tốc) → sau Yêu +20%: **18 / 10,8 / 8**. Máu thấp nhất đội, sát thương cao nhất, nhanh nhất.
 Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng hình bỏ lượt rồi nổ) và quá mạnh (combo 450% + khoá chiêu ngay). Sát thủ đầu tiên phải trực diện: lượt nào cũng ra đòn. Hình hổ để dành cho nhân vật khác. Hình tượng mới: sói trắng; tên chưa chốt.
 
