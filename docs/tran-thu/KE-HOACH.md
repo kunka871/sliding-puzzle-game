@@ -5,6 +5,12 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 
 **Hiện tại: Giai đoạn 1.**
 
+## Tầm nhìn dài hạn (chủ dự án, 15/12)
+
+- **Mục tiêu cuối là một cộng đồng**, không chỉ một game bán được. Các trụ cột hợp với hướng này đã có trong thiết kế: PvP gián tiếp tạo map / vượt map (BAI-DO), questline theo tổ hợp đội, bảng xếp hạng người tạo map.
+- **Muốn có thu nhập, không muốn nổi tiếng cá nhân:** phát hành dưới tên studio/công ty, mọi kênh cộng đồng đứng tên studio.
+- Cộng đồng cần vận hành đều (cập nhật, kiểm duyệt, sự kiện): đây là khâu yếu của chủ dự án, AI hỗ trợ phần soạn nội dung và theo dõi.
+
 ## Các giai đoạn
 
 | # | Giai đoạn | Tiêu chí qua |
