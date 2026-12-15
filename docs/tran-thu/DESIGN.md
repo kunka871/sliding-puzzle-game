@@ -205,7 +205,9 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 ## 6. Nhân vật đã thiết kế
 
-### Sát thủ (làm lại, chốt bộ chiêu 15/12) · Yêu tộc · thay Hắc Hổ Blight
+### 🐺 Bạch Lang Vô Ảnh (白狼無影) · sát thủ (làm lại, chốt 15/12) · Yêu tộc · thay Hắc Hổ Blight
+- **Tên (chốt 15/12):** Bạch Lang Vô Ảnh, gọi tắt **Vô Ảnh**. Tên tiếng Anh chưa chốt.
+- **Chỉ số (chốt 15/12, máu giấy):** gốc 15/9/8 (Máu/Sát thương/Tốc) → sau Yêu +20%: **18 / 10,8 / 8**. Máu thấp nhất đội, sát thương cao nhất, nhanh nhất.
 Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng hình bỏ lượt rồi nổ) và quá mạnh (combo 450% + khoá chiêu ngay). Sát thủ đầu tiên phải trực diện: lượt nào cũng ra đòn. Hình hổ để dành cho nhân vật khác. Hình tượng mới: sói trắng; tên chưa chốt.
 
 | | Tên (tạm) | Hiệu ứng |
@@ -215,7 +217,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 | **Chiêu 2** | **Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
 
 - Số hồi chiêu, ngưỡng 10% và ×2 là số khởi điểm, chỉnh sau khi đo bằng bot trong run.
-- **Điểm yếu: máu giấy** dù là Yêu tộc (chỉ số chốt sau).
+- **Điểm yếu: máu giấy** dù là Yêu tộc.
 - **Hình tượng: sói trắng** (chốt 15/12). Phải tách khỏi Mê Vụ Liệp Khuyển (chó săn xám tro, bốn chân): sói trắng là dạng người đứng hai chân, lông trắng.
 - Bỏ Thối rữa (Hủ Thực) khỏi nhân vật này; cơ chế để dành (BAI-DO).
 
