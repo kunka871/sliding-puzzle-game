@@ -2,7 +2,7 @@
 <html lang="vi"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Trận Thử</title>
+<title>Luân Hồi Đạo</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none}
@@ -77,8 +77,8 @@ html,body{width:100%;height:100%;background:#0b0910;color:#efe6d2;font-family:'B
 body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 #home{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at 30% 45%,#0000,#05060acc 80%),linear-gradient(90deg,#05060ae6 0%,#05060a99 45%,#0000 75%)}
 body.onhome #home{display:block}
-#home .logo{position:absolute;left:7vw;top:13vh}
-#home .t1{font-family:'Cormorant SC',serif;font-size:min(16vh,64px);color:#ffe2a6;letter-spacing:3px;text-shadow:0 0 18px #d9b26a88,0 3px 6px #000;line-height:1}
+#home .logo{position:absolute;left:7vw;top:13vh;z-index:2}
+#home .t1{font-family:'Cormorant SC',serif;font-size:min(12.5vh,52px);color:#ffe2a6;letter-spacing:3px;text-shadow:0 0 18px #d9b26a88,0 3px 6px #000;line-height:1}
 #home .t2{font-size:13px;color:#d9b26a;letter-spacing:1px;margin-top:6px}
 #home .hb{position:absolute;left:7vw;top:44vh;display:flex;flex-direction:column;gap:8px;width:220px}
 #home .hb button{padding:9px 14px;border:1px solid #8a6a32;border-radius:10px;background:linear-gradient(#2c2232e6,#1a141fe6);color:#ffe2a6;font-weight:800;font-size:15px;font-family:inherit;text-align:left;box-shadow:0 3px 10px #000a}
@@ -635,7 +635,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.79';
+const VER='0.80';
 const SET=Object.assign({speed:1,shake:true,god:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 function saveSet(){try{localStorage.setItem('tt_set',JSON.stringify(SET))}catch(e){}}
 let DBG=(()=>{try{return JSON.parse(localStorage.getItem('tt_log')||'[]')}catch(e){return []}})(),dbgT=0;
@@ -718,7 +718,7 @@ function openSettings(){
   h+=(RUN?'<div class="row"><span>Run</span><button onclick="if(confirm(\'Bỏ run hiện tại và bắt đầu lại?\')){closeM();leaveHome();newRun()}">Bỏ run, làm lại</button></div>':'')+
     '<h4>📋 Báo cáo lỗi</h4><p class="sm">Game tự ghi diễn biến và lỗi ngay trên máy (không gửi đi đâu). Bấm xuất rồi dán vào chat để mình đọc.</p>'+
     '<button onclick="openReport()">Xuất báo cáo</button>'+(document.body.classList.contains('onhome')?'':'<button onclick="goHome('+inF+')">Về menu chính</button>')+'<button onclick="closeM();'+(onMap?'renderMap()':S?'render()':'')+'">Đóng</button>'+
-    '<p class="sm" style="text-align:center;margin-top:8px">Trận Thử v'+VER+'</p>';
+    '<p class="sm" style="text-align:center;margin-top:8px">Luân Hồi Đạo v'+VER+'</p>';
   $('mbox').innerHTML=h;$('modal').style.display='flex'}
 function setNext(k){NEXT=!k?null:(k==='thachtam'||k==='misthound')?{kind:'tinhanh',elite:k}:{kind:k};dbg('thử: trận kế = '+(k||'theo bản đồ'));openSettings()}
 function jumpTo(f){if(isNaN(f)||!RUN)return;RUN.jump=f;saveRun();dbg('thử: nhảy tới tầng '+(f+1));closeM();if(document.body.classList.contains('onhome'))return showHome();if(!S||S.over)showMap()}
@@ -728,7 +728,7 @@ function winNow(){if(!S||S.over)return;for(const f of foes()){f.hp=0;f.dead=true
 function report(){
   const r=RUN?'tầng '+(RUN.f+1)+'/'+FLOORS+' | máu '+TEAM.map(b=>b.sn+' '+(RUN.dead.includes(b.id)?'gục':RUN.hp[b.id])).join(', '):'không có run';
   const f=S?'đang đánh: '+S.units.filter(alive).map(u=>(u.sn||u.name)+' '+u.hp+'/'+u.max).join(', ')+' | lượt '+S.turn:'đang ở bản đồ';
-  return 'Trận Thử v'+VER+' | '+navigator.userAgent+'\nMàn hình '+innerWidth+'x'+innerHeight+' dpr '+(window.devicePixelRatio||1)+'\nCài đặt '+JSON.stringify(SET)+'\nRun: '+r+'\n'+f+'\n--- Nhật ký ('+DBG.length+' dòng) ---\n'+DBG.join('\n')}
+  return 'Luân Hồi Đạo v'+VER+' | '+navigator.userAgent+'\nMàn hình '+innerWidth+'x'+innerHeight+' dpr '+(window.devicePixelRatio||1)+'\nCài đặt '+JSON.stringify(SET)+'\nRun: '+r+'\n'+f+'\n--- Nhật ký ('+DBG.length+' dòng) ---\n'+DBG.join('\n')}
 function openReport(){const t=report();
   $('mbox').innerHTML='<h3>Báo cáo lỗi</h3><textarea id="rep" readonly>'+t.replace(/</g,'&lt;')+'</textarea>'+
     '<div class="row">'+(window.AndroidApp||navigator.share?'<button onclick="shareRep()">Chia sẻ</button>':'')+'<button onclick="copyRep()">Chép</button><button onclick="if(confirm(\'Xoá toàn bộ nhật ký?\')){DBG=[];dbg(\'(đã xoá nhật ký)\');openReport()}">Xoá nhật ký</button></div><button onclick="openSettings()">Quay lại</button>';
@@ -741,7 +741,7 @@ function boot(){dbg('== Mở game v'+VER+' '+innerWidth+'x'+innerHeight);
 // ----- Màn hình chính -----
 function showHome(){document.querySelectorAll('.flt').forEach(e=>e.remove());S=null;CUR=null;mode=null;busy=false;closeM();document.body.classList.remove('onmap');document.body.classList.add('onhome');
   const has=!!RUN,f=has?(RUN.fight?RUN.fight.floor:RUN.f)+1:0;
-  $('home').innerHTML='<div class="logo"><div class="t1">Trận Thử</div><div class="t2">Chương 1 · Quan đạo sương mù</div></div>'+
+  $('home').innerHTML='<div class="logo"><div class="t1">Luân Hồi Đạo</div><div class="t2">Chương 1 · Quan đạo sương mù</div></div>'+
     '<div class="hb">'+(has?'<button class="main" onclick="contRun()">Tiếp tục<small>'+(RUN.fight?'đang đánh tầng '+f:'tầng '+Math.max(1,f)+'/'+FLOORS)+'</small></button>':'')+
     '<button'+(has?'':' class="main"')+' onclick="startRun()">Run mới</button><button onclick="openSettings()">Cài đặt</button>'+
     (window.AndroidApp?'<button onclick="AndroidApp.exit()">Thoát</button>':'')+'</div>'+

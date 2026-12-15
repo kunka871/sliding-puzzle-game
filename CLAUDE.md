@@ -5,7 +5,7 @@ File này dành cho mọi phiên AI làm việc trên repo. Đọc hết trướ
 ## Repo này là gì
 
 Bộ game mobile nhỏ viết bằng HTML5 + JS, đóng gói APK Android qua WebView (không dùng Gradle).
-Dự án chính hiện tại: **Trận Thử**, game roguelike chiến thuật theo lượt trên điện thoại (`games/tran-thu`).
+Dự án chính hiện tại: **Luân Hồi Đạo** (tên cũ "Trận Thử"; thư mục và mã gói vẫn giữ `tran-thu`), game roguelike chiến thuật theo lượt trên điện thoại (`games/tran-thu`).
 
 ## Source of truth
 

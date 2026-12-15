@@ -1,4 +1,4 @@
-# Kế hoạch: Trận Thử
+# Kế hoạch: Luân Hồi Đạo
 
 Bức tranh lớn, chia theo giai đoạn. **Chỉ làm việc của giai đoạn hiện tại**; việc của giai đoạn sau ghi ở đây hoặc vào `BAI-DO.md`.
 Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi "đạt chưa".

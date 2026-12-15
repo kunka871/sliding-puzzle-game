@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- **Bản 0.80 · Đổi tên game: Luân Hồi Đạo** (thay tên tạm Trận Thử). Giữ thư mục và mã gói cũ.
 - **Bản 0.79:** màn hình chính (Tiếp tục / Run mới / Cài đặt / Thoát), nút Về menu chính; sửa lỗi tắt app giữa trận bị bỏ qua trận đó (giờ đánh lại từ đầu). Bot thử: lần này vượt đủ 10 tầng.
 - **Bản 0.78:** run thử 10 trận có bản đồ rẽ nhánh (DESIGN mục 2), máu giữ giữa trận, nghỉ chân hồi 40%, quái +5%/tầng, tự lưu; menu Cài đặt (tốc độ, rung, mục thử nghiệm); nhật ký + Xuất báo cáo (APK có cầu nối chép/chia sẻ); biểu tượng chiêu bằng ảnh; nền vẽ tay; sửa lỗi phông chữ không tải từ 0.77 (đường dẫn sai trong fonts.css). Thử bot: đội smart không phần thưởng gục ở tầng 6.
 - Chốt run thử tối giản (bắt đầu sớm một phần Giai đoạn 2 để có bối cảnh cân bằng).

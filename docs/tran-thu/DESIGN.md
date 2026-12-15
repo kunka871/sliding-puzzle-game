@@ -1,10 +1,12 @@
-# Trận Thử: thiết kế hiện hành (source of truth)
+# Luân Hồi Đạo: thiết kế hiện hành (source of truth)
 
 Cập nhật: 2026-12-14. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
 ---
+
+**Tên game (chốt 15/12):** **Luân Hồi Đạo** (輪迴道, con đường luân hồi), chủ dự án đặt. Hợp với roguelike: mỗi run là một vòng luân hồi. Tên tiếng Anh: chưa chốt. Thư mục `games/tran-thu` và mã gói `vn.tranthu.game` giữ nguyên để không mất dữ liệu đã lưu trên máy. Tra nhãn hiệu trước khi phát hành.
 
 ## 1. Giá trị cốt lõi
 

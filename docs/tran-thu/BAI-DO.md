@@ -1,4 +1,4 @@
-# Bãi đỗ ý tưởng: Trận Thử
+# Bãi đỗ ý tưởng: Luân Hồi Đạo
 
 Ý tưởng hay nhưng chưa làm. Chỉ mở lại khi chủ dự án đồng ý. Ghi kèm lý do cất.
 
@@ -19,7 +19,6 @@
 | **Điểm yếu của tộc** (gồm "Linh nửa hồi máu") | Tạm cất, chơi thử rồi tính. Hướng đã loại cho Thú: nửa hiệu quả Ấn; nửa Khiên (chặn build tank); nửa chỉ số cộng thêm trong run; −25% sát thương lên Linh | 13/12 |
 | **PvP gián tiếp: một bên tạo map, một bên vượt map.** Người tạo xếp quái/trận theo ngân sách; người khác mang đội vào vượt. 14/12: chủ dự án nghiêng về làm trụ cột chơi dài hơi. Ngân sách quái/trận là giới hạn duy nhất (không bắt người tạo tự vượt); map khó không ai qua được thì lên top bảng xếp hạng người tạo | Cần đủ nhân vật, item và máy chủ lưu đội hình. Xếp "Về sau" trong KE-HOACH.md | 13/12 |
 | **Kiểu quái khắc chế lối chơi (nháp, chưa duyệt):** Lột xác (rũ hiệu ứng xấu định kỳ) vs tích tầng; Da đá (chỉ đòn đầu mỗi lượt ăn đủ) vs dồn sát thương; Xé giáp vs khiên; Gieo hoại huyết vs hồi máu; Cuồng nộ vs khống chế | Hướng đúng, chi tiết chưa duyệt; dùng khi thiết kế quái | 13/12 |
-| **Đổi tên game** ("Trận Thử" chỉ là tên tạm) | Chọn sau khi chốt chủ đề và tiền đề câu chuyện | 14/12 |
 | **Cameo cuối game:** con mèo của chủ dự án xuất hiện thoáng qua, như dấu ấn cá nhân | Làm khi viết phần kết câu chuyện | 14/12 |
 | **Sương che** (khi còn sống, đồng đội nhận ít hơn 30% sát thương) | Bỏ khỏi lính 1 cho đơn giản; dùng cho quái khác sau | 14/12 |
 | **Bầy quạ:** hiệu ứng bầy đàn cho quạ (đi đông thì mạnh hơn) | Lính 3 giữ đơn giản trước; thêm khi làm bản nâng cấp hoặc quái chương sau | 14/12 |
