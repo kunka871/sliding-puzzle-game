@@ -342,6 +342,10 @@ Icons left to right:
 2) A closed dome of interwoven golden lightning; inside it, a small calm silhouette of the thunder imp sitting cross-legged on a cloud, lightning raging outside.
 3) An open upturned palm seen from the front; golden lightning compressed into a small dense swirling orb in the centre of the palm. Golden, not blue; the hand is not thrusting forward.
 
+### Lượt 1b: sửa 2 biểu tượng Lục Thiểm (dùng công cụ chọn vùng trên bảng gen 1)
+- Ô giữa: Replace this icon. A vague glowing humanoid silhouette with no face and no details, standing; golden lightning bolts woven together to form a suit of armour around it: a helmet, heavy shoulder pauldrons, a chest plate and arm guards, all made of crackling lightning. Dark storm background, same round painted style.
+- Ô phải: Replace this icon. A palm strike: a small pale blue-white hand with glowing lightning-crack veins thrusts an open palm straight toward the viewer, fingers up, palm facing us; a burst of golden lightning blasts out from the palm as a cone-shaped shockwave toward the viewer. Golden lightning, not blue. Same round painted style.
+
 ### Lượt 2: Tử Nhận (gửi kèm blight.png)
 Create a game skill icon sheet: exactly 3 round icons in one horizontal row on a plain flat near-black background (#151515), evenly spaced, same size, each a full circle with soft edge glow. Style: painted 2D dark fantasy, ancient Chinese wuxia mood, matching the attached character art, dramatic lighting, one bold clear silhouette per icon that reads at 64px. No text, no letters, no borders, no frames, no UI. Colour theme: violet-purple glow on black, shadowy smoke. Character: a hooded black tiger assassin with glowing violet stripes and eyes, curved daggers with violet blades dripping violet ichor, cloth-wrapped hands.
 Icons left to right:
