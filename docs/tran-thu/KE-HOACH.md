@@ -44,4 +44,4 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 ## Trước khi phát hành thương mại
 
 - Tra nhãn hiệu cho các tên quan trọng (tên game, tên tướng như Blight, Rokusen) trên WIPO Global Brand Database.
-- Xem lại điều khoản dùng ảnh AI, cân nhắc vẽ lại.
+- **Vẽ lại đồng bộ cả bộ nhân vật một đợt** (chốt 15/12: ảnh hiện tại chỉ là ảnh tạm); xem lại điều khoản dùng ảnh AI hoặc thuê họa sĩ.

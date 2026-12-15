@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Mỹ thuật: ảnh nhân vật hiện tại là **ảnh tạm**, không mài từng ảnh; khi bộ chương 1 chốt gameplay thì vẽ lại đồng bộ cả bộ một đợt. Lý do: ảnh AI gen rải rác lệch tông dần.
 - Vô Ảnh: cho phép chuỗi giết (giết trong lượt tàng hình thì tàng hình tiếp); nerf sau nếu cần.
 - Chiêu Vô Ảnh: **Tập Kích / Ambush** (nội tại), **Sát Cơ / Murder Mark**, **Đoạt Mệnh / Kill Secured**. Tàng hình chỉ kéo dài đến lượt kế của nó, đến lượt là mất, dù ra đòn hay không.
 - Tên tiếng Anh của Vô Ảnh: **Nihan** (Ba Tư, "ẩn giấu"). Đã loại Mukage (quá Nhật), Wuying (phiên âm xấu), và các tên ghép với veil.
