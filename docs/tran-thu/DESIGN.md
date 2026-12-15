@@ -222,6 +222,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Điểm yếu: máu giấy** dù là Yêu tộc.
 - **Hình tượng: sói trắng** (chốt 15/12). Phải tách khỏi Mê Vụ Liệp Khuyển (chó săn xám tro, bốn chân): sói trắng là dạng người đứng hai chân, lông trắng.
 - Bỏ Thối rữa (Hủ Thực) khỏi nhân vật này; cơ chế để dành (BAI-DO).
+- **Ảnh tạm (duyệt 15/12):** `docs/tran-thu/art/voanh.png`, sprite tách nền bằng BiRefNet (`games/tran-thu/voanh.png`). Đã vào code từ bản 0.81. Chỉ báo ☠ hiện trên quái khi đang chọn Đoạt Mệnh, gồm cả mục tiêu sẽ chết thẳng lẫn sẽ bị kết liễu.
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (bản cũ 13/12, đã thay bằng mục trên; giữ để tham khảo)
 

@@ -147,6 +147,25 @@ Creature: "Mistbound Razor", a small spirit of wind living in an endless fog. A 
 Style: stylized fantasy game creature art, semi-realistic painted look matching a dark fantasy roguelike, clear bold shapes and moderately thick outlines, rich painted colors, clean readable silhouette that still reads at small mobile-screen size. Not photorealistic. No text, no watermark.
 ```
 
+## Vô Ảnh / Nihan (sát thủ sói trắng, ảnh tạm 15/12)
+
+Gen lần 1 ra cáo + kunai, nét hoạt hình lệch tông; lần 2 (đính kèm ảnh mẫu tối) ra ảnh được duyệt `voanh.png`.
+
+```
+Vẽ theo ĐÚNG phong cách của ảnh đính kèm (nét vẽ, ánh sáng, chất liệu, độ tối), nhưng là nhân vật mới dưới đây. Không chép nhân vật trong ảnh.
+Khung dọc 3:4, toàn thân.
+Nhân vật: "Vô Ảnh", sát thủ SÓI trắng dạng người, đứng hai chân.
+- Đầu SÓI, không phải cáo: mõm dài, dày và chắc; tai nhỏ dựng thẳng; trán rộng; ánh mắt lạnh, miệng khép, không cười.
+- Thể hình: gầy, thon, chân tay dài, nhanh nhẹn; không vạm vỡ.
+- Chân sói gập ngược kiểu thú (digitigrade); đuôi sói dài, thẳng, lông không xù to.
+- Lông trắng có kết cấu, hơi lấm bụi ở chân và cẳng tay, vài vết sẹo nhỏ. Mắt xanh băng, sáng nhẹ.
+- Trang phục: mũ trùm và áo choàng ngắn xám đậm, sờn rách ở mép; quần vải tối; đai lưng quấn vải; băng quấn cẳng tay và cổ chân.
+- Vũ khí: hai dao găm lưỡi thẳng, chuôi quấn vải; KHÔNG phải kunai. Cầm ngược, lưỡi chĩa xuống dọc cẳng tay.
+- Tư thế: khom thấp, trọng tâm dồn về trước như sắp lao đi.
+- Ánh sáng: rọi gắt từ một phía, bóng đổ đậm, viền sáng lạnh trên lông trắng. Nền tối, chút sương mỏng dưới chân.
+Không chữ, không watermark.
+```
+
 ## Nền trận chương 1: quan đạo cổ bỏ hoang (chốt 15/12, bố cục lệch)
 Tranh nền màn chiến đấu cho game điện thoại, khổ ngang 3:2, tranh vẽ tay 2D dark fantasy, không khí kiếm hiệp cổ trang Trung Hoa, khớp phong cách các nhân vật đính kèm. Cảnh: một quan đạo cổ bỏ hoang xuyên qua rừng sương lúc chạng vạng sắp tối. Bố cục tự nhiên, lệch, không đối xứng. Con đường lát đá cổ nứt vỡ, rêu và cỏ mọc xuyên qua khe đá, đi từ tiền cảnh rồi uốn cong khuất dần vào sương ở phía xa. Cây cổ thụ xám đen cong queo mọc lệch: một cụm thân cây to sát mép trái, phía bên phải chỉ có vài cây nhỏ thưa thớt ở xa. Sương mù xám trắng dày dần về phía xa, che mất cuối đường. Gần cụm cây bên trái: một tấm bia đá chỉ đường cũ đổ nghiêng, chữ đã mòn không đọc được. Ở một chỗ khác bên đường: một chiếc nón tre rơi trên đất và một chiếc đèn lồng giấy vỡ còn le lói ánh cam. Tông màu xám xanh lạnh, ánh cam ấm duy nhất từ chiếc đèn lồng.
 Bố cục cho game: dải giữa và nửa dưới là mặt đất rộng, phẳng, ít chi tiết, tương phản thấp để nhân vật đứng lên nổi rõ; các chi tiết kể chuyện nằm ở rìa, không chen vào giữa. Mép trên cùng và mép dưới cùng tối, đơn giản, không có chi tiết quan trọng vì sẽ bị cắt và bị giao diện che. Không có nhân vật, không quái vật, không động vật, không chữ, không giao diện, không cổng torii, không đền Nhật, không hoa bỉ ngạn.
