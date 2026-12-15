@@ -147,6 +147,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 ### Quái đã thiết kế: chương 1 (vùng sương mù)
 
+**Nền trận chương 1 (chốt 15/12):** quan đạo cổ bỏ hoang xuyên rừng sương lúc chạng vạng. Đường lát đá nứt, cổ thụ xám đen hai bên, sương dày về phía xa; dấu vết người lạc ở rìa (bia đá chỉ đường đổ, nón tre rơi, đèn lồng vỡ còn le lói). Tông xám xanh lạnh, điểm ấm duy nhất là đèn lồng. Không torii, không bỉ ngạn. Giữa và nửa dưới phẳng để nhân vật nổi; mép trên và góc dưới tối cho giao diện. Prompt ở `art/PROMPTS.md`.
+
 **Mê Vụ Lữ Khách** (迷霧旅客) / **Mistbound Wanderer** · Lính · tộc Nhân (không điểm cộng tộc) · chốt 14/12
 - Nguồn gốc (một trong nhiều cách hiểu, để ngỏ): kẻ lang thang đã dừng bước và bị sương nuốt. "Mistbound" là số phận chung, có thể thành họ quái; boss chương 1 có thể nối vào (kẻ Mistbound đầu tiên).
 - Chỉ số: 60% mức chuẩn → Máu 24 · Sát thương 3.6 · Tốc 3.6 (làm tròn khi cài).
