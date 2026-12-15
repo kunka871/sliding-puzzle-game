@@ -286,3 +286,49 @@ Keep exactly the same character as in this image: same face, horns, white hair, 
 New pose (counter stance): a low, wide, rooted horse stance, perfectly balanced. Upper front arm raised vertically in front of the face as a guard; upper back arm extended forward with an open palm, ready to parry. The two lower arms pulled back to the hips with tightly clenched fists, coiled and ready to strike back. Eyes half-closed, calm and focused, no grin. A swirling dark crimson aura wraps around the whole body like a shield, brighter around the four hands.
 ```
 
+
+## Giao diện màn chiến đấu: ảnh mẫu (mockup) để chốt phong cách (bản 15/12)
+
+```
+Design a mobile game UI mockup: one full screenshot of a turn-based battle screen, LANDSCAPE, aspect ratio 19.5:9 (phone held sideways).
+
+Game: a dark fantasy roguelike with an original Eastern-inspired world (not tied to any real country). Mood: misty haunted forest, ancient, dangerous, elegant.
+
+Layout (keep exactly this arrangement):
+- Background: dark misty pine forest at night, soft fog. The middle of the screen is open ground where the fight happens.
+- Left half: 3 hero characters standing in a loose group, facing RIGHT (a purple shadow tiger-man assassin, a small thunder child on a cloud with a ring of drums, a four-armed red demon martial artist).
+- Right half: 4-5 monsters facing LEFT (a hooded wanderer with a curved blade, a ghostly mist hound, a crow, a small tornado spirit, a giant shell beetle).
+- Above each character: a compact health bar (green for heroes, red for monsters) with the HP number inside, and 1-2 tiny status tags above it.
+- Above each monster: a small intent badge (dark red pill) showing a sword icon, a damage number and a tiny portrait of who it targets.
+- Top center: a horizontal "turn order" bar, an ornate framed strip with 6-8 small circular portraits in a row; the current one is larger with a golden glow. Hero portraits have a jade-green rim, monster portraits a crimson rim.
+- Top right: a small round settings button.
+- Bottom left: an "active character" card: round portrait in an ornate frame, the character name in an elegant serif font, and one line of battle log text under it.
+- Bottom right: 3 round skill buttons in a row, the rightmost (basic attack) is the largest; each button has an ornate gold-bronze ring frame, a painted skill icon inside, and a small name plate below. One button shows a cooldown number over a darkened icon.
+
+UI style: hand-crafted premium mobile RPG interface. Frames made of dark lacquered wood and aged bronze-gold metal with subtle Eastern cloud and knot engravings; panels are deep plum-black with a soft inner glow; accent colors gold, jade green, crimson. Clean, readable, not cluttered; generous spacing; UI elements small enough to leave the battlefield visible. Elegant serif font for names, clean sans-serif for numbers.
+
+Keep text minimal and short (names and numbers only). No watermark, no logos.
+```
+
+## Bộ biểu tượng chiêu: lưới 3×3 (bản 15/12)
+
+```
+Create a sheet of 9 game skill icons in a 3x3 grid on a plain dark background, all in one consistent style. Each icon is a painted circular medallion (same size, same circular dark background inside), with clear space between icons so they can be cut out.
+
+Style: hand-painted fantasy RPG skill icons, bold readable shapes, strong silhouettes, rich colors with glowing accents, dark fantasy with an Eastern touch. Readable at small size. No text, no letters, no numbers, no frames or borders (the game adds its own gold ring).
+
+Row 1 (shadow tiger assassin, purple and black):
+1. "Hidden Threat": a glowing violet eye half-hidden in swirling black smoke.
+2. "Clean Cuts": three crossing violet slash marks from twin reverse-grip daggers.
+3. "Basic attack": a single curved dagger with a purple glint.
+
+Row 2 (thunder child, gold and white lightning):
+4. "Thunder God's Aegis": a round shield made of crackling golden lightning.
+5. "Lightning Strike": an open palm releasing a bright forked lightning bolt.
+6. "Basic attack": a red taiko drum struck by a drumstick, small sparks.
+
+Row 3 (four-armed red demon martial artist, crimson and bronze):
+7. "Unbreakable" (defensive stance): four red muscular arms crossed in a guard, dark crimson aura.
+8. "Bonebreaker": a bandaged red fist smashing forward, cracked bone shards flying.
+9. "Basic attack": a bandaged red fist with a small crimson impact burst.
+```
