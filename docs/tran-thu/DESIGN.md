@@ -205,7 +205,19 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 
 ## 6. Nhân vật đã thiết kế
 
-### 🐯 Hắc Hổ Blight: sát thủ khống chế (chốt 13/12)
+### Sát thủ (làm lại, chốt bộ chiêu 15/12) · Yêu tộc · thay Hắc Hổ Blight
+Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng hình bỏ lượt rồi nổ) và quá mạnh (combo 450% + khoá chiêu ngay). Sát thủ đầu tiên phải trực diện: lượt nào cũng ra đòn. Hình hổ để dành cho nhân vật khác; con vật và tên mới chưa chốt.
+
+| | Tên (tạm) | Hiệu ứng |
+|---|---|---|
+| **Nội tại** | chưa đặt | Hạ gục một kẻ địch thì vào trạng thái **tàng hình** (không bị chỉ định, vẫn dính đòn diện rộng, ra đòn là hiện hình). Đòn đánh ra khi đang tàng hình **chắc chắn chí mạng: ×2 sát thương, chỉ nhát đầu tiên** (không ngẫu nhiên, để người chơi tính trước được) |
+| **Chiêu 1** | Đánh dấu con mồi · hồi 2 | Gây 100% sát thương cơ bản và gắn **dấu con mồi** lên mục tiêu tới lượt kế của nó. Chỉ chính nó được hưởng: đòn của nó lên con mồi +50% sát thương (phương án đồng đội cùng hưởng bị loại vì quá mạnh) |
+| **Chiêu 2** | **Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 15% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
+
+- Số hồi chiêu, ngưỡng 15% (chủ dự án đề xuất 10%) và ×2 là số khởi điểm, chỉnh sau khi đo bằng bot trong run.
+- Bỏ Thối rữa (Hủ Thực) khỏi nhân vật này; cơ chế để dành (BAI-DO).
+
+### 🐯 Hắc Hổ Blight: sát thủ khống chế (bản cũ 13/12, đã thay bằng mục trên; giữ để tham khảo)
 
 **Bản sắc:** thần chết đi săn. Tàn bạo, hung hăng, gieo sợ hãi bằng sự thối rữa. Vết thương nó để lại mục từ bên trong.
 

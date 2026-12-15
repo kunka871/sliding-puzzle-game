@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- **Làm lại sát thủ** (thay Hắc Hổ Blight): lối chơi trực diện. Nội tại: hạ gục thì tàng hình, đánh từ tàng hình chí mạng ×2 nhát đầu. Chiêu 1 đánh dấu con mồi (100%, chỉ nó +50% lên con mồi tới lượt kế). Chiêu 2 Kill Secured (2×125%, kết liễu dưới 15%). Bỏ Thối rữa. Hổ để dành cho nhân vật khác; con vật mới chưa chốt.
 - Tên tiếng Anh: **Path of Infinity**.
 - **Bản 0.80 · Đổi tên game: Luân Hồi Đạo** (thay tên tạm Trận Thử). Giữ thư mục và mã gói cũ.
 - **Bản 0.79:** màn hình chính (Tiếp tục / Run mới / Cài đặt / Thoát), nút Về menu chính; sửa lỗi tắt app giữa trận bị bỏ qua trận đó (giờ đánh lại từ đầu). Bot thử: lần này vượt đủ 10 tầng.
