@@ -216,6 +216,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 | **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 2 | Gây 100% sát thương cơ bản và gắn **dấu con mồi** lên mục tiêu tới lượt kế của nó. Chỉ chính nó được hưởng: đòn của nó lên con mồi +50% sát thương (phương án đồng đội cùng hưởng bị loại vì quá mạnh) |
 | **Chiêu 2** | **Đoạt Mệnh / Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
 
+- **Chuỗi giết (chốt 15/12): cho phép.** Đòn chí mạng trong lượt tàng hình mà giết thêm thì tàng hình tiếp. Nếu quá mạnh thì địch có cách khắc chế hoặc nerf sau.
 - Số hồi chiêu, ngưỡng 10% và ×2 là số khởi điểm, chỉnh sau khi đo bằng bot trong run.
 - **Điểm yếu: máu giấy** dù là Yêu tộc.
 - **Hình tượng: sói trắng** (chốt 15/12). Phải tách khỏi Mê Vụ Liệp Khuyển (chó săn xám tro, bốn chân): sói trắng là dạng người đứng hai chân, lông trắng.

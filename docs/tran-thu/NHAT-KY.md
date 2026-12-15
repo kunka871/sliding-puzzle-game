@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Vô Ảnh: cho phép chuỗi giết (giết trong lượt tàng hình thì tàng hình tiếp); nerf sau nếu cần.
 - Chiêu Vô Ảnh: **Tập Kích / Ambush** (nội tại), **Sát Cơ / Murder Mark**, **Đoạt Mệnh / Kill Secured**. Tàng hình chỉ kéo dài đến lượt kế của nó, đến lượt là mất, dù ra đòn hay không.
 - Tên tiếng Anh của Vô Ảnh: **Nihan** (Ba Tư, "ẩn giấu"). Đã loại Mukage (quá Nhật), Wuying (phiên âm xấu), và các tên ghép với veil.
 - **Bỏ danh hiệu:** mỗi nhân vật một tên Việt + một tên Anh. Lục Thiểm / Rokusen; sói trắng tên Vô Ảnh.
