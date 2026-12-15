@@ -29,6 +29,14 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Đồ:** mỗi run build lại từ đầu. Đồ có nội tại thiên về cơ chế hơn chỉ số, ghép được (chi tiết chưa chốt).
 - **Run dài nhưng phải thú vị:** lưu sau mỗi nút, chia chương, mỗi chương có bộ địch và trùm riêng.
 
+### Run thử 10 trận (bản tối giản, chốt 15/12, cài 0.78)
+- Đội cố định 3 tướng (chưa có màn chọn 5 lấy 3). Bản đồ 10 tầng sinh ngẫu nhiên, đi trái sang phải, mỗi tầng 2–3 nút nối rẽ nhánh không cắt chéo.
+- Nút: **Trận thường** (lính ngẫu nhiên), **Tinh anh** (1 tinh anh + 3 lính), **Nghỉ chân** (tướng còn sống hồi 40% máu tối đa; Quỷ +20% theo luật tộc), **Trận cuối** tầng 10 (2 tinh anh cùng lúc, tạm thay trùm). Tầng 1 chỉ trận thường; tầng 2 có thể tinh anh; tầng 9 luôn có ít nhất 1 Nghỉ chân.
+- Quái mạnh thêm 5% Máu và Sát thương mỗi tầng. Máu đội giữ nguyên giữa các trận; tướng gục mất luôn trong run; gục hết là thua run. Tự lưu sau mỗi nút.
+- **Cài đặt:** tốc độ hoạt ảnh 1x/2x/3x, rung màn hình. **Thử nghiệm:** bất tử, ép trận kế (lính / từng tinh anh / trận cuối), nhảy tầng, hồi đầy + hồi sinh, thắng ngay, đánh lại, +1 Ấn, bỏ run.
+- **Báo cáo lỗi:** game ghi diễn biến, thao tác và mọi lỗi vào nhật ký trên máy (800 dòng gần nhất); nút Xuất báo cáo cho Chép hoặc Chia sẻ để dán vào chat. Không tự gửi đi đâu.
+- Chưa có: phần thưởng sau trận, vàng/shop, sự kiện, tuyển quân, trùm thật.
+
 ## 2b. Câu chuyện (chốt hướng 14/12)
 
 - Có **cốt truyện đủ hay**, không chỉ một câu mở đầu.

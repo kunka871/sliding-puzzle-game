@@ -5,6 +5,8 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- **Bản 0.78:** run thử 10 trận có bản đồ rẽ nhánh (DESIGN mục 2), máu giữ giữa trận, nghỉ chân hồi 40%, quái +5%/tầng, tự lưu; menu Cài đặt (tốc độ, rung, mục thử nghiệm); nhật ký + Xuất báo cáo (APK có cầu nối chép/chia sẻ); biểu tượng chiêu bằng ảnh; nền vẽ tay; sửa lỗi phông chữ không tải từ 0.77 (đường dẫn sai trong fonts.css). Thử bot: đội smart không phần thưởng gục ở tầng 6.
+- Chốt run thử tối giản (bắt đầu sớm một phần Giai đoạn 2 để có bối cảnh cân bằng).
 - Lắp nền vẽ tay quan đạo cổ làm nền trận tạm (`bg1.jpg`, gốc `art/bg_quandao.png`); thiếu ảnh thì về nền vẽ bằng code.
 - Chốt nền trận chương 1: quan đạo cổ bỏ hoang trong rừng sương.
 - Chốt bộ biểu tượng Lục Thiểm (`art/icons_lucthiem.png`): Lôi Kiếp, Thủ Hộ (pháp tướng sét), Chưởng Tâm Lôi; đã lắp ag/pl vào nút, Lôi Kiếp lưu sẵn `icons/lucthiem_lk.png`.

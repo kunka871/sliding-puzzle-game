@@ -4,7 +4,13 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
+import android.content.Intent;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
+import android.widget.Toast;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -21,9 +27,31 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);          // lưu kỷ lục (localStorage)
         s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient());
+        web.addJavascriptInterface(new Bridge(), "AndroidApp"); // chép / chia sẻ văn bản (báo cáo lỗi)
         web.setBackgroundColor(__BG__);
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    /** Cầu nối cho trang web: chép vào bộ nhớ tạm và chia sẻ văn bản qua ứng dụng khác. */
+    public class Bridge {
+        @JavascriptInterface
+        public void copy(final String text) {
+            runOnUiThread(new Runnable() { public void run() {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(ClipData.newPlainText("bao-cao", text));
+                Toast.makeText(MainActivity.this, "Đã chép báo cáo", Toast.LENGTH_SHORT).show();
+            }});
+        }
+        @JavascriptInterface
+        public void share(final String text) {
+            runOnUiThread(new Runnable() { public void run() {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_TEXT, text);
+                startActivity(Intent.createChooser(i, "Gửi báo cáo"));
+            }});
+        }
     }
 
     private void hideSystemUi() {
