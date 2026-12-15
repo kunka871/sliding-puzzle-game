@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Lôi Kiếp: đầu mỗi lượt Lục Thiểm tự gõ 1 trống. Bot đo: ~1 lần nổ/trận, nhưng thường nổ khi chỉ còn 1–2 quái (tổng 24–37) vì Vô Ảnh dọn quá nhanh.
 - Lôi Kiếp đổi thành diện rộng: 6 đợt sét lên toàn bộ địch, mỗi đợt 40% (thay 6 tia 35% ngẫu nhiên). Bot đo: trung bình chỉ nổ 0,12 lần/trận vì tích trống chậm.
 - **Bản 0.83:** Sát Cơ đổi: không gây sát thương, hồi 3, đánh dấu con mồi đến hết lượt kế của Vô Ảnh và cho Vô Ảnh ẩn mình (tàng hình + chí mạng lượt kế). Lý do: bản cũ mâu thuẫn, không nối được combo. Bot đo: combo Đoạt Mệnh ~80 sát thương, hạ thẳng tinh anh.
 - **Bản 0.82:** Vô Ảnh giữ tàng hình đến khi ra đòn hoặc hết lượt (trước: mất ngay đầu lượt); Lôi Kiếp không giáng khi đã hết quái (giữ trống).

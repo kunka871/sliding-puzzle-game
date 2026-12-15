@@ -337,7 +337,8 @@ async function endTurn(u){
 function chooseDiscard(){return new Promise(res=>{const k=S.marks.A;
   $('mbox').innerHTML='<h3>Kho đang có 2 Ấn</h3><p>Hết lượt chỉ giữ được 1. Chọn Ấn muốn <b>giữ</b>:</p>'+k.map((e,i)=>'<button data-i="'+i+'">Giữ '+ELI[e]+' Ấn '+e+' ('+MARKD[e]+')</button>').join('');
   $('mbox').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.marks.A=[k[i]];closeM();res()});$('modal').style.display='flex'})}
-function startHeroTurn(u){u.swap=false;if(u.empNext){u.emp=true;u.empNext=false}}
+function startHeroTurn(u){u.swap=false;if(u.kiep&&u.drum<u.kiep){u.drum++;if(!FAST)float(u,'🥁 +1','#ffe08a')} // Lôi Kiếp: tự gõ 1 trống mỗi lượt
+  if(u.empNext){u.emp=true;u.empNext=false}}
 async function loop(){
   const g=S;
   if(S.over){await W(600);if(g===S)showEnd();return}
@@ -628,7 +629,7 @@ function info(id){
   else if(u.id==='huyetluyen'){h='<h3>Huyết Luyện Quỷ <small>(tên tạm)</small></h3><p>Quỷ tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Quỷ tộc: máu hồi và Khiên nhận vào +20%.</p>'+
     '<p><b>Nội tại Chiến Huyết:</b> hút máu 20% sát thương gây ra, kể cả phản đòn.</p><p><b>Bất Hoại</b> (thế): '+SK.bh.d+' Đang '+(u.stance?'trong thế.':'ngoài thế.')+'</p><p><b>Toái Cốt</b> (hồi 2): '+SK.tc.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else if(u.id==='lucthiem'){h='<h3>Lục Thiểm</h3><p>Linh tộc · hệ ⚡ Lôi · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Mọi đòn là nguyên tố Lôi, +20%.</p>'+
-    '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống. Đủ 6 trống thì giáng 6 đợt sét lên toàn bộ kẻ địch, mỗi đợt 40% sát thương; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
+    '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống; đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống. Đủ 6 trống thì giáng 6 đợt sét lên toàn bộ kẻ địch, mỗi đợt 40% sát thương; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
     '<p><b>Lôi Thần Thủ Hộ</b> (hồi 3): '+SK.ag.d+'</p><p><b>Chưởng Tâm Lôi</b> (hồi 1): '+SK.pl.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk?u.sk.n:'',wait:'Đứng chờ (không có mục tiêu)'};
     h='<h3>'+(u.img?'':u.emo+' ')+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
