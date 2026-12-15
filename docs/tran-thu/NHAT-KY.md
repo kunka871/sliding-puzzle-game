@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-14
+- Nút chiêu dùng ảnh biểu tượng (icons/<tướng>_<chiêu>.png), thiếu ảnh thì về emoji. Icon Đánh thường Huyết Luyện trùng Toái Cốt → chờ vẽ lại (bốn tay đấm liên hoàn). Thêm prompt nền trận + bộ khung UI.
 - Chốt chỉ số Huyết Luyện 40/6/6 (trong thế đánh 3, Toái Cốt 12). Bắt đầu làm lại giao diện màn chiến đấu cho ra chất game.
 - Chủ dự án thấy game dễ vì Tử Nhận quá mạnh (dồn sát thương giết trước khi địch kịp đánh). Số đo bot: Lục Thiểm chiếm ~50% tổng sát thương, Tử Nhận ~30% nhưng nhiều lượt nhất và combo Sát Cơ → Tất Sát ~36–40 vào 1 mục tiêu. Chưa chốt cách sửa (đề xuất: Sát Cơ chỉ ×2 đòn đầu). Có thể do quái còn yếu hoặc chưa có bối cảnh run; cân bằng lại khi có run. Huyết Luyện sát thương quá thấp.
 - Chốt ảnh tướng 3 (khoanh tay / hạ tấn, cùng bộ), chỉ số nháp 45/5/6. Đủ đội 3 tướng: trận lính tăng lên 5 con, tinh anh kèm 3 lính (tự chỉnh theo bot). Tiếp theo: UI/UX.

@@ -49,6 +49,7 @@ html,body{width:100%;height:100%;background:#0b0910;color:#efe6d2;font-family:'B
 .sk .ic{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;position:relative;
  background:radial-gradient(circle at 38% 30%,#3a2d4f,#16111f 72%) padding-box,conic-gradient(from 200deg,#f6dfa0,#8a6a32,#f6dfa0,#6b5226,#f6dfa0) border-box;border:3px solid transparent;box-shadow:0 4px 10px #000c,inset 0 0 12px #000c;filter:drop-shadow(0 0 0 #0000)}
 .sk .ic>span{filter:drop-shadow(0 2px 2px #000)}
+.sk .ic>img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .sk .lb{font-size:10px;font-weight:800;color:#ffe2a6;background:#0b0910d9;border:1px solid #8a6a3288;border-radius:7px;padding:0 6px;white-space:nowrap;text-shadow:0 1px 1px #000}
 .sk .cdn{position:absolute;inset:0;border-radius:50%;background:#000c;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
 .sk:disabled .ic{filter:grayscale(.85) brightness(.6)}.sk:disabled .lb{opacity:.6}
@@ -513,9 +514,9 @@ function render(){
     const placed=[];for(const q of L){let dy=0;for(let k=0;k<6;k++){const hit=placed.find(o=>q.x<o.x+o.w-2&&q.x+q.w>o.x+2&&q.y+dy<o.y+o.h-1&&q.y+dy+q.h>o.y+1);if(!hit)break;dy=hit.y-(q.y+q.h)-1}
       if(dy)q.el.style.transform='translate(-50%,calc(-100% + '+dy+'px))';placed.push({x:q.x,y:q.y+dy,w:q.w,h:q.h})}
   }
-  const my=!!h&&!busy&&!S.over, kit=KIT[(h||cur&&cur.side==='A'&&cur||heroes().find(alive)||{}).id]||KIT.blight, ho=h||heroes().find(alive);
+  const my=!!h&&!busy&&!S.over, kid=(h||cur&&cur.side==='A'&&cur||heroes().find(alive)||{}).id,kit=KIT[kid]||KIT.blight, ho=h||heroes().find(alive);
   const btn=(it)=>{const k=it.k,cd=k==='atk'?0:(ho&&ho.cdk[k])||0,off=(k==='bh'&&ho&&ho.swap)||(k==='tc'&&ho&&ho.stance),lb=k==='bh'?(ho&&ho.stance?'Ra thế':'Vào thế Bất Hoại'):k==='atk'?(ho&&ho.stance?'Đánh thường ½':'Đánh thường'):k==='cc'&&mode==='cc'?'Chọn '+picks.length+'/3':SK[k].n;
-    return '<button class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic"><span>'+it.ic+'</span>'+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
+    return '<button class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic"><span>'+it.ic+'</span><img src="icons/'+(KIT[kid]?kid:'blight')+'_'+k+'.png" onerror="this.remove()" alt="">'+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
   const mb=S.marks.A.map((e,i)=>'<button class="sk mk'+(armed===i?' on':'')+'" '+(my?'':'disabled')+' onclick="arm('+i+')"><div class="ic">'+ELI[e]+'</div><div class="lb">Ấn '+e+'</div></button>').join('');
   $('emk').style.display=S.marks.E.length?'block':'none';$('emk').innerHTML='Địch giữ: '+S.marks.E.map(e=>ELI[e]+' Ấn '+e).join(', ');
   $('acts').innerHTML=mb+kit.map(btn).join('');

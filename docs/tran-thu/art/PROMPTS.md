@@ -332,3 +332,18 @@ Row 3 (four-armed red demon martial artist, crimson and bronze):
 8. "Bonebreaker": a bandaged red fist smashing forward, cracked bone shards flying.
 9. "Basic attack": a bandaged red fist with a small crimson impact burst.
 ```
+
+## Icon Huyết Luyện: Đánh thường (vẽ lại, tránh trùng Toái Cốt)
+Edit trên ảnh bảng icon: Replace ONLY the bottom-right icon. New icon: four muscular dark-red demon arms with blood-stained cloth wraps striking forward at once in a rapid flurry, four fists overlapping with crimson motion-blur trails and small red impact sparks, seen from the front. No bones, no single big fist. Keep the same round painted style, dark crimson background glow, same size and position. Keep the other 8 icons exactly unchanged. No text, no borders.
+
+## Nền trận (background)
+Mobile game battle background, landscape 2:1 (2400x1200), painted 2D dark fantasy in an ancient Chinese wuxia style. A misty clearing in a dark ancient forest at night: tall twisted trees framing the left and right edges, pale full moon behind thin clouds, low drifting fog, a few old stone lanterns glowing warm orange, faded red cloth strips hanging from branches, clusters of red spider lilies at the edges. The middle and lower half is a wide, flat, open dirt-and-moss ground with scattered small stones, kept clean and low-contrast so characters can stand on it. Muted blue-grey palette with small warm orange and crimson accents. No characters, no creatures, no torii gate, no Japanese shrine, no text, no UI.
+
+## Bộ khung UI (UI kit)
+Game UI asset sheet on a plain flat dark grey background (#202020), dark fantasy ancient Chinese style, gold metal with crimson-black lacquer, cloud-scroll (xiangyun) ornaments. Each piece separated with generous empty space, front view, no perspective:
+1) a long horizontal bar frame (turn order bar), empty inside, with gold cloud-scroll ornaments on both ends;
+2) a wide rectangular dialog panel frame, empty inside, gold cloud corners, with a round portrait socket on the left;
+3) a round gold ring frame for a skill button, empty center;
+4) a small rounded name plate, empty;
+5) a round gear settings button.
+No text, no icons inside, no characters, no shadows on the background.
