@@ -26,6 +26,7 @@ Mỗi khi chốt một quyết định: ghi vào `DESIGN.md` (sửa phần liên
 - Chủ dự án không phải lập trình viên, giỏi ý tưởng và "băm" trên một bản có sẵn, yếu khâu vận hành. AI lo phần vận hành: ghi chép, giữ thứ tự, chống lan man.
 - **Bàn và chốt từng điểm một.** Mỗi lượt chỉ hỏi một câu, có đề xuất kèm lý do. Không dồn nhiều câu hỏi.
 - **Chốt xong mới sửa code.** Không tự ý đổi bản chơi thử khi thiết kế đang bàn.
+- **Prompt gen ảnh viết bằng tiếng Việt** (chủ dự án cần đọc được; ChatGPT/Gemini hiểu tốt tiếng Việt). Thuật ngữ khó dịch thì giữ tiếng Anh trong ngoặc.
 - Ý tưởng ngoài phạm vi đang bàn → ghi vào `BAI-DO.md`, không làm ngay.
 - Không bê nguyên cơ chế game khác; được tham khảo nhưng phải khớp luật của game này.
 
