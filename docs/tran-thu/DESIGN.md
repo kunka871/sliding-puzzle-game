@@ -213,7 +213,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 | | Tên (chốt 15/12) | Hiệu ứng |
 |---|---|---|
-| **Nội tại** | **Tập Kích / Ambush** | Hạ gục một kẻ địch thì **tàng hình đến lượt kế tiếp của nó** (không bị chỉ định, vẫn dính đòn diện rộng). **Đến lượt nó thì mất tàng hình**, dù ra đòn hay không (sửa 15/12: không núp lâu được, khác áo Deathstalker Mantle của BG3). Đòn đánh trong lượt đó **chắc chắn chí mạng: ×2 sát thương** cho mọi nhát, kể cả 2 nhát Đoạt Mệnh (không ngẫu nhiên, để người chơi tính trước được) |
+| **Nội tại** | **Tập Kích / Ambush** | Hạ gục một kẻ địch thì **tàng hình đến lượt kế tiếp của nó** (không bị chỉ định, vẫn dính đòn diện rộng). **Ra đòn hoặc hết lượt kế tiếp thì mất tàng hình** (sửa 15/12: không núp lâu được, khác áo Deathstalker Mantle của BG3; bản 0.82: hiện hình lúc ra đòn chứ không phải đầu lượt). Đòn đánh trong lượt đó **chắc chắn chí mạng: ×2 sát thương** cho mọi nhát, kể cả 2 nhát Đoạt Mệnh (không ngẫu nhiên, để người chơi tính trước được) |
 | **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 2 | Gây 100% sát thương cơ bản và gắn **dấu con mồi** lên mục tiêu tới lượt kế của nó. Chỉ chính nó được hưởng: đòn của nó lên con mồi +50% sát thương (phương án đồng đội cùng hưởng bị loại vì quá mạnh) |
 | **Chiêu 2** | **Đoạt Mệnh / Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
 
