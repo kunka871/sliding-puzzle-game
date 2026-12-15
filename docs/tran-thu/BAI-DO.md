@@ -31,3 +31,4 @@
 
 
 - **Trống Lôi Kiếp hiển thị bằng game (15/12):** game tự vẽ/làm sáng 6 trống quanh Lục Thiểm theo số tầng Lôi Kiếp (0/6 → 6/6), thay cho con số. Splash art vẫn vẽ đủ 6 trống.
+- **Pháp tướng (15/12):** hình tượng "pháp tướng" (bóng khổng lồ bao quanh người tu luyện) có thể thành chủ đề lớn hơn: chiêu cuối, dạng biến hình, hoặc hệ thống riêng cho một tộc/nhân vật. Hiện chỉ dùng làm hình biểu tượng Lôi Thần Thủ Hộ.
