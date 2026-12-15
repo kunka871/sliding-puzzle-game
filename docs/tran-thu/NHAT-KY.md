@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-15
+- Chốt bộ biểu tượng chiêu bản 2 (DESIGN §6b): màu theo tướng, hình dáng khác nhau trong cùng tướng, Đánh thường dùng chung cây kiếm nhỏ; prompt gen từng lượt trong PROMPTS.md.
+
 ### 2026-12-14
 - Nút chiêu dùng ảnh biểu tượng (icons/<tướng>_<chiêu>.png), thiếu ảnh thì về emoji. Icon Đánh thường Huyết Luyện trùng Toái Cốt → chờ vẽ lại (bốn tay đấm liên hoàn). Thêm prompt nền trận + bộ khung UI.
 - Chốt chỉ số Huyết Luyện 40/6/6 (trong thế đánh 3, Toái Cốt 12). Bắt đầu làm lại giao diện màn chiến đấu cho ra chất game.

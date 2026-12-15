@@ -256,6 +256,14 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
+## 6b. Biểu tượng chiêu (chốt 15/12)
+
+- **Phong cách chung:** biểu tượng tròn, vẽ tay cùng chất tranh nhân vật; mỗi tướng một màu chủ đạo (Tử Nhận tím, Lục Thiểm vàng sét, Huyết Luyện đỏ máu). **Trong cùng một tướng, các biểu tượng phải khác nhau về hình dáng chính** (nhìn bóng đen vẫn phân biệt). Gen kèm ảnh nhân vật để không lạc tông.
+- **Đánh thường dùng chung một biểu tượng:** cây kiếm nhỏ đơn giản, màu trung tính (thép, chuôi vàng), không mang màu tướng nào.
+- **Lục Thiểm:** Lôi Kiếp = 6 tia sét to xé mây giông đổ dồn xuống một điểm, nhìn từ dưới lên (tia dọc). Lôi Thần Thủ Hộ = sét đan thành vòm cầu, bên trong bóng nhỏ Lôi Đồng ngồi trên mây (vòm tròn). Chưởng Tâm Lôi = lòng bàn tay ngửa mở, sét vàng nén thành quả cầu xoáy giữa lòng tay (bàn tay; tránh sét xanh trắng và tay đâm tới để không giống Raikiri).
+- **Tử Nhận:** Hủ Thực = hai dao găm cong chĩa mũi xuống, dịch tím nhỏ lên khúc xương mục bốc khói (không vẽ thịt máu thực). Sát Cơ = đầu hổ trùm mũ, nửa mặt tan vào bóng tối, hai mắt tím le lói nhẹ. Tất Sát = ba vệt chém tím (một dọc, hai chéo) giao nhau thành dấu ấn như triện, giao điểm sáng rực (không dùng đầu lâu xương chéo).
+- **Huyết Luyện:** Chiến Huyết = quỷ ngồi xếp bằng nhắm mắt, hai tay chắp, hai tay ngửa trên gối, sương máu xoay chậm, giọt máu bay vào người. Bất Hoại = thân trên thế tấn thấp, hai tay trên giơ cẳng tay chắn, hai tay dưới nắm chặt sát hông chờ phản, gợn sóng đỏ dội ngược. Toái Cốt = nắm đấm lao thẳng vào người xem, đốt tay đỏ rực như sắt nung, vòng sóng chấn động, xương vỡ bắn.
+
 ## 7. Chưa chốt
 
 - Thiết kế các nhân vật tiếp theo (Blight đã xong phần lõi).
