@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Bản gen 3: chốt Lôi Kiếp và Chưởng Tâm Lôi. Thủ Hộ đổi thành pháp tướng sét: người nhỏ, giáp sét to gấp 2–3 lần bao quanh.
 - Biểu tượng Lục Thiểm bản gen 2 chưa đạt: Thủ Hộ chốt hướng khung giáp sét hở trên bóng người mờ; Chưởng Tâm Lôi chốt góc chéo ba phần tư.
 - Biểu tượng Lục Thiểm bản gen 1: giữ Lôi Kiếp; sửa Thủ Hộ (bóng người mơ hồ, sét tạo hình giáp) và Chưởng Tâm Lôi (phóng chưởng).
 - Thay tranh Lục Thiểm: bản mới (GPT) sửa tay thành đủ 6 trống, 3 mỗi bên (`art/rokusen.png`, sprite `rokusen.png`).
