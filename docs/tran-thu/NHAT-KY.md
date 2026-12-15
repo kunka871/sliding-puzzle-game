@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Dừng làm asset mới (biểu tượng Vô Ảnh, Huyết Luyện, kiếm đánh thường) tới đợt vẽ lại đồng bộ; tạm dùng emoji.
 - **Bản 0.81:** Vô Ảnh thay Hắc Hổ Blight trong đội (18/10,8/8; Tập Kích, Sát Cơ, Đoạt Mệnh); ảnh sói trắng tạm; bot đánh Vô Ảnh.
 - Mỹ thuật: ảnh nhân vật hiện tại là **ảnh tạm**, không mài từng ảnh; khi bộ chương 1 chốt gameplay thì vẽ lại đồng bộ cả bộ một đợt. Lý do: ảnh AI gen rải rác lệch tông dần.
 - Vô Ảnh: cho phép chuỗi giết (giết trong lượt tàng hình thì tàng hình tiếp); nerf sau nếu cần.
