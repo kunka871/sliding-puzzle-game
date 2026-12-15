@@ -288,7 +288,7 @@ let VW=0,VH=0,DPR=1;
 function resize(){DPR=Math.min(2.5,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;if(S&&!FAST){buildHud();render()}}
 addEventListener('resize',resize);
 const IMG={};
-function loadImg(){const im=new Image();im.src='blight.png';IMG.blight=im;
+function loadImg(){const im=new Image();im.src='blight.png';IMG.blight=im;const bg=new Image();bg.onload=()=>{BGK=''};bg.src='bg1.jpg';IMG.bg=bg;
   for(const f of [HL,LT,...FOES,...ELITES]){if(f.img2){const m2=new Image();m2.src=f.img2;IMG[f.id+'_the']=m2}if(f.img){const m=new Image();m.src=f.img;m.onload=()=>{if(S)render()};IMG[f.id]=m;continue}const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
 loadImg();
 // vị trí chân và kích thước của từng nhân vật trên màn hình
@@ -379,6 +379,8 @@ function tree(g,x,base,h,col,r){
 }
 function buildBG(){
   const c=document.createElement('canvas');c.width=VW*DPR;c.height=VH*DPR;const g=c.getContext('2d');g.scale(DPR,DPR);
+  if(IMG.bg&&IMG.bg.naturalWidth){const im=IMG.bg,sc=Math.max(VW/im.naturalWidth,VH/im.naturalHeight),w=im.naturalWidth*sc,h=im.naturalHeight*sc;
+    g.drawImage(im,(VW-w)/2,(VH-h)*.6,w,h);g.fillStyle='rgba(8,10,14,.18)';g.fillRect(0,0,VW,VH);BGC=c;BGK=VW+'x'+VH+'x'+DPR;return} // nền vẽ tay
   const W=VW,H=VH,hz=H*.52,r=rng(7);
   let k=g.createLinearGradient(0,0,0,hz);k.addColorStop(0,'#141b1c');k.addColorStop(1,'#2f3b38');g.fillStyle=k;g.fillRect(0,0,W,hz+2);
   g.fillStyle='#c9d6cf';g.globalAlpha=.10;g.beginPath();g.arc(W*.82,H*.17,H*.09,0,7);g.fill();g.globalAlpha=.05;g.beginPath();g.arc(W*.82,H*.17,H*.17,0,7);g.fill();g.globalAlpha=1;

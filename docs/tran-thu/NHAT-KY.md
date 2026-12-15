@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Lắp nền vẽ tay quan đạo cổ làm nền trận tạm (`bg1.jpg`, gốc `art/bg_quandao.png`); thiếu ảnh thì về nền vẽ bằng code.
 - Chốt nền trận chương 1: quan đạo cổ bỏ hoang trong rừng sương.
 - Chốt bộ biểu tượng Lục Thiểm (`art/icons_lucthiem.png`): Lôi Kiếp, Thủ Hộ (pháp tướng sét), Chưởng Tâm Lôi; đã lắp ag/pl vào nút, Lôi Kiếp lưu sẵn `icons/lucthiem_lk.png`.
 - Bản gen 3: chốt Lôi Kiếp và Chưởng Tâm Lôi. Thủ Hộ đổi thành pháp tướng sét: người nhỏ, giáp sét to gấp 2–3 lần bao quanh.
