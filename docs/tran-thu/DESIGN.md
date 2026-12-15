@@ -6,7 +6,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 
 ---
 
-**Tên game (chốt 15/12):** **Luân Hồi Đạo** (輪迴道, con đường luân hồi), chủ dự án đặt. Hợp với roguelike: mỗi run là một vòng luân hồi. Tên tiếng Anh: chưa chốt. Thư mục `games/tran-thu` và mã gói `vn.tranthu.game` giữ nguyên để không mất dữ liệu đã lưu trên máy. Tra nhãn hiệu trước khi phát hành.
+**Tên game (chốt 15/12):** **Luân Hồi Đạo** (輪迴道, con đường luân hồi), chủ dự án đặt. Hợp với roguelike: mỗi run là một vòng luân hồi. Tên tiếng Anh: **Path of Infinity** (chốt 15/12; lưu ý mẫu "Path of ..." gợi Path of Exile, tra nhãn hiệu kỹ). Thư mục `games/tran-thu` và mã gói `vn.tranthu.game` giữ nguyên để không mất dữ liệu đã lưu trên máy. Tra nhãn hiệu trước khi phát hành.
 
 ## 1. Giá trị cốt lõi
 
