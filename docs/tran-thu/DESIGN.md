@@ -14,6 +14,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Random đầu vào, kết quả cố định.** Random quân, Ấn, địch, mục tiêu màn. Sát thương không trượt, không xúc xắc.
 - **Không có gì đi kèm** (tinh thần Slay the Spire). Ấn và đồ đều là phần thưởng ngẫu nhiên. Run không có Ấn vẫn phải thắng được.
 - **Mảnh nào cũng phải tương tác với mảnh khác.** Mảnh chỉ cộng số mà không tác động gì thì loại.
+- **Cơ chế quan trọng hơn con số; game là tổ hợp** (nhắc lại 15/12). Cân bằng thì ưu tiên sửa cơ chế và cách các mảnh ghép với nhau; chỉnh số chỉ để tinh chỉnh. Nhân vật gốc để chừa chỗ cho Ấn và item tạo tổ hợp.
 - **Không đặt giới hạn cứng; để địch có cách phá.** Áp dụng cho khiên, choáng, tốc độ...
 - **Cơ chế đơn giản thì mới mix dễ.** Mỗi chiêu ghép từ các mảnh đã chốt; mỗi nhân vật được tối đa 1 cơ chế độc quyền.
 - **Độ phức tạp do người chơi chọn.** Luật có chiều sâu, nhưng bề mặt dễ: chơi đơn giản (đánh thường, dùng chiêu khi có) vẫn được; ai muốn thì đào sâu (tích tầng, canh nhịp, combo). Mỗi mảnh đơn giản, phức tạp nằm ở cách người chơi ghép chúng.
@@ -213,8 +214,8 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 | | Tên (chốt 15/12) | Hiệu ứng |
 |---|---|---|
-| **Nội tại** | **Tập Kích / Ambush** | Hạ gục một kẻ địch thì **tàng hình đến lượt kế tiếp của nó** (không bị chỉ định, vẫn dính đòn diện rộng). **Ra đòn hoặc hết lượt kế tiếp thì mất tàng hình** (sửa 15/12: không núp lâu được, khác áo Deathstalker Mantle của BG3; bản 0.82: hiện hình lúc ra đòn chứ không phải đầu lượt). Đòn đánh trong lượt đó **chắc chắn chí mạng: ×2 sát thương** cho mọi nhát, kể cả 2 nhát Đoạt Mệnh (không ngẫu nhiên, để người chơi tính trước được) |
-| **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 3 | (sửa 15/12) **Không gây sát thương.** Đánh dấu **con mồi** đến hết lượt kế của Vô Ảnh: đòn của nó lên con mồi +50%. Đồng thời Vô Ảnh **ẩn mình**: tàng hình, lượt kế mọi nhát chí mạng ×2 (như Tập Kích). Combo: Sát Cơ → Đoạt Mệnh chí mạng lên con mồi → giết thì tàng hình tiếp |
+| **Nội tại** | **Tập Kích / Ambush** | Hạ gục một kẻ địch thì **tàng hình đến lượt kế tiếp của nó** (không bị chỉ định, vẫn dính đòn diện rộng). **Ra đòn hoặc hết lượt kế tiếp thì mất tàng hình** (sửa 15/12: không núp lâu được, khác áo Deathstalker Mantle của BG3; bản 0.82: hiện hình lúc ra đòn chứ không phải đầu lượt). Đòn đánh trong lượt đó **chắc chắn chí mạng: ×1,5 sát thương** cho mọi nhát (giảm từ ×2, 15/12), kể cả 2 nhát Đoạt Mệnh (không ngẫu nhiên, để người chơi tính trước được) |
+| **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 3 | (sửa 15/12) **Không gây sát thương.** Đánh dấu **con mồi** đến hết lượt kế của Vô Ảnh: đòn của nó lên con mồi +50%. Đồng thời Vô Ảnh **ẩn mình**: tàng hình, lượt kế mọi nhát chí mạng ×1,5 (như Tập Kích). Combo: Sát Cơ → Đoạt Mệnh chí mạng lên con mồi → giết thì tàng hình tiếp |
 | **Chiêu 2** | **Đoạt Mệnh / Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
 
 - **Chuỗi giết (chốt 15/12): cho phép.** Đòn chí mạng trong lượt tàng hình mà giết thêm thì tàng hình tiếp. Nếu quá mạnh thì địch có cách khắc chế hoặc nerf sau.
