@@ -74,7 +74,20 @@ html,body{width:100%;height:100%;background:#0b0910;color:#efe6d2;font-family:'B
 @keyframes rr{50%{transform:rotate(90deg)}}
 @media (orientation:portrait){#rot{display:flex}}
 /* bản đồ run */
-body.onmap #ui{display:none}
+body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
+#home{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at 30% 45%,#0000,#05060acc 80%),linear-gradient(90deg,#05060ae6 0%,#05060a99 45%,#0000 75%)}
+body.onhome #home{display:block}
+#home .logo{position:absolute;left:7vw;top:13vh}
+#home .t1{font-family:'Cormorant SC',serif;font-size:min(16vh,64px);color:#ffe2a6;letter-spacing:3px;text-shadow:0 0 18px #d9b26a88,0 3px 6px #000;line-height:1}
+#home .t2{font-size:13px;color:#d9b26a;letter-spacing:1px;margin-top:6px}
+#home .hb{position:absolute;left:7vw;top:44vh;display:flex;flex-direction:column;gap:8px;width:220px}
+#home .hb button{padding:9px 14px;border:1px solid #8a6a32;border-radius:10px;background:linear-gradient(#2c2232e6,#1a141fe6);color:#ffe2a6;font-weight:800;font-size:15px;font-family:inherit;text-align:left;box-shadow:0 3px 10px #000a}
+#home .hb button.main{background:linear-gradient(#c8963a,#7a5418);border-color:#ffd77a;color:#fff;font-size:17px}
+#home .hb small{display:block;font-size:11px;font-weight:600;opacity:.85}
+#home .heroes{position:absolute;right:3vw;bottom:0;display:flex;align-items:flex-end;height:78vh;pointer-events:none}
+#home .heroes img{height:100%;margin-left:-7vh;filter:drop-shadow(0 6px 12px #000)}
+#home .heroes img:nth-child(2){height:86%}#home .heroes img:nth-child(3){height:62%;margin-bottom:12vh}
+#home .ver{position:absolute;right:10px;bottom:6px;font-size:10px;color:#8a7a5a}
 #map{position:fixed;inset:0;display:none;background:radial-gradient(ellipse at 50% 55%,#0b0d12aa,#06070acc 75%)}
 body.onmap #map{display:block}
 #map svg{position:absolute;inset:0;pointer-events:none}
@@ -120,6 +133,7 @@ body.onmap #map{display:block}
   <button id="menu" onclick="openMenu()">⚙</button>
 </div>
 <div id="map"></div>
+<div id="home"></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
 <div id="rot"><div>📱</div>Xoay ngang điện thoại để chơi</div>
 <script>
@@ -176,7 +190,7 @@ let S, FAST=false, busy=false, mode=null, picks=[], armed=-1;
 function mk(b,side){const sl=SLOTS[side][b.slot],bk=b.slot>=3;return {...b,side,pos:sl,h:b.h*(bk?BACK:1),lift:(b.lift||0)*(bk?BACK:1),max:b.hp,rot:0,ch:0,n:0,cd:b.sk&&b.sk.every?b.sk.every-1:0,sh:b.gs||0,shg:b.gs||0,elc:{},expo:0,haste:false,mark:null,cdk:{},drum:0,aeg:null,stance:false,swap:false,rage:0,veil:!!b.vua,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
   an:{dx:0,dy:0,sx:1,sy:1,flash:0,alpha:1,ph:Math.random()*6}}}
 function newGame(){const m=CUR?1+.05*CUR.floor:1,team=CUR?TEAM.filter(b=>!RUN.dead.includes(b.id)):TEAM;
-  S={units:[...team.map(b=>{const u=mk(b,'A');if(CUR&&RUN.hp[b.id]!=null)u.hp=RUN.hp[b.id];return u}),...lineup().map(f=>mk({...f,hp:Math.round(f.hp*m),dmg:f.dmg*m},'E'))],turn:0,over:null,marks:{A:[],E:[]},log:'Trận bắt đầu.'};document.body.classList.remove('onmap');if(!FAST)dbg('== Trận '+(CUR?'tầng '+(CUR.floor+1)+' ('+CUR.kind+')':'tự do')+': '+S.units.map(u=>u.sn||u.name).join(', ')+' | máu đội '+heroes().map(h=>h.hp+'/'+h.max).join(' '));armed=-1;S.units.forEach((u,i)=>u.uid='u'+i);mode=null;picks=[];busy=false;if(!FAST){buildHud();render();loop()}}
+  S={units:[...team.map(b=>{const u=mk(b,'A');if(CUR&&RUN.hp[b.id]!=null)u.hp=RUN.hp[b.id];return u}),...lineup().map(f=>mk({...f,hp:Math.round(f.hp*m),dmg:f.dmg*m},'E'))],turn:0,over:null,marks:{A:[],E:[]},log:'Trận bắt đầu.'};document.body.classList.remove('onmap','onhome');if(!FAST)dbg('== Trận '+(CUR?'tầng '+(CUR.floor+1)+' ('+CUR.kind+')':'tự do')+': '+S.units.map(u=>u.sn||u.name).join(', ')+' | máu đội '+heroes().map(h=>h.hp+'/'+h.max).join(' '));armed=-1;S.units.forEach((u,i)=>u.uid='u'+i);mode=null;picks=[];busy=false;if(!FAST){buildHud();render();loop()}}
 const heroes=()=>S.units.filter(u=>u.side==='A'), foes=()=>S.units.filter(u=>u.side==='E'), alive=u=>!u.dead;
 const hero=()=>S.units.find(u=>u.id==='blight');                 // Tử Nhận
 const actor=()=>{if(!S||S.over)return null;const u=nextActor();return u&&u.side==='A'?u:null}; // tướng đang tới lượt
@@ -621,7 +635,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.78';
+const VER='0.79';
 const SET=Object.assign({speed:1,shake:true,god:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 function saveSet(){try{localStorage.setItem('tt_set',JSON.stringify(SET))}catch(e){}}
 let DBG=(()=>{try{return JSON.parse(localStorage.getItem('tt_log')||'[]')}catch(e){return []}})(),dbgT=0;
@@ -660,15 +674,16 @@ function enterNode(i){
       const h0=RUN.hp[b.id];RUN.hp[b.id]=Math.min(b.hp,h0+n);out.push(b.sn+' +'+(RUN.hp[b.id]-h0))}
     saveRun();dbg('   Nghỉ: '+out.join(', '));showMap();
     $('mbox').innerHTML='<h3>🔥 Nghỉ chân</h3><p>Đội nghỉ bên đường, hồi '+REST*100+'% máu tối đa.</p><p>'+out.join(' · ')+'</p><button onclick="closeM()">Lên đường</button>';$('modal').style.display='flex';return}
-  const ov=NEXT||{};NEXT=null;CUR={kind:ov.kind||nd.k,elite:ov.elite||null,floor:f};newGame()}
+  const ov=NEXT||{};NEXT=null;CUR={kind:ov.kind||nd.k,elite:ov.elite||null,floor:f};RUN.fight=CUR;saveRun();newGame()}
 function runEnd(w){
+  RUN.fight=null;
   for(const h of heroes()){if(h.dead){if(!RUN.dead.includes(h.id))RUN.dead.push(h.id);RUN.hp[h.id]=0}else RUN.hp[h.id]=h.hp}
   const f=CUR.floor,st=heroes().map(x=>x.sn+': '+(x.dead?'gục':x.hp+'/'+x.max)).join(' · ');CUR=null;
   if(!w){RUN=null;saveRun();dbg('== Run thua ở tầng '+(f+1));
-    $('mbox').innerHTML='<h3>Thất bại</h3><p>Đội gục ở tầng <b>'+(f+1)+'/'+FLOORS+'</b> sau '+S.turn+' lượt.</p><p>'+st+'</p><button onclick="closeM();newRun()">Run mới</button>';$('modal').style.display='flex';return}
+    $('mbox').innerHTML='<h3>Thất bại</h3><p>Đội gục ở tầng <b>'+(f+1)+'/'+FLOORS+'</b> sau '+S.turn+' lượt.</p><p>'+st+'</p><button onclick="closeM();newRun()">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
   saveRun();
   if(f>=FLOORS-1){RUN=null;saveRun();dbg('== Run THẮNG');
-    $('mbox').innerHTML='<h3>Vượt quan đạo!</h3><p>Đội đã đi hết '+FLOORS+' tầng.</p><p>'+st+'</p><button onclick="closeM();newRun()">Run mới</button>';$('modal').style.display='flex';return}
+    $('mbox').innerHTML='<h3>Vượt quan đạo!</h3><p>Đội đã đi hết '+FLOORS+' tầng.</p><p>'+st+'</p><button onclick="closeM();newRun()">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
   $('mbox').innerHTML='<h3>Thắng!</h3><p>Tầng '+(f+1)+'/'+FLOORS+' · sau '+S.turn+' lượt.</p><p>'+st+'</p>'+(RUN.dead.length?'<p>Tướng đã gục không quay lại trong run này.</p>':'')+'<button onclick="closeM();showMap()">Về bản đồ</button>';$('modal').style.display='flex'}
 
 function showMap(){document.querySelectorAll('.flt').forEach(e=>e.remove());S=null;mode=null;picks=[];busy=false;document.body.classList.add('onmap');renderMap()}
@@ -700,13 +715,13 @@ function openSettings(){
   if(RUN)h+='<div class="row"><span>Nhảy tới tầng</span><select onchange="jumpTo(+this.value)"><option value="">chọn…</option>'+Array.from({length:FLOORS},(_,i)=>'<option value="'+i+'">'+(i+1)+'</option>').join('')+'</select></div>'+
     '<div class="row"><span>Đội</span><button onclick="healAll()">Hồi đầy + hồi sinh</button></div>';
   if(inF)h+='<div class="row"><span>Trận này</span><button onclick="winNow()">Thắng ngay</button><button onclick="closeM();newGame()">Đánh lại</button><button onclick="closeM();devMark()">+1 Ấn</button></div>';
-  h+='<div class="row"><span>Run</span><button onclick="if(confirm(\'Bỏ run hiện tại và bắt đầu lại?\')){closeM();newRun()}">Bỏ run, làm lại</button></div>'+
+  h+=(RUN?'<div class="row"><span>Run</span><button onclick="if(confirm(\'Bỏ run hiện tại và bắt đầu lại?\')){closeM();leaveHome();newRun()}">Bỏ run, làm lại</button></div>':'')+
     '<h4>📋 Báo cáo lỗi</h4><p class="sm">Game tự ghi diễn biến và lỗi ngay trên máy (không gửi đi đâu). Bấm xuất rồi dán vào chat để mình đọc.</p>'+
-    '<button onclick="openReport()">Xuất báo cáo</button><button onclick="closeM();'+(onMap?'renderMap()':'render()')+'">Tiếp tục</button>'+
+    '<button onclick="openReport()">Xuất báo cáo</button>'+(document.body.classList.contains('onhome')?'':'<button onclick="goHome('+inF+')">Về menu chính</button>')+'<button onclick="closeM();'+(onMap?'renderMap()':S?'render()':'')+'">Đóng</button>'+
     '<p class="sm" style="text-align:center;margin-top:8px">Trận Thử v'+VER+'</p>';
   $('mbox').innerHTML=h;$('modal').style.display='flex'}
 function setNext(k){NEXT=!k?null:(k==='thachtam'||k==='misthound')?{kind:'tinhanh',elite:k}:{kind:k};dbg('thử: trận kế = '+(k||'theo bản đồ'));openSettings()}
-function jumpTo(f){if(isNaN(f)||!RUN)return;RUN.jump=f;saveRun();dbg('thử: nhảy tới tầng '+(f+1));closeM();if(!S||S.over)showMap()}
+function jumpTo(f){if(isNaN(f)||!RUN)return;RUN.jump=f;saveRun();dbg('thử: nhảy tới tầng '+(f+1));closeM();if(document.body.classList.contains('onhome'))return showHome();if(!S||S.over)showMap()}
 function healAll(){RUN.dead=[];for(const b of TEAM)RUN.hp[b.id]=b.hp;saveRun();dbg('thử: hồi đầy đội');
   if(S&&!S.over)for(const h of heroes()){h.hp=h.max;h.dead=false}closeM();if(S)render();else renderMap()}
 function winNow(){if(!S||S.over)return;for(const f of foes()){f.hp=0;f.dead=true}S.over='win';dbg('thử: thắng ngay');closeM();render();if(!busy)loop()}
@@ -722,8 +737,19 @@ function copyRep(){const t=report();if(window.AndroidApp)return AndroidApp.copy(
   const a=$('rep');a.select();try{document.execCommand('copy')}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{})}
 function shareRep(){const t=report();if(window.AndroidApp)return AndroidApp.share(t);if(navigator.share)navigator.share({text:t}).catch(()=>{})}
 function boot(){dbg('== Mở game v'+VER+' '+innerWidth+'x'+innerHeight);
-  try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}
-  if(RUN&&RUN.map)showMap();else newRun()}
+  try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}if(RUN&&!RUN.map)RUN=null;showHome()}
+// ----- Màn hình chính -----
+function showHome(){document.querySelectorAll('.flt').forEach(e=>e.remove());S=null;CUR=null;mode=null;busy=false;closeM();document.body.classList.remove('onmap');document.body.classList.add('onhome');
+  const has=!!RUN,f=has?(RUN.fight?RUN.fight.floor:RUN.f)+1:0;
+  $('home').innerHTML='<div class="logo"><div class="t1">Trận Thử</div><div class="t2">Chương 1 · Quan đạo sương mù</div></div>'+
+    '<div class="hb">'+(has?'<button class="main" onclick="contRun()">Tiếp tục<small>'+(RUN.fight?'đang đánh tầng '+f:'tầng '+Math.max(1,f)+'/'+FLOORS)+'</small></button>':'')+
+    '<button'+(has?'':' class="main"')+' onclick="startRun()">Run mới</button><button onclick="openSettings()">Cài đặt</button>'+
+    (window.AndroidApp?'<button onclick="AndroidApp.exit()">Thoát</button>':'')+'</div>'+
+    '<div class="heroes">'+TEAM.map(b=>'<img src="'+(b.img||'blight.png')+'">').join('')+'</div><div class="ver">v'+VER+'</div>'}
+function leaveHome(){document.body.classList.remove('onhome')}
+function contRun(){leaveHome();dbg('== Tiếp tục run');if(RUN.fight){CUR={...RUN.fight};newGame()}else showMap()}
+function startRun(){if(RUN&&!confirm('Bỏ run đang chơi dở và bắt đầu run mới?'))return;leaveHome();newRun()}
+function goHome(inF){if(inF&&!confirm('Về menu chính? Trận đang đánh sẽ bắt đầu lại khi bấm Tiếp tục.'))return;showHome()}
 window.addEventListener('resize',()=>renderMap());
 
 // ===== Hộp cát: bot tự đánh để kiểm tra cân bằng (gọi từ console/Playwright) =====

@@ -44,6 +44,10 @@ public class MainActivity extends Activity {
             }});
         }
         @JavascriptInterface
+        public void exit() {
+            runOnUiThread(new Runnable() { public void run() { finish(); } });
+        }
+        @JavascriptInterface
         public void share(final String text) {
             runOnUiThread(new Runnable() { public void run() {
                 Intent i = new Intent(Intent.ACTION_SEND);

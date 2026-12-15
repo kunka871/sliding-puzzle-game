@@ -35,6 +35,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - Quái mạnh thêm 5% Máu và Sát thương mỗi tầng. Máu đội giữ nguyên giữa các trận; tướng gục mất luôn trong run; gục hết là thua run. Tự lưu sau mỗi nút.
 - **Cài đặt:** tốc độ hoạt ảnh 1x/2x/3x, rung màn hình. **Thử nghiệm:** bất tử, ép trận kế (lính / từng tinh anh / trận cuối), nhảy tầng, hồi đầy + hồi sinh, thắng ngay, đánh lại, +1 Ấn, bỏ run.
 - **Báo cáo lỗi:** game ghi diễn biến, thao tác và mọi lỗi vào nhật ký trên máy (800 dòng gần nhất); nút Xuất báo cáo cho Chép hoặc Chia sẻ để dán vào chat. Không tự gửi đi đâu.
+- **Màn hình chính (0.79):** Tiếp tục (hiện tầng đang đi), Run mới (hỏi lại nếu đang có run), Cài đặt, Thoát (trên APK). Từ Cài đặt có "Về menu chính". Rời giữa trận hoặc tắt app giữa trận: khi Tiếp tục, trận đó đánh lại từ đầu với máu trước trận (không mất trận, không lách được).
 - Chưa có: phần thưởng sau trận, vàng/shop, sự kiện, tuyển quân, trùm thật.
 
 ## 2b. Câu chuyện (chốt hướng 14/12)
