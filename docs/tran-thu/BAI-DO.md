@@ -29,3 +29,5 @@
 - **Hình tượng để dành cho Miniboss/Boss** (14/12, chủ dự án): **vượn khổng lồ** (cảm hứng khí thế Sơn Nhạc Cự Viên, chỉ lấy tinh thần, tên và thiết kế phải riêng) và **bọ ngựa yêu** (càng đao, đỡ đòn).
 - **Cân bằng Tử Nhận** (14/12): ứng viên sửa: Sát Cơ chỉ ×2 đòn đầu tiên của lượt sau (khớp luật Ấn chỉ cường hoá nhát đầu); phương án phụ Tốc 8 → 6. Làm khi có run để đo đúng bối cảnh.
 
+
+- **Trống Lôi Kiếp hiển thị bằng game (15/12):** game tự vẽ/làm sáng 6 trống quanh Lục Thiểm theo số tầng Lôi Kiếp (0/6 → 6/6), thay cho con số. Splash art vẫn vẽ đủ 6 trống.
