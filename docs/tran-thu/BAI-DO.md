@@ -32,3 +32,4 @@
 - **Trống Lôi Kiếp hiển thị bằng game (15/12):** game tự vẽ/làm sáng 6 trống quanh Lục Thiểm theo số tầng Lôi Kiếp (0/6 → 6/6), thay cho con số. Splash art vẫn vẽ đủ 6 trống.
 - **Pháp tướng (15/12):** hình tượng "pháp tướng" (bóng khổng lồ bao quanh người tu luyện) có thể thành chủ đề lớn hơn: chiêu cuối, dạng biến hình, hoặc hệ thống riêng cho một tộc/nhân vật. Hiện chỉ dùng làm hình biểu tượng Lôi Thần Thủ Hộ.
 - **Phóng đại con số (15/12):** sát thương/máu hiện 1 chữ số trông "yếu" so với hình chiêu. Cân nhắc nhân mọi chỉ số hiển thị ×10 (chỉ là thang đo, không đổi cân bằng). Làm khi chốt cân bằng theo run.
+- **Luân hồi làm khung câu chuyện (15/12):** mỗi run thua là một lần chết rồi tái sinh; thứ giữ lại qua các vòng (mảnh ký ức, mảnh sự thật sau sương) chính là tiến trình dài hạn. Gắn với tên game Luân Hồi Đạo. Bàn khi làm Giai đoạn 2–3.
