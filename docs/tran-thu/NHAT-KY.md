@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-15
+- Thay tranh Lục Thiểm: bản mới (GPT) sửa tay thành đủ 6 trống, 3 mỗi bên (`art/rokusen.png`, sprite `rokusen.png`).
 - Chốt bộ biểu tượng chiêu bản 2 (DESIGN §6b): màu theo tướng, hình dáng khác nhau trong cùng tướng, Đánh thường dùng chung cây kiếm nhỏ; prompt gen từng lượt trong PROMPTS.md.
 
 ### 2026-12-14
