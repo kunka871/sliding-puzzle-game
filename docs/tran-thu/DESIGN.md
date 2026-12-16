@@ -215,7 +215,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 | | Tên (chốt 15/12) | Hiệu ứng |
 |---|---|---|
 | **Nội tại** | **Tập Kích / Ambush** | Hạ gục một kẻ địch thì **tàng hình đến lượt kế tiếp của nó** (không bị chỉ định, vẫn dính đòn diện rộng). **Ra đòn hoặc hết lượt kế tiếp thì mất tàng hình** (sửa 15/12: không núp lâu được, khác áo Deathstalker Mantle của BG3; bản 0.82: hiện hình lúc ra đòn chứ không phải đầu lượt). Đòn đánh trong lượt đó **chắc chắn chí mạng: ×1,5 sát thương** cho mọi nhát (giảm từ ×2, 15/12), kể cả 2 nhát Đoạt Mệnh (không ngẫu nhiên, để người chơi tính trước được) |
-| **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 3 | (sửa 15/12) **Không gây sát thương.** Đánh dấu **con mồi** đến hết lượt kế của Vô Ảnh: đòn của nó lên con mồi +50%. Đồng thời Vô Ảnh **ẩn mình**: tàng hình, lượt kế mọi nhát chí mạng ×1,5 (như Tập Kích). Combo: Sát Cơ → Đoạt Mệnh chí mạng lên con mồi → giết thì tàng hình tiếp |
+| **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 3 | (sửa 15/12) **Không gây sát thương.** Gây **Sơ Hở** (tên tạm) đến hết lượt kế của Vô Ảnh: đòn của Vô Ảnh lên mục tiêu +50%. Đồng thời Vô Ảnh **ẩn mình**: tàng hình, lượt kế mọi nhát chí mạng ×1,5 (như Tập Kích). Combo: Sát Cơ → Đoạt Mệnh chí mạng lên mục tiêu → giết thì tàng hình tiếp |
 | **Chiêu 2** | **Đoạt Mệnh / Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
 
 - **Chuỗi giết (chốt 15/12): cho phép.** Đòn chí mạng trong lượt tàng hình mà giết thêm thì tàng hình tiếp. Nếu quá mạnh thì địch có cách khắc chế hoặc nerf sau.
@@ -223,7 +223,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Điểm yếu: máu giấy** dù là Yêu tộc.
 - **Hình tượng: sói trắng** (chốt 15/12). Phải tách khỏi Mê Vụ Liệp Khuyển (chó săn xám tro, bốn chân): sói trắng là dạng người đứng hai chân, lông trắng.
 - Bỏ Thối rữa (Hủ Thực) khỏi nhân vật này; cơ chế để dành (BAI-DO).
-- **Ảnh tạm (duyệt 15/12):** `docs/tran-thu/art/voanh.png`, sprite tách nền bằng BiRefNet (`games/tran-thu/voanh.png`). Đã vào code từ bản 0.81. Chỉ báo ☠ hiện trên quái khi đang chọn Đoạt Mệnh, gồm cả mục tiêu sẽ chết thẳng lẫn sẽ bị kết liễu.
+- **Ảnh tạm (duyệt 15/12):** `docs/tran-thu/art/voanh.png`, sprite tách nền bằng BiRefNet (`games/tran-thu/voanh.png`). Đã vào code từ bản 0.81. Chỉ báo ☠ chỉ hiện nếu cơ chế kết liễu của Đoạt Mệnh thực sự kích hoạt. Đòn làm máu về 0 trực tiếp không hiện ☠.
 
 ### 🐯 Hắc Hổ Blight: sát thủ khống chế (bản cũ 13/12, đã thay bằng mục trên; giữ để tham khảo)
 
@@ -268,8 +268,8 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
 - **Bộ chiêu (khung do chủ dự án đặt, 14/12):**
   - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì giáng **6 tia sét: mỗi tia đánh kẻ địch còn nhiều % máu nhất 60% sát thương cơ bản, rồi lan sang 2 kẻ địch kế tiếp (theo % máu) 50%** (sửa 16/12, bản 0.88. Lịch sử: 6 tia 35% ngẫu nhiên quá yếu → 0.84: 6 đợt × 40% lên toàn bộ địch, quét sạch bãi ngay lượt 2 → bản này: tổng tương đương khi đông quái nhưng không quét sạch, mạnh hơn khi ít quái). **Đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống** (chốt 15/12). Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
-  - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Khiên hệ Lôi cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
-  - **Chiêu 2, Chưởng Tâm Lôi** (掌心雷, hồi 1; đổi từ "Nhất Thiểm" 14/12, thuật pháp sấm sét dân gian Đạo giáo): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác: 25% sát thương của đòn chính (chốt 14/12, ăn theo mọi cộng thêm của đòn chính như Ấn Hoả, ×2).
+  - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Lôi Giáp cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
+  - **Chiêu 2, Chưởng Tâm Lôi** (掌心雷, hồi 1; đổi từ "Nhất Thiểm" 14/12, thuật pháp sấm sét dân gian Đạo giáo): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác: 25% sát thương của đòn chính (chốt 14/12, ăn theo mọi cộng thêm của đòn chính như Ấn Hoả, ×2). Sau đòn chính, loại mục tiêu chính và địch đã gục. Ưu tiên tỷ lệ máu cao nhất, rồi máu hiện tại cao nhất. Nếu vẫn hòa, chọn ngẫu nhiên, giữ kết quả trong lượt để xem trước và thi triển trùng nhau.
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
   - **Chỉ số (chốt 14/12, 100 điểm):** Máu 25 · Sát thương 9 (mọi đòn nguyên tố ×1.2 của Linh tộc) · Tốc 6. Sát thương cao nhất đội, chậm hơn Blight, giòn.
 
@@ -283,7 +283,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 - **Chiến Ý** (戰意): trần 15 (bằng mốc diện rộng), vào trận bằng 0, không tự giảm, Toái Cốt không tự tích. Tránh kiểu "nhận bao nhiêu đấm bấy nhiêu" của Sett (LoL): Chiến Ý mua **hiệu ứng theo mốc**, không cộng thẳng sát thương.
 - Nhịp chơi: thủ để tích và che đội (nhưng không hồi máu), công để đánh và hút máu; xả Toái Cốt ở thế Thủ thì giữ được khiêu khích, đổi sang Công rồi xả thì mạnh ×1,5 nhưng bỏ hở đội qua lượt địch.
-- Tổ hợp: Khiên Lôi của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; Toái Cốt diện rộng cùng nhịp với Lôi Kiếp để quét bãi.
+- Tổ hợp: Lôi Giáp của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; Toái Cốt diện rộng cùng nhịp với Lôi Kiếp để quét bãi.
 - Bộ cũ 14/12 (Chiến Huyết, Bất Hoại có phản 50%, Toái Cốt 200% chỉ ngoài thế): đứng thủ cả trận, taunt vô hạn quá mạnh.
 - Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
 - **Chỉ số (chốt 14/12):** Máu 40 · Sát thương 6 · Tốc 6 (Quỷ không cộng chỉ số; đổi từ 45/5/6 vì đánh trong thế quá nhạt). Ảnh: thế thường `art/huyetluyen.png` (khoanh tay), thế Bất Hoại `art/huyetluyen_the.png` (hạ tấn).
@@ -291,6 +291,12 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Tên tiếng Anh (chốt 16/12): Rudhira** (tiếng Phạn रुधिर, "máu"; đọc "ru-đi-ra"). Mỗi nhân vật một gốc ngôn ngữ: Rokusen (Nhật), Nihan (Ba Tư), Rudhira (Phạn). Tên Việt chốt 16/12: **Huyết Luyện**.
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
+
+## 6a. HUD chiến đấu (0.89)
+
+- Tướng đến lượt có vòng sáng, chân dung nổi trên thanh lượt và thông tin ở góc trái dưới. Ấn (tên tạm) đặt tách nhẹ bên trái cụm kỹ năng. Có thể chọn Ấn trước hoặc sau chiêu. Chỉ đòn gây sát thương dùng Ấn. Giữ thế, đổi thế, Sát Cơ và Lôi Thần Thủ Hộ không dùng Ấn.
+- Chọn chiêu, chạm mục tiêu để xem trước, chạm lại để xác nhận. Đổi mục tiêu hoặc đổi Ấn để tính lại. Chạm nền trống để hủy. Dự báo máu, khiên, hiệu ứng, mục tiêu nảy và thanh lượt sau chiêu.
+- Tối đa 4 biểu tượng trạng thái dưới thanh máu, còn lại ghi +N. Khi chưa chọn chiêu, chạm một đơn vị để xem bảng ở phía đối diện. Danh sách trạng thái cuộn độc lập, kỹ năng cố định ở đáy, chạm để đọc. Sơ Hở chỉ tăng sát thương từ Vô Ảnh, khác Lộ Sơ Hở tăng sát thương từ mọi nguồn.
 
 ## 6b. Biểu tượng chiêu (chốt 15/12)
 
