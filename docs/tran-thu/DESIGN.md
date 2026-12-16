@@ -273,15 +273,18 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
   - **Chỉ số (chốt 14/12, 100 điểm):** Máu 25 · Sát thương 9 (mọi đòn nguyên tố ×1.2 của Linh tộc) · Tốc 6. Sát thương cao nhất đội, chậm hơn Blight, giòn.
 
-### Tướng 3 (tên tạm Huyết Luyện Quỷ, đang bàn) · Quỷ tộc · đấu sĩ kéo đòn, phản đòn, hút máu (chủ dự án đặt bộ chiêu, bản gọn chốt 14/12)
+### Tướng 3 (tên tạm Huyết Luyện Quỷ) · Quỷ tộc · đấu sĩ hai thế, tích Chiến Ý, hút máu (chủ dự án đặt bộ chiêu, bản gọn chốt 14/12)
 
 | | Tên | Hiệu ứng |
 |---|---|---|
-| **Nội tại** | **Chiến Huyết** (戰血) / **War Blood** | Hút máu 20% mọi sát thương nó gây ra, kể cả phản đòn (sau Quỷ tộc +20% thành 24%) |
-| **Chiêu 1** | **Bất Hoại** (不壞) / **Unbreakable** · thế, bật/tắt, không hồi chiêu | Mỗi lượt của nó được đổi thế 1 lần, **không mất lượt**. Trong thế Bất Hoại: Khiêu khích, phản 50% sát thương mỗi đòn địch đánh trúng nó, đánh thường chỉ còn 50%. Ngoài thế: không có gì đặc biệt. Đổi thế thì đổi ảnh (thế thường / hạ tấn) |
-| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 2 | Chỉ dùng được ngoài thế. Một đòn 200% sát thương cơ bản |
+| **Nội tại** | **Huyết Chiến** (血戰) / **Blood War** (đổi tên 16/12) | Hút máu 20% mọi sát thương nó gây ra (sau Quỷ tộc +20% thành 24%). **Vào trận ở thế Công.** |
+| **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công:** mọi đòn ×1,5; mỗi 1 sát thương gây ra được **0,5 Chiến Ý**. **Thế Thủ:** Khiêu khích, **không được đánh thường** (nút "Giữ thế" để qua lượt); mỗi 1 sát thương **thực nhận** (sau khiên) được **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
+| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Dùng được ở cả hai thế (thế Công ×1,5). Tiêu **toàn bộ** Chiến Ý, đấm 200%. Mốc cộng dồn: **10+** vỡ toàn bộ khiên mục tiêu (không kích Địa chấn) + Lộ sơ hở; **20+** đánh mọi kẻ địch; **30** Truyền Huyết: máu hút được từ đòn này chia đều cả đội |
 
-- Nhịp chơi: vào thế đứng chịu đòn, phản và hút máu; muốn tung Toái Cốt phải ra thế, và vì mỗi lượt chỉ đổi thế 1 lần nên nó kẹt ở thế công suốt lượt địch kế tiếp (không khiêu khích, không phản). Không cần luật khoá thêm.
+- **Chiến Ý** (戰意): trần 30, vào trận bằng 0, không tự giảm, Toái Cốt không tự tích. Tránh kiểu "nhận bao nhiêu đấm bấy nhiêu" của Sett (LoL): Chiến Ý mua **hiệu ứng theo mốc**, không cộng thẳng sát thương.
+- Nhịp chơi: thủ để tích và che đội (nhưng không hồi máu), công để đánh và hút máu; xả Toái Cốt ở thế Thủ thì giữ được khiêu khích, đổi sang Công rồi xả thì mạnh ×1,5 nhưng bỏ hở đội qua lượt địch.
+- Tổ hợp: Khiên Lôi của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; mốc 10 (Lộ sơ hở) mở đường cho Vô Ảnh; mốc 30 hồi máu cho hai đồng đội máu giấy.
+- Bộ cũ 14/12 (Chiến Huyết, Bất Hoại có phản 50%, Toái Cốt 200% chỉ ngoài thế): đứng thủ cả trận, taunt vô hạn quá mạnh.
 - Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
 - **Chỉ số (chốt 14/12):** Máu 40 · Sát thương 6 · Tốc 6 (Quỷ không cộng chỉ số; đổi từ 45/5/6 vì đánh trong thế quá nhạt). Ảnh: thế thường `art/huyetluyen.png` (khoanh tay), thế Bất Hoại `art/huyetluyen_the.png` (hạ tấn).
 - Thử bot (đội 3 tướng, 0.76): Bất Hoại rất mạnh trước Misthound (khiêu khích kéo nó cắn vào, phản 50% nhát cắn đang tăng dần, hút máu): bot khôn chỉ mất ~15% máu. Theo dõi khi chơi thật.

@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-16
+- **Bản 0.85:** Huyết Luyện làm lại: nội tại **Huyết Chiến / Blood War**; chiêu 1 **Huyết Quỷ Quyền Thức / Fistwork** (thế Công ×1,5, thế Thủ khiêu khích, cả hai tích **Chiến Ý**, bỏ phản đòn); **Toái Cốt** hồi 3, xả Chiến Ý theo mốc 10/20/30. Bot: ~0,7 Toái Cốt/trận, thường ở mốc 10–22.
+
 ### 2026-12-15
 - **Bản 0.84:** Lôi Kiếp diện rộng + tự gõ trống; chí mạng Vô Ảnh ×2 → ×1,5. Nguyên tắc nhắc lại: cơ chế > con số, game là tổ hợp.
 - Lôi Kiếp: đầu mỗi lượt Lục Thiểm tự gõ 1 trống. Bot đo: ~1 lần nổ/trận, nhưng thường nổ khi chỉ còn 1–2 quái (tổng 24–37) vì Vô Ảnh dọn quá nhanh.

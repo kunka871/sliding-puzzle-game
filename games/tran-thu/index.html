@@ -176,13 +176,13 @@ const SK={
  sm:{n:'Sát Cơ',cd:3,d:'Không gây sát thương. Đánh dấu con mồi đến hết lượt kế của Vô Ảnh (đòn của Vô Ảnh lên con mồi +50%) và Vô Ảnh ẩn mình: tàng hình, lượt kế mọi nhát chí mạng ×1,5.'},
  ks:{n:'Đoạt Mệnh',cd:3,d:'Chém 2 nhát, mỗi nhát 125% sát thương. Mục tiêu còn dưới 10% máu sau nhát chém thì bị kết liễu. Quái có dấu ☠ là sẽ bị kết liễu.'},
  ag:{n:'Lôi Thần Thủ Hộ',cd:3,d:'Tạo Khiên Lôi bằng 20% máu tối đa cho 1 đồng minh (kể cả bản thân). Khi khiên còn, kẻ nào đánh trúng người đó bị phản 50% sát thương (hệ Lôi).'},
- bh:{n:'Bất Hoại',cd:0,d:'Đổi thế, mỗi lượt 1 lần, không mất lượt. Trong thế: Khiêu khích (đòn đơn của địch buộc nhắm vào nó), phản 50% sát thương mỗi đòn địch đánh trúng nó; đánh thường chỉ còn 50%.'},
- tc:{n:'Toái Cốt',cd:2,d:'Chỉ dùng ngoài thế Bất Hoại. Một đòn 200% sát thương cơ bản.'},
+ bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi thế, mỗi lượt 1 lần, không mất lượt. Thế Công: mọi đòn ×1,5; mỗi 1 sát thương gây ra được 0,5 Chiến Ý. Thế Thủ: Khiêu khích (đòn đơn của địch buộc nhắm vào nó), không được đánh thường; mỗi 1 sát thương thực nhận (sau khiên) được 1 Chiến Ý. Chiến Ý tối đa 30.'},
+ tc:{n:'Toái Cốt',cd:3,d:'Dùng được ở cả hai thế (thế Công ×1,5). Tiêu hết Chiến Ý, đấm 200% sát thương. Chiến Ý 10+: vỡ toàn bộ khiên và gây Lộ sơ hở; 20+: đánh mọi kẻ địch; 30: Truyền Huyết, máu hút được chia đều cho cả đội.'},
  pl:{n:'Chưởng Tâm Lôi',cd:1,d:'1 tia sét 150% vào kẻ địch chỉ định, nảy sang 1 kẻ địch khác bằng 25% sát thương của đòn chính.'},
 };
 // Bộ nút của từng tướng; tg: E = chạm 1 quái, E3 = chạm 3 lần, A = chạm 1 đồng minh, none = dùng ngay
 const KIT={voanh:[{k:'sm',ic:'🎯',tg:'E'},{k:'ks',ic:'☠️',tg:'E'},{k:'atk',ic:'🗡️',tg:'E',big:1}],
- huyetluyen:[{k:'bh',ic:'🧘',tg:'free'},{k:'tc',ic:'💥',tg:'E'},{k:'atk',ic:'👊',tg:'E',big:1}],
+ huyetluyen:[{k:'bh',ic:'🧘',tg:'free'},{k:'tc',ic:'💥',tg:'E'},{k:'atk',ic:'👊',tg:'E',big:1},{k:'hold',ic:'🛡️',tg:'none',big:1}],
  lucthiem:[{k:'ag',ic:'🛡️',tg:'A'},{k:'pl',ic:'⚡',tg:'E'},{k:'atk',ic:'🥁',tg:'E',big:1}]};
 const W=ms=>new Promise(r=>setTimeout(r,(ms||0)/(FAST?1:SET.speed)));
 let S, FAST=false, busy=false, mode=null, picks=[], armed=-1;
@@ -194,7 +194,7 @@ function newGame(){const m=CUR?1+.05*CUR.floor:1,team=CUR?TEAM.filter(b=>!RUN.de
 const heroes=()=>S.units.filter(u=>u.side==='A'), foes=()=>S.units.filter(u=>u.side==='E'), alive=u=>!u.dead;
 const actor=()=>{if(!S||S.over)return null;const u=nextActor();return u&&u.side==='A'?u:null}; // tướng đang tới lượt
 // Địch nhắm tướng máu thấp nhất trong số chỉ định được (không tàng hình); hiện trên ý định
-function targetOf(u){const tk=heroes().find(h=>alive(h)&&h.stance);if(tk)return tk; // Bất Hoại: Khiêu khích
+function targetOf(u){const tk=heroes().find(h=>alive(h)&&h.stance);if(tk)return tk; // thế Thủ: Khiêu khích
   return heroes().filter(h=>alive(h)&&!h.stealth).sort((a,b)=>a.hp-b.hp||a.slot-b.slot)[0]||null}
 function nextActor(){const c=S.units.filter(alive);c.sort((a,b)=>a.t-b.t||b.spd-a.spd);return c[0]}
 function preview(n=8){const ts=S.units.filter(alive).map(u=>({u,t:u.t})),out=[];for(let i=0;i<n;i++){ts.sort((a,b)=>a.t-b.t||b.u.spd-a.u.spd);out.push({u:ts[0].u,t:ts[0].t});ts[0].t+=100/ts[0].u.spd}return out}
@@ -213,7 +213,8 @@ async function hit(src,tgt,mult,aoe,o={}){
   if(o.flat!=null)d=o.flat;
   else{d=src.dmg*(1+(src.rage||0)*(src.thi||0))*mult; // Thị Huyết: +50% gốc mỗi tầng
     if(src.emp)d*=1.5;                         // Tập Kích: chí mạng ×1,5 khi đánh từ tàng hình (giảm từ ×2, 15/12)
-    if(tgt.prey===src)d*=1.5;                  // Sát Cơ: con mồi
+    if(tgt.prey===src)d*=1.5;
+    if(src.id==='huyetluyen'&&!src.stance)d*=1.5;  // Huyết Quỷ Quyền Thức: thế Công                  // Sát Cơ: con mồi
     if(m==='Hoả')d*=1.5;
     if(src.tribe==='Linh')d*=1.2;              // Thể năng lượng: mọi đòn là nguyên tố, +20%
     d*=1+(tgt.tribe==='Linh'?0.05:0.1)*tgt.rot;} // Thối rữa: +10%/tầng (Linh +5%)
@@ -226,18 +227,21 @@ async function hit(src,tgt,mult,aoe,o={}){
   tgt.hp=Math.max(0,tgt.hp-(d-ab));if(SET.god&&tgt.side==='A'&&!FAST)tgt.hp=Math.max(1,tgt.hp); // thử: bất tử
   if(tgt.side==='E')for(const f of S.units)if(f.side==='E'&&!f.dead&&f.sk&&f.sk.charge)f.ch=Math.min(f.sk.charge,f.ch+1); // Phong Linh tích đốm
   if(tgt.hp<=0)tgt.dead=true;
+  cyGain(src,tgt,d-ab,o);
   if(tgt.dead)onKill(src);
   if(src.el&&!o.nocount){tgt.elc[src.el]=(tgt.elc[src.el]||0)+1;if(tgt.elc[src.el]>=3){tgt.elc[src.el]=0;gainMark(src.side,src.el)}} // đủ 3 đòn cùng hệ: phe gây đòn nhận Ấn
   if(src.el==='Lôi'&&!o.nocount)drumUp();
   if(!FAST){if(src.emp&&o.flat==null)float(tgt,'Chí mạng!','#ffd36b');impact(src,tgt,d-ab,aoe,ab,bolt,o);if(veil)mistFx(tgt);if(m)float(tgt,ELI[m]+' Ấn '+m,'#ffe08a');render();await W(bolt?130:200);if(!bolt)await back(src)}
   if(m)await markFx(m,src,tgt,d,d-ab,had);
   if(had&&tgt.sh===0&&!tgt.dead&&tgt.sk&&tgt.sk.quake&&!locked(tgt))await quake(tgt);
-  if(src.ls&&d-ab>0&&!src.dead)heal(src,Math.max(1,Math.floor((d-ab)*src.ls))); // Chiến Huyết: hút máu
+  if(src.ls&&d-ab>0&&!src.dead){const n=Math.max(1,Math.floor((d-ab)*src.ls));if(o.share)S.pool=(S.pool||0)+n;else heal(src,n)} // Huyết Chiến: hút máu (Truyền Huyết: gom lại chia đội)
   if(aeg&&!o.reflect&&src.side!==tgt.side&&!src.dead)await hit(aeg,src,.5,false,{reflect:true,from:tgt}); // Lôi Thần Thủ Hộ: phản sét
-  if(tgt.stance&&!tgt.dead&&!o.reflect&&src.side!==tgt.side&&!src.dead){if(!FAST){float(tgt,'Phản!','#ff7a6b');tgt.an.fl={t0:NOW(),ms:250};await W(120)}
-    await hit(tgt,src,0,false,{flat:Math.max(1,Math.floor(d*.5)),reflect:true,counter:true})} // Bất Hoại: phản 50%
   return d-ab;
 }
+function cyGain(src,tgt,n,o){ // Chiến Ý: thủ nhận 1:1, công gây 0,5:1; Toái Cốt không tích
+  if(n<=0)return;
+  if(tgt.id==='huyetluyen'&&tgt.stance&&!tgt.dead)tgt.cy=Math.min(30,(tgt.cy||0)+n);
+  if(src.id==='huyetluyen'&&!src.stance&&!o.toai)src.cy=Math.min(30,(src.cy||0)+n*.5)}
 function onKill(src){if(src.id==='voanh'&&!src.dead&&!src.stealth){src.stealth=true;src.stT=S.turn;src.empNext=true;if(!FAST)float(src,'Tập Kích: tàng hình','#cfd8ff')}} // giết thì tàng hình đến lượt kế
 // Đoạt Mệnh: dự đoán 2 nhát có đưa mục tiêu xuống dưới 10% không (chỉ báo ☠)
 function ksWill(h,t){if(!h||t.dead)return false;let d=h.dmg*1.25;if(h.emp)d*=1.5;if(t.prey===h)d*=1.5;if(h.tribe==='Linh')d*=1.2;d*=1+(t.tribe==='Linh'?.05:.1)*t.rot;if(t.expo>0)d*=1.25;d=Math.max(1,Math.floor(d));
@@ -268,7 +272,7 @@ function plan(u){
   return {k:'atk',ic:'🗡️',t};
 }
 function gainMark(side,el){const k=S.marks[side];k.push(el);if(k.length>2)k.shift();if(!FAST){const u=(side==='A'?heroes():foes()).find(alive);if(u)float(u,'+Ấn '+ELI[el],'#ffe08a')}}
-async function zap(src,t,n,from){if(t.dead)return 0;n=Math.max(1,Math.floor(n));const vl=t.veil;if(vl){t.veil=false;n=1;if(!FAST)mistFx(t)}let ab=0;if(t.sh>0){ab=Math.min(t.sh,n);t.sh-=ab;t.shg=Math.min(t.shg||0,t.sh)}if(t.sh<=0)t.aeg=null;t.hp=Math.max(0,t.hp-(n-ab));if(SET.god&&t.side==='A'&&!FAST)t.hp=Math.max(1,t.hp);if(t.hp<=0){t.dead=true;onKill(src)}drumUp();
+async function zap(src,t,n,from){if(t.dead)return 0;n=Math.max(1,Math.floor(n));const vl=t.veil;if(vl){t.veil=false;n=1;if(!FAST)mistFx(t)}let ab=0;if(t.sh>0){ab=Math.min(t.sh,n);t.sh-=ab;t.shg=Math.min(t.shg||0,t.sh)}if(t.sh<=0)t.aeg=null;t.hp=Math.max(0,t.hp-(n-ab));if(SET.god&&t.side==='A'&&!FAST)t.hp=Math.max(1,t.hp);cyGain(src,t,n-ab,{});if(t.hp<=0){t.dead=true;onKill(src)}drumUp();
   if(!FAST){if(from)await boltFx(from,t,false,true);float(t,'⚡'+(n-ab),'#fff38a');render();await W(90)}return n-ab}
 async function markFx(m,src,tgt,raw,dealt,had){
   if(m==='Lôi'){for(const o of S.units.filter(x=>x.side===tgt.side&&x!==tgt&&alive(x)))await zap(src,o,raw*.25,tgt)}
@@ -304,10 +308,11 @@ async function enemyTurn(u){
 }
 async function heroAct(kind,targets){
   const h=nextActor();busy=true;mode=null;picks=[];
-  if(armed>=0&&kind!=='ag'){h.mark=S.marks.A.splice(armed,1)[0];armed=-1}
+  if(armed>=0&&kind!=='ag'&&kind!=='hold'){h.mark=S.marks.A.splice(armed,1)[0];armed=-1}
   if(!FAST){log(h.sn+' ra đòn…');render()}
   const e=h.emp;
-  if(kind==='atk'){const t=targets[0],d=await hit(h,t,h.stance?.5:1,false,h.id==='lucthiem'?{orb:true}:{});log(h.sn+' đánh thường '+t.name+': '+d+(e?' (chí mạng)':'')+'.')}
+  if(kind==='hold'){log(h.sn+' giữ thế Thủ.');if(!FAST){float(h,'Giữ thế','#ff9a8a');await W(250)}}
+  if(kind==='atk'){const t=targets[0],d=await hit(h,t,1,false,h.id==='lucthiem'?{orb:true}:{});log(h.sn+' đánh thường '+t.name+': '+d+(e?' (chí mạng)':'')+'.')}
   if(kind==='sm'){h.cdk.sm=SK.sm.cd+1;const t=targets[0];if(h.preyOn)h.preyOn.prey=null;t.prey=h;h.preyOn=t;h.preySet=S.turn;h.stealth=true;h.stT=S.turn;h.empNext=true;
     if(!FAST){float(t,'🎯 Con mồi','#ff9a7a');float(h,'Ẩn mình','#cfd8ff');await W(300)}log(h.sn+' dùng Sát Cơ: đánh dấu '+t.name+' làm con mồi, ẩn mình chờ thời.')}
   if(kind==='ks'){h.cdk.ks=SK.ks.cd+1;const t=targets[0];let tot=0,ex=false;if(!FAST){float(h,'Đoạt Mệnh!','#ff7a6b');await W(120)}
@@ -315,7 +320,12 @@ async function heroAct(kind,targets){
     log(h.sn+' dùng Đoạt Mệnh lên '+t.name+': '+tot+' sát thương'+(e?' (chí mạng)':'')+(ex?', kết liễu!':t.dead?', hạ gục.':'.'))}
   if(kind==='ag'){h.cdk.ag=SK.ag.cd+1;const t=targets[0];if(!FAST){FX.push({k:'ring',u:t,t0:NOW()});await W(200)}
     shield(t,Math.floor(t.max*.2));t.aeg=h;log(h.sn+' dùng Lôi Thần Thủ Hộ lên '+t.sn+': Khiên Lôi '+Math.floor(t.max*.2)+', ai đánh vào bị phản sét.')}
-  if(kind==='tc'){h.cdk.tc=SK.tc.cd+1;const t=targets[0];if(!FAST){float(h,'Toái Cốt!','#ff7a6b');await W(150)}const d=await hit(h,t,2,false,{heavy:true});log(h.sn+' tung Toái Cốt vào '+t.name+': '+d+' sát thương.')}
+  if(kind==='tc'){h.cdk.tc=SK.tc.cd+1;const cy=Math.floor(h.cy||0);h.cy=0;const t=targets[0],ts=cy>=20?foes().filter(alive):[t];let tot=0;S.pool=0;
+    if(!FAST){float(h,'Toái Cốt!'+(cy?' ('+cy+')':''),'#ff7a6b',cy>=20);if(cy>=20){shakeT=NOW();shakeA=10}await W(150)}
+    for(const x of ts){if(x.dead)continue;if(cy>=10&&x.sh>0){x.sh=0;x.shg=0;x.aeg=null;if(!FAST)float(x,'Vỡ giáp','#ffb38a')}
+      tot+=await hit(h,x,2,cy>=20,{heavy:true,toai:true,share:cy>=30});if(cy>=10&&!x.dead){x.expo=1;if(!FAST)float(x,'Lộ sơ hở','#ffb38a')}}
+    let sh='';if(cy>=30&&S.pool>0){const al=heroes().filter(alive),each=Math.max(1,Math.floor(S.pool/al.length));for(const a of al)heal(a,each);sh=', Truyền Huyết '+each+' máu cho mỗi người'}S.pool=0;
+    log(h.sn+' tung Toái Cốt ('+cy+' Chiến Ý'+(cy>=20?', diện rộng':'')+'): '+tot+' sát thương'+sh+'.')}
   if(kind==='pl'){h.cdk.pl=SK.pl.cd+1;const t=targets[0],d=await hit(h,t,1.5,false,{big:true}),raw=S.lastRaw;let b=0;
     const o=foes().filter(f=>alive(f)&&f!==t);if(o.length){const x=o[Math.floor(Math.random()*o.length)];b=await hit(h,x,0,false,{flat:raw*.25,from:t})}
     log('Chưởng Tâm Lôi: '+d+' sát thương'+(o.length?', nảy thêm '+b:'')+'.')}
@@ -563,7 +573,7 @@ function render(){
     const pct=v=>Math.max(0,Math.min(100,v/u.max*100));
     const bar='<div class="bar"><i class="lag" style="width:'+pct(u.hp)+'%"></i><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+(u.sh?'<i class="sh'+(u.aeg?' lo':'')+'" style="width:'+pct(u.sh)+'%"></i>':'')+'<span>'+u.hp+(u.sh?' <span style="position:static;color:'+(u.aeg?'#ffe066':'#bfe3ff')+'">+'+u.sh+'</span>':'')+'</span></div>';
     const B=[];
-    if(u.stance)B.push('<span class="bd red">🧘 Bất Hoại</span>');
+    if(u.stance)B.push('<span class="bd red">🛡️ Thế Thủ</span>');if(u.id==='huyetluyen')B.push('<span class="bd red">🩸 '+Math.floor(u.cy||0)+'/30</span>');
     if(u.stealth)B.push('<span class="bd rot">👁 Tàng hình</span>');
     if(u.empNext)B.push('<span class="bd rot">⏳ Lượt sau chí mạng</span>');if(u.emp)B.push('<span class="bd rot">Chí mạng</span>');
     if(u.prey&&!u.prey.dead)B.push('<span class="bd red">🎯 Con mồi</span>');
@@ -586,11 +596,11 @@ function render(){
       if(dy)q.el.style.transform='translate(-50%,calc(-100% + '+dy+'px))';placed.push({x:q.x,y:q.y+dy,w:q.w,h:q.h})}
   }
   const my=!!h&&!busy&&!S.over, kid=(h||cur&&cur.side==='A'&&cur||heroes().find(alive)||{}).id,kit=KIT[kid]||KIT.voanh, ho=h||heroes().find(alive);
-  const btn=(it)=>{const k=it.k,cd=k==='atk'?0:(ho&&ho.cdk[k])||0,off=(k==='bh'&&ho&&ho.swap)||(k==='tc'&&ho&&ho.stance),lb=k==='bh'?(ho&&ho.stance?'Ra thế':'Vào thế Bất Hoại'):k==='atk'?(ho&&ho.stance?'Đánh thường ½':'Đánh thường'):SK[k].n;
+  const btn=(it)=>{const k=it.k,cd=k==='atk'?0:(ho&&ho.cdk[k])||0,off=(k==='bh'&&ho&&ho.swap),lb=k==='bh'?(ho&&ho.stance?'Sang thế Công':'Sang thế Thủ'):k==='atk'?'Đánh thường':k==='hold'?'Giữ thế':SK[k].n;
     return '<button class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic"><span>'+it.ic+'</span><img src="icons/'+kid+'_'+k+'.png" onerror="this.remove()" alt="">'+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
   const mb=S.marks.A.map((e,i)=>'<button class="sk mk'+(armed===i?' on':'')+'" '+(my?'':'disabled')+' onclick="arm('+i+')"><div class="ic">'+ELI[e]+'</div><div class="lb">Ấn '+e+'</div></button>').join('');
   $('emk').style.display=S.marks.E.length?'block':'none';$('emk').innerHTML='Địch giữ: '+S.marks.E.map(e=>ELI[e]+' Ấn '+e).join(', ');
-  $('acts').innerHTML=mb+kit.map(btn).join('');
+  $('acts').innerHTML=mb+kit.filter(it=>it.k==='hold'?ho&&ho.stance:it.k==='atk'&&kid==='huyetluyen'?!(ho&&ho.stance):true).map(btn).join('');
   const hint={tc:'Chạm 1 quái để tung Toái Cốt.',atk:'Chạm 1 quái để đánh.',sm:'Chạm 1 quái để đánh dấu con mồi; Vô Ảnh sẽ ẩn mình.',ks:'Chạm 1 quái để Đoạt Mệnh (☠ = sẽ chết hoặc bị kết liễu).',pl:'Chạm 1 quái để phóng Chưởng Tâm Lôi.',ag:'Chạm 1 đồng minh (kể cả Lục Thiểm) để tạo Khiên Lôi.'};
   const wu=h||cur;
   if(wu){$('whonm').textContent=(wu.side==='A'?'Lượt của ':'')+(wu.sn||wu.name);$('who').className=wu.side==='A'?'':'enemy';
@@ -599,8 +609,8 @@ function render(){
 }
 function elTxt(u){const t=Object.entries(u.elc).filter(([e,n])=>n>0).map(([e,n])=>ELI[e]+n+'/3').join(' ');return '<div class="el">'+t+(u.expo?' Lộ sơ hở':'')+'</div>'}
 function toggleStance(h){if(h.swap||h.dead)return;h.stance=!h.stance;h.swap=true;mode=null;picks=[];
-  if(!FAST){h.an.fl={t0:NOW(),ms:400};const g=geo(h),[mx,my]=mid(h);FX.push({k:'drum',x:mx,y:my,r:g.h*.7,t0:NOW(),red:1});float(h,h.stance?'Bất Hoại!':'Ra thế','#ff7a6b');shakeT=NOW();shakeA=h.stance?7:3}
-  log(h.stance?h.sn+' vào thế Bất Hoại: khiêu khích, phản 50% sát thương.':h.sn+' ra thế.');if(!FAST)render()}
+  if(!FAST){h.an.fl={t0:NOW(),ms:400};const g=geo(h),[mx,my]=mid(h);FX.push({k:'drum',x:mx,y:my,r:g.h*.7,t0:NOW(),red:1});float(h,h.stance?'Thế Thủ!':'Thế Công!','#ff7a6b');shakeT=NOW();shakeA=h.stance?7:3}
+  log(h.stance?h.sn+' sang thế Thủ: khiêu khích, hứng đòn tích Chiến Ý.':h.sn+' sang thế Công: đòn ×1,5.');if(!FAST)render()}
 function arm(i){if(busy||!actor())return;armed=armed===i?-1:i;render()}
 function pick(k){
   const h=actor();if(busy||!h)return;
@@ -627,7 +637,7 @@ function info(id){
     '<p><b>Nội tại Tập Kích:</b> hạ gục một kẻ địch thì tàng hình đến lượt kế (không bị chỉ định, vẫn dính đòn diện rộng). Lượt kế tiếp mọi nhát đánh chắc chắn chí mạng ×1,5; ra đòn hoặc hết lượt thì mới hiện hình. Giết tiếp thì tàng hình tiếp.</p>'+
     '<p><b>Sát Cơ</b> (hồi 3): '+SK.sm.d+'</p><p><b>Đoạt Mệnh</b> (hồi 3): '+SK.ks.d+'</p>';}
   else if(u.id==='huyetluyen'){h='<h3>Huyết Luyện Quỷ <small>(tên tạm)</small></h3><p>Quỷ tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Quỷ tộc: máu hồi và Khiên nhận vào +20%.</p>'+
-    '<p><b>Nội tại Chiến Huyết:</b> hút máu 20% sát thương gây ra, kể cả phản đòn.</p><p><b>Bất Hoại</b> (thế): '+SK.bh.d+' Đang '+(u.stance?'trong thế.':'ngoài thế.')+'</p><p><b>Toái Cốt</b> (hồi 2): '+SK.tc.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
+    '<p><b>Nội tại Huyết Chiến:</b> hút máu 20% sát thương gây ra. Vào trận ở thế Công.</p><p><b>Huyết Quỷ Quyền Thức</b>: '+SK.bh.d+' Đang ở '+(u.stance?'thế Thủ':'thế Công')+', Chiến Ý '+Math.floor(u.cy||0)+'/30.</p><p><b>Toái Cốt</b> (hồi 3): '+SK.tc.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else if(u.id==='lucthiem'){h='<h3>Lục Thiểm</h3><p>Linh tộc · hệ ⚡ Lôi · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Mọi đòn là nguyên tố Lôi, +20%.</p>'+
     '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống; đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống. Đủ 6 trống thì giáng 6 đợt sét lên toàn bộ kẻ địch, mỗi đợt 40% sát thương; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
     '<p><b>Lôi Thần Thủ Hộ</b> (hồi 3): '+SK.ag.d+'</p><p><b>Chưởng Tâm Lôi</b> (hồi 1): '+SK.pl.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
@@ -636,7 +646,7 @@ function info(id){
     (u.tribe==='Linh'?'<p>Thể năng lượng: mọi đòn là nguyên tố, +20%.</p>':'')+(u.el?'<p>Hệ '+ELI[u.el]+' '+u.el+': đánh trúng một mục tiêu đủ 3 lần thì phe nó nhận Ấn '+u.el+' ('+MARKD[u.el]+').</p>':'')+
     (u.pas?'<p><b>'+u.pas.n+'</b> (nội tại): '+u.pas.d+(u.thi?' Đang ×'+u.rage+' (sát thương hiện '+Math.floor(u.dmg*(1+u.rage*u.thi))+').':'')+'</p>':'')+(u.pas2?'<p><b>'+u.pas2.n+'</b> (nội tại): '+u.pas2.d+(u.veil?' Bóng sương đang còn.':' Bóng sương đã vỡ.')+'</p>':'')+(u.sk?'<p><b>'+u.sk.n+'</b> ('+(u.sk.kind||'chủ động')+'): '+u.sk.d+(u.sk.quake?(locked(u)?' Đang bị khoá.':''):u.sk.charge?' Đã tích '+u.ch+'/'+u.sk.charge+' đốm.':u.cd?' Còn '+u.cd+' lượt nữa.':' Lượt này!')+'</p>':(u.pas2?'':'<p>Không có chiêu; tốc cao, ra lượt dày.</p>'))+(u.sh?'<p>Khiên: '+u.sh+' (chặn sát thương trước máu).</p>':'')+
     (u.rot?'<p><b>Thối rữa '+u.rot+' tầng:</b> nhận +'+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương, không hồi máu'+(u.rot>=3?', chỉ được đánh thường':'')+'.</p>':'')+
-    (p?'<p>Ý định: '+p.ic+' '+nm[p.k]+(p.t?' vào '+p.t.sn+(p.t.stance?' (bị Bất Hoại khiêu khích)':'')+(u.thi?' (~'+Math.floor(u.dmg*(1+u.rage*u.thi))+')':'')+' (địch nhắm tướng máu thấp nhất chỉ định được)':'')+'</p>':'');}
+    (p?'<p>Ý định: '+p.ic+' '+nm[p.k]+(p.t?' vào '+p.t.sn+(p.t.stance?' (bị thế Thủ khiêu khích)':'')+(u.thi?' (~'+Math.floor(u.dmg*(1+u.rage*u.thi))+')':'')+' (địch nhắm tướng máu thấp nhất chỉ định được)':'')+'</p>':'');}
   $('mbox').innerHTML=h+'<button onclick="closeM()">Đóng</button>';$('modal').style.display='flex';
 }
 function openMenu(){openSettings()}
@@ -649,7 +659,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.84';
+const VER='0.85';
 const SET=Object.assign({speed:1,shake:true,god:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 function saveSet(){try{localStorage.setItem('tt_set',JSON.stringify(SET))}catch(e){}}
 let DBG=(()=>{try{return JSON.parse(localStorage.getItem('tt_log')||'[]')}catch(e){return []}})(),dbgT=0;
@@ -777,8 +787,10 @@ const POL={
   smart:(h)=>{const fs=foes().filter(alive).sort((a,b)=>a.hp-b.hp);
     if(h.id==='voanh'){const pr=fs.find(f=>f.prey===h),kt=fs.find(f=>ksWill(h,f));
       if(!h.cdk.ks&&(kt||h.emp))return ['ks',[pr||kt||fs[0]]];if(!h.cdk.sm&&!h.emp&&h.cdk.ks<=1)return ['sm',[fs[fs.length-1]]];return ['atk',[pr||fs[0]]]}
-    if(h.id==='huyetluyen'){const many=fs.length>=2;if(!h.swap&&h.stance!==(many||!!h.cdk.tc)){h.stance=!h.stance;h.swap=true}
-      if(!h.stance&&!h.cdk.tc)return ['tc',[fs[0]]];return ['atk',[fs[0]]]}
+    if(h.id==='huyetluyen'){const cy=h.cy||0,big=fs[fs.length-1];
+      if(!h.cdk.tc&&(cy>=20||(cy>=10&&big.sh>0)||fs.length===1&&cy>=5)){if(h.stance&&!h.swap&&fs.length<=2){h.stance=false;h.swap=true}return ['tc',[cy>=10&&big.sh>0?big:fs[0]]]}
+      const want=fs.length>=2;if(!h.swap&&h.stance!==want){h.stance=want;h.swap=true}
+      return h.stance?['hold',[]]:['atk',[fs[0]]]}
     const al=heroes().filter(x=>alive(x)&&!x.aeg).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
     if(!h.cdk.ag&&al&&al.hp/al.max<.75)return ['ag',[al]];
     if(!h.cdk.pl)return ['pl',[fs[0]]];
