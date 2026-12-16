@@ -41,7 +41,7 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 
 ## Thứ tự việc (chốt 14/12)
 
-1. Đủ đội 3 tướng trước: tướng 2 Lục Thiểm (xong, bản 0.74) → tướng 3 (đang bàn).
+1. Đủ đội 3 tướng trước: ~~xong 16/12~~ (Huyết Luyện, Vô Ảnh thay Blight, Lục Thiểm; bản 0.86).
 2. Thiết kế UX/UI một vòng (chốt 14/12, sau tướng 3).
 3. Rồi mới quay lại quái chương 1: tinh anh 2, 2 miniboss, 2 boss; cân lại độ khó với đội đủ 3.
 4. (15/12) Làm sớm run thử 10 trận tối giản (0.78) để có bối cảnh cân bằng; phần thưởng, shop, sự kiện, tuyển quân, trùm vẫn thuộc Giai đoạn 2.

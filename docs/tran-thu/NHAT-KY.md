@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-16
+- **Chốt xong đội 3 tướng** (Huyết Luyện, Vô Ảnh, Lục Thiểm). Bước 1 trong thứ tự việc hoàn thành.
 - **Bản 0.86:** Toái Cốt chỉ còn một mốc: đủ 15 Chiến Ý thì đấm diện rộng; Chiến Ý trần 15. Mốc vỡ giáp và Truyền Huyết cất sang BAI-DO làm ý tưởng item. Tên Huyết Luyện trong game.
 - Chốt tên Việt: **Huyết Luyện** (bỏ chữ "Quỷ"). Đủ tên cả đội: Huyết Luyện / Rudhira, Vô Ảnh / Nihan, Lục Thiểm / Rokusen.
 - Quy tắc tên Anh đa ngôn ngữ: mỗi nhân vật một gốc ngôn ngữ/văn hoá.

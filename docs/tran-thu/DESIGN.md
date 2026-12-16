@@ -273,7 +273,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
   - **Chỉ số (chốt 14/12, 100 điểm):** Máu 25 · Sát thương 9 (mọi đòn nguyên tố ×1.2 của Linh tộc) · Tốc 6. Sát thương cao nhất đội, chậm hơn Blight, giòn.
 
-### Tướng 3: Huyết Luyện / Rudhira · Quỷ tộc · đấu sĩ hai thế, tích Chiến Ý, hút máu (chủ dự án đặt bộ chiêu, bản gọn chốt 14/12)
+### Tướng 3: Huyết Luyện / Rudhira · Quỷ tộc · đấu sĩ hai thế, tích Chiến Ý, hút máu (chủ dự án đặt bộ chiêu; **chốt bộ mới 16/12**)
 
 | | Tên | Hiệu ứng |
 |---|---|---|
