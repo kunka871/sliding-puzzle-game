@@ -2,6 +2,8 @@
 
 File này dành cho mọi phiên AI làm việc trên repo. Đọc hết trước khi làm gì.
 
+Trước khi làm việc hoặc review, đọc phần **Làm song song** và **Review chéo** trong [AGENTS.md](AGENTS.md). Claude dùng nhánh riêng và review PR do Codex viết.
+
 ## Repo này là gì
 
 Bộ game mobile nhỏ viết bằng HTML5 + JS, đóng gói APK Android qua WebView (không dùng Gradle).
