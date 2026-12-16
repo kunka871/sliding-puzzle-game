@@ -1,0 +1,46 @@
+# Game Design · Ghi nhớ Act 1 · 16/12/2026
+
+**Tiếp tục từ đây** — Bàn hai kỹ năng chủ động của boss cuối Act 1. Chủ dự án chưa ưng các chiêu đã đề xuất. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+
+## Bản chơi được và hướng thiết kế
+
+- Luân Hồi Đạo là tên tạm. Bản thử 0.94 (42) đã có hai boss. Chưa thêm tinh anh thứ ba.
+
+### Quy ước thử nghiệm 0.94 · 17/12/2026
+
+Các thông số sau dùng để chơi thử những điểm còn mở bên dưới, chưa chốt cân bằng.
+
+- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Mục tiêu để tra quy tắc.
+- Bản đồ mới có nhánh Địa Hỏa Long tầng 5. Vòng chiêu là Trảo → Cuồng Triều → đánh thường. Thiêu Đốt mất một tầng sau lượt nạn nhân. Cuồng Triều kích nổ và giữ nguyên số tầng còn lại.
+- Tầng 10 chỉ có Thôn Thiên. Tạm dùng hình SVG và đánh thường. Thử 415 HP, 10 sát thương, 3 Tốc. Truy Sát chọn tướng hiện hình có sát thương cơ bản cao nhất, hòa chọn ô trước. Nuốt tốn lượt, bỏ qua Khiêu khích, bỏ qua lần nuốt nếu chỉ còn một tướng. Đánh thường vẫn chịu Khiêu khích.
+- Nuốt lượt 2 thì đến lượt 5 của boss mới tiêu hóa. Khiên 83, phá vỡ phản 124 sát thương, trả tướng về với máu đang có và tính lại thời gian chờ một lượt. Nếu không còn ai ở ngoài cứu thì đội thua.
+- Chỉ khi tiêu hóa thành công mới tăng Hắc Vụ. Từ đầu lượt boss kế tiếp mỗi tướng bên ngoài chịu 10% HP tối đa mỗi tầng, Khiên có thể đỡ. Hắc Vụ tồn tại tới hết trận.
+
+### Bối cảnh thiết kế và các điểm chờ duyệt
+- Cơ chế đơn giản, chiều sâu từ tổ hợp. Ngẫu nhiên ở đầu vào, kết quả hành động có thể dự báo. Tôn trọng người chơi muốn theo cách riêng dù thắng hay thua. Tránh một lối chơi luôn tối ưu.
+- 0.93 có bốn hành vi cố định theo loài. Kết Liễu nhắm tỷ lệ máu thấp nhất, Quấy Rối nhắm tướng sắp đến lượt sau quái, Trả Đũa nhắm người vừa gây mất máu cho chính nó, Báo Thù nhắm người vừa gây mất máu cho đồng đội nó. Luôn hiển thị quy tắc và đích dự kiến. Hướng tiếp theo là random hành vi lính và tinh anh khi sinh, có thể lệch xác suất theo loài. Chưa chốt bảng trọng số.
+- Chiến Thuật là nhóm hành vi mở dành cho miniboss và boss, thiết kế theo từng bộ chiêu. Truy Sát có thể nhắm sát thương cơ bản hoặc Tốc cao nhất và bỏ qua Khiêu khích. Điều Tiết chọn đích để đưa thêm tướng vào ngưỡng gục khi tung AOE. Không mặc định mọi chiến thuật đều xuyên Khiêu khích.
+- Gọi ngân sách chỉ số là điểm stat. Giá thử hiện tại là 1 điểm mỗi HP, 7 điểm mỗi sát thương cơ bản, 5 điểm mỗi Tốc.
+
+## Địa Hỏa Long · Infernal Drake
+
+Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Tạm thử 195 HP, 10 sát thương cơ bản, Tốc 7, tổng 300 điểm stat. Thay đề xuất cũ 223/6/7.
+
+| Tên đã chốt | Quy tắc |
+|---|---|
+| Hỏa Long Cương Giáp · Obsidian Scales | Miễn sát thương Hỏa. Giảm 50% sát thương nguyên tố khác trừ Thủy. Vật lý và Thủy bình thường. |
+| Địa Nham Trảo · Magma Claw | Đơn mục tiêu 150% sát thương cơ bản, Thiêu Đốt 2 lượt, mỗi lượt 5% HP tối đa mục tiêu. |
+| Địa Hỏa Cuồng Triều · Molten Deluge | Toàn đội 75% sát thương cơ bản. Nổ 5% HP tối đa mỗi tầng còn lại rồi áp lại đúng số tầng ấy. Còn 1 nổ 5% và giữ 1, còn 2 nổ 10% và giữ 2, không có tầng thì không tự cháy. |
+
+Tính thưởng Linh tộc +20% cho phần trực tiếp thì đòn thường 12, chiêu 1 là 18, chiêu 2 là 9 mỗi đích trước hiệu ứng khác. Còn mở lịch chiêu, cách làm tròn Thiêu Đốt và quan hệ với Bén Lửa cũ. Bộ PNG Infernal-Drake.zip đã có đủ boss và ba icon. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
+
+## Boss cuối Act 1 · Thôn Thiên (tên tạm)
+
+500 điểm stat. Chỉ xuất hiện cuối run. Thủ phạm tạo màn sương đen, nuốt vạn vật rồi nhả sương. Hình tượng thụy thú hoặc tỳ hưu còn mở.
+
+1. Nội tại kích hoạt vào lượt 2, 6, 10, 14… của boss. Hành vi Chiến Thuật chọn một tướng, báo trước rồi nuốt. Chưa chốt tiêu chí cụ thể.
+2. Boss tạo Khiên bằng 20% HP tối đa của chính nó. Đồng đội có 3 lượt để phá Khiên cứu người.
+3. Thành công thì boss nhả người, không tạo Hắc Vụ. Thử sát thương phản lại boss bằng 150% Khiên ban đầu, tương đương 30% HP tối đa trước làm tròn. Ví dụ 350 HP chỉ để minh họa, Khiên 70 và phản 105.
+4. Thất bại thì boss kết liễu nạn nhân và nhả Hắc Vụ vĩnh viễn. Sát thương toàn đội bằng 10% HP tối đa của từng người mỗi tầng, nuốt thành công hai người là 20%. Chưa chốt thời điểm gây sát thương.
+
+**Còn mở** — Hai kỹ năng chủ động, tên chính thức, ngoại hình, tộc, hệ, chia 500 điểm stat, cách đếm 3 lượt cứu, có mất hành động khi nuốt không, máu và trạng thái sau giải cứu, sát thương dư khi phá Khiên, khi chỉ còn một tướng và tương tác Khiêu khích hoặc Tàng hình. Chưa duyệt Trấn Áp, Nghịch Lưu, Tham Thực, Vọng Âm, Hư Không, Hòa Khí, Hung Tính hay Hắc Khí. Không lấy các ý tưởng này làm mặc định.

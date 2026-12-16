@@ -4,7 +4,19 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-17
+- **0.94 · Hành vi** — Lính và tinh anh bốc một trong bốn hành vi theo trọng số loài, lưu theo trận. Chiến Thuật có hai nhánh riêng cho hai boss. Xem mục thử nghiệm 0.94 trong DESIGN.md.
+- **0.94 · Tầng 5** — Thêm nhánh Địa Hỏa Long, ảnh và ba icon, thử vòng Trảo → Cuồng Triều → đánh thường.
+- **0.94 · Tầng 10** — Thử nuốt, giải cứu, phản sát thương và Hắc Vụ. Boss dùng đánh thường ngoài nội tại. Hai chiêu chủ động và tạo hình vẫn chờ duyệt.
+
 ### 2026-12-16
+- **Sau 0.93 · Chỉ thiết kế.** Boss cuối 500 điểm stat, nuốt lượt 2 rồi mỗi 4 lượt. Phá Khiên 20% HP trong 3 lượt phản 150% Khiên ban đầu. Chỉ tiêu hóa thành công mới tạo Hắc Vụ. Tiếp tục bàn hai chiêu, chưa chốt.
+- **Infernal Drake** · Thử 195/10/7, Điều Tiết, kích nổ rồi áp lại đúng số tầng đang có. Đã chốt tên và có bộ ảnh. Xem GAME-DESIGN-ACT-1.md.
+- **0.93 · Bốn hành vi phổ thông đang thử.** Kết Liễu theo tỷ lệ HP, Quấy Rối theo lượt kế, Trả Đũa cho bản thân, Báo Thù cho đồng đội. Chủ dự án chưa chốt hai hành vi đặc biệt. Chưa thay đội hình, thêm quái hoặc ngẫu nhiên hóa. Xem mục Chọn mục tiêu trong DESIGN.md và BAN-GIAO-0.93.md để biết trường hợp biên và kết quả thử.
+- **0.92 (thử nghiệm)** · Sáu hành vi chọn mục tiêu, mỗi quái một hành vi. Hiện tiêu chí cùng ý định trên thanh máu, xem trước đổi đích khi chọn chiêu. Nút Mục tiêu mở bảng tra trong trận. Chỉnh khoảng cách hiển thị cho nhóm 3–4 địch, giữ nguyên thứ tự ô để phân định khi hòa.
+- **0.91** · Huyết Chiến hút 50% tổng máu thực mất, sau thưởng Quỷ tộc là 60%. Toái Cốt gây 100% sát thương cơ bản + 2 × Chiến Ý. Đủ 15 điểm, một đòn trúng toàn bộ địch cùng lúc. Giữ hệ số thế Công ×1,5 cho tổng sát thương. Không đổi nhịp và chỉ số các tướng khác.
+- **0.90 (thử nghiệm)** · 7 điểm cho 1 sát thương cơ bản, lính 100 điểm, trận thường 3v3. Giữ cơ chế và kỹ năng. Bot mở Sát Cơ lên mục tiêu nhiều máu nhất, Huyết Luyện ưu tiên Thủ, Lục Thiểm ưu tiên Chưởng Tâm Lôi, không dùng Ấn. Thử đủ 4 tổ hợp mỗi tầng, đầy máu đầu trận. Lượt đội mình/quái trung bình ở tầng 1 là 12,5/6,75, tầng 5 là 16/8,5 và tầng 9 là 17,5/9,25. Chưa chốt cân bằng toàn run.
+- **0.89 (nhánh thử)** · HUD gọn, Ấn tách nhẹ bên trái kỹ năng. Chọn đích để xem trước và chạm lại để tung chiêu. Bảng trạng thái 4 biểu tượng +N, chạm xem chi tiết và kỹ năng. Tên tạm Sơ Hở, đổi Khiên Lôi thành Lôi Giáp. Chỉ hiện ☠ khi kích hoạt kết liễu. Chưởng Tâm Lôi nảy theo tỷ lệ máu, máu tuyệt đối, rồi ngẫu nhiên cố định trong lượt. Giữ sát thương gốc qua phản ứng và không để Sát Cơ tiêu Ấn.
 - **Bản 0.88:** Lôi Kiếp: 6 tia, tia chính vào con nhiều % máu nhất 60%, lan 2 con kế tiếp 50% (thay 6 đợt × 40% toàn bộ, quét sạch bãi ở lượt 2). Bot: nổ sớm lúc còn 4 quái giết trung bình 2,8 con, chưa lần nào quét sạch. Giữ nguyên cách tích trống (chủ dự án không đổi).
 - **Bản 0.87:** báo cáo lỗi ghi thêm vị trí và độ lệch hoạt ảnh của từng đơn vị, để bắt lỗi "con bọ kẹt vị trí" (bot chạy 6 trận tốc độ thật chưa tái hiện được).
 - **Chốt xong đội 3 tướng** (Huyết Luyện, Vô Ảnh, Lục Thiểm). Bước 1 trong thứ tự việc hoàn thành.
