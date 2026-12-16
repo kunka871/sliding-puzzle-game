@@ -1,6 +1,12 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
+Ưu tiên đọc docs/tran-thu/GAME-DESIGN-ACT-1.md cho các quyết định sau 0.93.
+
+Bản thử 0.94 · Xem quy ước thử nghiệm trong GAME-DESIGN-ACT-1.md. Để đối chiếu hành vi cũ, đọc docs/tran-thu/BAN-GIAO-0.93.md trước khi tiếp tục phần hành vi quái.
+
 File này dành cho mọi phiên AI làm việc trên repo. Đọc hết trước khi làm gì.
+
+Trước khi làm việc hoặc review, đọc phần **Làm song song** và **Review chéo** trong [AGENTS.md](AGENTS.md). Claude dùng nhánh riêng và review PR do Codex viết.
 
 ## Repo này là gì
 
