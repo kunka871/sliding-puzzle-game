@@ -112,7 +112,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Bố cục sân (chốt 14/12):** mỗi bên tối đa **5 ô, 2 hàng ngang**: hàng trước 3 ô, hàng sau 2 ô so le, hàng sau nhỏ hơn chút cho có chiều sâu. Quái bay lơ lửng trên ô của mình. **Chỉ để hiển thị**, chưa có luật vị trí (luật vị trí vẫn trong bãi đỗ). Nhân vật cỡ khoảng một nửa bản 0.64 (Blight ~27% chiều cao màn hình).
 - **Phong cách vẽ chung (chốt 13/12):** cách điệu, khối hình rõ, viền đậm vừa phải, tô màu đẹp; cơ bắp và dáng người được cường điệu. Ưu tiên dễ đọc khi hiển thị nhỏ trên điện thoại. Quy trình: chốt thiết kế hình ảnh bằng lời từng điểm, rồi mới tạo ảnh; prompt lưu ở `docs/tran-thu/art/PROMPTS.md`.
 - **Ảnh hiện tại là ảnh tạm (chốt 15/12):** ảnh AI gen rải rác sẽ lệch tông dần (Lục Thiểm chibi, Blight tranh tối, Vô Ảnh hoạt hình). Giai đoạn này ảnh chỉ cần đủ nhận ra nhân vật, không mài từng ảnh. Khi bộ nhân vật chương 1 chốt xong gameplay thì **vẽ lại cả bộ một đợt** cùng một quy trình (hoặc thuê họa sĩ) cho đồng bộ. **Dừng làm asset mới** (biểu tượng chiêu, ảnh phụ) cho tới đợt vẽ lại: chỗ thiếu dùng emoji.
-- **Đặt tên (sửa 15/12, bỏ danh hiệu):** mỗi nhân vật chỉ có **một tên tiếng Việt và một tên tiếng Anh**, không danh xưng, không danh hiệu kiểu ", the ...". Tên Anh không bắt buộc cùng nghĩa với tên Việt. Tên Anh phải đẹp và thuận tai khi viết bằng chữ Latin; không dùng phiên âm Trung kiểu Wuying (xấu mặt chữ); được lấy từ bất kỳ tiếng nào. Muốn mô tả nhân vật thì viết một dòng giới thiệu trong bảng thông tin. Hiện có: **Lục Thiểm / Rokusen**, **Vô Ảnh / Nihan**, Huyết Luyện Quỷ (tên Việt tạm) / **Rudhira**. **Tên Anh đa ngôn ngữ (chốt 16/12):** mỗi nhân vật lấy tên từ một ngôn ngữ/nền văn hoá hợp hình tượng (Nhật, Ba Tư, Phạn...), hạn chế trùng gốc giữa các nhân vật; vẫn phải đẹp mặt chữ Latin, tra nghĩa và tra trùng game lớn; tránh tên thần linh đang được thờ cúng để khỏi phạm tín ngưỡng.
+- **Đặt tên (sửa 15/12, bỏ danh hiệu):** mỗi nhân vật chỉ có **một tên tiếng Việt và một tên tiếng Anh**, không danh xưng, không danh hiệu kiểu ", the ...". Tên Anh không bắt buộc cùng nghĩa với tên Việt. Tên Anh phải đẹp và thuận tai khi viết bằng chữ Latin; không dùng phiên âm Trung kiểu Wuying (xấu mặt chữ); được lấy từ bất kỳ tiếng nào. Muốn mô tả nhân vật thì viết một dòng giới thiệu trong bảng thông tin. Hiện có: **Lục Thiểm / Rokusen**, **Vô Ảnh / Nihan**, **Huyết Luyện / Rudhira**. **Tên Anh đa ngôn ngữ (chốt 16/12):** mỗi nhân vật lấy tên từ một ngôn ngữ/nền văn hoá hợp hình tượng (Nhật, Ba Tư, Phạn...), hạn chế trùng gốc giữa các nhân vật; vẫn phải đẹp mặt chữ Latin, tra nghĩa và tra trùng game lớn; tránh tên thần linh đang được thờ cúng để khỏi phạm tín ngưỡng.
 - **Song ngữ Việt–Anh:** tên chiêu cũng có hai bản; mọi chữ trong game tách ra bảng hai ngôn ngữ. (Quy ước danh xưng + danh hiệu 13–14/12 đã bỏ ngày 15/12.)
 - **4 tộc: Nhân, Yêu, Quỷ, Linh** (sửa 14/12: Thú đổi tên thành Yêu; bỏ Vũ vì giống một nhánh của Yêu, thay bằng Quỷ), không dùng trục sao đánh giá (bỏ hẳn; tộc thể hiện qua đặc tính và con đường phát triển):
 
@@ -273,7 +273,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
   - **Chỉ số (chốt 14/12, 100 điểm):** Máu 25 · Sát thương 9 (mọi đòn nguyên tố ×1.2 của Linh tộc) · Tốc 6. Sát thương cao nhất đội, chậm hơn Blight, giòn.
 
-### Tướng 3: Huyết Luyện Quỷ (tên Việt tạm) / Rudhira · Quỷ tộc · đấu sĩ hai thế, tích Chiến Ý, hút máu (chủ dự án đặt bộ chiêu, bản gọn chốt 14/12)
+### Tướng 3: Huyết Luyện / Rudhira · Quỷ tộc · đấu sĩ hai thế, tích Chiến Ý, hút máu (chủ dự án đặt bộ chiêu, bản gọn chốt 14/12)
 
 | | Tên | Hiệu ứng |
 |---|---|---|
@@ -288,7 +288,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
 - **Chỉ số (chốt 14/12):** Máu 40 · Sát thương 6 · Tốc 6 (Quỷ không cộng chỉ số; đổi từ 45/5/6 vì đánh trong thế quá nhạt). Ảnh: thế thường `art/huyetluyen.png` (khoanh tay), thế Bất Hoại `art/huyetluyen_the.png` (hạ tấn).
 - Thử bot (đội 3 tướng, 0.76): Bất Hoại rất mạnh trước Misthound (khiêu khích kéo nó cắn vào, phản 50% nhát cắn đang tăng dần, hút máu): bot khôn chỉ mất ~15% máu. Theo dõi khi chơi thật.
-- **Tên tiếng Anh (chốt 16/12): Rudhira** (tiếng Phạn रुधिर, "máu"; đọc "ru-đi-ra"). Mỗi nhân vật một gốc ngôn ngữ: Rokusen (Nhật), Nihan (Ba Tư), Rudhira (Phạn). Tên Việt vẫn tạm.
+- **Tên tiếng Anh (chốt 16/12): Rudhira** (tiếng Phạn रुधिर, "máu"; đọc "ru-đi-ra"). Mỗi nhân vật một gốc ngôn ngữ: Rokusen (Nhật), Nihan (Ba Tư), Rudhira (Phạn). Tên Việt chốt 16/12: **Huyết Luyện**.
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 

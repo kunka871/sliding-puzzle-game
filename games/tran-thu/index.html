@@ -141,7 +141,7 @@ body.onmap #map{display:block}
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
 const VA={id:'voanh',name:'Vô Ảnh',sn:'Vô Ảnh',av:'🐺',tribe:'Yêu',img:'voanh.png',cp:'90% 42%/270%',hp:18,dmg:10.8,spd:8,slot:1,h:.29,ax:.55}; // sát thủ sói trắng, chốt 15/12 (gốc 15/9/8, Yêu +20%)
 const LT={id:'lucthiem',name:'Lục Thiểm',sn:'Lục Thiểm',av:'🥁',tribe:'Linh',el:'Lôi',img:'rokusen.png',cp:'50% 38%/210%',hp:25,dmg:9,spd:6,slot:4,lift:.05,h:.27,kiep:6}; // tướng 2, chỉ số chốt 14/12
-const HL={id:'huyetluyen',name:'Huyết Luyện Quỷ',sn:'Huyết Luyện',av:'👹',tribe:'Quỷ',img:'huyetluyen.png',img2:'huyetluyen_the.png',cp:'50% 14%/240%',hp:40,dmg:6,spd:6,slot:0,h:.29,ls:.2}; // tướng 3 (tên tạm), chỉ số nháp 14/12
+const HL={id:'huyetluyen',name:'Huyết Luyện',sn:'Huyết Luyện',av:'👹',tribe:'Quỷ',img:'huyetluyen.png',img2:'huyetluyen_the.png',cp:'50% 14%/240%',hp:40,dmg:6,spd:6,slot:0,h:.29,ls:.2}; // tướng 3 (tên tạm), chỉ số nháp 14/12
 const TEAM=[HL,VA,LT];
 const FOES=[
  {id:'giaptrung',name:'Mê Vụ Giáp Trùng',tribe:'Yêu',img:'shellbug.png',cp:'14% 78%/330%',hp:54,dmg:4.8,spd:3,slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}}, // lính 2: 80% chuẩn dồn Máu, Thú +20%
@@ -636,7 +636,7 @@ function info(id){
   if(u.id==='voanh'){h='<h3>Vô Ảnh</h3><p>Yêu tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+' (Yêu tộc: +20% Máu và Sát thương, đã cộng). Máu giấy.</p>'+
     '<p><b>Nội tại Tập Kích:</b> hạ gục một kẻ địch thì tàng hình đến lượt kế (không bị chỉ định, vẫn dính đòn diện rộng). Lượt kế tiếp mọi nhát đánh chắc chắn chí mạng ×1,5; ra đòn hoặc hết lượt thì mới hiện hình. Giết tiếp thì tàng hình tiếp.</p>'+
     '<p><b>Sát Cơ</b> (hồi 3): '+SK.sm.d+'</p><p><b>Đoạt Mệnh</b> (hồi 3): '+SK.ks.d+'</p>';}
-  else if(u.id==='huyetluyen'){h='<h3>Huyết Luyện Quỷ <small>(tên tạm)</small></h3><p>Quỷ tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Quỷ tộc: máu hồi và Khiên nhận vào +20%.</p>'+
+  else if(u.id==='huyetluyen'){h='<h3>Huyết Luyện</h3><p>Quỷ tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Quỷ tộc: máu hồi và Khiên nhận vào +20%.</p>'+
     '<p><b>Nội tại Huyết Chiến:</b> hút máu 20% sát thương gây ra. Vào trận ở thế Công.</p><p><b>Huyết Quỷ Quyền Thức</b>: '+SK.bh.d+' Đang ở '+(u.stance?'thế Thủ':'thế Công')+', Chiến Ý '+Math.floor(u.cy||0)+'/30.</p><p><b>Toái Cốt</b> (hồi 3): '+SK.tc.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else if(u.id==='lucthiem'){h='<h3>Lục Thiểm</h3><p>Linh tộc · hệ ⚡ Lôi · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Mọi đòn là nguyên tố Lôi, +20%.</p>'+
     '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống; đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống. Đủ 6 trống thì giáng 6 đợt sét lên toàn bộ kẻ địch, mỗi đợt 40% sát thương; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
