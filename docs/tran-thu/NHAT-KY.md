@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-16
+- Quy tắc tên Anh đa ngôn ngữ: mỗi nhân vật một gốc ngôn ngữ/văn hoá.
 - Tên tiếng Anh Huyết Luyện: **Rudhira** (Phạn, "máu"); chiêu 1 tiếng Anh: **Rudhira Fistwork**.
 - **Bản 0.85:** Huyết Luyện làm lại: nội tại **Huyết Chiến / Blood War**; chiêu 1 **Huyết Quỷ Quyền Thức / Fistwork** (thế Công ×1,5, thế Thủ khiêu khích, cả hai tích **Chiến Ý**, bỏ phản đòn); **Toái Cốt** hồi 3, xả Chiến Ý theo mốc 10/20/30. Bot: ~0,7 Toái Cốt/trận, thường ở mốc 10–22.
 
