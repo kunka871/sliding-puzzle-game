@@ -251,9 +251,10 @@ async function kiep(){ // đủ 6 trống thì tự giật ngay (trong lượt �
   for(const u of heroes()){if(u.dead||!u.kiep||u.drum<u.kiep||S.over||!foes().some(alive))continue; // hết quái thì giữ trống
    u.drum=0;
     if(!FAST){float(u,'Lôi Kiếp!','#fff38a');FX.push({k:'flash',t0:NOW()});u.an.fl={t0:NOW(),ms:500};render();await W(300)}
-    let tot=0;for(let i=0;i<6;i++){const c=foes().filter(alive);if(!c.length)break; // 6 đợt, mỗi đợt sét giáng lên mọi kẻ địch 40%
-      const ds=await Promise.all(c.map(f=>hit(u,f,.4,true,{sky:true,nocount:true,nomark:true})));tot+=ds.reduce((a,b)=>a+b,0);if(!FAST)await W(120)}
-    gainMark('A','Lôi');log(u.sn+' giáng Lôi Kiếp: 6 đợt sét lên toàn bộ địch, tổng '+tot+' sát thương. Đội nhận Ấn ⚡ Lôi.');
+    let tot=0;for(let i=0;i<6;i++){const c=foes().filter(alive).sort((x,y)=>y.hp/y.max-x.hp/x.max||x.slot-y.slot);if(!c.length)break; // 6 tia: tia chính vào con nhiều % máu nhất 60%, lan sang 2 con kế tiếp 50%
+      const m=c[0];tot+=await hit(u,m,.6,false,{sky:true,nocount:true,nomark:true});
+      for(const x of c.slice(1,3))if(!x.dead)tot+=await hit(u,x,.5,false,{from:m,nocount:true,nomark:true})}
+    gainMark('A','Lôi');log(u.sn+' giáng Lôi Kiếp: 6 tia sét, tổng '+tot+' sát thương. Đội nhận Ấn ⚡ Lôi.');
     if(foes().every(f=>f.dead))S.over='win'}
 }
 function heal(u,n){
@@ -637,7 +638,7 @@ function info(id){
   else if(u.id==='huyetluyen'){h='<h3>Huyết Luyện</h3><p>Quỷ tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Quỷ tộc: máu hồi và Khiên nhận vào +20%.</p>'+
     '<p><b>Nội tại Huyết Chiến:</b> hút máu 20% sát thương gây ra. Vào trận ở thế Công.</p><p><b>Huyết Quỷ Quyền Thức</b>: '+SK.bh.d+' Đang ở '+(u.stance?'thế Thủ':'thế Công')+', Chiến Ý '+Math.floor(u.cy||0)+'/15.</p><p><b>Toái Cốt</b> (hồi 3): '+SK.tc.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else if(u.id==='lucthiem'){h='<h3>Lục Thiểm</h3><p>Linh tộc · hệ ⚡ Lôi · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'. Mọi đòn là nguyên tố Lôi, +20%.</p>'+
-    '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống; đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống. Đủ 6 trống thì giáng 6 đợt sét lên toàn bộ kẻ địch, mỗi đợt 40% sát thương; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
+    '<p><b>Nội tại Lôi Kiếp:</b> mỗi khi có 1 mục tiêu nhận sát thương ⚡ Lôi thì gõ 1 trống; đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống. Đủ 6 trống thì giáng 6 tia sét: mỗi tia đánh kẻ địch còn nhiều % máu nhất 60%, rồi lan sang 2 kẻ địch kế tiếp (theo % máu) 50%; xong đội nhận 1 Ấn ⚡ Lôi. Đang có '+u.drum+'/6 trống.</p>'+
     '<p><b>Lôi Thần Thủ Hộ</b> (hồi 3): '+SK.ag.d+'</p><p><b>Chưởng Tâm Lôi</b> (hồi 1): '+SK.pl.d+'</p>'+(u.sh?'<p>Khiên: '+u.sh+'.</p>':'');}
   else{const p=u.dead?null:plan(u),nm={atk:'Đánh thường',sk:u.sk?u.sk.n:'',wait:'Đứng chờ (không có mục tiêu)'};
     h='<h3>'+(u.img?'':u.emo+' ')+u.name+'</h3><p>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+u.dmg+' · Tốc '+u.spd+'</p>'+
@@ -657,7 +658,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.87';
+const VER='0.88';
 const SET=Object.assign({speed:1,shake:true,god:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 function saveSet(){try{localStorage.setItem('tt_set',JSON.stringify(SET))}catch(e){}}
 let DBG=(()=>{try{return JSON.parse(localStorage.getItem('tt_log')||'[]')}catch(e){return []}})(),dbgT=0;

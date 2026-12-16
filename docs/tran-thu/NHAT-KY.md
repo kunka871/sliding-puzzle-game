@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-16
+- **Bản 0.88:** Lôi Kiếp: 6 tia, tia chính vào con nhiều % máu nhất 60%, lan 2 con kế tiếp 50% (thay 6 đợt × 40% toàn bộ, quét sạch bãi ở lượt 2). Bot: nổ sớm lúc còn 4 quái giết trung bình 2,8 con, chưa lần nào quét sạch. Giữ nguyên cách tích trống (chủ dự án không đổi).
 - **Bản 0.87:** báo cáo lỗi ghi thêm vị trí và độ lệch hoạt ảnh của từng đơn vị, để bắt lỗi "con bọ kẹt vị trí" (bot chạy 6 trận tốc độ thật chưa tái hiện được).
 - **Chốt xong đội 3 tướng** (Huyết Luyện, Vô Ảnh, Lục Thiểm). Bước 1 trong thứ tự việc hoàn thành.
 - **Bản 0.86:** Toái Cốt chỉ còn một mốc: đủ 15 Chiến Ý thì đấm diện rộng; Chiến Ý trần 15. Mốc vỡ giáp và Truyền Huyết cất sang BAI-DO làm ý tưởng item. Tên Huyết Luyện trong game.
