@@ -37,6 +37,7 @@ Mỗi giai đoạn kết thúc bằng một bản chơi được và câu hỏi 
 
 - Mỗi buổi làm việc mở đầu bằng: đang ở giai đoạn mấy, việc gì tiếp.
 - **Chất lượng trải nghiệm trước số lượng.** 30+ nhân vật là đích dài hạn, không phải hạn chót; mỗi con phải chỉn chu và chơi hay mới thêm con tiếp, không vẽ ra rồi để đó.
+- **Cân bằng cuốn chiếu** (chốt 16/12): làm đến đâu chỉnh đến đấy, không cố cân hoàn hảo khi chưa có item, Ấn đầy đủ và quái các chương. Mỗi thay đổi chạy lại bot để không làm hỏng chỗ khác; con số ghi vào NHAT-KY để lần ngược được. Mốc tham khảo cho nhân vật gốc: run thắng được nhưng không dễ.
 - Dây chuyền làm nhân vật (khuôn thiết kế, khuôn prompt ảnh, khuôn code) dùng để bớt việc lặp lại, không phải để chạy số lượng.
 
 ## Thứ tự việc (chốt 14/12)
