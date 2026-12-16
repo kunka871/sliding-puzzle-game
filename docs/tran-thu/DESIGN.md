@@ -279,11 +279,11 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 |---|---|---|
 | **Nội tại** | **Huyết Chiến** (血戰) / **Blood War** (đổi tên 16/12) | Hút máu 20% mọi sát thương nó gây ra (sau Quỷ tộc +20% thành 24%). **Vào trận ở thế Công.** |
 | **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Rudhira Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công:** mọi đòn ×1,5; mỗi 1 sát thương gây ra được **0,5 Chiến Ý**. **Thế Thủ:** Khiêu khích, **không được đánh thường** (nút "Giữ thế" để qua lượt); mỗi 1 sát thương **thực nhận** (sau khiên) được **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
-| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Dùng được ở cả hai thế (thế Công ×1,5). Tiêu **toàn bộ** Chiến Ý, đấm 200%. Mốc cộng dồn: **10+** vỡ toàn bộ khiên mục tiêu (không kích Địa chấn) + Lộ sơ hở; **20+** đánh mọi kẻ địch; **30** Truyền Huyết: máu hút được từ đòn này chia đều cả đội |
+| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Dùng được ở cả hai thế (thế Công ×1,5). Tiêu **toàn bộ** Chiến Ý, đấm 200%. **Đủ 15 Chiến Ý thì đấm diện rộng**, trúng mọi kẻ địch (sửa 16/12: chỉ một mốc, vừa phải, chừa chỗ cho item; bỏ mốc 10 vỡ giáp và mốc 30 Truyền Huyết) |
 
-- **Chiến Ý** (戰意): trần 30, vào trận bằng 0, không tự giảm, Toái Cốt không tự tích. Tránh kiểu "nhận bao nhiêu đấm bấy nhiêu" của Sett (LoL): Chiến Ý mua **hiệu ứng theo mốc**, không cộng thẳng sát thương.
+- **Chiến Ý** (戰意): trần 15 (bằng mốc diện rộng), vào trận bằng 0, không tự giảm, Toái Cốt không tự tích. Tránh kiểu "nhận bao nhiêu đấm bấy nhiêu" của Sett (LoL): Chiến Ý mua **hiệu ứng theo mốc**, không cộng thẳng sát thương.
 - Nhịp chơi: thủ để tích và che đội (nhưng không hồi máu), công để đánh và hút máu; xả Toái Cốt ở thế Thủ thì giữ được khiêu khích, đổi sang Công rồi xả thì mạnh ×1,5 nhưng bỏ hở đội qua lượt địch.
-- Tổ hợp: Khiên Lôi của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; mốc 10 (Lộ sơ hở) mở đường cho Vô Ảnh; mốc 30 hồi máu cho hai đồng đội máu giấy.
+- Tổ hợp: Khiên Lôi của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; Toái Cốt diện rộng cùng nhịp với Lôi Kiếp để quét bãi.
 - Bộ cũ 14/12 (Chiến Huyết, Bất Hoại có phản 50%, Toái Cốt 200% chỉ ngoài thế): đứng thủ cả trận, taunt vô hạn quá mạnh.
 - Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
 - **Chỉ số (chốt 14/12):** Máu 40 · Sát thương 6 · Tốc 6 (Quỷ không cộng chỉ số; đổi từ 45/5/6 vì đánh trong thế quá nhạt). Ảnh: thế thường `art/huyetluyen.png` (khoanh tay), thế Bất Hoại `art/huyetluyen_the.png` (hạ tấn).
