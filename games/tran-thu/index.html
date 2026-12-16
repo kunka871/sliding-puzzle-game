@@ -657,7 +657,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.86';
+const VER='0.87';
 const SET=Object.assign({speed:1,shake:true,god:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 function saveSet(){try{localStorage.setItem('tt_set',JSON.stringify(SET))}catch(e){}}
 let DBG=(()=>{try{return JSON.parse(localStorage.getItem('tt_log')||'[]')}catch(e){return []}})(),dbgT=0;
@@ -749,7 +749,7 @@ function healAll(){RUN.dead=[];for(const b of TEAM)RUN.hp[b.id]=b.hp;saveRun();d
 function winNow(){if(!S||S.over)return;for(const f of foes()){f.hp=0;f.dead=true}S.over='win';dbg('thử: thắng ngay');closeM();render();if(!busy)loop()}
 function report(){
   const r=RUN?'tầng '+(RUN.f+1)+'/'+FLOORS+' | máu '+TEAM.map(b=>b.sn+' '+(RUN.dead.includes(b.id)?'gục':RUN.hp[b.id])).join(', '):'không có run';
-  const f=S?'đang đánh: '+S.units.filter(alive).map(u=>(u.sn||u.name)+' '+u.hp+'/'+u.max).join(', ')+' | lượt '+S.turn:'đang ở bản đồ';
+  const f=S?'đang đánh: '+S.units.filter(alive).map(u=>(u.sn||u.name)+' '+u.hp+'/'+u.max).join(', ')+' | lượt '+S.turn+' | bận '+busy+'\nVị trí: '+S.units.filter(alive).map(u=>{const g=geo(u);return (u.sn||u.name)+' ô'+u.slot+' x'+Math.round(g.x)+' y'+Math.round(g.y)+(u.an.dx||u.an.dy?' lệch '+Math.round(u.an.dx)+','+Math.round(u.an.dy):'')+(u.an.mv?' đang lao':'')}).join('; '):'đang ở bản đồ';
   return 'Luân Hồi Đạo v'+VER+' | '+navigator.userAgent+'\nMàn hình '+innerWidth+'x'+innerHeight+' dpr '+(window.devicePixelRatio||1)+'\nCài đặt '+JSON.stringify(SET)+'\nRun: '+r+'\n'+f+'\n--- Nhật ký ('+DBG.length+' dòng) ---\n'+DBG.join('\n')}
 function openReport(){const t=report();
   $('mbox').innerHTML='<h3>Báo cáo lỗi</h3><textarea id="rep" readonly>'+t.replace(/</g,'&lt;')+'</textarea>'+
