@@ -1,10 +1,10 @@
 # Game Design · Ghi nhớ Act 1 · 16/12/2026
 
-**Tiếp tục từ đây** — Bàn hai kỹ năng chủ động của boss cuối Act 1. Chủ dự án chưa ưng các chiêu đã đề xuất. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+**Tiếp tục từ đây (17/12)** — Bản 0.95 đã có Ma Vũ Điểu và trụ đá. Cần chơi thử cân bằng khi tới tầng 10 với đội thiếu máu hoặc đã mất tướng. Xem mục “Cột đá và cú bổ nhào” trong [DESIGN.md](DESIGN.md). Thôn Thiên dưới đây là bản thử 0.94. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
 
 ## Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.94 (42) đã có hai boss. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.95 (43) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

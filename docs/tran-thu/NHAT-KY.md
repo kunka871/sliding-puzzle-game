@@ -5,6 +5,13 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-17
+- **0.95 · Giao diện** — Chia Cài đặt, Thử nghiệm, Hành trình, Báo cáo. Dùng xác nhận trong game, tách chú thích bản đồ và thanh máu, thêm đấu thử Ma Vũ Điểu độc lập với run.
+- **0.95 · Tầng 10** — Ma Vũ Điểu, 405 HP, 10 sát thương, 5 Tốc, Không Kích 20, Khiên đầu trận 20. Hai trụ hữu hạn từ lần bay thứ hai, giải đúng chặn đòn và làm Choáng 1 lượt. Thử bot với đội đầy máu, dùng lời giải kiểm chứng qua cả hai trụ, thắng sau 64 lượt hành động, còn Huyết Luyện 8 HP. Bot đánh thường thua sau 26 lượt. Chưa chốt cân bằng.
+- **Tên boss cuối Act 1** — Dùng Ma Vũ Điểu trong bản thiết kế.
+- **Boss chim Act 1** — Chốt tạo hình chim săn mồi lông đen bóng, đòn đơn nhắm tỷ lệ máu thấp nhất, Không Kích, Phong Nhận và Long Quyển Phong. Địa hình hữu hạn, cân nhắc thưởng Choáng 1 lượt khi chắn bằng đá. Nguồn gốc sương vẫn là bí ẩn sau Act 1.
+- **Boss chim Act 1 (thiết kế)** — Mọi đề vật chắn phải có cách giải không dùng Ấn. Cho phép dùng Ấn. Ghi nhận đề xuất săn mục tiêu thấp % máu, bổ nhào mỗi 4 lượt từ lượt đầu, Phong Nhận và Phong Quyển. Sát thương bổ nhào chưa chốt.
+- **Cột đá cuối Act 1 (thiết kế)** — Chốt cách A. Mô phỏng chuỗi hành động thực tế của đội, gồm cả kỹ năng, Ấn và hiệu ứng liên quan, để sinh khoảng sát thương có lời giải trước cú bổ nhào.
+- **Viện trợ giữa các Act (thiết kế)** — Mỗi run một Act. Từ 50% Act sau có thể mượn một tướng đã lưu cho một trận. Tướng gục vẫn giữ nguyên trong bản lưu. Chưa chốt số lần mượn.
 - **0.94 · Hành vi** — Lính và tinh anh bốc một trong bốn hành vi theo trọng số loài, lưu theo trận. Chiến Thuật có hai nhánh riêng cho hai boss. Xem mục thử nghiệm 0.94 trong DESIGN.md.
 - **0.94 · Tầng 5** — Thêm nhánh Địa Hỏa Long, ảnh và ba icon, thử vòng Trảo → Cuồng Triều → đánh thường.
 - **0.94 · Tầng 10** — Thử nuốt, giải cứu, phản sát thương và Hắc Vụ. Boss dùng đánh thường ngoài nội tại. Hai chiêu chủ động và tạo hình vẫn chờ duyệt.

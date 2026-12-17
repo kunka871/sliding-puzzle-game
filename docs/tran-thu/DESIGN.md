@@ -30,7 +30,13 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Bản đồ rẽ nhánh:** trận thường, trận khó, shop, hồi máu, sự kiện, trùm. Có vàng để mua ở shop.
 - **Phần thưởng nhiều loại:** buff, giảm sức địch, hồi máu, hồi sinh, đồ, Ấn, quân mới.
 - **Đồ:** mỗi run build lại từ đầu. Đồ có nội tại thiên về cơ chế hơn chỉ số, ghép được (chi tiết chưa chốt).
-- **Run dài nhưng phải thú vị:** lưu sau mỗi nút, chia chương, mỗi chương có bộ địch và trùm riêng.
+- **Mỗi run chơi một Act**, lưu sau mỗi nút. Mỗi Act có bộ địch và trùm riêng. Qua Act mới, build lại từ đầu. Độ phức tạp tăng dần, chỉ số gốc giữ nguyên.
+
+### Viện trợ giữa các Act (thiết kế, chưa cài trong 0.94)
+- Lưu đội hình và build khi hoàn thành Act. Từ mốc 50% của Act sau, người chơi có thể mượn một tướng từ đội hình đã lưu để thay một tướng trong đúng một trận. Hết trận, tướng được thay trở lại đội.
+- **Tướng viện trợ có thể gục trong trận mà vẫn còn nguyên trong bản lưu**, kể cả khi đội thua. Build đã lưu được bảo toàn.
+- Khi cân bằng, mỗi thử thách cần có cách hóa giải mà người chơi có thể nhận ra và thực hiện. Kiểm tra cả trường hợp đội hiện tại tự vượt trận và trường hợp tướng mượn quá mạnh khiến cách chơi nào cũng như nhau.
+- Còn mở việc giới hạn số lần mượn, cách tính mốc 50% trên bản đồ rẽ nhánh và phạm vi chọn đội hình cũ khi đã qua nhiều Act.
 
 ### Run thử 10 trận (bản tối giản, chốt 15/12, cài 0.78)
 - Đội cố định 3 tướng (chưa có màn chọn 5 lấy 3). Bản đồ 10 tầng sinh ngẫu nhiên, đi trái sang phải, mỗi tầng 2–3 nút nối rẽ nhánh không cắt chéo.
@@ -357,11 +363,29 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ## Thiết kế sau bản 0.93 · Act 1 · 16/12/2026
 
-**Tiếp tục từ đây** — Bàn hai kỹ năng chủ động của boss cuối Act 1. Chủ dự án chưa ưng các chiêu đã đề xuất. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+### Cột đá và cú bổ nhào (17/12, bản thử 0.95)
+
+- Ma Vũ Điểu ẩn trong sương. Sau cú bổ nhào thị uy, đồng đội gợi ý đánh đổ cột đá để chắn đòn tiếp theo. Thôn Thiên bên dưới là bản thử cũ.
+- **Chốt cách A, sinh đề từ lời giải.** Khi mở tương tác, dùng bản sao trạng thái trận và luật chiến đấu thật để thử các chuỗi hành động hợp lệ trước cú bổ nhào. Xét sát thương cơ bản, kỹ năng, Ấn, nội tại, trang bị, hiệu ứng phụ, số lần đánh và thứ tự lượt. Sau mỗi hành động cập nhật cả tài nguyên, hồi chiêu và trạng thái của các đơn vị.
+- Chọn khoảng sát thương từ kết quả đạt được. Chạy lại ít nhất một chuỗi với đúng ngưỡng và luật đổ/vỡ của cột để xác nhận chắn được đòn trước hạn. Chỉ đưa đề đã kiểm chứng cho người chơi. Giữ nguyên đề sau khi công bố, kể cả khi người chơi chọn sai.
+- **Ấn luôn tùy chọn.** Mỗi đề phải có ít nhất một chuỗi đã kiểm chứng không dùng Ấn. Có thể dùng Ấn để tạo thêm cách giải. Nếu chưa xác nhận được chuỗi không dùng Ấn, chưa được đưa đề đó vào trận.
+- Bản thử dùng hai trụ, mỗi lần từ lần bay thứ hai đưa ra một trụ nếu còn. Tính tổng sau cả chuỗi đánh của một chiêu. Đủ khoảng thì khóa trụ, chắn hoàn toàn và gây Choáng 1 lượt. Vượt ngưỡng thì trụ vỡ. Có thể chờ hoặc dùng chiêu hỗ trợ trong lúc boss bay.
+- Mô phỏng tối đa 100 nhánh, sâu tối đa 5 hành động, thử đánh thường, kỹ năng sát thương khả dụng và chờ. Dùng khoảng ±8% làm tròn xuống. Nếu còn trụ nhưng chưa xác nhận được lời giải, boss đáp xuống an toàn, không tiêu trụ. Khi hết trụ, Không Kích vẫn gây sát thương.
+- Đánh đá không hút máu, không kết liễu và không đánh lan sang boss. Lôi Kiếp đã đủ trống sẽ đợi boss xuống. Tốc độ thay đổi và các đòn nhiều nhát dùng chung luật dự báo và thi triển.
+
+#### Ma Vũ Điểu · Boss cuối Act 1 · Bản thử 0.95
+
+- Chim săn mồi lớn, lông đen tuyền bóng loáng, vuốt sắc, dáng oai phong và linh hoạt. Dưới đất thủ thế chiến đấu. Trên không chỉ để lộ một phần cơ thể sau màn sương. Act 1 để ngỏ nguồn gốc màn sương.
+- Giữ hành vi đơn giản. Đòn đơn tập trung vào địch có tỷ lệ HP còn lại thấp nhất.
+- Nội tại **Không Kích** kích hoạt ở lượt 1, 5, 9… của boss. Bay vào sương đen, không thể bị chọn làm mục tiêu, chuẩn bị bổ xuống quét toàn đội. Thử 20 sát thương mỗi tướng. Toàn đội bắt đầu với 20 Khiên.
+- Vật chắn có số lượng hữu hạn. Giải đúng cần được thưởng ngoài việc chắn đòn. Va vào trụ đá làm boss Choáng 1 lượt.
+- **Phong Nhận** bắn lưỡi dao gió vào một mục tiêu, gây 150% sát thương cơ bản và Chậm, hồi 3 lượt.
+- **Long Quyển Phong** tạo lốc xoáy đánh toàn đội 3 lần, mỗi lần 20% sát thương cơ bản, hồi 6 lượt.
+- Thử 405 HP, 10 sát thương, 5 Tốc. Bay trước khi đội hành động, đáp xuống ở lượt kế tiếp của boss. Ưu tiên Phong Nhận khi có đích, rồi Long Quyển Phong, rồi đánh thường. Nếu không có đòn hợp lệ thì chờ.
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.94 (42) đã có hai boss. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.95 (43) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

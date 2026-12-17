@@ -225,7 +225,7 @@ test('0.94 · Địa Long kháng nguyên tố, kích nổ giữ nguyên số t�
   await endTurn(team[2]);assert.equal(team[2].burn,1);assert.equal(team[2].hp,13);
 `));
 test('0.94 · Khiên vỡ, trả lại nạn nhân, phản 150% đúng một lần và khớp dự báo',()=>run(`
-  FIGHT='cuoi';newGame();const f=foes()[0], [tank,wolf,mage]=heroes();
+  FIGHT=null;CUR={kind:'cuoi',roster:[{id:'devourer'}]};RUN={dead:[],hp:{}};newGame();const f=foes()[0], [tank,wolf,mage]=heroes();
   assert.equal(f.hp+f.dmg*7+f.spd*5,500);
   f.n=1;tank.stance=true;assert.equal(plan(f).t,wolf);await enemyTurn(f);await endTurn(f);
   assert.equal(f.sh,83);assert.equal(f.countdown,3);assert.ok(!alive(wolf)&&!wolf.dead);
@@ -236,7 +236,7 @@ test('0.94 · Khiên vỡ, trả lại nạn nhân, phản 150% đúng một l�
   assert.ok(!f.captive&&!f.fog);assert.ok(wolf.t>1);
 `));
 test('0.94 · Chỉ tiêu hóa thành công mới sinh Hắc Vụ, lượt 6 nuốt tiếp',()=>run(`
-  FIGHT='cuoi';newGame();const f=foes()[0],[tank,wolf,mage]=heroes();f.n=1;
+  FIGHT=null;CUR={kind:'cuoi',roster:[{id:'devourer'}]};RUN={dead:[],hp:{}};newGame();const f=foes()[0],[tank,wolf,mage]=heroes();f.n=1;
   const go=async()=>{await enemyTurn(f);await endTurn(f)};
   tank.stance=true;await go();await go();await go();assert.ok(wolf.hidden&&!wolf.dead);assert.equal(f.countdown,1);
   await go();assert.ok(wolf.dead);assert.equal(f.fog,1);assert.equal(plan(f).k,'swallow');
@@ -250,4 +250,65 @@ test('0.94 · Trọng số và lưu đội hình khi tiếp tục, tầng 5 có 
   const m=genMap();assert.equal(m[4][0].k,'drake');assert.ok(m[3].every(n=>n.to.includes(0)&&n.to.length>=2));assert.equal(m[9][0].k,'cuoi');
   FIGHT=null;RUN={hp:{},dead:[]};CUR={kind:'tinhanh',floor:3};newGame();
   const roles=foes().map(f=>[f.id,f.slot,f.aim]);CUR=JSON.parse(JSON.stringify(CUR));newGame();assert.deepEqual(foes().map(f=>[f.id,f.slot,f.aim]),roles);
+`));
+
+test('0.95 · Tầng 10, tiếp tục trận, Không Kích đầu chỉ phá Khiên',()=>run(`
+  FIGHT=null;RUN={hp:{voanh:1},dead:[]};CUR={kind:'cuoi',floor:9};newGame();
+  assert.equal(CUR.roster[0].id,'mavu');CUR=JSON.parse(JSON.stringify(CUR));newGame();
+  const f=foes()[0],hp=heroes().map(h=>h.hp);
+  assert.equal(nextActor(),f);assert.equal(f.hp+7*f.dmg+5*f.spd,500);
+  await enemyTurn(f);await endTurn(f);
+  assert.ok(f.air&&!S.rock);assert.equal(plan(f).k,'dive');
+  await assert.rejects(predict(S,'atk',f,-1),/rời sân/);
+  while(nextActor()!==f){startHeroTurn(actor());await heroAct('wait',[])}
+  await enemyTurn(f);await endTurn(f);
+  assert.deepEqual(heroes().map(h=>h.hp),hp);
+  assert.ok(heroes().every(h=>!h.sh));assert.equal(plan(f).k,'blade');
+`));
+test('0.95 · Phong Nhận chọn % thấp, Chậm nửa thanh. Long Quyển Phong đánh ba lần',()=>run(`
+  FIGHT='cuoi';newGame();const f=foes()[0],[tank,wolf,mage]=heroes();
+  for(const h of heroes())h.sh=0;
+  f.n=2;tank.hp=24;wolf.hp=16;const before=tank.t;
+  assert.equal(plan(f).t,tank);
+  await enemyTurn(f);await endTurn(f);
+  assert.equal(tank.hp,9);assert.equal(tank.t,before+50/tank.spd);assert.equal(f.cdk.blade,3);
+  assert.equal(plan(f).k,'storm');
+  tank.sh=1;tank.aeg=mage;
+  await enemyTurn(f);await endTurn(f);
+  assert.deepEqual(heroes().map(h=>h.hp),[4,10,19]);assert.equal(f.cdk.storm,6);
+  assert.ok(f.hp<f.max);assert.equal(plan(f).k,'fly');
+`));
+test('0.95 · Không Ấn vẫn giải được, dự báo đúng, chỉ choáng một lượt và dùng hai trụ',()=>run(`
+  FIGHT='cuoi';newGame();const f=foes()[0];
+  for(const n of [4,8,12]){
+    f.t=0;f.n=n;S.marks.A=['Hoả'];for(const h of heroes())h.t=1;
+    await enemyTurn(f);await endTurn(f);
+    if(n===12){assert.equal(S.rock,null);break}
+    assert.ok(S.solution.every(m=>m.i===-1));assert.ok(await verifyPath(S,S.solution));
+    assert.equal(f.pillars,n===4?1:0);
+    const before=heroes().map(h=>h.hp),lo=S.rock.lo;
+    while(nextActor()!==f){
+      startHeroTurn(actor());const m=S.solution.shift();
+      const k=m?.k||'wait',r=S.rock;
+      const forecastRock=await predict(S,k,r,-1);await heroAct(k,[r]);
+      assert.equal(S.rock.damage,forecastRock.after.rock.damage);assert.equal(lo,S.rock.lo);
+    }
+    assert.equal(pillarResult(S.rock),'blocked');
+    await enemyTurn(f);await endTurn(f);
+    assert.deepEqual(heroes().map(h=>h.hp),before);assert.equal(plan(f).k,'stun');
+    await enemyTurn(f);await endTurn(f);assert.notEqual(plan(f).k,'stun');
+  }
+`));
+test('0.95 · Ấn Hỏa tăng sát thương trụ, quá ngưỡng không chắn, không có lượt thì không mất trụ',()=>run(`
+  FIGHT='cuoi';newGame();const f=foes()[0];f.n=4;for(const h of heroes())h.t=100;
+  await enemyTurn(f);await endTurn(f);assert.ok(f.cancelled);assert.equal(f.pillars,2);assert.ok(!S.rock);
+  await enemyTurn(f);await endTurn(f);assert.ok(heroes().every(h=>h.sh===20));
+  f.n=8;f.t=0;heroes()[1].t=1;S.marks.A=['Hoả'];
+  await enemyTurn(f);await endTurn(f);startHeroTurn(actor());
+  const r=S.rock,base=await predict(S,'ks',r,-1),boost=await predict(S,'ks',r,0);
+  assert.ok(boost.after.rock.damage>base.after.rock.damage);
+  assert.equal(r.damage,0);r.hi=base.after.rock.damage-1;r.lo=r.hi-1;
+  await arm(0);pick('ks');await tapRock();await tapRock();
+  assert.equal(pillarResult(r),'broken');assert.equal(S.marks.A.length,0);
+  await enemyTurn(f);await endTurn(f);assert.ok(!f.stunned);assert.ok(heroes().every(h=>!h.sh));
 `));

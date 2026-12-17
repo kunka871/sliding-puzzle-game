@@ -1,0 +1,75 @@
+// Chạy với Playwright và Chromium. Thử các nút Android với bridge giả, không gửi báo cáo.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
+async function check(browser,width,height){
+  const p=await browser.newPage({viewport:{width,height},hasTouch:true});
+  p.setDefaultTimeout(5000);
+  const errors=[];
+  p.on('pageerror',e=>errors.push(e.message));
+  await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));
+  await p.addInitScript(()=>{window.AndroidApp={exit(){window.exited=true},copy(t){window.copied=t},share(t){window.shared=t}}});
+  const tap=selector=>p.locator(selector).first().tap();
+  const btn=name=>p.getByRole('button',{name,exact:true}).first().tap();
+  const evaluate=x=>p.evaluate(x);
+  const closed=()=>p.waitForSelector('#modal',{state:'hidden'});
+  const checkBounds=async selector=>{
+    const misses=await p.locator(selector).evaluateAll(nodes=>nodes.filter(el=>{
+      const r=el.getBoundingClientRect();
+      return r.width&&(r.bottom>innerHeight+1||r.top<0||r.left<0||r.right>innerWidth+1||
+        !el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)));
+    }).map(el=>el.outerHTML.slice(0,100)));
+    assert.deepEqual(misses,[],width+'×'+height+' '+selector);
+  };
+  try{
+    await p.goto('https://game.test/index.html');
+    await btn('Run mới');
+    await checkBounds('#map .ok, #mgear');
+    await tap('#mgear');
+    await btn('3×');await btn('Tắt');
+    await btn('Thử nghiệm');
+    await btn('Bật');await btn('Tắt');
+    await p.selectOption('#forceEnemy','drake');assert.equal(await evaluate('NEXT.kind'),'drake');
+    await p.selectOption('#forceEnemy','');
+    await btn('Báo cáo');await btn('Chép');await btn('Chia sẻ');
+    assert.ok(await evaluate('window.copied&&window.copied===window.shared'));
+    await btn('Xóa nhật ký');await btn('Hủy');await btn('Hành trình');
+    await btn('Bỏ run và chơi lại');await btn('Hủy');
+    await btn('Hồi đầy và hồi sinh');await closed();
+    await tap('#mgear');await btn('Menu chính');
+    await checkBounds('#home button');
+    await btn('Thoát');assert.ok(await evaluate('window.exited'));
+    await btn('Run mới');await btn('Hủy');
+    const saved=await evaluate('localStorage.tt_run');
+    await btn('Cài đặt');await btn('Đấu thử Ma Vũ Điểu');await closed();
+    await tap('#menu');await btn('Menu chính');await btn('Về menu');
+    assert.equal(await evaluate('localStorage.tt_run'),saved);
+    await tap('#home .main');await tap('#mgear');await btn('Hành trình');
+    await p.selectOption('#floorPick','9');
+    await tap('#map .ok.cuoi');await p.reload();
+    assert.equal(await evaluate('SET.speed'),3);assert.equal(await evaluate('SET.shake'),false);
+    await tap('#home .main');await p.waitForFunction(()=>!busy&&!!actor());
+    assert.equal(await evaluate('foes()[0].id'),'mavu');
+    await checkBounds('#menu,#passTurn,#aimHelp');
+    await tap('#aimHelp');await tap('#inspect button');
+    await tap('#menu');await btn('Đánh lại trận này');await btn('Đánh lại');
+    await p.waitForFunction(()=>!busy&&!!actor());
+    await tap('#menu');await btn('Thử nghiệm');await btn('Thêm 1 Ấn');await closed();
+    assert.equal(await evaluate('S.marks.A.length'),1);
+    await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');await btn('Menu chính');
+    assert.equal(await evaluate('RUN'),null);
+    assert.deepEqual(errors,[]);
+    console.log('OK',width,height);
+  }catch(e){
+    await p.screenshot({path:'menu-error-'+width+'.png'});
+    console.log(width,errors,await evaluate('document.body.innerText.slice(0,400)'));throw e;
+  }finally{await p.close()}
+}
+(async()=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
+  try{
+    const results=await Promise.allSettled([[568,320],[667,320],[915,412]].map(size=>check(browser,...size)));
+    for(const r of results)if(r.status==='rejected')throw r.reason;
+  }finally{await browser.close()}
+})();
