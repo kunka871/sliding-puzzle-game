@@ -370,6 +370,13 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Hiệu ứng âm thanh chạy tại máy sau lần chạm đầu tiên. Cài đặt lưu bốn mức Tắt, Nhỏ, Vừa, To. Mặc định Vừa. Dự báo và bot không phát âm thanh.
 - Từ 0.99, Lục Thiểm dùng bản thu [Storm, Thunderbolts](https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg) của Jc Guan, PDSounds 301, thuộc phạm vi công cộng. Các đoạn thu đã cắt, điều chỉnh cao độ, lọc và phối stereo trong `thunder.js`. Mỗi tia Lôi Kiếp có một tiếng sét riêng. Tia cuối có đuôi sấm dài 2,35 giây, tiếp tục ngân khi đã chuyển lượt. Chơi nhanh giảm âm lượng các lớp chồng nhau và giữ cao độ gốc của bản phối.
 
+### Đòn cận chiến và diện rộng (17/12, bản thử 0.99.1)
+
+- Vô Ảnh chém kèm tiếng kim loại sắc. Đoạt Mệnh đổi hướng và tiếng chém ở nhát thứ hai nếu địch còn sống. Sát Cơ có tiếng lướt riêng. Huyết Luyện đánh thường có tiếng đấm trầm và sóng xung kích. Toái Cốt có tiếng va đập nặng hơn và chỉ ra một đòn kể cả khi đủ 15 Chiến Ý.
+- Một đợt diện rộng chỉ có một động tác và một tiếng va chạm. Mỗi mục tiêu vẫn có số sát thương và Khiên riêng. Địa Chấn của Thạch Tâm và Phong Nhận của Mê Vụ Phong Linh trúng cả đội trước khi xử lý phản đòn. Nếu Lôi Giáp hạ kẻ ra chiêu, các mục tiêu còn lại vẫn nhận đợt đó. Tia lan từ Ấn Lôi hiện đồng thời.
+- Long Quyển Phong của Ma Vũ Điểu giữ ba đợt riêng, mỗi đợt quét toàn đội. Lôi Kiếp giữ sáu tia. Chưởng Tâm Lôi vẫn có nhịp nảy.
+- Bản phối cục bộ trong `melee.js` dùng các nguồn CC0 [37 Hits/Punches](https://opengameart.org/content/37-hitspunches) của Independent.nu, [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) và [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) của artisticdude.
+
 ### Vật phẩm chiến đấu (17/12, bản thử 0.96)
 
 - **Thuốc hồi máu** chỉ cho phép tướng đang đến lượt tự uống. Xác nhận uống kết thúc lượt, vẫn tính Thiêu Đốt, hiệu ứng và hồi chiêu như thường lệ. Không tiêu Ấn để uống thuốc. Không thể uống khi đầy máu, bị Thối Rữa hoặc đã gục.
@@ -400,7 +407,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99 (47) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.1 (48) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

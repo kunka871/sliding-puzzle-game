@@ -455,3 +455,27 @@ test('Lôi Kiếp · Địa Chấn phản đúng một lần khi tia thứ hai p
   assert.equal(va.hp,15);assert.equal(lt.hp,22);assert.equal(hl.sh,6);
   assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
 `));
+
+test('Địa Chấn · cả đội trúng cùng lúc dù Lôi Giáp của người đầu hạ Thạch Tâm',()=>run(`
+  Object.assign(a,mk(ELITES[0],'E'),{uid:'u3',hp:2});
+  hl.sh=1;hl.aeg=lt;turn(va);
+  const {after}=await predict(S,'atk',a,-1);
+  assert.equal(a.sh,7);assert.equal(va.hp,18);
+  await heroAct('atk',[a]);
+  assert.ok(a.dead);assert.equal(hl.sh,0);assert.equal(lt.drum,1);
+  assert.deepEqual(heroes().map(u=>u.hp),[38,15,22]);
+  assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
+`));
+test('Phong Nhận của Phong Linh · một đợt xuyên ẩn thân, không ngắt khi bị phản chết',()=>run(`
+  d.hp=1;d.ch=d.sk.charge;
+  va.stealth=true;hl.aeg=lt;hl.sh=1;
+  await enemyTurn(d);
+  assert.ok(d.dead);assert.equal(d.ch,0);assert.equal(lt.drum,1);
+  assert.deepEqual(heroes().map(u=>u.hp),[37,14,21]);
+  assert.equal(va.stealth,true);
+`));
+test('Phong Nhận diện rộng · chỉ mục tiêu đầu nhận Ấn Hỏa, người đã gục không bị đánh',()=>run(`
+  hl.hp=0;hl.dead=true;d.ch=d.sk.charge;S.marks.E=['Hoả'];
+  await enemyTurn(d);
+  assert.deepEqual(heroes().map(u=>u.hp),[0,12,21]);assert.equal(S.marks.E.length,0);
+`));

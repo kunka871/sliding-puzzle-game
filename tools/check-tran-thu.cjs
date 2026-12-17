@@ -36,6 +36,8 @@ async function check(browser,width,height){
     assert.ok(await evaluate('soundBus.master.gain.value>0'));
     await p.waitForFunction(()=>soundBus.ctx.state==='running'&&soundBus.storm);
     assert.ok(await evaluate('thunderClips.length===8&&thunderClips.every(([at,len])=>at>=0&&len>0&&at+len<=soundBus.storm.duration)'));
+    await p.waitForFunction(()=>!!soundBus.melee);
+    assert.ok(await evaluate('Object.values(meleeClips).every(([at,len])=>at>=0&&len>0&&at+len<=soundBus.melee.duration)'));
     await btn('Thử nghiệm');
     await btn('Bật');await btn('Tắt');
     await p.locator('.pref').filter({hasText:'Bom Khói'}).getByText('Bật').tap();
@@ -84,6 +86,34 @@ async function check(browser,width,height){
     assert.equal(await evaluate('S.marks.A.length'),1);
     await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');await btn('Menu chính');
     assert.equal(await evaluate('RUN'),null);
+    if(width===667){
+      // Đếm tiếng va chạm trong trận có hoạt ảnh, kể cả phản đòn.
+      const result=await evaluate(async()=>{
+        const cues=[],original=soundCue;
+        soundCue=(...args)=>{cues.push(args[1]);original(...args)};
+        function fight(base){
+          CUR=null;FIGHT='linh';FAST=true;newGame();FAST=false;busy=true;
+          const f=mk(base,'E');f.uid='u3';S.units=[...heroes(),f];
+          buildHud();render();return f;
+        }
+        const act=(unit,kind,f)=>{
+          unit.t=1;
+          return battleEngine(S,false,{}).resolve(kind,[f],-1);
+        };
+        let f=fight(ELITES[1]);f.veil=false;await enemyTurn(f);
+        const veil=f.veil;cues.length=0;
+        f=fight(ELITES[0]);await act(heroes()[1],'atk',f);
+        f=fight(FOES[0]);await act(heroes()[1],'ks',f);
+        f=fight(FOES[0]);await act(heroes()[0],'atk',f);
+        f=fight(FOES[0]);heroes()[0].cy=15;await act(heroes()[0],'tc',f);
+        f=fight(FOES[3]);f.ch=f.sk.charge;await enemyTurn(f);
+        const single=cues.splice(0);
+        f=fight(BIRD);f.n=2;f.cdk={storm:0,blade:1};await enemyTurn(f);
+        soundCue=original;
+        return {veil,single,storm:cues};
+      });
+      assert.deepEqual(result,{veil:true,single:['slice','quake','slice','cross','fist','break','gale'],storm:['gale','gale','gale']});
+    }
     assert.deepEqual(errors,[]);
     console.log('OK',width,height);
   }catch(e){
