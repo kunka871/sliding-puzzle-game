@@ -312,3 +312,83 @@ test('0.95 · Ấn Hỏa tăng sát thương trụ, quá ngưỡng không chắn
   assert.equal(pillarResult(r),'broken');assert.equal(S.marks.A.length,0);
   await enemyTurn(f);await endTurn(f);assert.ok(!f.stunned);assert.ok(heroes().every(h=>!h.sh));
 `));
+
+test('Thuốc · chỉ tự uống, xem trước và hủy không trừ, uống tốn một lượt và không dùng Ấn',()=>run(`
+  va.hp=5;va.cdk.ks=2;va.burn=2;turn(va);va.t=10;
+  S.marks.A=['Hoả'];arm(0);pick('atk');await tapUnit(a.uid);
+  offerPotion();$('cancelGame').onclick();
+  assert.equal(S.turn,0);assert.equal(S.potions,2);assert.equal(va.hp,5);
+  assert.equal(mode,'atk');assert.equal(armed,0);
+  const preview=await predict(S,'potion',va,0);
+  assert.equal(S.potions,2);assert.equal(preview.after.potions,1);
+  assert.equal(preview.after.units[1].hp,12);
+  offerPotion();const confirm=$('confirmGame').onclick;
+  await confirm();await confirm();
+  assert.equal(S.turn,1);assert.equal(va.hp,12);assert.equal(va.burn,1);
+  assert.equal(va.cdk.ks,1);assert.equal(S.potions,1);
+  assert.equal(S.marks.A[0],'Hoả');assert.notEqual(actor(),va);
+`));
+test('Thuốc · chặn sai người, đầy máu, Thối Rữa, hết bình và hết trận',()=>run(`
+  turn(lt);va.hp=1;
+  const drink=t=>battleEngine(S,true).resolve('potion',[t],-1);
+  await assert.rejects(drink(va));await assert.rejects(drink(lt));
+  lt.hp=24;lt.rot=1;await assert.rejects(drink(lt));
+  lt.rot=0;S.potions=0;await assert.rejects(drink(lt));
+  S.potions=1;S.over='win';await assert.rejects(drink(lt));
+  assert.equal(S.turn,0);assert.equal(S.potions,1);
+  S.over=null;await drink(lt);
+  assert.equal(lt.hp,25);assert.equal(va.hp,1);assert.equal(S.potions,0);
+`));
+test('Thuốc · run cũ, thưởng Quỷ, đánh lại, chuyển trận, đấu thử và run mới',()=>run(`
+  FIGHT=null;RUN={hp:{huyetluyen:8,voanh:6,lucthiem:5},dead:[]};
+  CUR={floor:1,kind:'linh'};newGame();const h=heroes()[0];turn(h);
+  await heroAct('potion',[h]);assert.equal(h.hp,27);assert.equal(S.potions,1);
+  newGame();assert.equal(S.potions,2);
+  const l=heroes()[2];turn(l);await heroAct('potion',[l]);assert.equal(l.hp,15);
+  runEnd(true);assert.equal(RUN.potions,1);
+  CUR={floor:2,kind:'linh'};newGame();assert.equal(S.potions,1);
+  const v=heroes()[1];turn(v);await heroAct('potion',[v]);runEnd(true);
+  assert.equal(RUN.potions,0);
+  CUR={floor:3,kind:'linh'};newGame();assert.equal(S.potions,0);
+  practiceBird();assert.equal(S.potions,2);assert.equal(RUN.potions,0);
+  newRun();assert.equal(RUN.potions,2);
+`));
+
+test('Bom Khói thử nghiệm · giảm cả ba nhát Long Quyển Phong, chỉ một lượt địch',()=>run(`
+  FIGHT='cuoi';newGame();
+  const bird=foes()[0],v=heroes()[1];bird.n=2;bird.cdk.blade=2;bird.t=10;
+  for(const h of heroes())h.sh=0;
+  v.t=1;assert.equal(canSmoke(S,v),false);
+  SET.smoke=true;assert.equal(canSmoke(S,v),true);
+  await heroAct('smoke',[]);assert.equal(S.potions,2);assert.equal(S.turn,1);
+  assert.match(intent(bird),/3 × 1/);
+  await enemyTurn(bird);await endTurn(bird);
+  assert.deepEqual(heroes().map(x=>x.hp),[37,15,22]);
+  assert.equal(S.smoke,false);assert.equal(S.smokeUsed,true);
+  assert.equal(incomingDamage(S,bird,20),20);
+  assert.equal(canSmoke(S,actor()),false);
+`));
+test('Bom Khói · vào Địa Hỏa Long đủ máu, giữ cả đội qua hai đợt Cuồng Triều',()=>run(`
+  FIGHT=null;SET.smoke=true;RUN={hp:{},dead:[]};CUR={floor:4,kind:'drake'};newGame();
+  const [tank,wolf,mage]=heroes(),boss=foes()[0];
+  async function play(h,k,t=boss){
+    assert.equal(nextActor(),h);startHeroTurn(h);
+    if(k==='hold'&&!h.stance||['atk','tc'].includes(k)&&h.stance)toggleStance(h);
+    assert.ok(!h.cdk[k]);await heroAct(k,[t]);
+  }
+  async function enemy(){
+    assert.equal(nextActor(),boss);await enemyTurn(boss);await endTurn(boss);
+  }
+  await play(wolf,'sm');await enemy();await play(tank,'atk');
+  await play(mage,'potion',mage);await play(wolf,'ks');await enemy();
+  await play(tank,'hold');await play(mage,'pl');await play(wolf,'atk');await enemy();
+  await play(wolf,'atk');await play(tank,'tc');await play(mage,'ag',tank);await enemy();
+  await play(wolf,'sm');await play(tank,'atk');await play(mage,'smoke',mage);
+  assert.match(intent(boss),/Cuồng Triều · 4/);
+  assert.equal(tank.burn,1);assert.equal(mage.hp,5);
+  await enemy();assert.equal(tank.hp,24);assert.equal(mage.hp,1);
+  await play(wolf,'ks');assert.equal(S.over,'win');
+  assert.deepEqual(heroes().map(h=>h.hp),[24,5,1]);
+  runEnd(true);assert.equal(RUN.potions,1);
+  CUR={floor:5,kind:'linh'};newGame();assert.equal(S.smokeUsed,true);assert.ok(!S.smoke);
+`));

@@ -363,6 +363,14 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ## Thiết kế sau bản 0.93 · Act 1 · 16/12/2026
 
+### Vật phẩm chiến đấu (17/12, bản thử 0.96)
+
+- **Thuốc hồi máu** chỉ cho phép tướng đang đến lượt tự uống. Xác nhận uống kết thúc lượt, vẫn tính Thiêu Đốt, hiệu ứng và hồi chiêu như thường lệ. Không tiêu Ấn để uống thuốc. Không thể uống khi đầy máu, bị Thối Rữa hoặc đã gục.
+- Thử 2 bình chung cho cả run. Mỗi bình hồi 40% máu tối đa làm tròn lên rồi tính thưởng tộc, tối đa bằng phần còn thiếu. Vô Ảnh hồi tối đa 8, Lục Thiểm 10, Huyết Luyện 19 nhờ thưởng Quỷ. Không bổ sung bình khi Nghỉ chân.
+- Bản đồ cho xem số lượng và công dụng. Trong trận, nút bình thuốc nằm dưới Mục tiêu. Hủy giữ nguyên lượt và lựa chọn đang nhắm. Khi thắng, số lượng còn lại chuyển sang trận sau. Đánh lại hoặc tiếp tục trận dang dở khôi phục cả máu lẫn vật phẩm đầu trận. Run cũ nhận 2 bình. Đấu thử dùng kho riêng.
+- **Hướng hỗ trợ chủ động, chưa chốt món cụ thể.** Bản thử có tùy chọn Bom Khói, mặc định tắt trong Cài đặt → Thử nghiệm. Một quả riêng mỗi run, tốn một lượt để ném, giảm 50% sát thương trực tiếp cả đội phải chịu trong lượt kế tiếp của phe địch. Làm tròn xuống từng nhát, tối thiểu 1 nếu có sát thương, tính trước Khiên. Không giảm Thiêu Đốt và Bùng Cháy. Khói tan kể cả khi địch không tấn công. Tắt rồi bật lại không cấp thêm.
+- Giữ nguyên Địa Hỏa Long 195 máu, 10 sát thương, 7 Tốc. Chưa kết luận cân bằng toàn run.
+
 ### Cột đá và cú bổ nhào (17/12, bản thử 0.95)
 
 - Ma Vũ Điểu ẩn trong sương. Sau cú bổ nhào thị uy, đồng đội gợi ý đánh đổ cột đá để chắn đòn tiếp theo. Thôn Thiên bên dưới là bản thử cũ.
@@ -385,7 +393,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.95 (43) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.96 (44) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

@@ -5,6 +5,8 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-17
+- **0.96 · Vật phẩm chủ động** — Chốt lượt ai người đó tự uống thuốc, tốn lượt. Thử 2 bình hồi 40% dùng chung. Bom Khói là phương án thử tùy chọn, tắt mặc định. Chưa chỉnh boss.
+- **0.96 · Kiểm tra Địa Hỏa Long** — Mô phỏng 300 bản đồ ưu tiên nghỉ, ép trận tầng 5 gặp boss. Bot đưa đủ 3 tướng đến trận 272 lần khi không uống và 296 lần khi cho hai tướng ít máu tự uống ở ngưỡng 57% trở xuống nếu không có Tập Kích. Bot không thắng với lối đánh đó. Kiểm thử riêng một chuỗi từ đầy máu, Lục Thiểm uống sau Trảo đầu và ném Bom Khói trước Cuồng Triều thứ hai. Đội thắng, còn 24/5/1 HP và 1 bình. Xem chuỗi thao tác trong tests/preview.test.cjs.
 - **0.95 · Giao diện** — Chia Cài đặt, Thử nghiệm, Hành trình, Báo cáo. Dùng xác nhận trong game, tách chú thích bản đồ và thanh máu, thêm đấu thử Ma Vũ Điểu độc lập với run.
 - **0.95 · Tầng 10** — Ma Vũ Điểu, 405 HP, 10 sát thương, 5 Tốc, Không Kích 20, Khiên đầu trận 20. Hai trụ hữu hạn từ lần bay thứ hai, giải đúng chặn đòn và làm Choáng 1 lượt. Thử bot với đội đầy máu, dùng lời giải kiểm chứng qua cả hai trụ, thắng sau 64 lượt hành động, còn Huyết Luyện 8 HP. Bot đánh thường thua sau 26 lượt. Chưa chốt cân bằng.
 - **Tên boss cuối Act 1** — Dùng Ma Vũ Điểu trong bản thiết kế.
