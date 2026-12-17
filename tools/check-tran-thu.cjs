@@ -25,7 +25,26 @@ async function check(browser,width,height){
   try{
     await p.goto('https://game.test/index.html');
     await btn('Run mới');
-    await checkBounds('#map .ok, #mgear, #bag');
+    await checkBounds('#map .ok, #mgear, #bag, #carry');
+    await tap('#carry');await btn('Đóng');
+    if(width===667){
+      await tap('#map .ok');await p.waitForFunction(()=>!busy&&!!actor());
+      await checkBounds('#passTurn,#potion');
+      await tap('#passTurn');await btn('Hủy');
+      assert.equal(await evaluate('S.turn'),0);
+      await tap('#passTurn');await tap('#confirmGame');
+      await p.waitForFunction(()=>!busy&&!!actor()&&S.turn>0);
+      await evaluate(`heroes()[0].cy=12;heroes()[1].cdk.sm=2;heroes()[2].drum=5;S.marks.A=['Lôi']`);
+      await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');await btn('Về bản đồ');
+      await p.reload();await tap('#home .main');
+      await tap('#carry');
+      const note=await p.locator('#mbox').innerText();
+      for(const value of ['Chiến Ý 12/15','Sát Cơ còn 2 lượt','Trống 5/6','Lôi'])assert.ok(note.includes(value));
+      await btn('Đóng');await tap('#map .ok');await p.waitForFunction(()=>!busy&&!!actor());
+      assert.ok(await evaluate("heroes()[0].cy===12&&heroes()[1].cdk.sm===2&&heroes()[2].drum===5&&S.marks.A[0]==='Lôi'"));
+      await tap('#menu');await btn('Menu chính');await btn('Về menu');
+      await btn('Run mới');await tap('#confirmGame');
+    }
     await tap('#bag');await btn('Đóng');
     await tap('#mgear');
     await btn('3×');await btn('Tắt');
@@ -63,6 +82,8 @@ async function check(browser,width,height){
     assert.equal(await evaluate('SET.speed'),3);assert.equal(await evaluate('SET.shake'),false);
     await tap('#home .main');await p.waitForFunction(()=>!busy&&!!actor());
     assert.equal(await evaluate('foes()[0].id'),'mavu');
+    await p.waitForFunction(()=>IMG.mavu.naturalWidth&&IMG.mavu_the.naturalWidth);
+    assert.ok(await evaluate('spr(foes()[0])===IMG.mavu_the&&spr({...foes()[0],air:false})===IMG.mavu'));
     await checkBounds('#menu,#passTurn,#aimHelp,#potion');
     await tap('#potion');await btn('Đóng');
     await evaluate('actor().hp=5;render()');

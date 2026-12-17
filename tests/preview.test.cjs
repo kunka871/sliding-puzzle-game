@@ -438,13 +438,13 @@ for(const smoke of [false,true])test('Địa Hỏa Long · giữ cả đội s�
 `));
 
 test('Thế Thủ · tích cả phần Khiên đỡ, giữ qua đổi thế và chạm trần',()=>run(`
-  turn(hl);pick('bh');await pick('hold');assert.ok(hl.stance);
+  turn(hl);pick('bh');await pick('hold');await $('confirmGame').onclick();assert.ok(hl.stance);
   assert.equal(hl.cy||0,0);hl.sh=6;
   const strike=async()=>{assert.equal(plan(b).t,hl);await enemyTurn(b);await endTurn(b)};
   await strike();assert.equal(hl.sh,2);assert.equal(hl.hp,40);assert.equal(hl.cy,4);
   await strike();assert.equal(hl.sh,0);assert.equal(hl.hp,38);assert.equal(hl.cy,8);
   await strike();assert.equal(hl.hp,34);assert.equal(hl.cy,12);
-  hl.burn=1;turn(hl);await pick('hold');assert.equal(hl.cy,14);
+  hl.burn=1;turn(hl);await pick('hold');await $('confirmGame').onclick();assert.equal(hl.cy,14);
   await strike();assert.equal(hl.cy,15);
   turn(hl);pick('bh');assert.equal(hl.stance,false);assert.equal(hl.cy,15);
 `));
@@ -541,4 +541,56 @@ test('Phong Nhận diện rộng · chỉ mục tiêu đầu nhận Ấn Hỏa, 
   hl.hp=0;hl.dead=true;d.ch=d.sk.charge;S.marks.E=['Hoả'];
   await enemyTurn(d);
   assert.deepEqual(heroes().map(u=>u.hp),[0,12,21]);assert.equal(S.marks.E.length,0);
+`));
+
+test('Qua trận · hạ địch giữ Tập Kích, hồi chiêu, trống, Chiến Ý và Ấn qua nghỉ chân và tải lại',()=>run(`
+  FIGHT=null;RUN={map:genMap(),dead:[],hp:{},path:[],f:0,i:0};RUN.map[0][0].to=[0];RUN.map[1][0].k='nghi';
+  CUR={floor:0,kind:'linh'};S.units=[hl,va,lt,a];a.hp=10;
+  Object.assign(hl,{hp:16,cy:12,stance:true,sh:9,burn:2,aeg:lt,cdk:{tc:1}});
+  lt.drum=5;lt.cdk.ag=2;S.marks.A=['Lôi'];S.marks.E=['Hoả'];
+  turn(va);await heroAct('ks',[a]);assert.equal(S.over,'win');
+  runEnd(true);enterNode(0);
+  RUN=JSON.parse(JSON.stringify(RUN));assert.ok(RUN.hp.huyetluyen>16);
+  CUR=RUN.fight={floor:2,kind:'linh'};newGame();
+  const [h,v,l]=heroes();
+  assert.equal(h.cy,12);assert.equal(h.cdk.tc,1);assert.equal(l.cdk.ag,2);
+  assert.equal(l.drum,5);assert.equal(v.cdk.ks,3);
+  assert.ok(!h.stance&&!h.sh&&!h.aeg&&!h.burn);
+  assert.deepEqual(S.marks,{A:['Lôi'],E:[]});
+  assert.ok(v.stealth&&v.empNext&&!v.preyOn);
+  turn(v);assert.ok(v.emp);await heroAct('atk',[foes()[0]]);
+  assert.ok(!v.stealth&&!v.emp&&!v.empNext);assert.equal(v.cdk.ks,2);
+  assert.equal(foes()[0].max-foes()[0].hp,11);
+  h.cy=0;l.drum=0;S.marks.A.pop();
+  newGame();
+  assert.equal(heroes()[0].cy,12);assert.equal(heroes()[2].drum,5);
+  assert.equal(heroes()[1].cdk.ks,3);assert.ok(heroes()[1].empNext);
+  assert.deepEqual(S.marks.A,['Lôi']);
+  turn(heroes()[2]);assert.equal(heroes()[2].drum,6);
+  await heroAct('wait',[]);assert.equal(heroes()[2].drum,0);
+`));
+test('Qua trận · Sát Cơ không mang dấu con mồi hay Tập Kích sang, bỏ tướng gục, cách ly đấu thử và run mới',()=>run(`
+  FIGHT=null;RUN={hp:{},dead:[]};CUR={floor:0,kind:'linh'};
+  turn(va);await heroAct('sm',[a]);assert.ok(va.empNext&&va.stealth);
+  lt.dead=true;lt.hp=0;hl.cy=9;S.marks.A=['Kim'];runEnd(true);
+  assert.ok(!RUN.carry.team.lucthiem);
+  CUR={kind:'linh',floor:1};newGame();
+  assert.equal(heroes().length,2);
+  const v=heroes()[1];assert.equal(v.cdk.sm,3);assert.ok(!v.empNext&&!v.stealth&&!v.preyOn);
+  practiceBird();assert.equal(heroes().length,3);assert.equal(heroes()[0].cy||0,0);
+  assert.deepEqual(S.marks.A,[]);assert.equal(RUN.carry.team.huyetluyen.cy,9);
+  newRun();enterNode(0);
+  assert.equal(heroes().length,3);assert.deepEqual(S.marks.A,[]);
+  assert.equal(heroes()[0].cy||0,0);assert.deepEqual(heroes()[1].cdk,{});
+`));
+test('Bỏ lượt · xem trước và hủy giữ nguyên, xác nhận trừ hồi chiêu và Thiêu Đốt, không tiêu Ấn',()=>run(`
+  Object.assign(va,{stealth:true,empNext:true,stT:-1,burn:1,cdk:{sm:2}});
+  S.marks.A=['Thổ'];turn(va);await arm(0);pick('atk');await tapUnit(a.uid);
+  await offerPass();assert.match($('mbox').innerHTML,/Lượt tiếp theo/);
+  $('cancelGame').onclick();assert.equal(S.turn,0);assert.equal(va.hp,18);
+  assert.equal(armed,0);assert.equal(picks[0],a);assert.ok(forecast);
+  await offerPass();const confirm=$('confirmGame').onclick;await confirm();await confirm();
+  assert.equal(S.turn,1);assert.equal(va.hp,17);assert.equal(va.cdk.sm,1);
+  assert.ok(!va.stealth&&!va.emp&&!va.burn);assert.equal(a.hp,54);
+  assert.equal(va.t,100/va.spd);assert.deepEqual(S.marks.A,['Thổ']);
 `));

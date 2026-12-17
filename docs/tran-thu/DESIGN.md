@@ -1,6 +1,6 @@
 # Luân Hồi Đạo: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-17. Xem mục thử nghiệm 0.94 ở cuối tài liệu cho các thay đổi mới nhất. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-17. Xem mục “Trạng thái giữa các trận và bỏ lượt” cho thay đổi của bản 0.99.5. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
@@ -325,7 +325,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 | **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Rudhira Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công** nhân sát thương mọi đòn lên 1,5 lần. Mỗi điểm sát thương gây ra sau Khiên tích **1 Chiến Ý**. **Thế Thủ** khiêu khích địch và **không được đánh thường**. Dùng Giữ thế để qua lượt. Mỗi điểm sát thương nhận vào, **kể cả phần Khiên đỡ**, tích **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
 | **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Tiêu hết Chiến Ý. Sát thương bằng 100% sát thương cơ bản + 2 × Chiến Ý. Thế Công nhân toàn bộ kết quả với 1,5. Dưới 15 đánh một địch. Đủ 15 đánh tất cả địch còn sống cùng lúc bằng một cú đấm. |
 
-- **Chiến Ý** (戰意) có trần 15, vào trận bằng 0 và không tự giảm. Toái Cốt không tự tích Chiến Ý.
+- **Chiến Ý** (戰意) có trần 15, đầu run bằng 0 và không tự giảm. Toái Cốt không tự tích Chiến Ý.
 - **Hiển thị từ 0.97** · Thanh Chiến Ý riêng trên máu Huyết Luyện luôn hiện số điểm hiện tại. Khi chọn mục tiêu, mũi tên chỉ số điểm dự kiến sau lượt. Hủy chọn giữ nguyên điểm. Khi đủ 15, thanh sáng vàng. Giữ thế chỉ kết thúc lượt, không tự cộng điểm.
 - **Một cú đấm diện rộng** tiêu một Ấn nếu đã chọn. Đích chính nhận hiệu ứng Ấn. Tính Vụ Ảnh và khiên riêng cho từng địch. Xử lý xong sát thương trực tiếp trên cả nhóm rồi mới chạy phản ứng. Phong Linh tích một đốm. Huyết Chiến gộp lượng hồi một lần nếu Huyết Luyện còn sống.
 - Thế Thủ giữ Khiêu khích, vẫn được hút máu bằng Toái Cốt. Đổi sang Công trước khi đấm tăng sát thương nhưng bỏ hở đồng đội.
@@ -370,6 +370,14 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Hiệu ứng âm thanh chạy tại máy sau lần chạm đầu tiên. Cài đặt lưu bốn mức Tắt, Nhỏ, Vừa, To. Mặc định Vừa. Dự báo và bot không phát âm thanh.
 - Từ 0.99, Lục Thiểm dùng bản thu [Storm, Thunderbolts](https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg) của Jc Guan, PDSounds 301, thuộc phạm vi công cộng. Các đoạn thu đã cắt, điều chỉnh cao độ, lọc và phối stereo trong `thunder.js`. Mỗi tia Lôi Kiếp có một tiếng sét riêng. Tia cuối có đuôi sấm dài 2,35 giây, tiếp tục ngân khi đã chuyển lượt. Chơi nhanh giảm âm lượng các lớp chồng nhau và giữ cao độ gốc của bản phối.
 
+### Trạng thái giữa các trận và bỏ lượt (17/12, bản thử 0.99.5)
+
+- Sau khi thắng, lưu hồi chiêu của từng tướng còn sống, Chiến Ý của Huyết Luyện, trống Lôi Kiếp của Lục Thiểm, Tập Kích chưa dùng của Vô Ảnh và tối đa một Ấn của đội. Nếu hai Ấn giống nhau, tự giữ một. Nút **Đội hình** trên bản đồ cho xem những gì còn lại.
+- Chỉ lượt của chính tướng đó mới giảm hồi chiêu. Ô nghỉ giữ nguyên các tài nguyên và hồi chiêu. Đánh lại dùng đúng trạng thái lúc vào trận. Đấu thử và run mới bắt đầu riêng.
+- Tập Kích do hạ địch cho Vô Ảnh ẩn thân và chí mạng ở lượt kế tiếp, kể cả khi lượt ấy thuộc trận sau. Bỏ lượt sẽ mất cơ hội này. Ẩn thân từ Sát Cơ, dấu Sơ Hở, Khiên, Thiêu Đốt và các hiệu ứng tạm thời khác kết thúc cùng trận. Huyết Luyện vào trận ở thế Công.
+- **Bỏ lượt** cho xem thứ tự hành động tiếp theo trước khi xác nhận. Tướng không đánh, không tiêu Ấn. Hồi chiêu, Thiêu Đốt và nội tại vẫn tính bình thường. Ví dụ, nếu Lục Thiểm mang 5 trống sang trận sau, trống thứ 6 ở đầu lượt vẫn dẫn tới Lôi Kiếp dù chọn bỏ lượt. Huyết Luyện ở thế Thủ dùng **Giữ thế**. Khi Ma Vũ Điểu ẩn trong sương, giữ nút **Chờ lượt** của cơ chế trụ đá.
+- Ma Vũ Điểu dùng hai hình riêng. Dưới đất, nó hạ mình chực vồ (`mavu.webp`). Khi chuẩn bị Không Kích, nó xòe cánh, chìa vuốt và ẩn một phần trong sương (`mavu-air.webp`).
+
 ### Đòn cận chiến và diện rộng (17/12, bản thử 0.99.1)
 
 - Vô Ảnh chém kèm tiếng kim loại sắc. Đoạt Mệnh đổi hướng và tiếng chém ở nhát thứ hai nếu địch còn sống. Sát Cơ có tiếng lướt riêng. Huyết Luyện đánh thường có tiếng đấm trầm và sóng xung kích. Toái Cốt có tiếng va đập nặng hơn và chỉ ra một đòn kể cả khi đủ 15 Chiến Ý.
@@ -407,7 +415,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.4 (51) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.5 (52) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

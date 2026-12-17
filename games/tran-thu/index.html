@@ -174,6 +174,13 @@ body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 #perch meter{display:block;width:100%;height:8px}
 #passTurn{position:absolute;right:3vw;bottom:23vh;min-height:40px;color:#f7dfb8;background:#100f19eb;border:1px solid #ae9067;border-radius:8px;padding:8px 12px;font:600 clamp(11px,3vh,15px) 'Be Vietnam Pro',sans-serif}
 #passTurn:disabled{opacity:.5}
+#passTurn.skip{left:1.7vw;right:auto;bottom:23vh;min-height:38px;padding:6px 10px;background:linear-gradient(135deg,#252431,#0e1421);font-size:12px}
+#carry{position:absolute;bottom:2vh;right:1.7vw;min-height:40px;color:#ffe1a3;background:#141b27;border:1px solid #997b48;border-radius:8px;padding:6px 10px;font:600 12px 'Be Vietnam Pro',sans-serif}
+#carry:active,#passTurn:active{border-color:#fff0af}
+#modal .carryRow{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #79685166}
+.carryRow .pt{width:35px;height:35px;border-radius:50%;border:1px solid #aa8a50;flex:none}
+.carryRow small{display:block;font-size:12px;color:#c8d6ee}
+@media(max-width:640px){#carry,#passTurn.skip{font-size:11px;padding:5px 7px}}
 #bar .chip.dive{box-shadow:0 0 8px #f52;border-color:#ff7745}
 .chip.dive:after{content:'▼';position:absolute;top:78%;color:#ff7745;left:24%;font-size:13px;text-shadow:0 1px 3px black}
 /* Cùng một bảng màu cho màn mở đầu, bản đồ và hộp thoại. */
@@ -216,7 +223,7 @@ body.onmap #map{display:block}
 #map .nd{position:absolute;transform:translate(-50%,-50%);width:clamp(32px,5.4vw,44px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:var(--c);background:radial-gradient(circle at 44% 32%,#283546,#0b111d 80%);border:1px solid #8b7960;box-shadow:0 3px 8px #000b,inset 0 0 0 3px #0d111c;opacity:.94}
 #map .nd .glyph{width:56%;height:56%}
 #map .nd.cuoi,#map .nd.drake{width:clamp(42px,7.2vw,62px);background-size:cover;background-position:center;border:2px solid var(--c)}
-#map .nd.cuoi{background-image:url(mavu.svg),linear-gradient(#58363d,#101625);background-size:195%,100%;background-position:18% 34%,center}
+#map .nd.cuoi{background-image:url(mavu.webp),linear-gradient(#58363d,#101625);background-size:460%,100%;background-position:4% 55%,center}
 #map .nd.drake{background-image:url(drake.png),linear-gradient(#583f2c,#14121c);background-size:200%,100%;background-position:18% 22%,center}
 #map .nd.past{opacity:.3;filter:grayscale(1)}
 #map .nd.vis{border-color:#e8c06a;opacity:1;filter:none}
@@ -297,7 +304,7 @@ body.onmap #map{display:block}
   <div id="tl"><div class="cap">Thứ tự lượt</div><div id="bar"></div></div>
   <div id="huds"></div>
   <button id="perch" hidden onclick="tapRock()"></button>
-  <button id="passTurn" hidden onclick="waitForDive()">Chờ lượt</button>
+  <button id="passTurn" hidden onclick="offerPass()">Chờ lượt</button>
   <div id="who"><div class="pt" id="whopt"></div><div><div class="nm" id="whonm"></div><div class="tx" id="log"></div></div></div>
   <div id="supplies"></div>
   <div id="acts"></div>
@@ -364,7 +371,7 @@ const DEVOURER={id:'devourer',name:'Thôn Thiên',img:'devourer.svg',cp:'50% 32%
   hp:415,dmg:10,spd:3,slot:1,h:.44,
   pas:{n:'Thôn Thiên Phệ Địa',d:'Lượt 2, 6, 10… nuốt một tướng và tạo khiên 20% HP tối đa. Phá khiên trước lượt thứ ba tiếp theo để cứu và phản 150% giá trị khiên ban đầu.'},
   pas2:{n:'Hắc Vụ',d:'Tiêu hóa thành công mới sinh sương. Đầu mỗi lượt tiếp theo của boss, cả đội chịu 10% máu tối đa mỗi tầng, tới hết trận.'}};
-const BIRD={id:'mavu',name:'Ma Vũ Điểu',img:'mavu.svg',cp:'26% 31%/265%',tribe:'Yêu',el:'Phong',aim:'wounded',
+const BIRD={id:'mavu',name:'Ma Vũ Điểu',img:'mavu.webp',img2:'mavu-air.webp',cp:'4% 55%/510%',tribe:'Yêu',el:'Phong',aim:'wounded',
   hp:405,dmg:10,spd:5,slot:1,h:.418,dive:20,pillars:2,
   pas:{n:'Không Kích',d:'Lượt 1, 5, 9… bay vào sương, không thể bị chọn. Lượt kế bổ xuống gây 20 sát thương mỗi tướng. Khiên đầu trận đỡ cú đầu.'},
   pas2:{n:'Trụ đá',d:'Từ lần bay thứ hai, đánh trụ đến khoảng yêu cầu để chặn đòn và làm Choáng 1 lượt. Tính cả chuỗi đòn. Quá ngưỡng sẽ vỡ. Có thể chờ để giữ chiêu.'},
@@ -462,8 +469,34 @@ function potionBlock(state,h){
   if(h.hp>=h.max)return 'Máu đã đầy.';
   return '';
 }
+// Chỉ lưu dữ liệu có thể dùng lại. Không mang theo tham chiếu đến đơn vị trong trận cũ.
+function carryTeam(){
+  const team={};
+  for(const h of heroes().filter(alive)){
+    const entry=team[h.id]={cdk:{...h.cdk}};
+    if(h.id==='huyetluyen')entry.cy=h.cy||0;
+    if(h.id==='lucthiem')entry.drum=h.drum;
+    if(h.id==='voanh')entry.ambush=!!h.ambush;
+  }
+  return {team,marks:[...S.marks.A]};
+}
+function spawnHero(b){
+  const h=mk(b,'A');
+  if(!CUR)return h;
+  h.hp=RUN.hp[b.id]??b.hp;
+  const prior=RUN.carry?.team[b.id];
+  if(!prior)return h;
+  h.cdk={...prior.cdk};
+  if(b.id==='huyetluyen')h.cy=prior.cy;
+  if(b.id==='lucthiem')h.drum=prior.drum;
+  if(b.id==='voanh'&&prior.ambush){
+    h.ambush=h.empNext=h.stealth=true;
+    h.stT=-1; // Ẩn từ trận trước, kết thúc cả khi bỏ lượt đầu.
+  }
+  return h;
+}
 function newGame(){forecast=inspected=null;const m=CUR&&!["drake","cuoi"].includes(CUR.kind)?1+.05*CUR.floor:1,team=CUR?TEAM.filter(b=>!RUN.dead.includes(b.id)):TEAM;
-  S={units:[...team.map(b=>{const u=mk(b,'A');if(CUR&&RUN.hp[b.id]!=null)u.hp=RUN.hp[b.id];return u}),...buildEncounter().map(f=>mk({...f,hp:Math.round(f.hp*m),dmg:f.dmg*m},'E'))],turn:0,over:null,marks:{A:[],E:[]},log:'Trận bắt đầu.'};document.body.classList.remove('onmap','onhome');if(!FAST)dbg('== Trận '+(CUR?'tầng '+(CUR.floor+1)+' ('+CUR.kind+')':'tự do')+': '+S.units.map(u=>u.sn||u.name).join(', ')+' | máu đội '+heroes().map(h=>h.hp+'/'+h.max).join(' '));armed=-1;S.units.forEach((u,i)=>u.uid='u'+i);
+  S={units:[...team.map(spawnHero),...buildEncounter().map(f=>mk({...f,hp:Math.round(f.hp*m),dmg:f.dmg*m},'E'))],turn:0,over:null,marks:{A:CUR&&RUN.carry?[...RUN.carry.marks]:[],E:[]},log:'Trận bắt đầu.'};document.body.classList.remove('onmap','onhome');if(!FAST)dbg('== Trận '+(CUR?'tầng '+(CUR.floor+1)+' ('+CUR.kind+')':'tự do')+': '+S.units.map(u=>u.sn||u.name).join(', ')+' | máu đội '+heroes().map(h=>h.hp+'/'+h.max).join(' '));armed=-1;S.units.forEach((u,i)=>u.uid='u'+i);
   // Mỗi trận giữ bản sao riêng. Đánh lại khôi phục tài nguyên đầu trận.
   S.smokeUsed=!!(CUR&&RUN.smokeUsed);
   S.potions=CUR?(RUN.potions??START_POTIONS):START_POTIONS;
@@ -657,7 +690,7 @@ function release(b){
 async function birdTurn(u){
   const {k,t}=plan(u,heroes());
   if(k==='fly'){
-    u.air=true;u.pos=[.815,.76];u.lift=.09;u.h=.29;
+    u.air=true;u.pos=[.806,.76];u.lift=.145;u.h=.365;
     log(u.n?'“Đánh gãy trụ đá kia đi!”':'Phước lành · 20 Khiên chặn Không Kích');
     if(!FAST){mistFx(u,'Không Kích');render();await W(430)}
     return;
@@ -841,7 +874,7 @@ function cyGain(src,tgt,damage,blocked,o){
   if(src.id==='huyetluyen'&&!src.stance&&!o.toai&&damage>blocked)
     src.cy=Math.min(15,(src.cy||0)+(damage-blocked));
 }
-function onKill(src){if(src.id==='voanh'&&!src.dead&&!src.stealth){src.stealth=true;src.stT=S.turn;src.empNext=true;if(!FAST)float(src,'Tập Kích: tàng hình','#cfd8ff')}} // giết thì tàng hình đến lượt kế
+function onKill(src){if(src.id==='voanh'&&!src.dead&&!src.stealth){src.stealth=true;src.stT=S.turn;src.empNext=true;src.ambush=true;if(!FAST)float(src,'Tập Kích: tàng hình','#cfd8ff')}} // giết thì tàng hình đến lượt kế
 // Đoạt Mệnh: dự đoán 2 nhát có đưa mục tiêu xuống dưới 10% không (chỉ báo ☠)
 function drumUp(){for(const u of heroes())if(alive(u)&&u.kiep&&u.drum<u.kiep)u.drum++} // Lôi Kiếp: mỗi mục tiêu nhận sát thương Lôi
 async function kiep(){
@@ -961,7 +994,7 @@ async function resolve(kind,targets,index){
     log(h.sn+' uống thuốc, hồi '+(h.hp-before)+' máu · Còn '+S.potions+' bình.');
     if(!FAST){render();await W(350)}
   }
-  if(kind==='wait')log(h.sn+' chờ Không Kích.');
+  if(kind==='wait')log(h.sn+(foes().some(f=>f.air)?' chờ Không Kích.':' bỏ lượt.'));
   if(kind==='hold'){log(h.sn+' giữ thế Thủ.');if(!FAST)await W(250)}
   if(kind==='atk'){const t=targets[0],d=await hit(h,t,1,false,h.id==='lucthiem'?{orb:true}:{});log(h.sn+' đánh thường '+t.name+': '+d+(e?' (chí mạng)':'')+'.')}
   if(kind==='sm'){h.cdk.sm=SK.sm.cd+1;const t=targets[0];if(h.preyOn)h.preyOn.prey=null;t.prey=h;h.preyOn=t;h.preySet=S.turn;h.stealth=true;h.stT=S.turn;h.empNext=true;
@@ -1005,7 +1038,10 @@ async function endTurn(u){
   if(u.stealth&&u.stT!==S.turn)u.stealth=false;
   if(u.preyOn&&u.preySet!==S.turn){u.preyOn.prey=null;u.preyOn=null} // dấu mục tiêu hết sau lượt kế của Vô Ảnh // hết lượt mà chưa ra đòn: mất tàng hình (tàng hình mới có trong lượt này thì giữ)
   const now=u.t;u.t+=100/u.spd;if(u.haste){u.t=now+(u.t-now)/2;u.haste=false}S.turn++;
-  if(u.side==='A'&&S.marks.A.length>1){if(FAST)S.marks.A.shift();else await chooseDiscard()} // hết lượt: kho còn tối đa 1 Ấn
+  if(S.marks.A.length>1&&(u.side==='A'||foes().every(f=>f.dead))){
+    if(FAST||S.marks.A[0]===S.marks.A[1])S.marks.A.shift();
+    else await chooseDiscard();
+  } // hết lượt: kho còn tối đa 1 Ấn
   if(u.side==='E'&&S.marks.E.length>1)S.marks.E.shift();
   if(foes().every(f=>f.dead))S.over='win';else if(heroes().every(h=>h.dead))S.over='lose';
   if(u.id==='mavu'){
@@ -1027,7 +1063,7 @@ function startHeroTurn(u){
 }
 function prepareHero(u){
   u.swap=false;if(u.kiep&&u.drum<u.kiep){u.drum++} // Lôi Kiếp: tự gõ 1 trống mỗi lượt
-  if(u.empNext){u.emp=true;u.empNext=false}}
+  if(u.empNext){u.emp=true;u.empNext=false;u.ambush=false}}
 async function loop(){
   const g=S;
   if(S.over){await W(600);if(g===S)showEnd();return}
@@ -1047,8 +1083,11 @@ function loadImg(){const bg=new Image();bg.onload=()=>{BGK=''};bg.src='bg1.jpg';
   for(const f of [HL,VA,LT,DRAKE,DEVOURER,BIRD,{id:"pillar",img:"pillar.svg"},...FOES,...ELITES]){if(f.img2){const m2=new Image();m2.src=f.img2;IMG[f.id+'_the']=m2}if(f.img){const m=new Image();m.src=f.img;m.onload=()=>{if(S)render()};IMG[f.id]=m;continue}const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
 loadImg();
 // vị trí chân và kích thước của từng nhân vật trên màn hình
-const spr=u=>u.stance&&IMG[u.id+'_the']||IMG[u.id];
-function geo(u){const img=spr(u),ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:(u.pos[1]-(u.lift||0))*VH,w,h}}
+function spr(u){
+  const alt=(u.stance||u.air)&&IMG[u.id+'_the'];
+  return alt?.naturalWidth?alt:IMG[u.id];
+}
+function geo(u){const img=spr(u),ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.id==='mavu'?Math.min(u.h*VH,VW*(u.air?.355:.44)*ih/iw):u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:(u.pos[1]-(u.lift||0))*VH,w,h}}
 const FX=[];let shakeT=0,shakeA=5;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 // Hoạt ảnh di chuyển tính thẳng từ đồng hồ mỗi khung hình (không dùng chuỗi tween):
@@ -1126,6 +1165,12 @@ function impact(src,tgt,d,aoe,ab,bolt,o={}){
 // Vẽ ảnh "sống": cắt thành dải ngang, mỗi dải co giãn/lệch theo thời gian (thở, đung đưa, áo choàng bay)
 function drawLiving(img,x,y,w,h,t,ph,an,kind){
   const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;if(!iw)return;
+  if(img===IMG.mavu||img===IMG.mavu_the){
+    // Giữ nguyên hình lông cánh và móng khi đổi tư thế.
+    const width=w*an.sx,height=h*an.sy;
+    cx.drawImage(img,x-width/2,y-height,width,height);
+    return;
+  }
   const W2=w*an.sx,H2=h*an.sy,step=2,br=Math.sin(t*2.1+ph);
   for(let r=0;r<H2;r+=step){
     const v=r/H2;
@@ -1397,13 +1442,14 @@ function frame1(now){
         cx.restore()}
     }
     const flyer=foes().find(f=>f.air);
-    if(flyer){
+    if(flyer&&!flyer.an.mv){
       const g=geo(flyer);
-      cx.save();cx.translate(g.x,g.y-.21*g.h);cx.scale(2.8,1);
+      // Màn sương dạt sau mỏ, để lộ đầu và đầu cánh.
+      cx.save();cx.translate(g.x+.17*g.w,g.y-.39*g.h);cx.scale(g.w/g.h,1);
       for(let i=0;i<10;i++){
-        const x=Math.sin(t*.63+i*13)*g.h*.45,y=Math.cos(i*8+t)*g.h*.2;
+        const x=Math.sin(t*.63+i*13)*g.h*.19,y=Math.cos(i*8+t)*g.h*.23;
         const mist=cx.createRadialGradient(x,y,0,x,y,g.h*.52);
-        mist.addColorStop(0,i%3?'#101026e0':'#465276a0');mist.addColorStop(1,'#10102400');
+        mist.addColorStop(0,i%3?'#0c1124bf':'#59698890');mist.addColorStop(1,'#10102400');
         cx.fillStyle=mist;cx.fillRect(x-g.h,y-g.h,2*g.h,2*g.h);
       }
       cx.restore();
@@ -1590,9 +1636,23 @@ function timeline(){
 function skillArt(id,k){
   return (id==='lucthiem'||id==='huyetluyen')&&k!=='hold'?'icons/'+id+'_'+k+'.png':'';
 }
-function waitForDive(){
-  if(busy||!actor()||!foes().some(f=>f.air))return;
-  closeInfo();return heroAct('wait',[]);
+async function offerPass(kind='wait'){
+  const h=actor(),state=S,turn=S?.turn;
+  if(!h||busy)return;
+  closeInfo();
+  if(foes().some(f=>f.air))return heroAct(kind,[]);
+  const {after}=await predict(state,kind,h,-1);
+  const current=()=>!busy&&S===state&&S.turn===turn&&actor()===h;
+  if(!current())return;
+  const order=after.over?'Kết thúc trận':preview(4,after).map(({u})=>u.sn||u.name.replace('Mê Vụ ','')).join(' → ');
+  const warning=[h.burn?'Thiêu Đốt vẫn gây sát thương.':'',h.emp?'Mất lượt chí mạng và ẩn thân.':'',
+    h.kiep&&h.drum>=h.kiep?'Lôi Kiếp sẽ tự kích hoạt.':''].filter(Boolean).join(' ');
+  const action=kind==='hold'?'Giữ thế':'Bỏ lượt';
+  askGame(h.sn+' · '+action+'?', 'Hồi chiêu và hiệu ứng cuối lượt vẫn được tính. Không tiêu Ấn.'+
+    (warning?'<br><b>'+warning+'</b>':'')+'<br>Lượt tiếp theo<br><b>'+order+'</b>', action,()=>{
+      if(current())return heroAct(kind,[]);
+    },closeM);
+  $('confirmGame').className='primary';
 }
 function tapRock(){
   if(busy||!actor()||!S.rock||pillarResult(S.rock))return;
@@ -1603,10 +1663,12 @@ function tapRock(){
 }
 function pillarHUD(my){
   const bird=foes().find(f=>f.air),r=S.rock,box=$('perch'),pass=$('passTurn');
-  pass.hidden=box.hidden=!bird||!!S.over;
-  if(!bird)return;
-  pass.textContent='Chờ lượt';
+  box.hidden=!bird||!!S.over;
+  pass.hidden=!my||(!bird&&actor().stance);
+  pass.className=bird?'':'skip';
+  pass.textContent=bird?'Chờ lượt':'Bỏ lượt';
   pass.disabled=!my;
+  if(!bird)return;
   box.className='';
   if(!r){
     box.textContent=bird.cancelled?'Địch hạ cánh':bird.n<=1?'Phước lành · 20 Khiên':'Không còn trụ đá';
@@ -1666,6 +1728,22 @@ function offerSmoke(){
       if(!busy&&S&&S.turn===turn&&canSmoke(S,h))return heroAct('smoke',[]);
     },closeM);
   $('confirmGame').className='primary';
+}
+function showCarry(){
+  const carry=RUN.carry;
+  const rows=TEAM.map(b=>{
+    const entry=carry?.team[b.id];
+    const resource=b.id==='huyetluyen'?'Chiến Ý '+(entry?.cy||0)+'/15':
+      b.id==='lucthiem'?'Trống '+(entry?.drum||0)+'/6':entry?.ambush?'Tập Kích sẵn sàng':'Chưa có Tập Kích';
+    const cooldowns=KIT[b.id].map(it=>it.k).filter(k=>entry?.cdk[k]>0)
+      .map(k=>SK[k].n+' còn '+entry.cdk[k]+' lượt');
+    const status=RUN.dead.includes(b.id)?'Đã gục':resource+'<small>'+(cooldowns.join(' · ')||'Các chiêu đã sẵn sàng')+'</small>';
+    return '<div class="carryRow"><span class="pt" style="'+face(b)+'"></span><div><b>'+b.sn+'</b> · '+status+'</div></div>';
+  }).join('');
+  $('mbox').innerHTML='<h3>Trước trận tiếp theo</h3>'+rows+
+    '<p>Ấn của đội · <b>'+(carry?.marks.length?carry.marks.join(' · '):'Chưa có')+'</b></p>'+
+    '<p>Nghỉ chân chỉ hồi máu. Khiên và hiệu ứng tạm thời hết khi rời trận.</p><button onclick="closeM()">Đóng</button>';
+  $('modal').style.display='flex';
 }
 function showBag(){
   const count=RUN.potions??START_POTIONS;
@@ -1746,7 +1824,7 @@ function pick(k){
   if(!it)return;
   forecast=null;picks=[];
   if(it.tg==='free'){toggleStance(h);return}
-  if(it.tg==='none')return heroAct(k,[]);
+  if(it.tg==='none')return offerPass(k);
   mode=k;render();
 }
 cv.addEventListener('click',e=>{
@@ -1780,7 +1858,7 @@ function unitSkills(u){
   if(u.id==='mavu')return [u.pas,u.pas2,{...u.sk,left:u.cdk.blade},{...u.sk2,left:u.cdk.storm}];
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
-    voanh:{n:'Tập Kích',d:'Hạ gục địch để ẩn thân. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5).'},
+    voanh:{n:'Tập Kích',d:'Hạ gục địch để ẩn thân. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5). Tập Kích chưa dùng được giữ sang trận tiếp theo.'},
     lucthiem:{n:'Lôi Kiếp',art:skillArt('lucthiem','lk'),d:'Mỗi mục tiêu trúng đòn Lôi và mỗi đầu lượt của Lục Thiểm tích 1 trống. Đủ 6 trống, tự giáng 6 tia vào địch có tỷ lệ máu cao nhất. Từng tia gây 60% sát thương cơ bản, lan sang tối đa 2 địch kế tiếp, mỗi địch 50%. Còn 2 địch, tia chính gây 75%. Còn 1 địch, gây 90%. Nhận 1 Ấn Lôi. Các tia này không tích trống hay tạo thêm Ấn.'},
     huyetluyen:{n:'Huyết Chiến',d:'Hút 50% tổng máu địch mất do đòn đánh. Quỷ tộc tăng lượng hồi lên 60%. Vào trận ở thế Công.'}
   };
@@ -1821,7 +1899,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.4';
+const VER='0.99.5';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -1985,6 +2063,7 @@ function enterNode(i){
     $('mbox').innerHTML='<h3>🔥 Nghỉ chân</h3><p>Đội nghỉ bên đường, hồi '+REST*100+'% máu tối đa.</p><p>'+out.join(' · ')+'</p><button onclick="closeM()">Lên đường</button>';$('modal').style.display='flex';return}
   const ov=NEXT||{};NEXT=null;CUR={kind:f===FLOORS-1?'cuoi':ov.kind||nd.k,elite:ov.elite||null,floor:f};RUN.fight=CUR;saveRun();newGame()}
 function runEnd(w){
+  if(w)RUN.carry=carryTeam();
   RUN.fight=null;RUN.potions=S.potions;RUN.smokeUsed=S.smokeUsed;
   for(const h of heroes()){if(h.dead){if(!RUN.dead.includes(h.id))RUN.dead.push(h.id);RUN.hp[h.id]=0}else RUN.hp[h.id]=h.hp}
   const f=CUR.floor,st=heroes().map(x=>x.sn+': '+(x.dead?'gục':x.hp+'/'+x.max)).join(' · ');CUR=null;
@@ -2009,6 +2088,7 @@ function renderMap(){
   const team=TEAM.map(b=>{const d=RUN.dead.includes(b.id),hp=RUN.hp[b.id];return '<div class="tm'+(d?' dead':'')+'"><div class="pt" style="background-image:url('+(b.img||'voanh.png')+');background-size:'+((b.cp||'').split('/')[1]||'230%')+';background-position:'+((b.cp||'50% 5%').split('/')[0])+'"></div><div><b>'+b.sn+'</b><div class="bar"><i class="hp" style="width:'+(d?0:hp/b.hp*100)+'%"></i><span>'+(d?'gục':hp+'/'+b.hp)+'</span></div></div></div>'}).join('');
   el.innerHTML='<div class="mh"><div class="tt">Chương 1 · Quan đạo sương mù</div><div class="fl">Tầng '+Math.min(FLOORS,nf+1)+'/'+FLOORS+'</div></div>'+
     '<button class="supply" id="bag" aria-label="Vật phẩm chiến đấu" onclick="showBag()">'+glyph('potion')+'×'+(RUN.potions??START_POTIONS)+(SET.smoke?'<span class="haze">'+glyph('smoke')+'×'+(RUN.smokeUsed?0:1)+'</span>':'')+'</button>'+
+    '<button id="carry" onclick="showCarry()">Đội hình</button>'+
     '<svg class="roads" width="'+W2+'" height="'+H2+'">'+lines+'</svg>'+nodes+'<div class="team">'+team+'</div>'+
     '<div class="leg">'+Object.entries(NODE).map(([k,t])=>'<span><i style="color:'+t.c+'">'+glyph(k)+'</i>'+t.n+'</span>').join('')+'</div><button id="mgear" aria-label="Cài đặt" onclick="openSettings()">'+glyph('gear')+'</button>'}
 

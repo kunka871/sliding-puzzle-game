@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-17
+- **0.99.5 · Kế thừa trạng thái** — Giữ hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích do hạ địch và Ấn sau khi thắng. Xem ở Đội hình trên bản đồ. Bỏ lượt vẫn tính hồi chiêu và hiệu ứng cuối lượt. Vẽ lại Ma Vũ Điểu với hai dáng dưới đất và trong sương.
 - **0.99.4 · Khiên và Chiến Ý** — Khi ở thế Thủ, Huyết Luyện tích 1 Chiến Ý mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ. Tính cả Thiêu Đốt và sát thương lan. Nhận Khiên đơn thuần không cộng điểm. Giữ nguyên thế Công và trần 15.
 - **0.99.3 · Huyết Luyện** — Tăng Chiến Ý trong thế Công từ 0,5 lên 1 điểm mỗi sát thương gây ra sau Khiên để khuyến khích tấn công. Ba đòn thường gây 6 sát thương mỗi đòn tích lần lượt 6, 12 rồi 15 điểm. Giữ nguyên thế Thủ và quy tắc Toái Cốt không tự tích điểm.
 - **0.99.2 · Điều Tiết của Địa Hỏa Long** — Giảm sát thương cơ bản từ 10 xuống 8, chuyển 14 điểm sang máu từ 195 lên 209. Giữ Tốc 7 và ngân sách 300 điểm. Trảo gây 14, Cuồng Triều gây 7 mỗi tướng trước nổ lửa, đánh thường gây 9. Đã kiểm tra đổi mục tiêu sau khi uống thuốc, ẩn thân và khiêu khích.
