@@ -1,10 +1,10 @@
 # Game Design · Ghi nhớ Act 1 · 16/12/2026
 
-**Tiếp tục từ đây (17/12)** — Bản 0.99.1 có âm thanh và hoạt ảnh riêng cho ba tướng. Địa Chấn và Phong Nhận của Mê Vụ Phong Linh trúng cả đội cùng lúc. Đang thử vật phẩm hỗ trợ chủ động, xem mục “Vật phẩm chiến đấu” trong [DESIGN.md](DESIGN.md). Cần chơi thử cân bằng khi tới tầng 10 với đội thiếu máu hoặc đã mất tướng. Xem mục “Cột đá và cú bổ nhào” trong [DESIGN.md](DESIGN.md). Thôn Thiên dưới đây là bản thử 0.94. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+**Tiếp tục từ đây (17/12)** — Bản 0.99.2 điều chỉnh Địa Hỏa Long để thử hành vi Điều Tiết ở tầng 5. Đang thử vật phẩm hỗ trợ chủ động, xem mục “Vật phẩm chiến đấu” trong [DESIGN.md](DESIGN.md). Cần chơi thử cân bằng khi tới tầng 10 với đội thiếu máu hoặc đã mất tướng. Xem mục “Cột đá và cú bổ nhào” trong [DESIGN.md](DESIGN.md). Thôn Thiên dưới đây là bản thử 0.94. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
 
 ## Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.1 (48) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.2 (49) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
@@ -24,7 +24,7 @@ Các thông số sau dùng để chơi thử những điểm còn mở bên dư�
 
 ## Địa Hỏa Long · Infernal Drake
 
-Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Tạm thử 195 HP, 10 sát thương cơ bản, Tốc 7, tổng 300 điểm stat. Thay đề xuất cũ 223/6/7.
+Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Bản thử 0.99.2 có 209 HP, 8 sát thương cơ bản và Tốc 7, tổng 300 điểm stat. Giữ nguyên thứ tự lượt và cách chọn mục tiêu.
 
 | Tên đã chốt | Quy tắc |
 |---|---|
@@ -32,7 +32,7 @@ Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm
 | Địa Nham Trảo · Magma Claw | Đơn mục tiêu 150% sát thương cơ bản, Thiêu Đốt 2 lượt, mỗi lượt 5% HP tối đa mục tiêu. |
 | Địa Hỏa Cuồng Triều · Molten Deluge | Toàn đội 75% sát thương cơ bản. Nổ 5% HP tối đa mỗi tầng còn lại rồi áp lại đúng số tầng ấy. Còn 1 nổ 5% và giữ 1, còn 2 nổ 10% và giữ 2, không có tầng thì không tự cháy. |
 
-Tính thưởng Linh tộc +20% cho phần trực tiếp thì đòn thường 12, chiêu 1 là 18, chiêu 2 là 9 mỗi đích trước hiệu ứng khác. Còn mở lịch chiêu, cách làm tròn Thiêu Đốt và quan hệ với Bén Lửa cũ. Bộ PNG Infernal-Drake.zip đã có đủ boss và ba icon. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
+Sau thưởng Linh tộc 20% và làm tròn xuống, đòn thường gây 9, Trảo gây 14 và Cuồng Triều gây 7 mỗi tướng trước hiệu ứng khác. Khi Vô Ảnh còn 18 máu, Trảo để lại 4 máu cho Cuồng Triều kết liễu. Nếu Vô Ảnh dùng Sát Cơ trước, Trảo chuyển sang Lục Thiểm khi cả đội đầy máu. Bộ PNG Infernal-Drake.zip đã có đủ boss và ba icon. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
 
 ## Boss cuối Act 1 · Thôn Thiên (tên tạm)
 

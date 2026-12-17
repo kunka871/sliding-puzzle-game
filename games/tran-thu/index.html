@@ -356,7 +356,7 @@ function rollAim(id,r=Math.random()){
   return 'avenge';
 }
 const DRAKE={id:'drake',name:'Địa Hỏa Long',img:'drake.png',cp:'16% 17%/260%',tribe:'Linh',el:'Hoả',aim:'balance',
-  hp:195,dmg:10,spd:7,slot:1,h:.43,
+  hp:209,dmg:8,spd:7,slot:1,h:.43,
   pas:{n:'Hỏa Long Cương Giáp',art:'icons/scales.png',d:'Miễn sát thương Hỏa. Nhận đủ sát thương vật lý và Thủy, giảm 50% với các nguyên tố còn lại.'},
   sk:{n:'Địa Nham Trảo',art:'icons/claw.png',d:'150% sát thương. Gắn 2 tầng Thiêu Đốt. Cuối lượt mất 5% máu tối đa và giảm một tầng.'},
   sk2:{n:'Địa Hỏa Cuồng Triều',art:'icons/deluge.png',d:'75% sát thương lên cả đội. Nổ 5% máu tối đa mỗi tầng Thiêu Đốt, giữ nguyên số tầng. Sau đó đánh thường.'}};
@@ -1816,7 +1816,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.1';
+const VER='0.99.2';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;

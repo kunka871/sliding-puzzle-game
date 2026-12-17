@@ -212,17 +212,29 @@ test('Quấy Rối dự báo đúng khi có Nhanh, xử lý hòa theo dòng lư�
   va.t=15;va.haste=true;hl.t=24;lt.t=28;assert.equal(targetOf(d),va);
   va.t=20;va.haste=false;lt.t=25;assert.equal(targetOf(d),hl);
 `));
-test('0.94 · Địa Long kháng nguyên tố, kích nổ giữ nguyên số tầng',()=>run(`
+test('Điều Tiết · Trảo đưa Vô Ảnh vào ngưỡng Cuồng Triều, bỏ qua người đã trong ngưỡng',()=>run(`
+  FIGHT='drake';newGame();const f=foes()[0],wolf=heroes()[1];
+  assert.deepEqual([f.hp,f.dmg,f.spd],[209,8,7]);
+  assert.equal(plan(f).t,wolf);assert.match(intent(f),/Trảo 14 → Vô Ảnh/);
+  await enemyTurn(f);await endTurn(f);
+  assert.equal(wolf.hp,4);assert.equal(wolf.burn,2);
+  assert.match(intent(f),/Cuồng Triều · 7/);
+  // Nếu Vô Ảnh đã gục vì đợt quét sắp tới, chọn người khác cho cú Trảo.
+  newGame();const boss=foes()[0],[h,v,l]=heroes();v.hp=7;l.hp=20;
+  assert.equal(plan(boss).t,l);
+  h.stance=true;assert.equal(plan(boss).t,h);
+`));
+test('Địa Long kháng nguyên tố, kích nổ giữ nguyên số tầng',()=>run(`
   FIGHT='drake';newGame();const f=foes()[0],team=heroes();
   assert.equal(f.hp+f.dmg*7+f.spd*5,300);
   assert.equal(elemental(f,'Hoả'),0);assert.equal(elemental(f,'Thuỷ'),1);
   assert.equal(elemental(f,'Lôi'),.5);assert.equal(elemental(f,null),1);
-  assert.equal(plan(f).k,'claw');assert.equal(plan(f).t,team[2]);
-  await enemyTurn(f);await endTurn(f);assert.equal(team[2].hp,7);assert.equal(team[2].burn,2);
+  team[1].stealth=true;assert.equal(plan(f).k,'claw');assert.equal(plan(f).t,team[2]);
+  await enemyTurn(f);await endTurn(f);assert.equal(team[2].hp,11);assert.equal(team[2].burn,2);
   team[2].hp=25;team[0].burn=1;
   await enemyTurn(f);await endTurn(f);
-  assert.deepEqual(team.map(h=>h.hp),[29,9,14]);assert.equal(team[2].burn,2);assert.equal(team[0].burn,1);
-  await endTurn(team[2]);assert.equal(team[2].burn,1);assert.equal(team[2].hp,13);
+  assert.deepEqual(team.map(h=>h.hp),[31,11,16]);assert.equal(team[2].burn,2);assert.equal(team[0].burn,1);
+  await endTurn(team[2]);assert.equal(team[2].burn,1);assert.equal(team[2].hp,15);
 `));
 test('0.94 · Khiên vỡ, trả lại nạn nhân, phản 150% đúng một lần và khớp dự báo',()=>run(`
   FIGHT=null;CUR={kind:'cuoi',roster:[{id:'devourer'}]};RUN={dead:[],hp:{}};newGame();const f=foes()[0], [tank,wolf,mage]=heroes();
@@ -368,8 +380,8 @@ test('Bom Khói thử nghiệm · giảm cả ba nhát Long Quyển Phong, chỉ
   assert.equal(incomingDamage(S,bird,20),20);
   assert.equal(canSmoke(S,actor()),false);
 `));
-test('Bom Khói · vào Địa Hỏa Long đủ máu, giữ cả đội qua hai đợt Cuồng Triều',()=>run(`
-  FIGHT=null;SET.smoke=true;RUN={hp:{},dead:[]};CUR={floor:4,kind:'drake'};newGame();
+for(const smoke of [false,true])test('Địa Hỏa Long · giữ cả đội sống với '+(smoke?'Bom Khói và một bình':'hai bình thuốc'),()=>run(`
+  FIGHT=null;SET.smoke=${smoke};RUN={hp:{},dead:[]};CUR={floor:4,kind:'drake'};newGame();
   const [tank,wolf,mage]=heroes(),boss=foes()[0];
   async function play(h,k,t=boss){
     assert.equal(nextActor(),h);startHeroTurn(h);
@@ -380,17 +392,29 @@ test('Bom Khói · vào Địa Hỏa Long đủ máu, giữ cả đội qua hai 
     assert.equal(nextActor(),boss);await enemyTurn(boss);await endTurn(boss);
   }
   await play(wolf,'sm');await enemy();await play(tank,'atk');
-  await play(mage,'potion',mage);await play(wolf,'ks');await enemy();
-  await play(tank,'hold');await play(mage,'pl');await play(wolf,'atk');await enemy();
-  await play(wolf,'atk');await play(tank,'tc');await play(mage,'ag',tank);await enemy();
-  await play(wolf,'sm');await play(tank,'atk');await play(mage,'smoke',mage);
-  assert.match(intent(boss),/Cuồng Triều · 4/);
-  assert.equal(tank.burn,1);assert.equal(mage.hp,5);
-  await enemy();assert.equal(tank.hp,24);assert.equal(mage.hp,1);
-  await play(wolf,'ks');assert.equal(S.over,'win');
-  assert.deepEqual(heroes().map(h=>h.hp),[24,5,1]);
-  runEnd(true);assert.equal(RUN.potions,1);
-  CUR={floor:5,kind:'linh'};newGame();assert.equal(S.smokeUsed,true);assert.ok(!S.smoke);
+  await play(mage,'ag',mage);await play(wolf,'ks');await enemy();
+  assert.equal(plan(boss).t,wolf);
+  await play(tank,'atk');await play(mage,'potion',mage);
+  assert.equal(plan(boss).t,mage);
+  await play(wolf,'atk');await enemy();
+  await play(wolf,'atk');await play(tank,'hold');
+  assert.equal(plan(boss).t,tank);
+  await play(mage,SET.smoke?'pl':'potion',SET.smoke?boss:mage);await enemy();
+  await play(wolf,'sm');await play(tank,'tc');
+  await play(mage,SET.smoke?'smoke':'pl',SET.smoke?mage:boss);
+  assert.equal(tank.burn,1);
+  assert.equal(intent(boss),'Cuồng Triều · '+(SET.smoke?3:7)+' + ♨');
+  await enemy();
+  assert.deepEqual(heroes().map(h=>h.hp),SET.smoke?[33,8,4]:[29,4,10]);
+  await play(wolf,'ks');
+  if(SET.smoke){await play(tank,'hold');await play(mage,'atk')}
+  else{await play(tank,'atk');await play(mage,'ag',mage)}
+  await enemy();await play(wolf,'atk');await play(wolf,'atk');await enemy();
+  await play(tank,'atk');if(SET.smoke)await play(mage,'atk');
+  assert.equal(S.over,'win');
+  assert.deepEqual(heroes().map(h=>h.hp),SET.smoke?[4,8,4]:[15,4,1]);
+  runEnd(true);assert.equal(RUN.potions,SET.smoke?1:0);
+  CUR={floor:5,kind:'linh'};newGame();assert.equal(S.smokeUsed,SET.smoke);assert.ok(!S.smoke);
 `));
 
 test('Thế Thủ · Giữ thế không tự tạo điểm, chỉ tích máu mất sau Khiên, giữ qua đổi thế và chạm trần',()=>run(`

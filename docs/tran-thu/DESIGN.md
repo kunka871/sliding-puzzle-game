@@ -383,7 +383,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Thử 2 bình chung cho cả run. Mỗi bình hồi 40% máu tối đa làm tròn lên rồi tính thưởng tộc, tối đa bằng phần còn thiếu. Vô Ảnh hồi tối đa 8, Lục Thiểm 10, Huyết Luyện 19 nhờ thưởng Quỷ. Không bổ sung bình khi Nghỉ chân.
 - Bản đồ cho xem số lượng và công dụng. Trong trận, nút bình thuốc nằm dưới Mục tiêu. Hủy giữ nguyên lượt và lựa chọn đang nhắm. Khi thắng, số lượng còn lại chuyển sang trận sau. Đánh lại hoặc tiếp tục trận dang dở khôi phục cả máu lẫn vật phẩm đầu trận. Run cũ nhận 2 bình. Đấu thử dùng kho riêng.
 - **Hướng hỗ trợ chủ động, chưa chốt món cụ thể.** Bản thử có tùy chọn Bom Khói, mặc định tắt trong Cài đặt → Thử nghiệm. Một quả riêng mỗi run, tốn một lượt để ném, giảm 50% sát thương trực tiếp cả đội phải chịu trong lượt kế tiếp của phe địch. Làm tròn xuống từng nhát, tối thiểu 1 nếu có sát thương, tính trước Khiên. Không giảm Thiêu Đốt và Bùng Cháy. Khói tan kể cả khi địch không tấn công. Tắt rồi bật lại không cấp thêm.
-- Giữ nguyên Địa Hỏa Long 195 máu, 10 sát thương, 7 Tốc. Chưa kết luận cân bằng toàn run.
+- Khi vào trận Địa Hỏa Long đầy máu ở bản 0.99.2, đội có thể thắng với đủ ba tướng bằng hai bình thuốc hoặc một bình và Bom Khói. Xem chuỗi thao tác trong `tests/preview.test.cjs`. Chưa kết luận cân bằng toàn run.
 
 ### Cột đá và cú bổ nhào (17/12, bản thử 0.95)
 
@@ -407,7 +407,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.1 (48) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.2 (49) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
@@ -427,7 +427,7 @@ Các thông số sau dùng để chơi thử những điểm còn mở bên dư�
 
 ### Địa Hỏa Long · Infernal Drake
 
-Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Tạm thử 195 HP, 10 sát thương cơ bản, Tốc 7, tổng 300 điểm stat. Thay đề xuất cũ 223/6/7.
+Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Bản thử 0.99.2 có 209 HP, 8 sát thương cơ bản và Tốc 7, tổng 300 điểm stat. Giữ nguyên thứ tự lượt và cách chọn mục tiêu.
 
 | Tên đã chốt | Quy tắc |
 |---|---|
@@ -435,7 +435,7 @@ Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm
 | Địa Nham Trảo · Magma Claw | Đơn mục tiêu 150% sát thương cơ bản, Thiêu Đốt 2 lượt, mỗi lượt 5% HP tối đa mục tiêu. |
 | Địa Hỏa Cuồng Triều · Molten Deluge | Toàn đội 75% sát thương cơ bản. Nổ 5% HP tối đa mỗi tầng còn lại rồi áp lại đúng số tầng ấy. Còn 1 nổ 5% và giữ 1, còn 2 nổ 10% và giữ 2, không có tầng thì không tự cháy. |
 
-Tính thưởng Linh tộc +20% cho phần trực tiếp thì đòn thường 12, chiêu 1 là 18, chiêu 2 là 9 mỗi đích trước hiệu ứng khác. Còn mở lịch chiêu, cách làm tròn Thiêu Đốt và quan hệ với Bén Lửa cũ. Bộ PNG gốc trong [art/infernal-drake](art/infernal-drake/) gồm hình boss và ba biểu tượng kỹ năng. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
+Sau thưởng Linh tộc 20% và làm tròn xuống, đòn thường gây 9, Trảo gây 14 và Cuồng Triều gây 7 mỗi tướng trước hiệu ứng khác. Khi Vô Ảnh còn 18 máu, Trảo để lại 4 máu cho Cuồng Triều kết liễu. Nếu Vô Ảnh dùng Sát Cơ trước, Trảo chuyển sang Lục Thiểm khi cả đội đầy máu. Bộ PNG gốc trong [art/infernal-drake](art/infernal-drake/) gồm hình boss và ba biểu tượng kỹ năng. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
 
 ### Boss cuối Act 1 · Thôn Thiên (tên tạm)
 

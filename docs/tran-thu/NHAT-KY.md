@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-17
+- **0.99.2 · Điều Tiết của Địa Hỏa Long** — Giảm sát thương cơ bản từ 10 xuống 8, chuyển 14 điểm sang máu từ 195 lên 209. Giữ Tốc 7 và ngân sách 300 điểm. Trảo gây 14, Cuồng Triều gây 7 mỗi tướng trước nổ lửa, đánh thường gây 9. Đã kiểm tra đổi mục tiêu sau khi uống thuốc, ẩn thân và khiêu khích.
 - **0.99.1 · Đòn cận chiến và diện rộng** — Thêm tiếng chém, vệt kiếm đổi chiều cho Vô Ảnh, tiếng đấm trầm và sóng xung kích cho Huyết Luyện. Thạch Tâm giậm đất một lần, Mê Vụ Phong Linh quét gió một lần. Mỗi đợt tính sát thương cho mọi mục tiêu trước khi phản đòn. Giữ số nhịp riêng của Đoạt Mệnh, Long Quyển Phong và Lôi Kiếp. Sửa lỗi đứng trận khi Liệp Khuyển hồi Vụ Ảnh.
 - **0.99 · Tiếng sấm** — Thay tiếng sét điện tử của Lục Thiểm bằng các đoạn thu sấm thật, phối riêng cho lúc tụ lực, Chưởng Tâm Lôi và sáu tia Lôi Kiếp. Tăng lực ở tia đầu và tia cuối, giữ nhịp chiêu và sát thương của bản 0.98.
 - **0.98 · Lôi Kiếp và âm thanh** — Giữ tự kích 6 tia, tăng hệ số tia chính từ 60% lên 75% khi còn 2 địch và 90% khi chỉ còn 1. Tính lại trước từng tia. Hiện sét lan đồng thời, gộp số máu và Khiên thực mất. Thêm âm thanh chiến đấu và điều chỉnh âm lượng. Đo trên Chromium với ba địch, chuỗi mất khoảng 0,94 giây ở 1×, 0,48 giây ở 2× và 0,39 giây ở 3×. Chưa đo trên Android.
