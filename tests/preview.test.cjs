@@ -437,16 +437,33 @@ for(const smoke of [false,true])test('Địa Hỏa Long · giữ cả đội s�
   CUR={floor:5,kind:'linh'};newGame();assert.equal(S.smokeUsed,SET.smoke);assert.ok(!S.smoke);
 `));
 
-test('Thế Thủ · Giữ thế không tự tạo điểm, chỉ tích máu mất sau Khiên, giữ qua đổi thế và chạm trần',()=>run(`
+test('Thế Thủ · tích cả phần Khiên đỡ, giữ qua đổi thế và chạm trần',()=>run(`
   turn(hl);pick('bh');await pick('hold');assert.ok(hl.stance);
   assert.equal(hl.cy||0,0);hl.sh=6;
   const strike=async()=>{assert.equal(plan(b).t,hl);await enemyTurn(b);await endTurn(b)};
-  await strike();assert.equal(hl.sh,2);assert.equal(hl.hp,40);assert.equal(hl.cy||0,0);
-  await strike();assert.equal(hl.hp,38);assert.equal(hl.cy,2);
-  await strike();assert.equal(hl.hp,34);assert.equal(hl.cy,6);
-  hl.burn=1;turn(hl);await pick('hold');assert.equal(hl.cy,8);
-  await strike();await strike();assert.equal(hl.cy,15);
+  await strike();assert.equal(hl.sh,2);assert.equal(hl.hp,40);assert.equal(hl.cy,4);
+  await strike();assert.equal(hl.sh,0);assert.equal(hl.hp,38);assert.equal(hl.cy,8);
+  await strike();assert.equal(hl.hp,34);assert.equal(hl.cy,12);
+  hl.burn=1;turn(hl);await pick('hold');assert.equal(hl.cy,14);
+  await strike();assert.equal(hl.cy,15);
   turn(hl);pick('bh');assert.equal(hl.stance,false);assert.equal(hl.cy,15);
+`));
+test('Thế Thủ · Khiên đỡ hết Thiêu Đốt vẫn tích điểm, dự báo khớp với lượt thật',()=>run(`
+  turn(hl);hl.stance=true;hl.sh=5;hl.burn=1;
+  const {after}=await predict(S,'hold',hl,-1);
+  assert.equal(after.units[0].cy,2);assert.equal(hl.cy||0,0);
+  await heroAct('hold',[]);
+  assert.equal(hl.hp,40);assert.equal(hl.sh,3);assert.equal(hl.cy,2);
+`));
+test('Thế Thủ · Lôi Giáp đỡ đủ ba nhát Long Quyển Phong, không tính thêm sát thương phản',()=>run(`
+  FIGHT='cuoi';newGame();
+  const bird=foes()[0],[tank,,mage]=heroes();
+  bird.n=2;bird.cdk.blade=2;tank.stance=true;tank.sh=0;
+  turn(mage);bird.t=1;await heroAct('ag',[tank]);
+  assert.equal(tank.sh,9);assert.equal(tank.cy||0,0);
+  assert.equal(plan(bird).k,'storm');await enemyTurn(bird);
+  assert.equal(tank.hp,40);assert.equal(tank.sh,3);assert.equal(tank.cy,6);
+  assert.ok(bird.hp<bird.max);
 `));
 test('Chiến Ý · vẫn thấy điểm lẻ khi nhiều hiệu ứng, Toái Cốt hiện trước và sau, hủy giữ nguyên',()=>run(`
   Object.assign(hl,{cy:4.5,stance:true,sh:4,burn:1,expo:1});
@@ -455,10 +472,11 @@ test('Chiến Ý · vẫn thấy điểm lẻ khi nhiều hiệu ứng, Toái C�
   assert.match(hud(),/Chiến Ý 4,5\\/15/);
   info(hl.uid);assert.match($('inspect').innerHTML,/Chiến Ý.*4,5\\/15/);
   pick('tc');await tapUnit(a.uid);
-  assert.match(hud(),/Chiến Ý 4,5 → 0/);assert.equal(hl.cy,4.5);
+  // Toái Cốt tiêu hết điểm rồi Khiên đỡ 2 Thiêu Đốt cuối lượt.
+  assert.match(hud(),/Chiến Ý 4,5 → 2/);assert.equal(hl.cy,4.5);
   pick('tc');assert.match(hud(),/Chiến Ý 4,5\\/15/);
   pick('tc');await tapUnit(a.uid);await tapUnit(a.uid);render();
-  assert.equal(hl.cy,0);assert.match(hud(),/Chiến Ý 0\\/15/);
+  assert.equal(hl.sh,2);assert.equal(hl.cy,2);assert.match(hud(),/Chiến Ý 2\\/15/);
 `));
 
 test('Lôi Kiếp · tự giáng đủ 6 tia, hội tụ 60/75/90%, không tự gõ trống hay tạo thêm Ấn',()=>run(`
@@ -497,6 +515,7 @@ test('Lôi Kiếp · Địa Chấn phản đúng một lần khi tia thứ hai p
   assert.equal(a.hp,60-(36-7)-3);assert.equal(a.sh,0);
   assert.equal(lt.drum,1); // Lôi Giáp phản lại Địa Chấn, tích 1 trống.
   assert.equal(va.hp,15);assert.equal(lt.hp,22);assert.equal(hl.sh,6);
+  assert.equal(hl.cy||0,0); // Ở thế Công, Khiên đỡ đòn không tích điểm.
   assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
 `));
 

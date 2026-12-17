@@ -434,7 +434,7 @@ const SK={
  sm:{n:'Sát Cơ',cd:3,d:'Không gây sát thương. Gây Sơ Hở đến hết lượt kế của Vô Ảnh. Vô Ảnh ẩn thân và gây thêm 50% sát thương lên mục tiêu. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5).'},
  ks:{n:'Đoạt Mệnh',cd:3,d:'Chém 2 nhát, mỗi nhát 125% sát thương. Mục tiêu còn dưới 10% máu sau nhát chém thì bị kết liễu. ☠ chỉ hiện khi hiệu ứng kết liễu kích hoạt.'},
  ag:{n:'Lôi Thần Thủ Hộ',cd:3,d:'Tạo Lôi Giáp bằng 20% máu tối đa của đồng minh được chọn. Khi bị đánh, phản sát thương Lôi bằng 50% sát thương cơ bản của Lục Thiểm.'},
- bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi thế 1 lần mỗi lượt, không mất lượt. Thế Công nhân sát thương ×1,5 và tích 1 Chiến Ý mỗi điểm sát thương gây ra. Thế Thủ khiêu khích, không đánh thường và tích 1 Chiến Ý mỗi điểm sát thương nhận vào. Chỉ tính sau Khiên, tối đa 15. Toái Cốt không tự tích điểm.'},
+ bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi thế 1 lần mỗi lượt, không mất lượt. Thế Công nhân sát thương ×1,5 và tích 1 Chiến Ý mỗi điểm sát thương xuyên qua Khiên địch. Thế Thủ khiêu khích, không đánh thường và tích 1 Chiến Ý mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ. Tối đa 15 điểm. Toái Cốt không tự tích điểm.'},
  tc:{n:'Toái Cốt',cd:3,d:'Tiêu hết Chiến Ý. Gây 100% sát thương cơ bản + 2 sát thương mỗi điểm Chiến Ý. Thế Công nhân tổng lên 1,5 lần. Đủ 15 điểm, một cú đấm trúng toàn bộ địch. Ấn áp dụng lên mục tiêu chọn.'},
  pl:{n:'Chưởng Tâm Lôi',cd:1,d:'1 tia sét 150% vào kẻ địch chỉ định, nảy thêm 25% sát thương đòn chính sang địch khác có tỷ lệ máu cao nhất. Nếu bằng nhau, ưu tiên máu hiện tại cao hơn, rồi chọn ngẫu nhiên.'},
 };
@@ -641,7 +641,7 @@ function residual(u,n,label){
   const abs=Math.min(n,u.sh);u.sh-=abs;if(!u.sh)u.aeg=null;
   const lost=Math.min(u.hp-(SET.god&&(!FAST||trial)?1:0),n-abs);
   u.hp-=lost;u.dead=u.hp<=0;
-  if(u.stance&&!u.dead)u.cy=Math.min(15,(u.cy||0)+lost);
+  gainGuardCY(u,lost+abs);
   if(!FAST)float(u,label+' −'+lost,'#ff956b');
 }
 function release(b){
@@ -825,17 +825,22 @@ function strike(src,tgt,mult,m,o){
   if(tgt.hp<=0)tgt.dead=true;
   if(tgt.captive&&(!tgt.sh||tgt.dead))release(tgt);
   if(tgt.side==='P')tgt.damage+=d;
-  cyGain(src,tgt,d-ab,o);
+  cyGain(src,tgt,d,ab,o);
   if(tgt.dead)onKill(src);
   if(src.el&&!o.nocount){tgt.elc[src.el]=(tgt.elc[src.el]||0)+1;if(tgt.elc[src.el]>=3){tgt.elc[src.el]=0;gainMark(src.side,src.el)}} // đủ 3 đòn cùng hệ: phe gây đòn nhận Ấn
   if(src.el==='Lôi'&&!o.nocount)drumUp();
   rememberHit(src,tgt,before-tgt.hp);
   return {target:tgt,d,ab,had,aeg,veil,lost:before-tgt.hp};
 }
-function cyGain(src,tgt,n,o){ // Chiến Ý: 1 điểm mỗi sát thương sau Khiên gây ra khi Công hoặc nhận khi Thủ. Toái Cốt không tự tích.
-  if(n<=0)return;
-  if(tgt.id==='huyetluyen'&&tgt.stance&&!tgt.dead)tgt.cy=Math.min(15,(tgt.cy||0)+n);
-  if(src.id==='huyetluyen'&&!src.stance&&!o.toai)src.cy=Math.min(15,(src.cy||0)+n)}
+function gainGuardCY(tgt,damage){
+  if(tgt.id==='huyetluyen'&&tgt.stance&&tgt.hp>0&&damage>0)tgt.cy=Math.min(15,(tgt.cy||0)+damage);
+}
+function cyGain(src,tgt,damage,blocked,o){
+  // Thế Thủ tính cả phần Khiên đỡ. Thế Công chỉ tính sát thương qua Khiên địch.
+  gainGuardCY(tgt,damage);
+  if(src.id==='huyetluyen'&&!src.stance&&!o.toai&&damage>blocked)
+    src.cy=Math.min(15,(src.cy||0)+(damage-blocked));
+}
 function onKill(src){if(src.id==='voanh'&&!src.dead&&!src.stealth){src.stealth=true;src.stT=S.turn;src.empNext=true;if(!FAST)float(src,'Tập Kích: tàng hình','#cfd8ff')}} // giết thì tàng hình đến lượt kế
 // Đoạt Mệnh: dự đoán 2 nhát có đưa mục tiêu xuống dưới 10% không (chỉ báo ☠)
 function drumUp(){for(const u of heroes())if(alive(u)&&u.kiep&&u.drum<u.kiep)u.drum++} // Lôi Kiếp: mỗi mục tiêu nhận sát thương Lôi
@@ -877,7 +882,7 @@ function heal(u,n){
   const gain=Math.min(u.max-u.hp,n);u.hp+=gain;if(!FAST&&gain>0)float(u,'+'+gain,'#5fdc7a');return true;
 }
 function gainMark(side,el){const k=S.marks[side];k.push(el);if(k.length>2)k.shift();if(!FAST){const u=(side==='A'?heroes():foes()).find(alive);if(u)float(u,'+Ấn '+ELI[el],'#ffe08a')}}
-function zap(src,t,n,toai){if(t.dead)return 0;n=Math.max(1,Math.floor(n*elemental(t,'Lôi')));const vl=t.veil;if(vl){t.veil=false;n=1;if(!FAST)mistFx(t)}let ab=0;if(t.sh>0){ab=Math.min(t.sh,n);t.sh-=ab;t.shg=Math.min(t.shg||0,t.sh)}if(t.sh<=0)t.aeg=null;const prevHP=t.hp;t.hp=Math.max(0,t.hp-(n-ab));if(SET.god&&t.side==='A'&&(!FAST||trial))t.hp=Math.max(1,t.hp);if(t.captive&&(!t.sh||!t.hp))release(t);rememberHit(src,t,prevHP-t.hp);cyGain(src,t,n-ab,{toai});if(t.hp<=0){t.dead=true;onKill(src)}drumUp();
+function zap(src,t,n,toai){if(t.dead)return 0;n=Math.max(1,Math.floor(n*elemental(t,'Lôi')));const vl=t.veil;if(vl){t.veil=false;n=1;if(!FAST)mistFx(t)}let ab=0;if(t.sh>0){ab=Math.min(t.sh,n);t.sh-=ab;t.shg=Math.min(t.shg||0,t.sh)}if(t.sh<=0)t.aeg=null;const prevHP=t.hp;t.hp=Math.max(0,t.hp-(n-ab));if(SET.god&&t.side==='A'&&(!FAST||trial))t.hp=Math.max(1,t.hp);if(t.captive&&(!t.sh||!t.hp))release(t);rememberHit(src,t,prevHP-t.hp);cyGain(src,t,n,ab,{toai});if(t.hp<=0){t.dead=true;onKill(src)}drumUp();
   return n-ab}
 async function markFx(m,src,tgt,raw,dealt,had,toai){
   if(m==='Lôi'){
@@ -1477,7 +1482,7 @@ function effects(u,compact=false){
   if(u.fog)add('☁','Hắc Vụ','Đầu lượt boss, cả đội mất '+10*u.fog+'% máu tối đa.',u.fog);
   if(u.prey&&!u.prey.dead)add('✧','Sơ Hở','Nhận thêm 50% sát thương từ Vô Ảnh đến hết lượt kế của Vô Ảnh.','','#ff9888');
   if(u.expo)add('✣','Lộ Sơ Hở','Nhận thêm 25% sát thương từ mọi nguồn đến hết lượt.',u.expo,'#ff9888');
-  if(u.stance)add(compact?'Thủ':'◈','Thế Thủ','Khiêu khích địch. Mất 1 máu sau Khiên nhận 1 Chiến Ý. Giữ thế chỉ kết thúc lượt.');
+  if(u.stance)add(compact?'Thủ':'◈','Thế Thủ','Khiêu khích địch. Mỗi điểm sát thương nhận vào tích 1 Chiến Ý, kể cả phần Khiên đỡ. Giữ thế chỉ kết thúc lượt.');
   if(u.stealth)add('◐','Ẩn Thân','Không thể bị chọn làm mục tiêu. Vẫn chịu đòn diện rộng. Hiện thân khi ra đòn hoặc hết lượt kế.','','#d9c4fa');
   if(u.empNext||u.emp)add('✶','Chí Mạng',(u.emp?'Lượt này':'Lượt kế')+', mọi nhát đánh gây 150% sát thương.');
   if(u.sh)add(u.aeg?'ϟ':'⬟',u.aeg?'Lôi Giáp':'Khiên','Chặn '+u.sh+' sát thương.'+(u.aeg?' Khi trúng đòn, phản sát thương Lôi bằng 50% sát thương cơ bản của Lục Thiểm.':''),u.sh,'#93dcff');
@@ -1816,7 +1821,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.3';
+const VER='0.99.4';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
