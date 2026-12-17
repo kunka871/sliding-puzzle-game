@@ -34,7 +34,8 @@ async function check(browser,width,height){
     assert.equal(await evaluate('soundBus.master.gain.value'),0);
     await audio.getByText('Nhỏ').tap();
     assert.ok(await evaluate('soundBus.master.gain.value>0'));
-    await p.waitForFunction(()=>soundBus.ctx.state==='running');
+    await p.waitForFunction(()=>soundBus.ctx.state==='running'&&soundBus.storm);
+    assert.ok(await evaluate('thunderClips.length===8&&thunderClips.every(([at,len])=>at>=0&&len>0&&at+len<=soundBus.storm.duration)'));
     await btn('Thử nghiệm');
     await btn('Bật');await btn('Tắt');
     await p.locator('.pref').filter({hasText:'Bom Khói'}).getByText('Bật').tap();

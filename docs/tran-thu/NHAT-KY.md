@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-17
+- **0.99 · Tiếng sấm** — Thay tiếng sét điện tử của Lục Thiểm bằng các đoạn thu sấm thật, phối riêng cho lúc tụ lực, Chưởng Tâm Lôi và sáu tia Lôi Kiếp. Tăng lực ở tia đầu và tia cuối, giữ nhịp chiêu và sát thương của bản 0.98.
 - **0.98 · Lôi Kiếp và âm thanh** — Giữ tự kích 6 tia, tăng hệ số tia chính từ 60% lên 75% khi còn 2 địch và 90% khi chỉ còn 1. Tính lại trước từng tia. Hiện sét lan đồng thời, gộp số máu và Khiên thực mất. Thêm âm thanh chiến đấu và điều chỉnh âm lượng. Đo trên Chromium với ba địch, chuỗi mất khoảng 0,94 giây ở 1×, 0,48 giây ở 2× và 0,39 giây ở 3×. Chưa đo trên Android.
 - **0.97 · Huyết Luyện** — Sửa hiển thị Chiến Ý khi nhiều hiệu ứng và khi xem trước Toái Cốt. Giữ luật tích điểm sau Khiên. Kiểm chứng ở thế Thủ, đòn 4 sát thương trừ 4 máu cho 4 điểm, Khiên đỡ 2 cho 2 điểm, đỡ hết cho 0. Bom Khói vẫn tắt mặc định, đang tìm vật phẩm chủ động phối hợp sâu hơn với đội hình.
 - **0.96 · Vật phẩm chủ động** — Chốt lượt ai người đó tự uống thuốc, tốn lượt. Thử 2 bình hồi 40% dùng chung. Bom Khói là phương án thử tùy chọn, tắt mặc định. Chưa chỉnh boss.

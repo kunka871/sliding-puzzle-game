@@ -310,6 +310,7 @@ body.onmap #map{display:block}
 <div id="home"></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
 <div id="rot"><div>📱</div>Xoay ngang điện thoại để chơi</div>
+<script src="thunder.js"></script>
 <script>
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
@@ -1717,9 +1718,9 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.98';
+const VER='0.99';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
-// Âm thanh tạo tại máy. WebView chỉ mở loa sau thao tác đầu tiên.
+// WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
 function makeSoundBus(ctx){
   const master=ctx.createGain(),limit=ctx.createDynamicsCompressor();
@@ -1731,7 +1732,12 @@ function makeSoundBus(ctx){
     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
     data[i]=seed/2147483648-1;
   }
-  return {ctx,master,noise};
+  const bus={ctx,master,noise,storm:null};
+  if(typeof thunderOgg==='string'){
+    const bytes=Uint8Array.from(atob(thunderOgg),ch=>ch.charCodeAt(0));
+    ctx.decodeAudioData(bytes.buffer).then(buffer=>{bus.storm=buffer}).catch(()=>dbg('Không giải mã được tiếng sấm'));
+  }
+  return bus;
 }
 function unlockAudio(){
   try{
@@ -1794,27 +1800,29 @@ function soundCue(bus,name,wave,now){
       voice('noise',name==='drum'?850:2100,155,big?.53:.29,big?.34:.15);
       if(big)voice('noise',230,62,.59,.52,.035);break;
     }
-    case 'charge':case 'summon':{
-      const length=(name==='summon'?.125:.30)/SET.speed;
-      voice('noise',430,4500,.22,length,0,length*.74);
-      voice('sine',140,790,.10,length,0,length*.64);
-      if(name==='summon'){voice('sine',176,61,.46,.32);voice('noise',870,135,.33,.17)}
-      break;
-    }
-    case 'spark':case 'thunder':{
-      const sky=name==='thunder',last=sky&&wave===5;
-      const strength=sky&&!last?1/Math.sqrt(SET.speed):1;
-      voice('noise',5400-wave*180,410,.39*strength,.135);
-      voice('noise',2900,620,.22*strength,.095,.018);
-      voice('triangle',1140+wave*95,160,.095*strength,.078);
-      if(sky){
-        voice('sine',178+wave*9,last?43:69,(last?.58:.30)*strength,last?.48:.19);
-        voice('noise',710,80,.41*strength,.30);
-        if(last){
-          voice('noise',290,59,.78,.94,.04,.04);
-          voice('noise',198,81,.45,.82,.15,.06);
-        }
+    case 'charge':case 'summon':case 'spark':case 'thunder':{
+      // Cú mở và cú chốt nặng nhất. Giảm các lớp giữa ở tốc độ cao để tiếng dội không lấn nhau.
+      const strike=name==='thunder',spark=name==='spark',rise=!strike&&!spark;
+      const clip=strike?wave:spark?6:7;
+      const level=strike?[.57,.19,.33,.45,.17,.66][wave]:spark?.33:.20;
+      if(!bus.storm){
+        voice('noise',rise?160:2800,rise?1700:105,.28,.23,0,rise?.16:.002);
+        if(!rise)voice('noise',310,65,.5,.45);
+        break;
       }
+      const [offset,duration]=thunderClips[clip];
+      const src=ctx.createBufferSource(),amp=ctx.createGain();
+      src.buffer=bus.storm;
+      const fast=Math.max(1,SET.speed);
+      const span=rise?(name==='charge'?.3:.125)/fast:duration;
+      // Chỉ rút phần lấy đà. Sấm thật luôn giữ nguyên cao độ và thời gian ngân.
+      const start=offset+duration-span;
+      amp.gain.value=level/(strike&&wave<5?Math.sqrt(fast):1);
+      if(rise){
+        amp.gain.setValueAtTime(0,now);
+        amp.gain.linearRampToValueAtTime(level,now+span*.78);
+      }
+      src.connect(amp);amp.connect(master);src.start(now,start,span);
       break;
     }
   }
