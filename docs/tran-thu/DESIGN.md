@@ -311,7 +311,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Kiểu sát thương (chốt 14/12): diện rộng, lan sét**, bù cho Blight đơn mục tiêu.
 - **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
 - **Bộ chiêu (khung do chủ dự án đặt, 14/12):**
-  - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì giáng **6 tia sét: mỗi tia đánh kẻ địch còn nhiều % máu nhất 60% sát thương cơ bản, rồi lan sang 2 kẻ địch kế tiếp (theo % máu) 50%** (sửa 16/12, bản 0.88. Lịch sử: 6 tia 35% ngẫu nhiên quá yếu → 0.84: 6 đợt × 40% lên toàn bộ địch, quét sạch bãi ngay lượt 2 → bản này: tổng tương đương khi đông quái nhưng không quét sạch, mạnh hơn khi ít quái). **Đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống** (chốt 15/12). Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
+  - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì tự giáng **6 tia sét**. Trước mỗi tia, xếp địch còn sống trên sân theo tỷ lệ máu giảm dần, hòa thì ưu tiên ô nhỏ. Tia chính đánh mục tiêu đầu tiên với hệ số **60%** nếu còn từ 3 địch, **75%** nếu còn 2, **90%** nếu chỉ còn 1. Lan sang tối đa hai địch kế tiếp, mỗi địch chịu 50% sát thương cơ bản. Khi địch gục, tính lại hệ số từ tia tiếp theo. **Đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống** (chốt 15/12). Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
   - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Lôi Giáp cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
   - **Chiêu 2, Chưởng Tâm Lôi** (掌心雷, hồi 1; đổi từ "Nhất Thiểm" 14/12, thuật pháp sấm sét dân gian Đạo giáo): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác: 25% sát thương của đòn chính (chốt 14/12, ăn theo mọi cộng thêm của đòn chính như Ấn Hoả, ×2). Sau đòn chính, loại mục tiêu chính và địch đã gục. Ưu tiên tỷ lệ máu cao nhất, rồi máu hiện tại cao nhất. Nếu vẫn hòa, chọn ngẫu nhiên, giữ kết quả trong lượt để xem trước và thi triển trùng nhau.
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
@@ -364,6 +364,11 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ## Thiết kế sau bản 0.93 · Act 1 · 16/12/2026
 
+### Lôi Kiếp và âm thanh (17/12, bản thử 0.98)
+
+- Giữ thứ tự tính sát thương và phản ứng từng nhát. Hoạt ảnh gom tia chính và tia lan vào cùng một nhịp, có vòng sáng sáu dấu và sét phân nhánh. Sáu nhịp mất khoảng 0,93 giây ở 1× khi không có phản ứng chen vào. Cuối chuỗi hiện tổng máu và Khiên thực mất trên từng địch.
+- Hiệu ứng âm thanh chạy tại máy sau lần chạm đầu tiên. Cài đặt lưu bốn mức Tắt, Nhỏ, Vừa, To. Mặc định Vừa. Dự báo và bot không phát âm thanh.
+
 ### Vật phẩm chiến đấu (17/12, bản thử 0.96)
 
 - **Thuốc hồi máu** chỉ cho phép tướng đang đến lượt tự uống. Xác nhận uống kết thúc lượt, vẫn tính Thiêu Đốt, hiệu ứng và hồi chiêu như thường lệ. Không tiêu Ấn để uống thuốc. Không thể uống khi đầy máu, bị Thối Rữa hoặc đã gục.
@@ -394,7 +399,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.97 (45) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.98 (46) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

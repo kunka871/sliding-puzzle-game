@@ -29,6 +29,12 @@ async function check(browser,width,height){
     await tap('#bag');await btn('Đóng');
     await tap('#mgear');
     await btn('3×');await btn('Tắt');
+    const audio=p.locator('.pref').filter({hasText:'Âm thanh'});
+    await audio.getByText('Tắt').tap();
+    assert.equal(await evaluate('soundBus.master.gain.value'),0);
+    await audio.getByText('Nhỏ').tap();
+    assert.ok(await evaluate('soundBus.master.gain.value>0'));
+    await p.waitForFunction(()=>soundBus.ctx.state==='running');
     await btn('Thử nghiệm');
     await btn('Bật');await btn('Tắt');
     await p.locator('.pref').filter({hasText:'Bom Khói'}).getByText('Bật').tap();
@@ -50,6 +56,7 @@ async function check(browser,width,height){
     await tap('#home .main');await tap('#mgear');await btn('Hành trình');
     await p.selectOption('#floorPick','9');
     await tap('#map .ok.cuoi');await p.reload();
+    assert.equal(await evaluate('SET.volume'),.3);
     assert.equal(await evaluate('SET.speed'),3);assert.equal(await evaluate('SET.shake'),false);
     await tap('#home .main');await p.waitForFunction(()=>!busy&&!!actor());
     assert.equal(await evaluate('foes()[0].id'),'mavu');

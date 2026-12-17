@@ -416,3 +416,42 @@ test('Chiến Ý · vẫn thấy điểm lẻ khi nhiều hiệu ứng, Toái C�
   pick('tc');await tapUnit(a.uid);await tapUnit(a.uid);render();
   assert.equal(hl.cy,0);assert.match(hud(),/Chiến Ý 0\\/15/);
 `));
+
+test('Lôi Kiếp · tự giáng đủ 6 tia, hội tụ 60/75/90%, không tự gõ trống hay tạo thêm Ấn',()=>run(`
+  for(const [n,total] of [[3,60],[2,48],[1,36]]){
+    S.units=[hl,va,lt,...[a,b,c].slice(0,n)];S.marks.A=[];
+    for(const f of foes()){f.hp=f.max=100;f.elc={}}
+    lt.drum=5;turn(lt);assert.equal(lt.drum,6);
+    const {after}=await predict(S,'ag',hl,-1);
+    assert.equal(lt.drum,6);assert.equal(S.marks.A.length,0);
+    await heroAct('ag',[hl]);
+    assert.equal(foes().reduce((sum,f)=>sum+100-f.hp,0),total);
+    assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
+    assert.equal(lt.drum,0);assert.deepEqual(S.marks.A,['Lôi']);
+    assert.ok(foes().every(f=>!f.elc['Lôi']));
+  }
+`));
+test('Lôi Kiếp · tính lại hệ số khi hai địch gục ở tia đầu, trừ Khiên trước máu',()=>run(`
+  S.units=[hl,va,lt,a,b,c];a.hp=a.max=100;a.sh=7;
+  b.hp=c.hp=3;lt.drum=5;turn(lt);await heroAct('ag',[lt]);
+  assert.ok(b.dead&&c.dead);assert.equal(a.sh,0);
+  assert.equal(a.hp,100-(4+5*6-7));assert.equal(lt.drum,0);
+`));
+test('Lôi Kiếp · giữ kháng Lôi của Địa Hỏa Long và tự kích sau đòn địch',()=>run(`
+  FIGHT='drake';newGame();const boss=foes()[0],tank=heroes()[0],mage=heroes()[2];
+  mage.drum=5;tank.stance=true;tank.sh=1;tank.aeg=mage;
+  await enemyTurn(boss);
+  assert.equal(boss.hp,boss.max-1-18);
+  assert.equal(mage.drum,0);assert.deepEqual(S.marks.A,['Lôi']);
+`));
+test('Lôi Kiếp · Địa Chấn phản đúng một lần khi tia thứ hai phá Giáp sinh mệnh',()=>run(`
+  Object.assign(a,mk(ELITES[0],'E'),{uid:'u3'});
+  S.units=[hl,va,lt,a];lt.drum=5;turn(lt);
+  const {after}=await predict(S,'ag',hl,-1);
+  assert.equal(a.sh,7);assert.equal(va.hp,18);
+  await heroAct('ag',[hl]);
+  assert.equal(a.hp,60-(36-7)-3);assert.equal(a.sh,0);
+  assert.equal(lt.drum,1); // Lôi Giáp phản lại Địa Chấn, tích 1 trống.
+  assert.equal(va.hp,15);assert.equal(lt.hp,22);assert.equal(hl.sh,6);
+  assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
+`));
