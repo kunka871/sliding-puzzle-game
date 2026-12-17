@@ -392,3 +392,27 @@ test('Bom Khói · vào Địa Hỏa Long đủ máu, giữ cả đội qua hai 
   runEnd(true);assert.equal(RUN.potions,1);
   CUR={floor:5,kind:'linh'};newGame();assert.equal(S.smokeUsed,true);assert.ok(!S.smoke);
 `));
+
+test('Thế Thủ · Giữ thế không tự tạo điểm, chỉ tích máu mất sau Khiên, giữ qua đổi thế và chạm trần',()=>run(`
+  turn(hl);pick('bh');await pick('hold');assert.ok(hl.stance);
+  assert.equal(hl.cy||0,0);hl.sh=6;
+  const strike=async()=>{assert.equal(plan(b).t,hl);await enemyTurn(b);await endTurn(b)};
+  await strike();assert.equal(hl.sh,2);assert.equal(hl.hp,40);assert.equal(hl.cy||0,0);
+  await strike();assert.equal(hl.hp,38);assert.equal(hl.cy,2);
+  await strike();assert.equal(hl.hp,34);assert.equal(hl.cy,6);
+  hl.burn=1;turn(hl);await pick('hold');assert.equal(hl.cy,8);
+  await strike();await strike();assert.equal(hl.cy,15);
+  turn(hl);pick('bh');assert.equal(hl.stance,false);assert.equal(hl.cy,15);
+`));
+test('Chiến Ý · vẫn thấy điểm lẻ khi nhiều hiệu ứng, Toái Cốt hiện trước và sau, hủy giữ nguyên',()=>run(`
+  Object.assign(hl,{cy:4.5,stance:true,sh:4,burn:1,expo:1});
+  turn(hl);
+  const hud=()=>$('h_'+hl.uid).innerHTML;
+  assert.match(hud(),/Chiến Ý 4,5\\/15/);
+  info(hl.uid);assert.match($('inspect').innerHTML,/Chiến Ý.*4,5\\/15/);
+  pick('tc');await tapUnit(a.uid);
+  assert.match(hud(),/Chiến Ý 4,5 → 0/);assert.equal(hl.cy,4.5);
+  pick('tc');assert.match(hud(),/Chiến Ý 4,5\\/15/);
+  pick('tc');await tapUnit(a.uid);await tapUnit(a.uid);render();
+  assert.equal(hl.cy,0);assert.match(hud(),/Chiến Ý 0\\/15/);
+`));

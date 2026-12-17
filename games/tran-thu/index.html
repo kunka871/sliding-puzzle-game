@@ -91,6 +91,9 @@ body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 .hud .bar .change{background:#f9c699;animation:predict .85s ease-in-out infinite alternate}
 .hud .bar .gain{background:#70ffc2}
 @keyframes predict{to{opacity:.35}}
+.resolveBar{min-width:clamp(76px,10vw,112px);padding:0 4px;text-align:center;white-space:nowrap;font-size:clamp(10px,2.5vh,13px);font-weight:700;line-height:1.4;color:#ffe7aa;background:linear-gradient(90deg,#83371f var(--fill),#211613 var(--fill));border:1px solid #c19253;border-radius:4px;text-shadow:0 1px 2px #080300}
+.resolveBar.full{background:linear-gradient(#ffe6a5,#e4ac55);color:#2c150b;text-shadow:none;box-shadow:0 0 7px #ffa53799}
+.resolveBar.preview{color:#cff1ff;border-color:#92dafa;background:#091620}
 .badges{gap:1px;min-height:0}
 .bd{padding:0 3px;font-size:10px;border-radius:4px;border-color:#8d7349;background:#110e0bea}
 .incoming{border-style:dashed;opacity:.8}
@@ -898,7 +901,7 @@ async function resolve(kind,targets,index){
     if(!FAST){render();await W(350)}
   }
   if(kind==='wait')log(h.sn+' chờ Không Kích.');
-  if(kind==='hold'){log(h.sn+' giữ thế Thủ.');if(!FAST){float(h,'Giữ thế','#ff9a8a');await W(250)}}
+  if(kind==='hold'){log(h.sn+' giữ thế Thủ.');if(!FAST)await W(250)}
   if(kind==='atk'){const t=targets[0],d=await hit(h,t,1,false,h.id==='lucthiem'?{orb:true}:{});log(h.sn+' đánh thường '+t.name+': '+d+(e?' (chí mạng)':'')+'.')}
   if(kind==='sm'){h.cdk.sm=SK.sm.cd+1;const t=targets[0];if(h.preyOn)h.preyOn.prey=null;t.prey=h;h.preyOn=t;h.preySet=S.turn;h.stealth=true;h.stT=S.turn;h.empNext=true;
     if(!FAST){float(t,'🎯 Sơ Hở','#ff9a7a');float(h,'Ẩn mình','#cfd8ff');await W(300)}log(h.sn+' dùng Sát Cơ: gây Sơ Hở cho '+t.name+', ẩn mình chờ thời.')}
@@ -1234,13 +1237,21 @@ function frame1(now){
 const $=id=>document.getElementById(id);
 function buildHud(){$('huds').innerHTML=S.units.map(u=>'<div class="hud '+u.side+'" id="h_'+u.uid+'"></div>').join('')}
 function headPos(u){const g=geo(u);return [g.x,g.y-g.h*(u.id==='voanh'?.9:1)-4]}
-function float(u,txt,col,big){const [x,y]=headPos(u),f=document.createElement('div');f.className='flt'+(big?' big':'');f.textContent=txt;f.style.color=col;f.style.left=(x+u.an.dx-18+(Math.random()-.5)*22)+'px';f.style.top=(y+u.an.dy+20)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
+function float(u,txt,col,big){const [x,y]=headPos(u),f=document.createElement('div');f.className='flt'+(big?' big':'');f.textContent=txt;f.style.color=col;f.style.left=(x+u.an.dx-18+(Math.random()-.5)*22)+'px';f.style.top=(y+u.an.dy+(u.id==='huyetluyen'?Math.min(55,VH*.16):20))+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
 const tones={'Hoả':'#ff8962','Lôi':'#81dfff','Kim':'#fff5c2','Mộc':'#99eeaa','Thuỷ':'#83baff','Thổ':'#ffbd6a','Phong':'#a5eee0'};
 const symbol={'Hoả':'♨','Lôi':'ϟ','Kim':'✦','Mộc':'♧','Thuỷ':'≈','Thổ':'⬟','Phong':'≋'};
 function face(u){
   return 'background:#1a1816 url('+(u.img||'voanh.png')+') '+(u.cp||'50% 5%/230%')+' no-repeat';
 }
-function effects(u){
+const formatCY=n=>String(n||0).replace('.',',');
+function resolveBar(u,future){
+  if(u.id!=='huyetluyen')return '';
+  const now=u.cy||0,after=future?(future.cy||0):now;
+  const label=formatCY(now)+(now===after?'/15':' → '+formatCY(after));
+  const cls=now!==after?' preview':now===15?' full':'';
+  return '<div class="resolveBar'+cls+'" style="--fill:'+now/15*100+'%">Chiến Ý '+label+'</div>';
+}
+function effects(u,compact=false){
   const rows=[];
   const add=(icon,name,desc,num='',color='#edd29a')=>rows.push({icon,name,desc,num,color});
   if(u.stunned)add('✧','Choáng','Mất lượt kế tiếp.',1);
@@ -1248,14 +1259,14 @@ function effects(u){
   if(u.fog)add('☁','Hắc Vụ','Đầu lượt boss, cả đội mất '+10*u.fog+'% máu tối đa.',u.fog);
   if(u.prey&&!u.prey.dead)add('✧','Sơ Hở','Nhận thêm 50% sát thương từ Vô Ảnh đến hết lượt kế của Vô Ảnh.','','#ff9888');
   if(u.expo)add('✣','Lộ Sơ Hở','Nhận thêm 25% sát thương từ mọi nguồn đến hết lượt.',u.expo,'#ff9888');
-  if(u.stance)add('◈','Thế Thủ','Thu hút mọi đòn đơn của địch. Không thể đánh thường.');
+  if(u.stance)add(compact?'Thủ':'◈','Thế Thủ','Khiêu khích địch. Mất 1 máu sau Khiên nhận 1 Chiến Ý. Giữ thế chỉ kết thúc lượt.');
   if(u.stealth)add('◐','Ẩn Thân','Không thể bị chọn làm mục tiêu. Vẫn chịu đòn diện rộng. Hiện thân khi ra đòn hoặc hết lượt kế.','','#d9c4fa');
   if(u.empNext||u.emp)add('✶','Chí Mạng',(u.emp?'Lượt này':'Lượt kế')+', mọi nhát đánh gây 150% sát thương.');
   if(u.sh)add(u.aeg?'ϟ':'⬟',u.aeg?'Lôi Giáp':'Khiên','Chặn '+u.sh+' sát thương.'+(u.aeg?' Khi trúng đòn, phản sát thương Lôi bằng 50% sát thương cơ bản của Lục Thiểm.':''),u.sh,'#93dcff');
   if(u.veil)add('≋','Vụ Ảnh','Đòn tiếp theo đánh trúng chỉ gây 1 sát thương.','','#b1dfed');
   if(u.rage)add('♦','Thị Huyết','Sát thương cơ bản tăng '+(u.rage*50)+'%. Mỗi lượt tăng thêm 1 tầng.',u.rage,'#ff9586');
   if(u.rot)add('☣','Thối Rữa','Không thể hồi máu. Nhận thêm '+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương.'+(u.rot>=3?' Chỉ có thể đánh thường.':''),u.rot);
-  if(u.id==='huyetluyen')add('◆','Chiến Ý', (u.cy||0)+'/15 · Mỗi điểm cộng 2 sát thương cho Toái Cốt. Đủ 15 điểm, một đòn trúng toàn bộ địch.',Math.floor(u.cy||0));
+  if(!compact&&u.id==='huyetluyen')add('◆','Chiến Ý','Mỗi điểm cộng 2 sát thương cho Toái Cốt. Đủ 15 điểm, một đòn trúng toàn bộ địch.',formatCY(u.cy)+'/15');
   if(u.kiep)add('ϟ','Lôi Kiếp',u.drum+'/6 trống · Đủ 6 trống, giáng 6 tia sét.',u.drum);
   if(u.sk?.charge)add('≋','Đốm Gió',u.ch+'/4 · Đủ 4 đốm, lượt kế tung Phong Nhận.',u.ch);
   for(const [el,n] of Object.entries(u.elc))if(n)add(symbol[el],el,n+'/3 đòn · Đủ 3 đòn, phe tấn công nhận Ấn '+el+'.',n,tones[el]);
@@ -1325,7 +1336,7 @@ function statusHUD(u,pct){
   if(ds)tag.push('⬟ '+signed(ds));
   if(future&&future.t!==u.t&&u!==actor())tag.push('Chậm');
   if(future&&u===actor()&&S.marks.A[armed]==='Phong'&&canUseMark(mode))tag.push('Nhanh');
-  const current=effects(u), list=future?effects(future):current;
+  const current=effects(u,true), list=future?effects(future,true):current;
   const badges=list.slice(0,4).map(e=>{
     const fresh=future&&!current.some(v=>v.name===e.name&&v.num===e.num);
     return '<span class="bd'+(fresh?' incoming':'')+'" style="color:'+e.color+'">'+e.icon+e.num+'</span>';
@@ -1336,7 +1347,7 @@ function statusHUD(u,pct){
   const change=diff?'<i class="change '+(diff>0?'gain':'')+'" style="left:'+pct(Math.min(future.hp,u.hp))+'%;width:'+pct(Math.abs(diff))+'%"></i>':'';
   const sh=future?future.sh:u.sh;
   const shieldBar=sh?'<i class="sh '+((future||u).aeg?'lo':'')+'" style="width:'+pct(sh)+'%"></i>':'';
-  return info+'<div class="bar"><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+change+shieldBar+'<span>'+u.hp+'/'+u.max+(u.sh?' +'+u.sh:'')+'</span></div><div class="badges">'+badges.join('')+'</div>';
+  return info+resolveBar(u,future)+'<div class="bar"><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+change+shieldBar+'<span>'+u.hp+'/'+u.max+(u.sh?' +'+u.sh:'')+'</span></div><div class="badges">'+badges.join('')+'</div>';
 }
 function timeline(){
   const state=forecast?.after||S, bar=$('bar');
@@ -1478,7 +1489,7 @@ function controls(my,kit,btn){
   $('whonm').textContent=u.sn||u.name;
   $('who').className=u.side==='A'?'':'enemy';
   $('whopt').style.cssText=face(u);
-  const resource=u.kiep?'Lôi Kiếp '+u.drum+'/6':u.id==='huyetluyen'?'Chiến Ý '+(u.cy||0)+'/15':'';
+  const resource=u.kiep?'Lôi Kiếp '+u.drum+'/6':u.id==='huyetluyen'?'Chiến Ý '+formatCY(u.cy)+'/15':'';
   const mark=armed>=0?stock[armed]:null;
   const sweep=mode==='tc'&&h?.cy>=15;
   const message=sweep?(forecast?'Chạm lại để đánh toàn bộ địch.':'Đánh toàn bộ địch · Chọn đích chính để xem trước.'):mode?(forecast?'Chạm lại mục tiêu để thi triển.':mode==='ag'?'Chọn đồng minh để xem trước.':'Chọn địch để xem trước.'):'';
@@ -1587,7 +1598,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.96';
+const VER='0.97';
 const SET=Object.assign({speed:1,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 function saveSet(){try{localStorage.setItem('tt_set',JSON.stringify(SET))}catch(e){}}
 let DBG=(()=>{try{return JSON.parse(localStorage.getItem('tt_log')||'[]')}catch(e){return []}})(),dbgT=0;
