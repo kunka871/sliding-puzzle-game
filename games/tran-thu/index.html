@@ -83,7 +83,7 @@ body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 #bar .chip{top:50%;transform:translateY(-50%);border-width:1.5px}
 #bar .now{transform:translateY(-50%) scale(1.18);border:2px solid #ffdf8b}
 .future #bar .now{border-color:#88dfff;box-shadow:0 0 9px #76cbff}
-.future:after{content:'Sau chiêu';position:absolute;right:100%;top:9px;white-space:nowrap;font-size:11px;color:#bbe8ff;text-shadow:1px 1px 3px #000}
+.future:after{content:'Sau chiêu';position:absolute;right:103%;top:9px;white-space:nowrap;font-size:11px;color:#bbe8ff;text-shadow:1px 1px 3px #000}
 #ui #huds{pointer-events:none}
 #huds .hud{pointer-events:auto;cursor:pointer}
 .hud .bar{height:13px;width:clamp(66px,9vw,100px);border-color:#6e512f;border-radius:4px}
@@ -160,13 +160,13 @@ body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
   #inspect.guide{width:48vw}
 }
 @media(max-width:740px){.future:after{right:auto;left:0;top:100%;font-size:10px}}
-#perch{position:absolute;top:19%;left:57.5%;transform:translateX(-50%);min-width:140px;max-width:25vw;border:1px solid #d1ad68;border-radius:7px;background:#141622f5;padding:4px 7px;color:#ffdc95;font:600 clamp(10px,2.7vh,14px) 'Be Vietnam Pro',sans-serif;text-align:center}
+#perch{position:absolute;bottom:56%;left:58%;transform:translateX(-50%);width:min(21vw,174px);border:1px solid #d1ad68;border-radius:7px;background:#141622f5;padding:4px 7px;color:#ffdc95;font:600 clamp(10px,2.7vh,14px) 'Be Vietnam Pro',sans-serif;text-align:center}
 #perch small{display:block;color:#edf7ff;font-size:.94em}
 #perch b{font-size:1.16em;color:#9ae4ff}
 #perch.ok{border-color:#5ce5bd;color:#81f6c2}
 #perch.fail{border-color:#ef7968;color:#ffa897}
 #perch meter{display:block;width:100%;height:8px}
-#passTurn{position:absolute;right:2vw;top:13vh;color:#f7dfb8;background:#100f19eb;border:1px solid #ae9067;border-radius:8px;padding:8px 12px;font:600 clamp(11px,3vh,15px) 'Be Vietnam Pro',sans-serif}
+#passTurn{position:absolute;right:3vw;bottom:23vh;min-height:40px;color:#f7dfb8;background:#100f19eb;border:1px solid #ae9067;border-radius:8px;padding:8px 12px;font:600 clamp(11px,3vh,15px) 'Be Vietnam Pro',sans-serif}
 #passTurn:disabled{opacity:.5}
 #bar .chip.dive{box-shadow:0 0 8px #f52;border-color:#ff7745}
 .chip.dive:after{content:'▼';position:absolute;top:78%;color:#ff7745;left:24%;font-size:13px;text-shadow:0 1px 3px black}
@@ -261,6 +261,7 @@ body.onmap #map{display:block}
 #inspect footer button{padding:3px;min-width:0;overflow-wrap:anywhere}
 #inspect header button{min-width:40px}
 @media(max-height:340px),(max-width:630px){
+ .future:after{display:none}
  #home .t2{margin-bottom:3vh}
  #home .sigil{display:none}
  #modal .settings nav .glyph{width:17px}
@@ -432,7 +433,7 @@ function newGame(){forecast=inspected=null;const m=CUR&&!["drake","cuoi"].includ
   const bird=foes().find(f=>f.id==='mavu');
   if(bird){
     bird.t=0;bird.pos=[.77,.76];bird.cdk={blade:0,storm:0};
-    for(const h of heroes())h.sh=bird.dive;
+    for(const h of heroes()){h.sh=bird.dive;if(h.slot===0)h.pos=[.405,.74]}
     S.log='Phước lành ven hồ · +20 Khiên mỗi tướng';
   }
   // Tách các cột hiển thị. Ô gốc vẫn quyết định thứ tự khi hòa.
@@ -525,7 +526,7 @@ async function predict(state,kind,target,index){
 // Dùng cùng một bộ luật cho trận thật và bản sao chạy không có hoạt ảnh.
 // Trụ không phải đơn vị chiến đấu. Không tham gia thanh lượt, nhận đòn lan hay kích hoạt kết liễu.
 function makePillar(){
-  return {id:'pillar',uid:'rock',name:'Trụ đá',side:'P',pos:[.57,.765],h:.32,an:{dx:0,dy:0},
+  return {id:'pillar',uid:'rock',name:'Trụ đá',side:'P',pos:[.58,.765],h:.32,an:{dx:0,dy:0},
     hp:100000,max:100000,sh:0,spd:1,t:0,elc:{},rot:0,expo:0,damage:0};
 }
 function pillarResult(r){
@@ -619,7 +620,7 @@ function release(b){
 async function birdTurn(u){
   const {k,t}=plan(u,heroes());
   if(k==='fly'){
-    u.air=true;u.lift=.09;u.h=.29;
+    u.air=true;u.pos=[.815,.76];u.lift=.09;u.h=.29;
     log(u.n?'“Đánh gãy trụ đá kia đi!”':'Phước lành · 20 Khiên chặn Không Kích');
     if(!FAST){mistFx(u,'Không Kích');render();await W(430)}
     return;
@@ -637,7 +638,7 @@ async function birdTurn(u){
       u.an.mv={t0:NOW(),tx:target.x-start.x,ty:target.y-start.y-25,bk:null};
       await W(240);shakeT=NOW();shakeA=10;
     }
-    u.air=false;u.lift=0;u.h=BIRD.h;
+    u.air=false;u.pos=[.77,.76];u.lift=0;u.h=BIRD.h;
     if(safe||u.cancelled){
       u.stunned=safe;u.cancelled=false;
       log(safe?'Trụ đá chặn Không Kích · Choáng 1 lượt':'Ma Vũ Điểu hạ cánh.');
@@ -1219,7 +1220,7 @@ function intent(u,detail=false,p=plan(u)){
   if(u.id==='mavu'){
     if(p.k==='stun')return 'Choáng · Mất lượt';
     if(p.k==='fly')return 'Sắp bay vào sương';
-    if(p.k==='dive')return u.cancelled?'Hạ cánh':pillarResult((forecast?.after||S).rock)==='blocked'?'Đã chắn · Choáng 1 lượt':'Không Kích · '+u.dive+' cả đội';
+    if(p.k==='dive')return u.cancelled?'Hạ cánh':pillarResult((forecast?.after||S).rock)==='blocked'?'Đã chắn · Choáng 1':'Không Kích · '+u.dive;
     if(p.k==='blade')return 'Phong Nhận '+Math.floor(u.dmg*1.5)+' → '+p.t.sn;
     if(p.k==='storm')return 'Long Quyển Phong · 3 × '+Math.floor(u.dmg*.2);
   }
@@ -1330,8 +1331,8 @@ function pillarHUD(my){
   const result=pillarResult(r),after=forecast?.after.rock||r;
   const projected=pillarResult(after);
   box.className=projected==='blocked'?'ok':projected?'fail':'';
-  const tip=projected==='blocked'?'Chặn đòn · Choáng 1 lượt':projected?'Quá sức · Vỡ trụ':!mode?'“Đánh gãy trụ đá kia đi!”':mode==='ag'?'Chọn đồng minh':picks[0]===r?'Chạm lại để đánh':'Chạm vào trụ đá';
-  box.innerHTML='Trụ đá · '+r.lo+'–'+r.hi+' sát thương<small>'+tip+'</small><b>'+r.damage+
+  const tip=projected==='blocked'?'Choáng 1 lượt':projected?'Quá sức · Vỡ trụ':!mode?'“Đánh trụ đá kia!”':mode==='ag'?'Chọn đồng minh':picks[0]===r?'Chạm lại để đánh':'Chạm vào trụ đá';
+  box.innerHTML='Trụ đá · '+r.lo+'–'+r.hi+' ST<small>'+tip+'</small><b>'+r.damage+
     (after.damage!==r.damage?' → '+after.damage:'')+'</b><meter min="0" max="'+r.hi+'" value="'+after.damage+'"></meter>';
   if(result)pass.textContent='Chờ hạ cánh';
 }
