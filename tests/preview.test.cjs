@@ -97,6 +97,26 @@ test('Huyết Chiến · hút 50% máu thực mất rồi cộng thưởng Quỷ
   turn(hl);a.sh=6;await heroAct('atk',[a]);assert.equal(hl.hp,14);
   turn(hl);a.hp=2;await heroAct('atk',[a]);assert.equal(hl.hp,15);
 `));
+test('Thế Công · mỗi sát thương sau Khiên tích một Chiến Ý, dự báo khớp và dừng ở 15',()=>run(`
+  for(const [shield,expected] of [[6,0],[3,3],[0,9],[0,15],[0,15]]){
+    turn(hl);a.sh=shield;
+    const before=hl.cy||0;
+    const {after}=await predict(S,'atk',a,-1);
+    assert.equal(hl.cy||0,before);
+    assert.equal(after.units[0].cy||0,expected);
+    await heroAct('atk',[a]);
+    assert.equal(hl.cy||0,expected);
+  }
+  turn(hl);await heroAct('tc',[a]);
+  assert.equal(hl.cy,0);
+`));
+test('Thế Công · ba cú đấm thường đủ Chiến Ý cho Toái Cốt diện rộng',()=>run(`
+  for(const expected of [6,12,15]){
+    turn(hl);await heroAct('atk',[a]);assert.equal(hl.cy,expected);
+  }
+  turn(hl);await heroAct('tc',[a]);
+  assert.ok(a.dead&&b.dead);assert.equal(hl.cy,0);
+`));
 test('Toái Cốt · dưới 15 chỉ đấm một địch, tính cả nửa điểm Chiến Ý',()=>run(`
   turn(hl);hl.stance=true;
   for(const cy of [0,1,7.5,14,14.5]){

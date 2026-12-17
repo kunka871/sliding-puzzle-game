@@ -434,7 +434,7 @@ const SK={
  sm:{n:'Sát Cơ',cd:3,d:'Không gây sát thương. Gây Sơ Hở đến hết lượt kế của Vô Ảnh. Vô Ảnh ẩn thân và gây thêm 50% sát thương lên mục tiêu. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5).'},
  ks:{n:'Đoạt Mệnh',cd:3,d:'Chém 2 nhát, mỗi nhát 125% sát thương. Mục tiêu còn dưới 10% máu sau nhát chém thì bị kết liễu. ☠ chỉ hiện khi hiệu ứng kết liễu kích hoạt.'},
  ag:{n:'Lôi Thần Thủ Hộ',cd:3,d:'Tạo Lôi Giáp bằng 20% máu tối đa của đồng minh được chọn. Khi bị đánh, phản sát thương Lôi bằng 50% sát thương cơ bản của Lục Thiểm.'},
- bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi thế, mỗi lượt 1 lần, không mất lượt. Thế Công: mọi đòn ×1,5; mỗi 1 sát thương gây ra được 0,5 Chiến Ý. Thế Thủ: Khiêu khích (đòn đơn của địch buộc nhắm vào nó), không được đánh thường; mỗi 1 sát thương thực nhận (sau khiên) được 1 Chiến Ý. Chiến Ý tối đa 15.'},
+ bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi thế 1 lần mỗi lượt, không mất lượt. Thế Công nhân sát thương ×1,5 và tích 1 Chiến Ý mỗi điểm sát thương gây ra. Thế Thủ khiêu khích, không đánh thường và tích 1 Chiến Ý mỗi điểm sát thương nhận vào. Chỉ tính sau Khiên, tối đa 15. Toái Cốt không tự tích điểm.'},
  tc:{n:'Toái Cốt',cd:3,d:'Tiêu hết Chiến Ý. Gây 100% sát thương cơ bản + 2 sát thương mỗi điểm Chiến Ý. Thế Công nhân tổng lên 1,5 lần. Đủ 15 điểm, một cú đấm trúng toàn bộ địch. Ấn áp dụng lên mục tiêu chọn.'},
  pl:{n:'Chưởng Tâm Lôi',cd:1,d:'1 tia sét 150% vào kẻ địch chỉ định, nảy thêm 25% sát thương đòn chính sang địch khác có tỷ lệ máu cao nhất. Nếu bằng nhau, ưu tiên máu hiện tại cao hơn, rồi chọn ngẫu nhiên.'},
 };
@@ -832,10 +832,10 @@ function strike(src,tgt,mult,m,o){
   rememberHit(src,tgt,before-tgt.hp);
   return {target:tgt,d,ab,had,aeg,veil,lost:before-tgt.hp};
 }
-function cyGain(src,tgt,n,o){ // Chiến Ý: thủ nhận 1:1, công gây 0,5:1; Toái Cốt không tích
+function cyGain(src,tgt,n,o){ // Chiến Ý: 1 điểm mỗi sát thương sau Khiên gây ra khi Công hoặc nhận khi Thủ. Toái Cốt không tự tích.
   if(n<=0)return;
   if(tgt.id==='huyetluyen'&&tgt.stance&&!tgt.dead)tgt.cy=Math.min(15,(tgt.cy||0)+n);
-  if(src.id==='huyetluyen'&&!src.stance&&!o.toai)src.cy=Math.min(15,(src.cy||0)+n*.5)}
+  if(src.id==='huyetluyen'&&!src.stance&&!o.toai)src.cy=Math.min(15,(src.cy||0)+n)}
 function onKill(src){if(src.id==='voanh'&&!src.dead&&!src.stealth){src.stealth=true;src.stT=S.turn;src.empNext=true;if(!FAST)float(src,'Tập Kích: tàng hình','#cfd8ff')}} // giết thì tàng hình đến lượt kế
 // Đoạt Mệnh: dự đoán 2 nhát có đưa mục tiêu xuống dưới 10% không (chỉ báo ☠)
 function drumUp(){for(const u of heroes())if(alive(u)&&u.kiep&&u.drum<u.kiep)u.drum++} // Lôi Kiếp: mỗi mục tiêu nhận sát thương Lôi
@@ -1816,7 +1816,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.2';
+const VER='0.99.3';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;

@@ -322,11 +322,11 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 | | Tên | Hiệu ứng |
 |---|---|---|
 | **Nội tại** | **Huyết Chiến** (血戰) / **Blood War** (đổi tên 16/12) | Hút máu 50% tổng máu địch thực mất do đòn trực tiếp. Quỷ tộc tăng lượng hồi lên 60%, làm tròn xuống một lần sau khi cộng thưởng. Khiên và sát thương dư không cho hút máu. **Vào trận ở thế Công.** |
-| **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Rudhira Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công:** mọi đòn ×1,5; mỗi 1 sát thương gây ra được **0,5 Chiến Ý**. **Thế Thủ:** Khiêu khích, **không được đánh thường** (nút "Giữ thế" để qua lượt); mỗi 1 sát thương **thực nhận** (sau khiên) được **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
-| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Tiêu hết Chiến Ý. Sát thương bằng 100% sát thương cơ bản + 2 × Chiến Ý, kể cả nửa điểm. Thế Công nhân toàn bộ kết quả với 1,5. Dưới 15 đánh một địch. Đủ 15 đánh tất cả địch còn sống cùng lúc bằng một cú đấm. |
+| **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Rudhira Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công** nhân sát thương mọi đòn lên 1,5 lần. Mỗi điểm sát thương gây ra sau Khiên tích **1 Chiến Ý**. **Thế Thủ:** Khiêu khích, **không được đánh thường** (nút "Giữ thế" để qua lượt); mỗi 1 sát thương **thực nhận** (sau khiên) được **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
+| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Tiêu hết Chiến Ý. Sát thương bằng 100% sát thương cơ bản + 2 × Chiến Ý. Thế Công nhân toàn bộ kết quả với 1,5. Dưới 15 đánh một địch. Đủ 15 đánh tất cả địch còn sống cùng lúc bằng một cú đấm. |
 
 - **Chiến Ý** (戰意) có trần 15, vào trận bằng 0 và không tự giảm. Toái Cốt không tự tích Chiến Ý.
-- **Hiển thị từ 0.97** · Thanh Chiến Ý riêng trên máu Huyết Luyện luôn hiện số điểm hiện tại, gồm cả nửa điểm. Khi chọn mục tiêu, mũi tên chỉ số điểm dự kiến sau lượt. Hủy chọn giữ nguyên điểm. Khi đủ 15, thanh sáng vàng. Giữ thế chỉ kết thúc lượt, không tự cộng điểm.
+- **Hiển thị từ 0.97** · Thanh Chiến Ý riêng trên máu Huyết Luyện luôn hiện số điểm hiện tại. Khi chọn mục tiêu, mũi tên chỉ số điểm dự kiến sau lượt. Hủy chọn giữ nguyên điểm. Khi đủ 15, thanh sáng vàng. Giữ thế chỉ kết thúc lượt, không tự cộng điểm.
 - **Một cú đấm diện rộng** tiêu một Ấn nếu đã chọn. Đích chính nhận hiệu ứng Ấn. Tính Vụ Ảnh và khiên riêng cho từng địch. Xử lý xong sát thương trực tiếp trên cả nhóm rồi mới chạy phản ứng. Phong Linh tích một đốm. Huyết Chiến gộp lượng hồi một lần nếu Huyết Luyện còn sống.
 - Thế Thủ giữ Khiêu khích, vẫn được hút máu bằng Toái Cốt. Đổi sang Công trước khi đấm tăng sát thương nhưng bỏ hở đồng đội.
 - Tổ hợp: Lôi Giáp của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; Toái Cốt diện rộng cùng nhịp với Lôi Kiếp để quét bãi.
@@ -407,7 +407,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.2 (49) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.3 (50) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
