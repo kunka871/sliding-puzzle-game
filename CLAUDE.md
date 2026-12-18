@@ -1,6 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.99.7 (54)
+## Bàn giao cho Claude · Luân Hồi Đạo 0.100.0 (57)
+
+Review [PR #5](https://github.com/kunka871/sliding-puzzle-game/pull/5) so với `codex/hanh-vi-combat`. Kiểm tra HEAD mới nhất. Mốc 72c710f đã có khóa ngang, cdd3b5e là bản mẫu độc lập. Phần tích hợp thật nằm sau hai mốc đó. So sánh với thiết kế 2b9d229 và phần Hành trang trong DESIGN. Xem kỹ thời điểm kích hoạt nhẫn, chuỗi giáp, sát thương gương và lưu thuốc. Chạy thêm `node tools/check-items.cjs`. Ghi kết luận trên PR theo AGENTS.md, không tự gộp.
+
+## Mốc cũ · 0.99.7 (54)
 
 Nhánh `codex/hanh-vi-combat` nối tiếp `codex/act1-094` của PR #3. Bản chơi thử 0.99.7 ở commit `e5d1f98`. Khi review, lấy SHA mới nhất của PR, đối chiếu với nhánh đích và ghi kết luận theo [AGENTS.md](AGENTS.md). Không sửa trực tiếp trên nhánh Codex.
 

@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-18
+- **0.100.0 · Hành trang trong run** — Ghép sáu trang bị và Hoán Cốt Đan vào thưởng trận, bản đồ, Nghỉ chân, lưu run, chiến đấu và dự báo. Dùng thang số hiện tại. Xem thông số thử trong DESIGN.
 - **Hành trang · bản mẫu riêng** — Các nhẫn lấy chung mốc từ đơn vị sống chậm nhất không đeo nhẫn. Mặt sư tử chạm nổi thấp sát thân hộ uyển. [Đánh giá và hướng dẫn](vat-pham/README.md).
 - **0.99.9 · Khóa ngang** — Giữ sensorLandscape cho APK. Bỏ bố cục dọc trên web, chỉ hiện lời nhắc xoay ngang khi màn hình dọc. Kiểm tra xoay giữa lúc xem trước đòn đánh.
 - **0.99.8 · Giao diện** — Làm rõ lượt, chiêu chọn, hồi chiêu và dự báo máu. Dùng biểu tượng nét cho Vô Ảnh. Chỉnh bản đồ, cụm Đội hình, trang chủ và cài đặt. Giữ nguyên cơ chế và vật phẩm.
