@@ -209,12 +209,17 @@ test('Trả Đũa · khiên đỡ hết giữ đích cũ, mất máu chuyển sa
   c.sh=0;turn(va);await heroAct('atk',[c]);assert.equal(plan(c).t,va);
   va.stealth=true;assert.equal(plan(c).t,hl);
 `));
-test('Quy tắc luôn hiện khi xem trước, đổi đích khi ẩn mình, bảng tra đủ bốn',()=>run(`
+test('Biểu tượng hành vi theo dự báo, đổi đích khi ẩn mình, bảng tra đủ bốn',()=>run(`
   turn(va);va.hp=4;lt.hp=10;pick('sm');await tapUnit(b.uid);
   const html=$('h_'+b.uid).innerHTML;
-  assert.match(html,/% máu thấp nhất/);assert.match(html,/Lục Thiểm/);
+  assert.match(html,/data-aim="wounded"/);assert.match(html,/Lục Thiểm/);
+  assert.doesNotMatch(html,/% máu thấp nhất/);
+  info(b.uid);
+  assert.match($('inspect').innerHTML,/Sau chiêu/);
+  assert.match($('inspect').innerHTML,/tỷ lệ máu thấp nhất/);
+  assert.match($('inspect').innerHTML,/Lục Thiểm còn 10/);
   assert.equal(plan(b).t,va);
-  aimGuide();assert.equal(($('inspect').innerHTML.match(/class="guideRow"/g)||[]).length,4);
+  aimGuide();assert.equal(($('inspect').innerHTML.match(/class="ruleRow"/g)||[]).length,4);
   aimGuide();assert.ok($('inspect').hidden);
   await tapUnit(b.uid);assert.equal(plan(b).t,lt);
 `));

@@ -72,10 +72,6 @@ html,body{width:100%;height:100%;background:#0b0910;color:#efe6d2;font-family:'B
 #modal p{margin:5px 0}
 #modal b{color:#ffcf8a}
 #modal button{margin-top:10px;width:100%;padding:10px;border:1px solid var(--gold);border-radius:10px;background:linear-gradient(#5a3a2a,#3a2418);color:#ffe2a6;font-weight:800;font-size:14px;font-family:inherit}
-#rot{position:fixed;inset:0;background:#0b0910;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;z-index:20;font-size:15px;color:#c9c0d8}
-#rot div{font-size:48px;animation:rr 1.6s infinite}
-@keyframes rr{50%{transform:rotate(90deg)}}
-@media (orientation:portrait){#rot{display:flex}}
 /* bản đồ run */
 body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 /* HUD trận đấu */
@@ -89,8 +85,8 @@ body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 .future:after{content:'Sau chiêu';position:absolute;right:103%;top:9px;white-space:nowrap;font-size:11px;color:#bbe8ff;text-shadow:1px 1px 3px #000}
 #ui #huds{pointer-events:none}
 #huds .hud{pointer-events:auto;cursor:pointer}
-.hud .bar{height:13px;width:clamp(66px,9vw,100px);border-color:#6e512f;border-radius:4px}
-.hud .bar span{font-size:10px;letter-spacing:0}
+.hud .bar{padding:0;font:inherit;height:15px;width:clamp(66px,9vw,100px);border-color:#6e512f;border-radius:4px}
+.hud .bar span{line-height:13px;font-size:10px;letter-spacing:0}
 .hud .bar .change{background:#f9c699;animation:predict .85s ease-in-out infinite alternate}
 .hud .bar .gain{background:#70ffc2}
 @keyframes predict{to{opacity:.35}}
@@ -117,54 +113,14 @@ body.onmap #ui,body.onhome #ui,body.onhome #map{display:none}
 #acts .mk .ic span{transform:rotate(-45deg);font: bold 22px Georgia,serif}
 #acts .stock .mk.on .ic{border-color:var(--element);box-shadow:0 0 12px var(--element),inset 0 0 10px var(--element)}
 #acts .mk.on .lb{color:var(--element)}
-#inspect:not([hidden]){display:flex}
-#inspect{position:fixed;top:12vh;bottom:18vh;left:1.5vw;width:clamp(290px,39vw,500px);max-width:48vw;flex-direction:column;z-index:6;background:linear-gradient(125deg,#211c17fb,#0c0b0afa 70%);border:1px solid #bc955c;border-radius:10px;box-shadow:inset 0 0 0 3px #0b0907,0 6px 20px #0009;color:#f5e9cf;padding:1.8vh 1.4vw;font-size:clamp(11px,3vh,15px);line-height:1.36}
-#inspect.right{left:auto;right:1.5vw}
-#inspect header,#inspect footer,.effect{display:flex;gap:9px;align-items:center}
-#inspect header .mini{width:10vh;height:10vh}
-#inspect header b{font:700 clamp(15px,4.3vh,23px) 'Cormorant SC',serif}
-#inspect button{color:#f1d29c;background:#251b12;border:1px solid #856436;font:inherit;border-radius:7px;padding:4px;min-height:34px}
-#inspect header button{margin-left:auto;min-width:33px;font-size:18px}
-#inspect section{flex:1;min-height:0;overflow-y:auto;margin:5px 0;border-block:1px solid #a4804a66}
-#inspect footer button{flex:1;font-size:clamp(10px,2.5vh,13px)}
-#inspect footer img{width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-right:3px}
-#inspect footer .chosen{border-color:#ffe09c;background:#604020}
-#inspect b,.plan{color:#ffe0a7}
-.effect{padding:6px 0;border-bottom:1px solid #bda26733}
-.effect i{font:24px Georgia;width:29px;text-align:center;flex:none}
 @media(max-width:720px){
   #who{max-width:30vw;gap:4px;padding:3px}
   #who .pt{display:none}
   #acts{gap:4px;right:1vw}
   #acts .lb{padding-inline:1px}
   .stock{gap:0;padding-right:5px}
-  #inspect{bottom:12vh}
 }
 #aimHelp{position:absolute;left:1.7vw;top:2vh;min-height:32px;padding:4px 10px;border:1px solid #9e7d49;background:#120f0cea;color:#ffdf9e;border-radius:6px;font:600 clamp(11px,2.9vh,14px) 'Be Vietnam Pro',sans-serif}
-.aimBox{font-size:clamp(10px,1.28vw,13px);line-height:1.3;white-space:nowrap;display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:2px 4px 3px;border-radius:5px;border:1px solid #96723f;background:linear-gradient(#241c14f5,#100e0bf5);text-align:center;color:#ffde9c;box-shadow:0 2px 5px #0009}
-.aimBox .priority{color:#f4e8d0;font-weight:600}
-.aimBox .action{color:#ffce78;font-weight:800}
-.aimBox .forced{color:#ff9984}
-.aimBox .after{color:#91e4ff}
-.hud.E .bar{width:100%;min-width:clamp(64px,9vw,100px)}
-.hud.E .prediction{font-size:10px;line-height:13px;white-space:nowrap;padding:0 3px}
-#inspect .aimExplain{padding:5px 0;color:#f5ebd8}
-#inspect.guide{top:max(44px,12vh);bottom:1.8vh;width:44vw;font-size:clamp(11px,2.9vh,15px)}
-#inspect .guideRow{padding:.65vh 0;border-bottom:1px solid #bb945340}
-#inspect .guideRow b{display:inline-block;min-width:7em}
-#inspect .guideRow small{font:inherit;color:#cfbd9d}
-#inspect .guideNote{color:#91e4ff}
-#inspect .guideTitle{display:flex;align-items:center;justify-content:space-between;color:#ffdc99;font-size:1.14em}
-#inspect .guideTitle button{min-width:34px}
-@media(max-width:740px){.aimBox{font-size:10px;padding:1px 3px}.hud.E .bar{height:12px}}
-#huds .hud.E{max-width:none}
-.four .aimBox{font-size:clamp(10px,1.19vw,13px);padding:1px 3px}
-@media(max-height:390px){
-  .hud.E .aimBox{line-height:1.22;padding-block:1px}
-  .hud.E .bd{font-size:9px;padding:0 2px;line-height:11px}
-  #inspect .guideRow{padding:2px 0}
-  #inspect.guide{width:48vw}
-}
 @media(max-width:740px){.future:after{right:auto;left:0;top:100%;font-size:10px}}
 #perch{position:absolute;bottom:56%;left:58%;transform:translateX(-50%);width:min(21vw,174px);border:1px solid #d1ad68;border-radius:7px;background:#141622f5;padding:4px 7px;color:#ffdc95;font:600 clamp(10px,2.7vh,14px) 'Be Vietnam Pro',sans-serif;text-align:center}
 #perch small{display:block;color:#edf7ff;font-size:.94em}
@@ -247,7 +203,7 @@ body.onmap #map{display:block}
 #modal .box{overscroll-behavior:contain;scrollbar-color:#997c4f #101621}
 #modal button,#modal select,#inspect button{min-height:40px;padding:8px 12px;border-radius:6px;font:600 13px 'Be Vietnam Pro',sans-serif;border:1px solid #85704e;color:#fae4b5;background:linear-gradient(115deg,#253140,#161e2c)}
 #modal button:hover,#home button:hover{border-color:#ffe2a1;filter:brightness(1.14)}
-#modal .box > button:last-child,#modal button.on,#modal .primary,#inspect footer .chosen{background:linear-gradient(120deg,#f7d991,#bc8b46);color:#231b12;border-color:#edcc87}
+#modal .box > button:last-child,#modal button.on,#modal .primary{background:linear-gradient(120deg,#f7d991,#bc8b46);color:#231b12;border-color:#edcc87}
 #modal button.danger{color:#ffb5a8;border-color:#ad685b;background:#392329}
 #modal .box.options{max-width:715px;width:96%;height:min(93vh,425px);padding:0;overflow:hidden}
 .settings{height:100%;display:grid;grid-template-columns:26% 1fr}
@@ -270,9 +226,6 @@ body.onmap #map{display:block}
 #modal textarea{width:100%;height:44vh;background:#0b0910;color:#cfe;border:1px solid #8a6a32;border-radius:8px;padding:6px;font-size:10px;font-family:monospace;user-select:text;-webkit-user-select:text}
 #modal .report{display:flex;flex-direction:column;overflow:hidden}
 #modal .report textarea{flex:1;min-height:60px;height:auto}
-#inspect footer{gap:3px}
-#inspect footer button{padding:3px;min-width:0;overflow-wrap:anywhere}
-#inspect header button{min-width:40px}
 @media(max-height:340px),(max-width:630px){
  .future:after{display:none}
  #home .t2{margin-bottom:3vh}
@@ -282,8 +235,6 @@ body.onmap #map{display:block}
  #modal .settings .pref{min-height:46px;padding:3px 0}
  #modal .settings .pref button{min-width:40px}
  #modal .settings section{font-size:12px}
- #inspect footer img,#inspect footer span{display:none}
- #inspect{bottom:21vh;top:15vh;padding:6px}
  #map .tm{padding:3px}
  #map .tm .pt{width:29px;height:29px}
 }
@@ -298,6 +249,126 @@ body.onmap #map{display:block}
 @media(max-width:640px){#bag{padding:3px;font-size:11px;gap:1px}#bag .glyph{width:18px}}
 #bag{position:absolute;left:1.7vw;bottom:2vh}
 #modal .dose{color:#99efd2;font-weight:700}
+/* Cụm hành vi và đòn kế. Thu gọn theo chiều rộng từng ô, giữ vùng chạm riêng. */
+#huds .hud.E{max-width:none}
+.hud.E .bar{width:100%;min-width:clamp(65px,9.2vw,108px)}
+.hud.E .prediction{font-size:10px;line-height:13px;white-space:nowrap;padding:0 3px}
+.crest{--tone:#eac581;display:grid;place-items:center;flex:none;width:2.65em;aspect-ratio:1;border-radius:50%;color:var(--tone);border:1px solid currentColor;background:radial-gradient(circle at 45% 18%,#354253,#121927 72%);box-shadow:inset 0 0 0 2px #090e18,0 2px 4px #0006}
+.crest .glyph{width:69%;height:auto;stroke-width:2}
+.aimBox{--rim:#b59966;position:relative;display:flex;align-items:center;justify-content:center;gap:.38em;padding:1px .37em 1px 1px;border:1px solid var(--rim);border-radius:2em;background:linear-gradient(#223045fa,#090f19fa);box-shadow:0 2px 6px #0009;font:700 clamp(12px,min(1.75vw,3.6vh),18px)/1.25 'Be Vietnam Pro',sans-serif;color:#ffe7b1;white-space:nowrap}
+.aimBox:before{content:"";position:absolute;inset:-6px 0 -1px}
+.aimBox.after{--rim:#89dfff;color:#a1e8ff}
+.aimBox.forced{--rim:#ff8074;color:#ff9a8b}
+.aimBox:active,.aimBox:hover{border-color:#fff4c8;filter:brightness(1.2)}
+.aimBox .crest{width:2em}
+.aimBox .cue{display:flex;align-items:center;gap:.33em}
+.aimBox .cue .glyph,.aimBox .mini{width:1.55em;height:1.55em}
+.aimBox .mini{border-color:var(--rim)}
+.aimBox.boss{font-size:clamp(11px,3.15vh,16px);padding-right:9px}
+.rescue{color:#ffbec1;background:#2c1623ed;padding:2px 5px;border-radius:4px;font-size:12px}
+@media(max-width:740px){
+ .four .aimBox{font-size:12px;gap:3px;padding-right:3px}
+ .four .aimBox .cue{gap:2px}
+}
+@media(max-height:390px){.hud.E .bd{font-size:9px;padding:0 2px;line-height:11px}}
+/* Căn các nút theo bề rộng sân thay vì kéo ra mép màn siêu rộng. */
+:root{--wing:max(0px,50vw - 112.5vh);--gutter:calc(var(--wing) + clamp(8px,1.7vw,26px))}
+#aimHelp,#supplies,#who,#passTurn.skip{left:var(--gutter)}
+#menu,#acts,#passTurn:not(.skip){right:var(--gutter)}
+#emk{right:calc(var(--gutter) + 51px)}
+#perch{left:calc(50% + min(8vw,18vh))}
+#aimHelp{display:flex;gap:6px;align-items:center;justify-content:center;min-height:38px;background:linear-gradient(130deg,#233044,#0f1623)}
+#aimHelp .glyph{width:18px;height:18px}
+#inspect{position:fixed;inset:0 auto 0 var(--gutter);margin:auto 0;width:min(45.5vw,100vh,480px);max-height:min(93vh,560px);height:fit-content;flex-direction:column;z-index:6;border-radius:13px;color:#f8eed7;padding:clamp(10px,2.8vh,20px);font:500 clamp(12px,min(1.62vw,3.45vh),16px)/1.5 'Be Vietnam Pro',sans-serif}
+#inspect:not([hidden]){display:flex}
+#inspect.right{left:auto;right:var(--gutter)}
+#inspect header,#inspect .ruleRow,#inspect .move,#inspect .effect,#inspect .legend{display:flex;align-items:center;gap:.8em}
+#inspect header{padding-bottom:.6em}
+#inspect header .mini{width:3.4em;height:3.4em;box-shadow:0 0 0 3px #0a121e}
+#inspect header b{font-size:1.27em;color:#ffe4aa}
+#inspect small,#inspect em{display:block;font:inherit;font-size:.88em;color:#c2cfe0}
+#inspect em{display:inline;color:#8ae4ff}
+#inspect button.dismiss{margin-left:auto;flex:none;padding:0;width:40px;font-size:24px;line-height:1}
+#inspect .stats{display:flex;justify-content:space-around;border-top:1px solid #d3af6c40;padding:.48em 0;color:#c7d0de;font-size:.94em}
+#inspect b{font-weight:700;color:#ffe3a3}
+#inspect .stats b{margin-left:2px;color:#ffefc7}
+#inspect .stats span:first-child b{color:#91e8c5}
+#inspect nav{display:flex;margin:0 -.25em;background:#090f1a8c;border-bottom:1px solid #d3af6c5c}
+#inspect nav button{flex:1;border:none;border-radius:0;padding:0 2px;background:none;color:#b9c7db;font-size:1em}
+#inspect nav [aria-pressed=true]{background:linear-gradient(transparent,#a887483b);box-shadow:inset 0 -2px #f2cb80;color:#ffde99}
+#inspect section{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a2875d transparent;padding-right:3px;touch-action:pan-y}
+#inspect .move{background:linear-gradient(100deg,#473125a8,#33262152);border-left:3px solid #edb36e;padding:.52em .76em;margin-top:.75em;border-radius:3px 7px 7px 3px}
+#inspect .move .mini{width:2.35em;height:2.35em}
+#inspect .move strong{font-size:1.08em;color:#ffdeb1}
+#inspect .move.forced{border-color:#ff897c}
+#inspect .effect,#inspect .ruleRow{padding:.78em 0;align-items:flex-start;border-bottom:1px solid #bda26736}
+#inspect .effect i{flex:none;width:1.5em;text-align:center;font:1.65em Georgia,serif}
+#inspect .ruleRow img{width:2.65em;border-radius:50%}
+#inspect .ruleRow b,#inspect .effect b{font-size:1.08em}
+#inspect .ruleRow small{color:#97dfcc}
+#inspect p{color:#e5ebf4;margin-top:.22em}
+#inspect .hint,#inspect .legend{color:#b9d5e8;padding:.6em 0;flex-wrap:wrap}
+#inspect .legend{gap:.4em;color:#ffdf9a}
+#inspect.guide header{border-bottom:1px solid #bda26755}
+@media(max-height:370px),(max-width:640px){
+ #inspect{width:min(46vw,100vh);max-height:96vh;padding:8px}
+ #inspect header{gap:6px;padding-bottom:4px}
+ #inspect header b{font-size:1.12em}
+ #inspect header .mini{width:32px;height:32px}
+ #inspect .stats{padding:3px 0}
+ #inspect .move,#inspect .ruleRow{padding-block:5px}
+ #inspect nav button{min-height:34px}
+ #inspect .crest{width:2.3em}
+}
+/* Cửa sổ dọc trên web, giữ đồng minh bên trái. */
+@media(orientation:portrait){
+ body.onhome #home{justify-content:center;align-items:flex-end}
+ #home .homePanel{width:min(89vw,400px);margin:0 0 6vh;max-height:56vh;padding:2vh}
+ #home .heroes{inset:1vh 3vw 56vh}
+ #home .heroes img{height:min(59vw,36vh)}
+ #home .heroes img:nth-child(2){height:min(53vw,32vh)}
+ #home .heroes img:nth-child(3){height:min(37vw,22vh)}
+ #home .t1{font-size:clamp(26px,8vw,44px)}
+ #home .t2{margin-bottom:2vh}
+ #home .sigil{display:none}
+ #home .hb button,#home .hb .main{min-height:clamp(40px,7.8vh,56px);font-size:14px}
+ #home .hb{gap:6px}
+ #map .mh{inset:5px 52px auto 10px;justify-content:flex-start;gap:6px}
+ #map .tt{font-size:clamp(12px,3.75vw,19px);letter-spacing:0}
+ #map .fl{padding-left:6px;font-size:11px}
+ #map .leg{top:50px;flex-wrap:wrap;gap:3px 10px;padding-inline:5px}
+ #map .team{bottom:58px;gap:5px}
+ #map .tm{padding:4px;font-size:10px}
+ #map .tm .pt{display:none}
+ #map .tm .bar{width:clamp(62px,23vw,110px)}
+ #carry,#bag{bottom:7px}
+ #map .nd{width:clamp(30px,5vh,46px)}
+ #map .nd.cuoi,#map .nd.drake{width:clamp(34px,6vh,53px)}
+ #modal .box.options{height:min(92vh,590px)}
+ .settings{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ .settings nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px}
+ #modal .settings nav button{font-size:11px;justify-content:center;flex-direction:column;min-width:0;padding:4px 1px;text-align:center}
+ #modal .settings .pref{flex-wrap:wrap}
+ #modal .settings .pref button{font-size:11px;min-width:37px}
+ #tl{width:min(91vw,530px);top:6px}
+ #menu,#aimHelp,#supplies{top:55px}
+ #aimHelp{height:44px;padding-inline:7px;font-size:11px}
+ #supplies{left:calc(var(--gutter) + 92px);display:flex;gap:3px}
+ #supplies .supply{padding-inline:3px;font-size:11px}
+ #emk{right:8px;top:102px;font-size:10px}
+ .future:after{display:none}
+ #perch{left:67%;bottom:auto;top:52%;width:min(43vw,174px);font-size:11px}
+ #acts{bottom:1.6vh;right:50%;transform:translateX(50%);gap:2vw}
+ #acts .sk .ic,#acts .sk.big .ic{height:clamp(44px,14vw,71px);width:clamp(44px,14vw,71px)}
+ #acts .lb{font-size:clamp(9px,2.8vw,13px)}
+ #acts .stock .mk .ic{width:34px;height:34px}
+ #who{bottom:clamp(86px,23vw,128px);max-width:66vw}
+ #who .nm{font-size:16px}
+ #who .tx{font-size:11px}
+ #passTurn.skip,#passTurn:not(.skip){bottom:clamp(86px,23vw,128px);left:auto;right:var(--gutter);max-width:31vw;font-size:12px}
+ #inspect,#inspect.right{width:min(96vw,460px);max-height:min(78vh,600px);left:0;right:0;margin:auto;padding:14px;font-size:14px}
+ .aimBox.boss{font-size:clamp(11px,3vw,14px)}
+}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div id="ui">
@@ -308,7 +379,7 @@ body.onmap #map{display:block}
   <div id="who"><div class="pt" id="whopt"></div><div><div class="nm" id="whonm"></div><div class="tx" id="log"></div></div></div>
   <div id="supplies"></div>
   <div id="acts"></div>
-  <button id="aimHelp" onclick="aimGuide()">◎ Mục tiêu</button>
+  <button id="aimHelp" onclick="aimGuide()">Hành vi</button>
   <div id="emk"></div>
   <button id="menu" aria-label="Cài đặt" onclick="openMenu()"></button>
 </div>
@@ -316,7 +387,7 @@ body.onmap #map{display:block}
 <div id="map"></div>
 <div id="home"></div>
 <div id="modal"><div class="box" id="mbox"></div></div>
-<div id="rot"><div>📱</div>Xoay ngang điện thoại để chơi</div>
+
 <script src="thunder.js"></script>
 <script src="melee.js"></script>
 <script>
@@ -538,10 +609,10 @@ const SPECIAL={
   hunt:{name:'Truy Sát',label:'Truy Sát',desc:'Nuốt tướng có sát thương cơ bản cao nhất đang hiện hình, bỏ qua Khiêu khích. Đòn thường vẫn chịu Khiêu khích.',rank:h=>-h.dmg}
 };
 const AIM={
-  wounded:{name:'Kết Liễu',label:'% máu thấp nhất',desc:'Tỷ lệ máu còn lại thấp nhất, không tính khiên.',rank:h=>h.hp/h.max},
-  next:{name:'Quấy Rối',label:'Sắp đến lượt',desc:'Tướng đến lượt sớm nhất sau lượt quái. Hòa thì xét Tốc cao hơn.',rank:nextAfter},
-  retaliate:{name:'Trả Đũa',label:'Kẻ vừa đánh nó',desc:'Kẻ gần nhất làm chính nó mất máu từ lượt trước.',memory:true,rank:(h,u)=>Number(h.uid!==u.lastAttacker)},
-  avenge:{name:'Báo Thù',label:'Kẻ đánh đồng đội',desc:'Kẻ gần nhất làm đồng đội của nó mất máu từ lượt trước.',memory:true,rank:(h,u)=>Number(h.uid!==u.lastAttacker)}
+  wounded:{name:'Kết Liễu',label:'% máu thấp nhất',desc:'Nhắm tướng có tỷ lệ máu thấp nhất. Khiên không ảnh hưởng đến lựa chọn.',rank:h=>h.hp/h.max},
+  next:{name:'Quấy Rối',label:'Sắp đến lượt',desc:'Nhắm tướng sắp hành động sau nó. Nếu cùng lượt, ưu tiên Tốc cao hơn.',rank:nextAfter},
+  retaliate:{name:'Trả Đũa',label:'Kẻ vừa đánh nó',desc:'Nhắm tướng gần nhất đã khiến nó mất máu kể từ lượt trước.',memory:true,rank:(h,u)=>Number(h.uid!==u.lastAttacker)},
+  avenge:{name:'Báo Thù',label:'Kẻ đánh đồng đội',desc:'Nhắm tướng gần nhất đã khiến đồng đội của nó mất máu kể từ lượt trước.',memory:true,rank:(h,u)=>Number(h.uid!==u.lastAttacker)}
 };
 function targetOf(u,team=heroes(),state=S){
   const valid=team.filter(h=>alive(h)&&!h.stealth);
@@ -1087,7 +1158,13 @@ async function loop(){
 // ===== Vẽ sân đấu (canvas) =====
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
 let VW=0,VH=0,DPR=1;
-function resize(){DPR=Math.min(2.5,window.devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=VW*DPR;cv.height=VH*DPR;if(S&&!FAST){buildHud();render()}}
+function resize(){
+  VW=innerWidth;VH=innerHeight;
+  // Giới hạn bộ nhớ các lớp nền và hiệu ứng khi cửa sổ siêu rộng có mật độ điểm ảnh cao.
+  DPR=Math.min(2.5,window.devicePixelRatio||1,Math.sqrt(8294400/(VW*VH)));
+  cv.width=VW*DPR;cv.height=VH*DPR;
+  if(S&&!FAST){buildHud();render()}
+}
 addEventListener('resize',resize);
 const IMG={};
 function loadImg(){const bg=new Image();bg.onload=()=>{BGK=''};bg.src='bg1.jpg';IMG.bg=bg;
@@ -1098,7 +1175,22 @@ function spr(u){
   const alt=(u.stance||u.air)&&IMG[u.id+'_the'];
   return alt?.naturalWidth?alt:IMG[u.id];
 }
-function geo(u){const img=spr(u),ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1,h=u.id==='mavu'?Math.min(u.h*VH,VW*(u.air?.355:.44)*ih/iw):u.h*VH,w=h*iw/ih;return {x:u.pos[0]*VW,y:(u.pos[1]-(u.lift||0))*VH,w,h}}
+function geo(u){
+  const img=spr(u),ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1;
+  if(VW<=VH){
+    // Dùng cùng phép chiếu cho tranh, thanh máu, hiệu ứng và vùng chạm.
+    const solo=u.side==='E'&&foes().length===1;
+    const i=u.side==='E'?foes().indexOf(u):u.slot;
+    const [x,y]=u.side==='P'?[.50,.60]:solo?[.75,u.air?.46:.56]:
+      u.side==='A'?(i===0?[.36,.68]:i===1?[.135,.68]:[.21,.43]):
+      [.627+(i%2)*.24,i<2?.68:.43];
+    const h=Math.min(u.h*VW*1.12,(solo?.22:.147)*VH,(solo?.44:.232)*VW*ih/iw);
+    return {x:x*VW,y:y*VH,w:h*iw/ih,h};
+  }
+  const stage=Math.min(VW,2.25*VH),height=Math.min(VH,VW*.64);
+  const h=u.id==='mavu'?Math.min(u.h*height,stage*(u.air?.355:.44)*ih/iw):u.h*height;
+  return {x:VW/2+(u.pos[0]-.5)*stage,y:(u.pos[1]-(u.lift||0))*VH,w:h*iw/ih,h};
+}
 const FX=[];let shakeT=0,shakeA=5;
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 // Hoạt ảnh di chuyển tính thẳng từ đồng hồ mỗi khung hình (không dùng chuỗi tween):
@@ -1392,7 +1484,7 @@ function frame(){
 }
 let VIG=null,VIGK='';
 function vignette(){const k=VW+'x'+VH+'x'+DPR;if(VIGK===k)return VIG;VIGK=k;VIG=document.createElement('canvas');VIG.width=VW*DPR;VIG.height=VH*DPR;const g=VIG.getContext('2d');g.scale(DPR,DPR);
-  const r=g.createRadialGradient(VW/2,VH*.55,VH*.35,VW/2,VH*.55,VW*.62);r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=r;g.fillRect(0,0,VW,VH);
+  const r=g.createRadialGradient(VW/2,VH*.55,VH*.35,VW/2,VH*.55,Math.max(VW*.62,VH*.72));r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=r;g.fillRect(0,0,VW,VH);
   const b=g.createLinearGradient(0,VH*.78,0,VH);b.addColorStop(0,'rgba(0,0,0,0)');b.addColorStop(1,'rgba(5,3,8,.55)');g.fillStyle=b;g.fillRect(0,VH*.78,VW,VH*.22);return VIG}
 function frame1(now){
   const t=now/1000;
@@ -1552,9 +1644,12 @@ function effects(u,compact=false){
   for(const [el,n] of Object.entries(u.elc))if(n)add(symbol[el],el,n+'/3 đòn · Đủ 3 đòn, phe tấn công nhận Ấn '+el+'.',n,tones[el]);
   return rows;
 }
+function attackPower(u,p,state){
+  const base=u.id==='drake'?fireBase(u,1,p.t,state.marks.E[0]):Math.floor(u.dmg*(1+(u.rage||0)*(u.thi||0))*(u.tribe==='Linh'?1.2:1)*(p.k==='sk'&&u.id==='lukhach'?2:1)*(p.t?.expo?1.25:1));
+  return incomingDamage(state,u,base);
+}
 function intent(u,detail=false,p=plan(u),state=S){
   const damage=n=>incomingDamage(state,u,n);
-  const d=u.id==='drake'?fireBase(u,1,p.t,state.marks.E[0]):Math.floor(u.dmg*(1+(u.rage||0)*(u.thi||0))*(u.tribe==='Linh'?1.2:1)*(p.k==='sk'&&u.id==='lukhach'?2:1)*(p.t?.expo?1.25:1));
   if(u.id==='mavu'){
     if(p.k==='stun')return 'Choáng · Mất lượt';
     if(p.k==='fly')return 'Sắp bay vào sương';
@@ -1568,33 +1663,59 @@ function intent(u,detail=false,p=plan(u),state=S){
   if(u.captive&&u.countdown===1)return 'Tiêu hóa';
   if(p.t){
     const name=p.k==='atk'?'Đánh thường':u.sk.n;
-    return (detail?name+' · ':p.k==='atk'?'':'⚔ ')+damage(d)+' → '+p.t.sn+(p.t.stance&&detail?' (Khiêu khích)':'');
+    return (detail?name+' · ':p.k==='atk'?'':'⚔ ')+attackPower(u,p,state)+' → '+p.t.sn+(p.t.stance&&detail?' (Khiêu khích)':'');
   }
   if(p.k==='wait')return 'Chờ';
-  return u.id==='giaptrung'?(detail?'Vỏ Sương · Tạo khiên':'Tạo khiên'):(detail?'Phong Nhận · ':'')+'≋ '+damage(d)+' cả đội';
+  return u.id==='giaptrung'?(detail?'Vỏ Sương · Tạo khiên':'Tạo khiên'):(detail?'Phong Nhận · ':'')+'≋ '+attackPower(u,p,state)+' cả đội';
+}
+// Một bộ ký hiệu cho sân đấu, bảng chi tiết và sổ hành vi.
+const behaviorColors={wounded:'#ff8c86',next:'#7fe0fa',retaliate:'#ffbe6a',avenge:'#c9a3ff',balance:'#f7db86',hunt:'#82e6be'};
+function crest(key){
+  return '<i class="crest" style="--tone:'+behaviorColors[key]+'">'+glyph(key)+'</i>';
+}
+function readEnemy(u,state){
+  const team=state.units.filter(v=>v.side==='A'),p=plan(u,team,state);
+  const rule=SPECIAL[u.aim]||AIM[u.aim], victim=team.find(h=>h.uid===u.captive);
+  const warning=victim?'Cứu '+victim.sn+' · '+u.sh+' khiên · '+u.countdown+' lượt':u.id==='devourer'&&!u.dead?'Nuốt sau '+((1-u.n%4+4)%4+1)+' lượt':'';
+  return {team,p,rule,warning,forced:p.t?.stance&&p.k!=='swallow',
+    action:u.dead?'Sẽ gục':intent(u,true,p,state)};
 }
 function aimHUD(u,future){
-  const x=future||u, team=future?forecast.after.units.filter(v=>v.side==='A'):heroes();
-  const p=plan(x,team,future?forecast.after:S),rule=(SPECIAL[u.aim]||AIM[u.aim]);
-  const action=x.dead?'Sẽ gục':intent(x,false,p,future?forecast.after:S);
-  const cls=future?'after':p.t?.stance&&p.k!=='swallow'?'forced':'';
-  if(u.id==='mavu')return '<div class="aimBox"><span>Ma Vũ Điểu</span><span class="action '+cls+'">'+action+'</span></div>';
-  if(SPECIAL[u.aim]){
-    const victim=team.find(h=>h.uid===x.captive);
-    const warning=victim?'Cứu '+victim.sn+' · '+x.sh+' khiên · '+x.countdown+' lượt':x.id==='devourer'&&!x.dead?'Nuốt sau '+((1-x.n%4+4)%4+1)+' lượt':'';
-    return '<div class="aimBox"><span>'+x.name+' · '+rule.label+'</span><span class="action '+cls+'">'+action+'</span>'+(warning?'<span style="color:#ff96a0">'+warning+'</span>':'')+'</div>';
+  const x=future||u,state=future?forecast.after:S;
+  const {p,rule,warning,forced,action}=readEnemy(x,state);
+  const boss=u.id==='mavu'||!!SPECIAL[u.aim];
+  let cue;
+  if(x.dead)cue=glyph('fallen');
+  else if(boss)cue=intent(x,false,p,state);
+  else if(p.k==='wait')cue=glyph('wait');
+  else if(p.k==='sk'&&u.id==='giaptrung')cue=glyph('guard');
+  else{
+    const target=p.t?'<i class="mini" style="'+face(p.t)+'"></i>':glyph('party');
+    cue='<strong>'+attackPower(x,p,state)+'</strong>'+target;
   }
-  return '<div class="aimBox"><span class="priority">'+rule.label+'</span><span class="action '+cls+'">'+action+'</span></div>';
+  const label=u.name+' · '+rule.name+' · '+action;
+  return '<button type="button" class="aimBox '+(future?'after':forced?'forced':'')+(boss?' boss':'')+
+    '" data-aim="'+u.aim+'" aria-controls="inspect" aria-label="'+label+'">'+crest(u.aim)+
+    '<span class="cue">'+cue+'</span></button>'+(warning?'<span class="rescue">'+warning+'</span>':'');
 }
+const inspectClose='<button class="dismiss" aria-label="Đóng" onclick="closeInfo()">×</button>';
 function aimGuide(){
   if(!S||S.over||busy)return;
   const box=$('inspect');
   if(!box.hidden&&box.className==='guide'){closeInfo();return}
   inspected=null;box.className='guide';box.hidden=false;
-  box.innerHTML='<div class="guideTitle">Cách chọn mục tiêu<button aria-label="Đóng" onclick="closeInfo()">×</button></div><section>'+
-    Object.entries({...AIM,...Object.fromEntries(foes().filter(f=>SPECIAL[f.aim]).map(f=>[f.aim,SPECIAL[f.aim]]))}).map(([key,r])=>'<div class="guideRow"><b>'+r.name+'</b><small>'+foes().filter(f=>f.aim===key).map(f=>f.name.replace('Mê Vụ ','')).join(', ')+'</small><p>'+r.desc+'</p></div>').join('')+
-    '<p class="aimExplain">Đòn đơn bỏ qua tướng ẩn mình. Khiêu khích ép đổi đích. Nếu hòa hoặc chưa có đích phù hợp, ưu tiên '+heroes().filter(alive).sort((a,b)=>a.slot-b.slot).map(h=>h.sn).join(' → ')+'.</p>'+
-    '<p class="guideNote">Đỏ khi bị Khiêu khích, xanh khi xem trước. Đòn diện rộng trúng cả đội.</p></section>';
+  const here=foes().filter(alive);
+  const keys=[...new Set([...here.map(f=>f.aim),...Object.keys(AIM)])];
+  box.innerHTML='<header>'+glyph('guide')+'<b>Hành vi của địch</b>'+inspectClose+'</header><section>'+
+    '<p class="hint">Chạm biểu tượng trên đầu địch để xem đòn sắp tới. Chân dung bên cạnh cho biết ai đang bị nhắm.</p>'+
+    keys.map(key=>{
+      const r=SPECIAL[key]||AIM[key],names=here.filter(f=>f.aim===key).map(f=>f.name.replace('Mê Vụ ',''));
+      return '<div class="ruleRow">'+crest(key)+'<div><b>'+r.name+'</b><p>'+r.desc+'</p>'+
+        (names.length?'<small>'+names.join(' · ')+'</small>':'')+'</div></div>';
+    }).join('')+
+    '<div class="legend">'+glyph('party')+' Cả đội '+glyph('guard')+' Tạo khiên '+glyph('wait')+' Chờ</div>'+
+    '<p class="hint">Khi hòa hoặc chưa ghi nhớ ai, ưu tiên '+heroes().filter(alive).sort((a,b)=>a.slot-b.slot).map(h=>h.sn).join(' → ')+'.</p>'+
+    '<p class="hint">Viền đỏ báo Khiêu khích. Viền xanh cho biết dự báo sau chiêu. Ẩn thân tránh được đòn đơn, vẫn trúng đòn diện rộng.</p></section>';
 }
 function statusHUD(u,pct){
   const future=forecast?.after.units.find(v=>v.uid===u.uid);
@@ -1624,7 +1745,7 @@ function statusHUD(u,pct){
   const change=diff?'<i class="change '+(diff>0?'gain':'')+'" style="left:'+pct(Math.min(future.hp,u.hp))+'%;width:'+pct(Math.abs(diff))+'%"></i>':'';
   const sh=future?future.sh:u.sh;
   const shieldBar=sh?'<i class="sh '+((future||u).aeg?'lo':'')+'" style="width:'+pct(sh)+'%"></i>':'';
-  return info+resolveBar(u,future)+'<div class="bar"><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+change+shieldBar+'<span>'+u.hp+'/'+u.max+(u.sh?' +'+u.sh:'')+'</span></div><div class="badges">'+badges.join('')+'</div>';
+  return info+resolveBar(u,future)+'<button type="button" aria-label="'+u.name+' · '+u.hp+'/'+u.max+'" class="bar"><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+change+shieldBar+'<span>'+u.hp+'/'+u.max+(u.sh?' +'+u.sh:'')+'</span></button><div class="badges">'+badges.join('')+'</div>';
 }
 function timeline(){
   const state=forecast?.after||S, bar=$('bar');
@@ -1698,12 +1819,16 @@ function render(){
   for(const u of S.units){const el=$('h_'+u.uid),[x,y]=headPos(u);el.style.left=x+'px';el.style.top=y+'px';el.style.display=alive(u)?'flex':'none';
     const pct=v=>Math.max(0,Math.min(100,v/u.max*100));
     el.innerHTML=statusHUD(u,pct);
-    el.onclick=()=>tapUnit(u.uid);
+    el.onclick=e=>{
+      if(!e.target.closest('.aimBox'))return tapUnit(u.uid);
+      if(inspected===u.uid&&$('inspect').querySelector('[data-tab="behavior"][aria-pressed="true"]'))return closeInfo();
+      info(u.uid,'behavior');
+    };
   }
   { // đẩy bảng trên đầu cho khỏi chồng nhau: con nào ở trên/sau thì nhích lên
     const L=S.units.filter(alive).map(u=>{const el=$('h_'+u.uid);el.style.transform='translate(-50%,-100%)';let r=el.getBoundingClientRect();
       if(u.side==='E'){
-        const limit=VW*(foes().length===1 ? .41 : foes().length===4 ? .125 : .153)-3;
+        const limit=VW<=VH?VW*(foes().length===1?.48:.24):Math.min(VW,VH*2.25)*(foes().length===1 ? .41 : foes().length===4 ? .125 : .153)-3;
         const sx=Math.min(1,limit/Math.max(r.width,el.scrollWidth));
         if(sx<1){el.style.transform='translate(-50%,-100%) scaleX('+sx+')';r=el.getBoundingClientRect()}
       }
@@ -1861,6 +1986,9 @@ function tapUnit(id){
   if(picks[0]===u&&forecast)return heroAct(mode,[u]);
   picks=[u];return refreshAim();
 }
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('inspect').hidden)closeInfo();
+});
 function closeInfo(){inspected=null;$('inspect').hidden=true}
 function unitSkills(u){
   if(u.id==='mavu')return [u.pas,u.pas2,{...u.sk,left:u.cdk.blade},{...u.sk2,left:u.cdk.storm}];
@@ -1872,22 +2000,57 @@ function unitSkills(u){
   };
   return [passive[u.id],...KIT[u.id].filter(it=>SK[it.k]).map(it=>({...SK[it.k],art:skillArt(u.id,it.k),left:u.cdk[it.k]}))];
 }
-function info(id,skill=-1){
-  const u=S.units.find(v=>v.uid===id);
-  if(!u||!alive(u))return;
-  inspected=id;
-  const box=$('inspect'), skills=unitSkills(u), rows=effects(u);
-  box.hidden=false;box.className=u.side==='A'?'right':'';
-  const active=skills[skill];
-  const details=active?'<p><b>'+active.n+'</b> '+(active.cd?'· Hồi '+active.cd+' lượt ':'')+(active.left?'· Còn '+active.left+' lượt':'')+'</p><p>'+active.d+'</p>':
-    rows.map(e=>'<div class="effect"><i style="color:'+e.color+'">'+e.icon+'</i><div><b>'+e.name+'</b>'+ (e.num!==''?' · '+e.num:'')+'<p>'+e.desc+'</p></div></div>').join('')||'<p>Không có hiệu ứng.</p>';
-  box.innerHTML='<header><i class="mini" style="'+face(u)+'"></i><div><b>'+u.name+'</b><br>'+u.tribe+' tộc · Máu '+u.hp+'/'+u.max+' · ST '+Number((u.dmg*(1+u.rage*(u.thi||0))).toFixed(2))+' · Tốc '+u.spd+'</div><button onclick="closeInfo()" aria-label="Đóng">×</button></header>'+
-    (u.side==='E'?'<div class="plan">'+intent(u,true)+'</div>':'')+
-    '<section>'+(u.side==='E'?'<div class="aimExplain"><b>'+(SPECIAL[u.aim]||AIM[u.aim]).name+'</b> · '+(SPECIAL[u.aim]||AIM[u.aim]).desc+
-      ((SPECIAL[u.aim]||AIM[u.aim]).memory&&!heroes().some(h=>h.uid===u.lastAttacker&&alive(h)&&!h.stealth)?' Chưa có đích hợp lệ, chọn theo thứ tự đội hình.':'')+'</div>':'')+details+'</section><footer>'+skills.map((s,i)=>'<button class="'+(skill===i?'chosen':'')+'" data-skill="'+i+'">'+(s.art?'<img src="'+s.art+'" alt="">':'<span>✧ </span>')+s.n+'</button>').join('')+'</footer>';
-  box.querySelectorAll('[data-skill]').forEach(b=>b.onclick=()=>info(id,skill===+b.dataset.skill?-1:+b.dataset.skill));
+function behaviorDetail(u,state){
+  const {p,team,rule,forced,action,warning}=readEnemy(u,state);
+  let reason='';
+  if(u.dead)reason='Nếu xác nhận đòn này, mục tiêu sẽ gục trước khi ra tay.';
+  else if(forced)reason=p.t.sn+' đang Khiêu khích nên sẽ hứng đòn thay đồng đội.';
+  else if(p.k==='wait')reason='Không có mục tiêu hợp lệ cho đòn đơn.';
+  else if(p.k==='swallow')reason='Nuốt bỏ qua Khiêu khích.';
+  else if(p.k==='sk'&&u.id==='giaptrung')reason='Lượt này địch tạo Khiên thay vì tấn công.';
+  else if(p.k==='wave')reason='Đánh cả đội và kích nổ Thiêu Đốt. Số tầng lửa vẫn giữ nguyên.';
+  else if(p.k==='dive')reason=u.n===1?u.pas.d:u.pas2.d;
+  else if(p.k==='stun')reason='Đã bị chặn bởi trụ đá nên mất lượt này.';
+  else if(p.k==='fly')reason=u.pas.d;
+  else if(!p.t)reason='Đòn này trúng cả đội, kể cả tướng ẩn thân.';
+  else if(u.aim==='wounded')reason=p.t.sn+' còn '+p.t.hp+'/'+p.t.max+' máu ('+Math.round(100*p.t.hp/p.t.max)+'%).';
+  else if(u.aim==='next')reason=p.t.sn+' sẽ hành động sớm nhất trong số các tướng có thể bị chọn.';
+  else if(rule.memory){
+    const last=team.find(h=>h.uid===u.lastAttacker);
+    reason=last===p.t?'Đang ghi nhớ '+last.sn+'.':(last?last.sn+' không thể bị chọn. ':'Chưa ghi nhớ ai. ')+'Chọn theo vị trí trong đội hình.';
+  }
+  const plate=p.t&&!u.dead?'<i class="mini" style="'+face(p.t)+'"></i>':'';
+  return '<div class="move '+(forced?'forced':'')+'">'+plate+'<div><small>'+(u.dead?'Sau chiêu':'Đòn tiếp theo')+'</small><strong>'+action+'</strong></div></div>'+
+    '<div class="ruleRow">'+crest(u.aim)+'<div><b>'+rule.name+'</b><p>'+rule.desc+'</p></div></div>'+
+    (reason?'<p class="hint">'+reason+'</p>':'')+(warning?'<p class="rescue">'+warning+'</p>':'');
 }
-
+function skillDetail(u,s){
+  const passive=s===u.pas||s===u.pas2||(u.side==='A'&&s.left===undefined&&s.cd===undefined);
+  const timing=passive?'Nội tại':s.kind==='phản ứng'?'Phản ứng':s.left?'Còn '+s.left+' lượt':s.cd?'Sẵn sàng · Hồi '+s.cd+' lượt':s.every?'Mỗi '+s.every+' lượt':'';
+  return '<div class="ruleRow">'+(s.art?'<img src="'+s.art+'" alt="">':'<i class="crest">'+glyph(passive?'lotus':'linh')+'</i>')+
+    '<div><b>'+s.n+'</b>'+(timing?'<small>'+timing+'</small>':'')+'<p>'+s.d+'</p></div></div>';
+}
+function info(id,page){
+  if(!S||S.over||busy)return;
+  const unit=S.units.find(v=>v.uid===id);
+  if(!unit||!alive(unit))return;
+  inspected=id;
+  const state=forecast?.after||S,u=state.units.find(v=>v.uid===id)||unit;
+  const box=$('inspect'),enemy=u.side==='E',skills=unitSkills(u),rows=effects(u);
+  const tabs=[];
+  if(enemy)tabs.push(['behavior','Hành vi',behaviorDetail(u,state)]);
+  tabs.push(['effects','Hiệu ứng',rows.map(e=>'<div class="effect"><i style="color:'+e.color+'">'+e.icon+'</i><div><b>'+e.name+'</b>'+
+    (e.num!==''?' · '+e.num:'')+'<p>'+e.desc+'</p></div></div>').join('')||'<p class="hint">Không có hiệu ứng nào đang hoạt động.</p>']);
+  if(skills.length)tabs.push(['skills','Kỹ năng',skills.map(s=>skillDetail(u,s)).join('')]);
+  const selected=page||tabs[0][0];
+  box.hidden=false;box.className=enemy?'unit':'unit right';
+  box.innerHTML='<header><i class="mini" style="'+face(u)+'"></i><div><b>'+u.name+'</b><small>'+u.tribe+' tộc'+
+    (u.el?' · '+u.el:'')+(forecast?' · <em>Sau chiêu</em>':'')+'</small></div>'+inspectClose+'</header>'+
+    '<div class="stats"><span>Máu <b>'+u.hp+'/'+u.max+'</b></span><span>Công <b>'+formatCY(+((u.dmg*(1+u.rage*(u.thi||0))).toFixed(2)))+'</b></span><span>Tốc <b>'+formatCY(u.spd)+'</b></span></div>'+
+    '<nav>'+tabs.map(([key,title])=>'<button data-tab="'+key+'" aria-pressed="'+(key===selected)+'">'+title+'</button>').join('')+'</nav>'+
+    tabs.map(([key,title,html])=>'<section tabindex="0" aria-label="'+title+'" '+(key===selected?'':'hidden')+'>'+html+'</section>').join('');
+  box.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>info(id,b.dataset.tab));
+}
 function openMenu(){
   if(!S||S.over)return;
   if(busy){
@@ -1907,7 +2070,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.6';
+const VER='0.99.7';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -2086,13 +2249,14 @@ function showMap(){closeInfo();document.querySelectorAll('.flt').forEach(e=>e.re
 function renderMap(){
   if(!RUN||!document.body.classList.contains('onmap'))return;
   const el=$('map'),W2=VW,H2=VH,x0=W2*.062,x1=W2*.93,y0=66,y1=H2-55,av=avail(),nf=nextFloor();
-  const X=f=>x0+(x1-x0)*f/(FLOORS-1);
-  const Y=(f,i)=>{const row=RUN.map[f],y=H2<390?(i+.5)/row.length:row[i].y;return y0+(y1-y0)*y};
+  const vertical=W2<=H2;
+  const X=(f,i)=>vertical?W2*(i+.5)/RUN.map[f].length:x0+(x1-x0)*f/(FLOORS-1);
+  const Y=(f,i)=>{if(vertical)return H2-124-(H2-232)*f/(FLOORS-1);const row=RUN.map[f],y=H2<390?(i+.5)/row.length:row[i].y;return y0+(y1-y0)*y};
   const visited=new Set(RUN.path.map(([f,i])=>f+'_'+i));
   let lines='';RUN.map.forEach((row,f)=>row.forEach((nd,i)=>nd.to.forEach(j=>{const on=visited.has(f+'_'+i)&&visited.has((f+1)+'_'+j);
-    const nx=f===RUN.f&&i===RUN.i&&RUN.jump==null;lines+='<line x1="'+X(f)+'" y1="'+Y(f,i)+'" x2="'+X(f+1)+'" y2="'+Y(f+1,j)+'" class="'+(on?'on':nx?'nx':'')+'"/>'})));
+    const nx=f===RUN.f&&i===RUN.i&&RUN.jump==null;lines+='<line x1="'+X(f,i)+'" y1="'+Y(f,i)+'" x2="'+X(f+1,j)+'" y2="'+Y(f+1,j)+'" class="'+(on?'on':nx?'nx':'')+'"/>'})));
   let nodes='';RUN.map.forEach((row,f)=>row.forEach((nd,i)=>{const T=NODE[nd.k],ok=f===nf&&av.includes(i),cur=f===RUN.f&&i===RUN.i,vis=visited.has(f+'_'+i);
-    nodes+='<button class="nd '+nd.k+(ok?' ok':'')+(cur?' cur':'')+(vis?' vis':'')+(f<nf&&!vis?' past':'')+'" style="left:'+X(f)+'px;top:'+Y(f,i)+'px;--c:'+T.c+'" aria-label="Tầng '+(f+1)+' · '+T.n+'" '+(ok?'onclick="enterNode('+i+')"':'disabled')+' title="'+T.n+'">'+(['drake','cuoi'].includes(nd.k)?'':glyph(nd.k))+'</button>'}));
+    nodes+='<button class="nd '+nd.k+(ok?' ok':'')+(cur?' cur':'')+(vis?' vis':'')+(f<nf&&!vis?' past':'')+'" style="left:'+X(f,i)+'px;top:'+Y(f,i)+'px;--c:'+T.c+'" aria-label="Tầng '+(f+1)+' · '+T.n+'" '+(ok?'onclick="enterNode('+i+')"':'disabled')+' title="'+T.n+'">'+(['drake','cuoi'].includes(nd.k)?'':glyph(nd.k))+'</button>'}));
   const team=TEAM.map(b=>{const d=RUN.dead.includes(b.id),hp=RUN.hp[b.id];return '<div class="tm'+(d?' dead':'')+'"><div class="pt" style="background-image:url('+(b.img||'voanh.png')+');background-size:'+((b.cp||'').split('/')[1]||'230%')+';background-position:'+((b.cp||'50% 5%').split('/')[0])+'"></div><div><b>'+b.sn+'</b><div class="bar"><i class="hp" style="width:'+(d?0:hp/b.hp*100)+'%"></i><span>'+(d?'gục':hp+'/'+b.hp)+'</span></div></div></div>'}).join('');
   el.innerHTML='<div class="mh"><div class="tt">Chương 1 · Quan đạo sương mù</div><div class="fl">Tầng '+Math.min(FLOORS,nf+1)+'/'+FLOORS+'</div></div>'+
     '<button class="supply" id="bag" aria-label="Vật phẩm chiến đấu" onclick="showBag()">'+glyph('potion')+'×'+(RUN.potions??START_POTIONS)+(SET.smoke?'<span class="haze">'+glyph('smoke')+'×'+(RUN.smokeUsed?0:1)+'</span>':'')+'</button>'+
@@ -2103,6 +2267,17 @@ function renderMap(){
 // ----- Cài đặt -----
 function glyph(k){
   const paths={
+    wounded:'M12 21 3.5 12.4C-2 6 6 0 12 6 18 0 26 6 20.5 12.4ZM12 6 9 11H15L11 16',
+    next:'M5 3H19M5 21H19M7 3V6Q7 9 12 12Q17 15 17 18V21M17 3V6Q17 9 12 12Q7 15 7 18V21M9 7H15M9 18L12 16 15 18',
+    retaliate:'M10 3 2 11 10 19V14C16 14 19 16 22 21 22 12 19 8 10 8Z',
+    avenge:'M12 2Q16 5 21 5C21 14 18 19 12 22 6 19 3 14 3 5Q8 5 12 2ZM8 8 16 16M16 8 8 16',
+    balance:'M12 2V21M7 21H17M3 6H21M6 6 2 15Q6 19 10 15ZM18 6 14 15Q18 19 22 15ZM2 15H10M14 15H22',
+    hunt:'M12 4a8 8 0 1 1-.01 0M12 1V7M12 17V23M1 12H7M17 12H23M12 10.5a1.5 1.5 0 1 1-.01 0',
+    party:'M12 4a3 3 0 1 1-.01 0M6 20v-2a6 6 0 0 1 12 0v2M4 7a2 2 0 1 1-.01 0M1 18v-1q0-4 5-4M20 7a2 2 0 1 1-.01 0M23 18v-1q0-4-5-4',
+    guard:'M12 2Q16 5 21 5C21 14 18 19 12 22 6 19 3 14 3 5Q8 5 12 2ZM8 12H16M12 8V16',
+    wait:'M8 5V19M16 5V19',
+    fallen:'M6 17C0 14 2 3 12 3S24 14 18 17V21H6ZM7 11 10 13M17 11 14 13M10 19V21M14 19V21',
+    guide:'M2 5Q7 3 12 7 17 3 22 5V20Q17 18 12 21 7 18 2 20ZM12 7V21',
     smoke:'M9 7H15V10C23 14 19 22 12 22C5 22 1 14 9 10ZM12 7Q12 3 16 4T21 2M8 16Q10 13 12 16T16 16',
     potion:'M9 2H15V5H9ZM10 5V8C1 13 4 22 12 22C20 22 23 13 14 8V5M6 12H18M12 14V19M9.5 16.5H14.5',
     lotus:'M12 22C5 19 5 11 12 2C19 11 19 19 12 22ZM12 22C4 21 2 16 1 9L7 13M12 22C20 21 22 16 23 9L17 13M2 22H22',
@@ -2206,7 +2381,7 @@ async function copyRep(){
   }catch(e){$('rep').select();b.textContent=document.execCommand('copy')?'Đã chép':'Chọn để chép'}
 }
 function shareRep(){const t=report();if(window.AndroidApp)return AndroidApp.share(t);if(navigator.share)navigator.share({text:t}).catch(()=>{})}
-function boot(){$('menu').innerHTML=glyph('gear');dbg('== Mở game v'+VER+' '+innerWidth+'x'+innerHeight);
+function boot(){$('aimHelp').innerHTML=glyph('guide')+'Hành vi';$('menu').innerHTML=glyph('gear');dbg('== Mở game v'+VER+' '+innerWidth+'x'+innerHeight);
   try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}if(RUN&&!RUN.map)RUN=null;showHome()}
 // ----- Màn hình chính -----
 function showHome(){

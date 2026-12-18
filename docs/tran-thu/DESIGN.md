@@ -1,6 +1,6 @@
 # Luân Hồi Đạo: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-18. Bản 0.99.6 điều chỉnh Toái Cốt và Địa Hỏa Long. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-18. Bản 0.99.7 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
@@ -338,11 +338,15 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
-## 6a. HUD chiến đấu (0.89)
+## 6a. HUD chiến đấu (0.99.7)
 
 - Tướng đến lượt có vòng sáng, chân dung nổi trên thanh lượt và thông tin ở góc trái dưới. Ấn (tên tạm) đặt tách nhẹ bên trái cụm kỹ năng. Có thể chọn Ấn trước hoặc sau chiêu. Chỉ đòn gây sát thương dùng Ấn. Giữ thế, đổi thế, Sát Cơ và Lôi Thần Thủ Hộ không dùng Ấn.
 - Chọn chiêu, chạm mục tiêu để xem trước, chạm lại để xác nhận. Đổi mục tiêu hoặc đổi Ấn để tính lại. Chạm nền trống để hủy. Dự báo máu, khiên, hiệu ứng, mục tiêu nảy và thanh lượt sau chiêu.
-- Tối đa 4 biểu tượng trạng thái dưới thanh máu, còn lại ghi +N. Khi chưa chọn chiêu, chạm một đơn vị để xem bảng ở phía đối diện. Danh sách trạng thái cuộn độc lập, kỹ năng cố định ở đáy, chạm để đọc. Sơ Hở chỉ tăng sát thương từ Vô Ảnh, khác Lộ Sơ Hở tăng sát thương từ mọi nguồn.
+- Tối đa 4 biểu tượng trạng thái dưới thanh máu, còn lại ghi +N. Khi chưa chọn chiêu, chạm một đơn vị để xem chi tiết. Trên màn hình ngang bảng hiện ở phía đối diện. Mỗi mục Hành vi, Hiệu ứng và Kỹ năng có phần nội dung cuộn riêng. Sơ Hở chỉ tăng sát thương từ Vô Ảnh, khác Lộ Sơ Hở tăng sát thương từ mọi nguồn.
+
+- Chạm nút trên thanh máu để xem đòn sắp tới, mục tiêu và lý do chọn đích. Quái thường và tinh anh hiển thị sát thương cùng chân dung tướng bị nhắm hoặc biểu tượng cả đội. Boss giữ cảnh báo chiêu. Tên hành vi nằm trong bảng chi tiết và hướng dẫn Hành vi. Các biểu tượng dùng chung giữa hai nơi và sân đấu.
+- Kết Liễu dùng trái tim nứt, Quấy Rối dùng đồng hồ cát, Trả Đũa dùng mũi tên quay lại, Báo Thù dùng khiên khắc chéo, Điều Tiết dùng cân, Truy Sát dùng tâm ngắm. Viền đỏ báo Khiêu khích. Viền xanh báo dự đoán sau chiêu. Đọc chi tiết không tiêu lượt, Ấn hay đổi mục tiêu. Chạm thanh máu hoặc nhân vật để chọn và xác nhận đòn.
+- APK giữ hướng ngang. Trên màn siêu rộng, giới hạn sân và nút điều khiển trong vùng giữa rộng tối đa 2,25 lần chiều cao. Web có thêm bố cục dọc cho cửa sổ hẹp, bản đồ xếp tầng từ dưới lên. Dùng chung tọa độ vẽ và vùng chạm. Chạy thêm `node tools/check-combat-layout.cjs` với Playwright và Chromium khi sửa giao diện chiến đấu.
 
 ## 6b. Biểu tượng chiêu (chốt 15/12)
 
@@ -415,13 +419,13 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.6 (53) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.7 (54) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
 Các thông số sau dùng để chơi thử những điểm còn mở bên dưới, chưa chốt cân bằng.
 
-- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Mục tiêu để tra quy tắc.
+- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Hành vi để tra quy tắc.
 - Bản đồ mới có nhánh Địa Hỏa Long tầng 5. Vòng chiêu là Trảo → Cuồng Triều → đánh thường. Thiêu Đốt mất một tầng sau lượt nạn nhân. Cuồng Triều kích nổ và giữ nguyên số tầng còn lại.
 - Tầng 10 chỉ có Thôn Thiên. Tạm dùng hình SVG và đánh thường. Thử 415 HP, 10 sát thương, 3 Tốc. Truy Sát chọn tướng hiện hình có sát thương cơ bản cao nhất, hòa chọn ô trước. Nuốt tốn lượt, bỏ qua Khiêu khích, bỏ qua lần nuốt nếu chỉ còn một tướng. Đánh thường vẫn chịu Khiêu khích.
 - Nuốt lượt 2 thì đến lượt 5 của boss mới tiêu hóa. Khiên 83, phá vỡ phản 124 sát thương, trả tướng về với máu đang có và tính lại thời gian chờ một lượt. Nếu không còn ai ở ngoài cứu thì đội thua.

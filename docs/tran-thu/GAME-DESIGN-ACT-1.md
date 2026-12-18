@@ -1,16 +1,16 @@
 # Game Design · Ghi nhớ Act 1 · 16/12/2026
 
-**Tiếp tục từ đây (18/12)** — Bản 0.99.6 giảm sát thương Toái Cốt lên địch phụ còn 50%, giữ nguyên hút máu theo máu thực mất. Địa Hỏa Long đổi 1 sát thương và 1 Tốc lấy 12 máu, tính Điều Tiết theo từng đòn. Bản 0.99.5 giữ hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích do hạ địch và Ấn qua các trận trong run. Có thể bỏ lượt và xem Đội hình trên bản đồ. Ma Vũ Điểu đã có hai dáng mới. Từ bản 0.99.4, Huyết Luyện trong thế Thủ tích 1 Chiến Ý mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ. Thế Công vẫn chỉ tính sát thương qua Khiên địch. Đang thử vật phẩm hỗ trợ chủ động, xem mục “Vật phẩm chiến đấu” trong [DESIGN.md](DESIGN.md). Cần chơi thử cân bằng khi tới tầng 10 với đội thiếu máu hoặc đã mất tướng. Xem mục “Cột đá và cú bổ nhào” trong [DESIGN.md](DESIGN.md). Thôn Thiên dưới đây là bản thử 0.94. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+**Tiếp tục từ đây (18/12)** — Bản 0.99.7 dùng biểu tượng hành vi trên đầu quái. Chạm để xem đòn tiếp theo và quy tắc chọn đích, kể cả khi đang xem trước. Bản 0.99.6 giảm sát thương Toái Cốt lên địch phụ còn 50%, giữ nguyên hút máu theo máu thực mất. Địa Hỏa Long đổi 1 sát thương và 1 Tốc lấy 12 máu, tính Điều Tiết theo từng đòn. Bản 0.99.5 giữ hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích do hạ địch và Ấn qua các trận trong run. Có thể bỏ lượt và xem Đội hình trên bản đồ. Ma Vũ Điểu đã có hai dáng mới. Từ bản 0.99.4, Huyết Luyện trong thế Thủ tích 1 Chiến Ý mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ. Thế Công vẫn chỉ tính sát thương qua Khiên địch. Đang thử vật phẩm hỗ trợ chủ động, xem mục “Vật phẩm chiến đấu” trong [DESIGN.md](DESIGN.md). Cần chơi thử cân bằng khi tới tầng 10 với đội thiếu máu hoặc đã mất tướng. Xem mục “Cột đá và cú bổ nhào” trong [DESIGN.md](DESIGN.md). Thôn Thiên dưới đây là bản thử 0.94. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
 
 ## Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.6 (53) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.7 (54) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
 Các thông số sau dùng để chơi thử những điểm còn mở bên dưới, chưa chốt cân bằng.
 
-- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Mục tiêu để tra quy tắc.
+- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Hành vi để tra quy tắc.
 - Bản đồ mới có nhánh Địa Hỏa Long tầng 5. Vòng chiêu là Trảo → Cuồng Triều → đánh thường. Thiêu Đốt mất một tầng sau lượt nạn nhân. Cuồng Triều kích nổ và giữ nguyên số tầng còn lại.
 - Tầng 10 chỉ có Thôn Thiên. Tạm dùng hình SVG và đánh thường. Thử 415 HP, 10 sát thương, 3 Tốc. Truy Sát chọn tướng hiện hình có sát thương cơ bản cao nhất, hòa chọn ô trước. Nuốt tốn lượt, bỏ qua Khiêu khích, bỏ qua lần nuốt nếu chỉ còn một tướng. Đánh thường vẫn chịu Khiêu khích.
 - Nuốt lượt 2 thì đến lượt 5 của boss mới tiêu hóa. Khiên 83, phá vỡ phản 124 sát thương, trả tướng về với máu đang có và tính lại thời gian chờ một lượt. Nếu không còn ai ở ngoài cứu thì đội thua.

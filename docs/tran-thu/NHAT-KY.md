@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-18
+- **0.99.7 · Giao diện chiến đấu** — Thay tên hành vi trên đầu quái bằng biểu tượng chạm được. Bảng chi tiết tách hành vi, hiệu ứng và kỹ năng, đọc được cả dự báo. Điều chỉnh sân và nút theo tỷ lệ màn hình, thêm bố cục dọc trên web. Giữ nguyên luật chiến đấu.
 - **0.99.6 · Toái Cốt** — Đủ 15 Chiến Ý, mục tiêu chính nhận toàn bộ sát thương, mỗi địch khác nhận 50%. Giữ luật áp Ấn, hút máu và phản ứng sau đòn.
 - **0.99.6 · Địa Hỏa Long** — Chuyển 1 sát thương và 1 Tốc thành 12 máu, được 221 HP, 7 sát thương, 6 Tốc. Điều Tiết tính riêng đòn thường và Trảo khi chọn thêm mục tiêu cho Cuồng Triều. Ghi từng lượt rồng vào nhật ký trận.
 
