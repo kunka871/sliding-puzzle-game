@@ -1,0 +1,101 @@
+:root{
+  --ivory:#ffe5ab;
+  --jade:#87f3da;
+  --brass:linear-gradient(115deg,#ffe5a3,#edc57d 54%,#bf9050);
+  --ink:linear-gradient(115deg,#202b3bfa,#0c131ff5);
+}
+button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
+
+/* Trang chủ */
+#home .heroes:before{
+  border-color:#e2ba733d;
+  box-shadow:0 0 0 5px #fac5750a,0 0 0 6px #fac57520,inset 0 0 42px #ffde9521;
+}
+#home .sigil{filter:drop-shadow(0 0 6px #ffc56752)}
+#home .t1{color:#ffebbd;text-shadow:0 2px 2px #1e1003,0 0 22px #f3ab483b}
+#home .hb button,#menu,#mgear,#carry,#passTurn.skip{
+  background:var(--ink);border-color:#b9955d99;border-radius:7px;
+  box-shadow:inset 0 1px #fff1,0 3px 9px #0005;
+}
+#home .hb button:not(.main) .glyph,.settings nav .glyph{color:#edc987}
+#home .hb .main,#modal .settings .pref button.on{
+  background:var(--brass);border-color:var(--ivory);
+  box-shadow:inset 0 0 0 2px #55360821,0 2px 14px #f0b26021;
+}
+#home .hb .main small{padding-inline-start:8px;border-left:1px solid #67451455}
+@media(min-aspect-ratio:5/2){
+  #home .homePanel{margin-left:calc(50vw - 92vh)}
+  #home .heroes{inset:0 calc(50vw - 98vh) 0 calc(50vw - 16vh)}
+}
+
+/* Bản đồ */
+#map line:not(.on):not(.nx){stroke:#d5c3ab52}
+#map line.on{stroke:#f2bd60}
+#map line.nx{stroke:#ffe8b2;stroke-dasharray:7 4}
+#map .nd:not(.vis,.ok,.past,.cuoi,.drake){opacity:.78}
+#map .nd.ok{
+  animation:none;box-shadow:0 0 16px #ffbf417a,inset 0 0 14px #cc8e4655;
+}
+#map .nd.ok:after,#bar .now:before,#acts .sk.on .ic:before{
+  content:'';position:absolute;left:50%;top:-5px;width:7px;height:7px;
+  background:var(--ivory);transform:translate(-50%,-50%) rotate(45deg);
+  box-shadow:0 0 0 1px #412c12,0 0 6px #ffd984;z-index:1;
+}
+#map .tm .hp{background:linear-gradient(#55bd94,#176449)}
+#map .tm .bar span{text-shadow:0 1px 2px #000,0 0 3px #000;font-size:10px}
+#carry{display:flex;gap:5px;align-items:center;justify-content:center;color:var(--ivory)}
+#map .partyDock{display:contents}
+@media(orientation:landscape) and (min-width:640px){
+  #map .partyDock{
+    display:flex;position:absolute;bottom:2vh;left:50%;transform:translateX(-50%);
+    background:var(--ink);border:1px solid #b9955d99;border-radius:8px;box-shadow:0 3px 12px #0006;
+  }
+  #map .team,#map #carry{position:static;transform:none;gap:0}
+  #map .tm{background:none;border:0;border-radius:0;border-right:1px solid #d3b47635}
+  #map #carry{border:0;background:#c0995721;box-shadow:none;gap:5px;white-space:nowrap}
+}
+@media(orientation:landscape) and (max-width:639px){
+  #map .tm .pt,#carry .glyph{display:none}
+  #map .team{gap:3px}
+}
+
+/* Chiến đấu */
+#bar{background:linear-gradient(90deg,transparent,#090d18a6 14% 86%,transparent);border-radius:24px}
+#bar .now:before{top:100%;width:5px;height:5px}
+#tl.future #bar:before{background:linear-gradient(90deg,transparent,var(--jade),transparent)}
+#tl.future #bar .now{border-color:var(--jade);box-shadow:0 0 10px #49ddc477}
+#tl.future #bar .now:before{background:var(--jade);box-shadow:0 0 4px #235d50}
+#tl.future:after{color:var(--jade)}
+.hud.acting .bar{border-color:var(--ivory)}
+.hud.targeted .bar{
+  border-color:var(--jade);box-shadow:0 0 0 1px #071810,0 0 0 2px var(--jade),0 0 12px #28e6b5;
+}
+.hud .bar span{text-shadow:0 1px 1px #000,0 0 3px #000,0 0 4px #000;white-space:nowrap}
+#acts .sk .ic:has(>.glyph){background:radial-gradient(circle at 45% 38%,#5b3f85,#211730 64%,#090716)}
+#acts .sk .ic>.glyph{width:71%;height:71%;color:#fff1df;filter:drop-shadow(0 1px 4px #cb94ff)}
+#acts .sk.on .ic{border-color:#fff1bc;box-shadow:0 0 0 2px #473323,0 0 0 3px #dfad61,0 0 14px #ffcf71}
+#acts .sk.on .lb{color:#fff3c6;text-shadow:0 0 6px #e8993b,0 2px 3px black}
+#acts .sk:disabled .ic:has(.cdn){filter:none;border-color:#817762}
+#acts .sk .cdn{background:#080e1bc9;color:#fff4d8;text-shadow:0 1px 4px black;font-size:clamp(18px,5vh,28px)}
+
+/* Cài đặt */
+#modal .settings nav .selected{
+  box-shadow:inset 3px 0 #f3ca81;background:linear-gradient(90deg,#d89d4844,#bd8f4621);
+}
+.settings .heading{background:linear-gradient(90deg,#ccac6920,transparent)}
+.settings .heading h3:after{display:none}
+#modal .settings .pref>div{background:#080f1bbd;border-radius:7px;gap:2px}
+#modal .settings .pref button:not(.on){background:transparent;border-color:#99805355;color:#f3dfbc}
+@media(min-width:700px) and (min-height:460px){
+  #modal .settings .pref{min-height:68px;font-size:15px}
+  #modal .settings .pref button{min-width:56px;min-height:44px}
+}
+@media(hover:hover){
+  #map .nd.ok:hover,#carry:hover,#acts .sk:enabled:hover .ic{filter:brightness(1.28)}
+}
+@media(prefers-reduced-motion:reduce){
+  .hud .bar .change{animation:none}
+}
+@media(orientation:landscape) and (max-width:560px){
+  #map .leg{top:51px;gap:1.5vw}
+}

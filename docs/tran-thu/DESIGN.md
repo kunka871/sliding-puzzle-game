@@ -1,6 +1,6 @@
 # Luân Hồi Đạo: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-18. Bản 0.99.7 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-18. Bản 0.99.8 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
@@ -338,7 +338,10 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
-## 6a. HUD chiến đấu (0.99.7)
+## 6a. HUD chiến đấu (0.99.8)
+
+- Viền vàng và dấu thoi đánh dấu lượt hiện tại và chiêu đang chọn. Khi xem trước, thanh lượt và viền máu của mục tiêu chuyển xanh ngọc. Nếu máu thay đổi, thanh máu hiển thị số hiện tại → số dự kiến. Hủy chiêu khôi phục số máu hiện tại / tối đa.
+- Trên bản đồ, dấu thoi vàng đánh dấu các điểm có thể đi. Thanh đội và nút Đội hình nằm cùng cụm trên màn ngang từ 640 px. Màn hẹp tách nút để chừa chỗ cho túi thuốc.
 
 - Tướng đến lượt có vòng sáng, chân dung nổi trên thanh lượt và thông tin ở góc trái dưới. Ấn (tên tạm) đặt tách nhẹ bên trái cụm kỹ năng. Có thể chọn Ấn trước hoặc sau chiêu. Chỉ đòn gây sát thương dùng Ấn. Giữ thế, đổi thế, Sát Cơ và Lôi Thần Thủ Hộ không dùng Ấn.
 - Chọn chiêu, chạm mục tiêu để xem trước, chạm lại để xác nhận. Đổi mục tiêu hoặc đổi Ấn để tính lại. Chạm nền trống để hủy. Dự báo máu, khiên, hiệu ứng, mục tiêu nảy và thanh lượt sau chiêu.
@@ -419,7 +422,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.7 (54) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.8 (55) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

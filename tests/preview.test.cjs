@@ -624,3 +624,16 @@ test('Bỏ lượt · xem trước và hủy giữ nguyên, xác nhận trừ h�
   assert.ok(!va.stealth&&!va.emp&&!va.burn);assert.equal(a.hp,54);
   assert.equal(va.t,100/va.spd);assert.deepEqual(S.marks.A,['Thổ']);
 `));
+
+test('Thanh máu hiển thị dự báo đúng đích và trở lại bình thường khi hủy',()=>run(`
+  turn(va);pick('atk');await tapUnit(a.uid);
+  const hp=forecast.after.units.find(u=>u.uid===a.uid).hp;
+  const bar=u=>$('h_'+u.uid).innerHTML;
+  assert.ok(bar(a).includes('<span>54 → '+hp+'</span>'));
+  await tapUnit(c.uid);
+  assert.ok(bar(a).includes('<span>54/54</span>'));
+  assert.ok(bar(c).includes('<span>24 → '));
+  cv.click({clientX:0,clientY:0});
+  assert.ok(bar(c).includes('<span>24/24</span>'));
+  assert.equal(S.turn,0);
+`));

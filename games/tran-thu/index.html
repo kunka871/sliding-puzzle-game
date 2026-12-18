@@ -369,7 +369,8 @@ body.onmap #map{display:block}
  #inspect,#inspect.right{width:min(96vw,460px);max-height:min(78vh,600px);left:0;right:0;margin:auto;padding:14px;font-size:14px}
  .aimBox.boss{font-size:clamp(11px,3vw,14px)}
 }
-</style></head><body>
+</style>
+<link rel="stylesheet" href="polish.css"></head><body>
 <canvas id="cv"></canvas>
 <div id="ui">
   <div id="tl"><div class="cap">Thứ tự lượt</div><div id="bar"></div></div>
@@ -1745,7 +1746,8 @@ function statusHUD(u,pct){
   const change=diff?'<i class="change '+(diff>0?'gain':'')+'" style="left:'+pct(Math.min(future.hp,u.hp))+'%;width:'+pct(Math.abs(diff))+'%"></i>':'';
   const sh=future?future.sh:u.sh;
   const shieldBar=sh?'<i class="sh '+((future||u).aeg?'lo':'')+'" style="width:'+pct(sh)+'%"></i>':'';
-  return info+resolveBar(u,future)+'<button type="button" aria-label="'+u.name+' · '+u.hp+'/'+u.max+'" class="bar"><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+change+shieldBar+'<span>'+u.hp+'/'+u.max+(u.sh?' +'+u.sh:'')+'</span></button><div class="badges">'+badges.join('')+'</div>';
+  const health=diff?u.hp+' → '+future.hp:u.hp+'/'+u.max+(u.sh?' +'+u.sh:'');
+  return info+resolveBar(u,future)+'<button type="button" aria-label="'+u.name+' · '+health+'" class="bar"><i class="hp" style="width:'+pct(u.hp)+'%"></i>'+change+shieldBar+'<span>'+health+'</span></button><div class="badges">'+badges.join('')+'</div>';
 }
 function timeline(){
   const state=forecast?.after||S, bar=$('bar');
@@ -1818,6 +1820,8 @@ function render(){
   timeline();
   for(const u of S.units){const el=$('h_'+u.uid),[x,y]=headPos(u);el.style.left=x+'px';el.style.top=y+'px';el.style.display=alive(u)?'flex':'none';
     const pct=v=>Math.max(0,Math.min(100,v/u.max*100));
+    el.classList.toggle('targeted',picks.includes(u));
+    el.classList.toggle('acting',cur===u&&!forecast);
     el.innerHTML=statusHUD(u,pct);
     el.onclick=e=>{
       if(!e.target.closest('.aimBox'))return tapUnit(u.uid);
@@ -1838,7 +1842,9 @@ function render(){
   }
   const my=!!h&&!busy&&!S.over, kid=(h||cur&&cur.side==='A'&&cur||heroes().find(alive)||{}).id,kit=KIT[kid]||KIT.voanh, ho=h||heroes().find(alive);
   const btn=(it)=>{const k=it.k,cd=k==='atk'?0:(ho&&ho.cdk[k])||0,off=(k==='bh'&&ho&&ho.swap),lb=k==='bh'?(ho&&ho.stance?'Sang thế Công':'Sang thế Thủ'):k==='atk'?'Đánh thường':k==='hold'?'Giữ thế':k==='ag'?'Thủ Hộ':SK[k].n;
-    return '<button class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic"><span>'+it.ic+'</span>'+(skillArt(kid,k)?'<img src="'+skillArt(kid,k)+'" alt="">':'')+''+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
+    const art=skillArt(kid,k);
+    const icon=art?'<img src="'+art+'" alt="">':glyph(k==='hold'?'guard':k);
+    return '<button class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic">'+icon+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
   controls(my,kit,btn);
   pillarHUD(my);
 }
@@ -2070,7 +2076,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.7';
+const VER='0.99.8';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -2260,13 +2266,15 @@ function renderMap(){
   const team=TEAM.map(b=>{const d=RUN.dead.includes(b.id),hp=RUN.hp[b.id];return '<div class="tm'+(d?' dead':'')+'"><div class="pt" style="background-image:url('+(b.img||'voanh.png')+');background-size:'+((b.cp||'').split('/')[1]||'230%')+';background-position:'+((b.cp||'50% 5%').split('/')[0])+'"></div><div><b>'+b.sn+'</b><div class="bar"><i class="hp" style="width:'+(d?0:hp/b.hp*100)+'%"></i><span>'+(d?'gục':hp+'/'+b.hp)+'</span></div></div></div>'}).join('');
   el.innerHTML='<div class="mh"><div class="tt">Chương 1 · Quan đạo sương mù</div><div class="fl">Tầng '+Math.min(FLOORS,nf+1)+'/'+FLOORS+'</div></div>'+
     '<button class="supply" id="bag" aria-label="Vật phẩm chiến đấu" onclick="showBag()">'+glyph('potion')+'×'+(RUN.potions??START_POTIONS)+(SET.smoke?'<span class="haze">'+glyph('smoke')+'×'+(RUN.smokeUsed?0:1)+'</span>':'')+'</button>'+
-    '<button id="carry" onclick="showCarry()">Đội hình</button>'+
-    '<svg class="roads" width="'+W2+'" height="'+H2+'">'+lines+'</svg>'+nodes+'<div class="team">'+team+'</div>'+
+    '<svg class="roads" width="'+W2+'" height="'+H2+'">'+lines+'</svg>'+nodes+'<div class="partyDock"><div class="team">'+team+'</div><button id="carry" onclick="showCarry()">'+glyph('party')+'Đội hình</button></div>'+
     '<div class="leg">'+Object.entries(NODE).map(([k,t])=>'<span><i style="color:'+t.c+'">'+glyph(k)+'</i>'+t.n+'</span>').join('')+'</div><button id="mgear" aria-label="Cài đặt" onclick="openSettings()">'+glyph('gear')+'</button>'}
 
 // ----- Cài đặt -----
 function glyph(k){
   const paths={
+    sm:'M1 12Q12 0 23 12Q12 24 1 12ZM12 8Q8 12 12 16Q16 12 12 8ZM12 1V4M12 20V23',
+    ks:'M2 19Q6 7 21 2Q10 9 2 19ZM6 22Q11 11 22 7Q14 13 6 22Z',
+    atk:'M7 14L17 4L22 2L20 7L10 17ZM4 12L12 20M8 16L3 21M2 20L4 22',
     wounded:'M12 21 3.5 12.4C-2 6 6 0 12 6 18 0 26 6 20.5 12.4ZM12 6 9 11H15L11 16',
     next:'M5 3H19M5 21H19M7 3V6Q7 9 12 12Q17 15 17 18V21M17 3V6Q17 9 12 12Q7 15 7 18V21M9 7H15M9 18L12 16 15 18',
     retaliate:'M10 3 2 11 10 19V14C16 14 19 16 22 21 22 12 19 8 10 8Z',
