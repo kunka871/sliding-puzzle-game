@@ -1,16 +1,16 @@
 # Game Design · Ghi nhớ Act 1 · 16/12/2026
 
-**Tiếp tục từ đây** — Bàn hai kỹ năng chủ động của boss cuối Act 1. Chủ dự án chưa ưng các chiêu đã đề xuất. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+**Tiếp tục từ đây (18/12)** — Bản 0.99.7 dùng biểu tượng hành vi trên đầu quái. Chạm để xem đòn tiếp theo và quy tắc chọn đích, kể cả khi đang xem trước. Bản 0.99.6 giảm sát thương Toái Cốt lên địch phụ còn 50%, giữ nguyên hút máu theo máu thực mất. Địa Hỏa Long đổi 1 sát thương và 1 Tốc lấy 12 máu, tính Điều Tiết theo từng đòn. Bản 0.99.5 giữ hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích do hạ địch và Ấn qua các trận trong run. Có thể bỏ lượt và xem Đội hình trên bản đồ. Ma Vũ Điểu đã có hai dáng mới. Từ bản 0.99.4, Huyết Luyện trong thế Thủ tích 1 Chiến Ý mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ. Thế Công vẫn chỉ tính sát thương qua Khiên địch. Đang thử vật phẩm hỗ trợ chủ động, xem mục “Vật phẩm chiến đấu” trong [DESIGN.md](DESIGN.md). Cần chơi thử cân bằng khi tới tầng 10 với đội thiếu máu hoặc đã mất tướng. Xem mục “Cột đá và cú bổ nhào” trong [DESIGN.md](DESIGN.md). Thôn Thiên dưới đây là bản thử 0.94. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
 
 ## Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.94 (42) đã có hai boss. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.7 (54) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
 Các thông số sau dùng để chơi thử những điểm còn mở bên dưới, chưa chốt cân bằng.
 
-- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Mục tiêu để tra quy tắc.
+- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Hành vi để tra quy tắc.
 - Bản đồ mới có nhánh Địa Hỏa Long tầng 5. Vòng chiêu là Trảo → Cuồng Triều → đánh thường. Thiêu Đốt mất một tầng sau lượt nạn nhân. Cuồng Triều kích nổ và giữ nguyên số tầng còn lại.
 - Tầng 10 chỉ có Thôn Thiên. Tạm dùng hình SVG và đánh thường. Thử 415 HP, 10 sát thương, 3 Tốc. Truy Sát chọn tướng hiện hình có sát thương cơ bản cao nhất, hòa chọn ô trước. Nuốt tốn lượt, bỏ qua Khiêu khích, bỏ qua lần nuốt nếu chỉ còn một tướng. Đánh thường vẫn chịu Khiêu khích.
 - Nuốt lượt 2 thì đến lượt 5 của boss mới tiêu hóa. Khiên 83, phá vỡ phản 124 sát thương, trả tướng về với máu đang có và tính lại thời gian chờ một lượt. Nếu không còn ai ở ngoài cứu thì đội thua.
@@ -24,7 +24,7 @@ Các thông số sau dùng để chơi thử những điểm còn mở bên dư�
 
 ## Địa Hỏa Long · Infernal Drake
 
-Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Tạm thử 195 HP, 10 sát thương cơ bản, Tốc 7, tổng 300 điểm stat. Thay đề xuất cũ 223/6/7.
+Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Bản thử 0.99.6 có 221 HP, 7 sát thương cơ bản và Tốc 6. Tổng ngân sách vẫn là 221 + 7 × 7 + 6 × 5 = 300 điểm. Khi thời điểm hành động và Tốc bằng nhau, tướng đi trước rồng.
 
 | Tên đã chốt | Quy tắc |
 |---|---|
@@ -32,7 +32,11 @@ Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm
 | Địa Nham Trảo · Magma Claw | Đơn mục tiêu 150% sát thương cơ bản, Thiêu Đốt 2 lượt, mỗi lượt 5% HP tối đa mục tiêu. |
 | Địa Hỏa Cuồng Triều · Molten Deluge | Toàn đội 75% sát thương cơ bản. Nổ 5% HP tối đa mỗi tầng còn lại rồi áp lại đúng số tầng ấy. Còn 1 nổ 5% và giữ 1, còn 2 nổ 10% và giữ 2, không có tầng thì không tự cháy. |
 
-Tính thưởng Linh tộc +20% cho phần trực tiếp thì đòn thường 12, chiêu 1 là 18, chiêu 2 là 9 mỗi đích trước hiệu ứng khác. Còn mở lịch chiêu, cách làm tròn Thiêu Đốt và quan hệ với Bén Lửa cũ. Bộ PNG Infernal-Drake.zip đã có đủ boss và ba icon. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
+Sau thưởng Linh tộc 20% và làm tròn xuống, đòn thường gây 8, Trảo gây 12 và Cuồng Triều gây 6 mỗi tướng trước hiệu ứng khác. Trảo để lại 6 máu nếu Vô Ảnh đang đầy máu và không có Khiên. Nếu Vô Ảnh dùng Sát Cơ trước, Trảo chuyển sang Lục Thiểm khi cả đội đầy máu.
+
+Điều Tiết xét riêng sát thương của đòn hiện tại, Khiên và Thiêu Đốt đến đợt quét kế tiếp. Rồng ưu tiên đưa thêm một tướng vào ngưỡng gục bởi Cuồng Triều. Sau đó mới xét hạ trực tiếp hoặc bằng Thiêu Đốt, rồi đến người còn thiếu ít sát thương nhất để vào ngưỡng. Nếu mọi mục tiêu hợp lệ đều sẽ gục, rồng đánh người còn ít máu cộng Khiên nhất. Vẫn tuân theo Khiêu khích và ẩn thân. Không đoán hành động sắp tới của người chơi.
+
+Bộ PNG Infernal-Drake.zip đã có đủ boss và ba icon. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
 
 ## Boss cuối Act 1 · Thôn Thiên (tên tạm)
 

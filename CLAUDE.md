@@ -1,8 +1,21 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-Ưu tiên đọc docs/tran-thu/GAME-DESIGN-ACT-1.md cho các quyết định sau 0.93.
+## Bàn giao cho Claude · Luân Hồi Đạo 0.99.7 (54)
 
-Bản thử 0.94 · Xem quy ước thử nghiệm trong GAME-DESIGN-ACT-1.md. Để đối chiếu hành vi cũ, đọc docs/tran-thu/BAN-GIAO-0.93.md trước khi tiếp tục phần hành vi quái.
+Nhánh `codex/hanh-vi-combat` nối tiếp `codex/act1-094` của PR #3. Bản chơi thử 0.99.7 ở commit `e5d1f98`. Khi review, lấy SHA mới nhất của PR, đối chiếu với nhánh đích và ghi kết luận theo [AGENTS.md](AGENTS.md). Không sửa trực tiếp trên nhánh Codex.
+
+Đọc [Ghi nhớ Act 1](docs/tran-thu/GAME-DESIGN-ACT-1.md), [nhật ký mới nhất](docs/tran-thu/NHAT-KY.md) và các mục tương ứng trong [thiết kế hiện hành](docs/tran-thu/DESIGN.md). Thôn Thiên là boss thử nghiệm cũ. Ma Vũ Điểu ở tầng 10 của run mới.
+
+### Ưu tiên kiểm tra
+
+- **Giao diện 0.99.7** · Chạm biểu tượng trên đầu quái để xem đòn kế và hành vi. Chạm thanh máu để chọn đích. Mở và đóng chi tiết khi đang xem trước phải giữ chiêu, Ấn, mục tiêu và lượt. Kiểm tra cả nhóm bốn địch, Khiêu khích, ẩn thân, dự báo hạ gục và khi Ma Vũ Điểu bay vào sương. APK giữ hướng ngang. Web hỗ trợ cả cửa sổ dọc và màn siêu rộng.
+- **Cân bằng 0.99.6** · Toái Cốt đủ 15 Chiến Ý gây 100% lên đích chính và 50% lên từng đích phụ. Địa Hỏa Long có 221 máu, 7 sát thương, 6 Tốc. Điều Tiết tính riêng Trảo và đánh thường. Kiểm tra đòn thực tế so với dự báo khi đổi đích.
+- **Xuyên trận 0.99.5** · Kiểm tra hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích từ hạ địch và Ấn khi qua ô nghỉ, tải lại, đánh lại và bắt đầu run mới. Bỏ lượt vẫn tính hiệu ứng cuối lượt.
+- **Các bản trước** · Kiểm tra trụ đá chặn Không Kích, thuốc tốn lượt, Chiến Ý khi Khiên đỡ sát thương, hiệu ứng âm thanh và số nhịp của đòn diện rộng. Bom Khói là tùy chọn thử nghiệm, mặc định tắt.
+
+Từ gốc repo, chạy `node --test tests/*.test.cjs` với Node.js 22 trở lên. Khi có Playwright và Chromium, chạy lần lượt `node tools/check-tran-thu.cjs` và `node tools/check-combat-layout.cjs`. Đặt `CHROMIUM_PATH` nếu Chromium ở đường dẫn khác `/usr/bin/chromium`. Còn cần kiểm tra thao tác trên Android thật và cân bằng cả run, nhất là lượng máu còn lại sau tầng 5.
+
+Bản APK thử đã giao dùng mã gói `vn.tranthu.game.mavu`. Cấu hình build chuẩn trong repo dùng `vn.tranthu.game`. Khi thử cài đè cần cùng mã gói và chứng chỉ ký. Không đưa khóa ký lên Git.
 
 File này dành cho mọi phiên AI làm việc trên repo. Đọc hết trước khi làm gì.
 

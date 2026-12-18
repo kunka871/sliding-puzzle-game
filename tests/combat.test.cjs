@@ -35,7 +35,7 @@ for (const kind of ['linh', 'tinhanh', 'drake', 'cuoi']) {
     const { state, play, heroes, foes, alive } = loadBattle(kind);
     assert.equal(heroes().length, 3);
     assert.ok(foes().length > 0);
-    if (kind === 'cuoi') assert.deepEqual(Array.from(foes(), u => u.id).sort(), ['devourer']);
+    if (kind === 'cuoi') assert.deepEqual(Array.from(foes(), u => u.id).sort(), ['mavu']);
     for (const team of [heroes(), foes()]) {
       assert.equal(new Set(team.map(u => u.slot)).size, team.length);
     }

@@ -1,6 +1,6 @@
 # Luân Hồi Đạo: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-17. Xem mục thử nghiệm 0.94 ở cuối tài liệu cho các thay đổi mới nhất. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-18. Bản 0.99.7 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
@@ -30,7 +30,13 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Bản đồ rẽ nhánh:** trận thường, trận khó, shop, hồi máu, sự kiện, trùm. Có vàng để mua ở shop.
 - **Phần thưởng nhiều loại:** buff, giảm sức địch, hồi máu, hồi sinh, đồ, Ấn, quân mới.
 - **Đồ:** mỗi run build lại từ đầu. Đồ có nội tại thiên về cơ chế hơn chỉ số, ghép được (chi tiết chưa chốt).
-- **Run dài nhưng phải thú vị:** lưu sau mỗi nút, chia chương, mỗi chương có bộ địch và trùm riêng.
+- **Mỗi run chơi một Act**, lưu sau mỗi nút. Mỗi Act có bộ địch và trùm riêng. Qua Act mới, build lại từ đầu. Độ phức tạp tăng dần, chỉ số gốc giữ nguyên.
+
+### Viện trợ giữa các Act (thiết kế, chưa cài trong 0.94)
+- Lưu đội hình và build khi hoàn thành Act. Từ mốc 50% của Act sau, người chơi có thể mượn một tướng từ đội hình đã lưu để thay một tướng trong đúng một trận. Hết trận, tướng được thay trở lại đội.
+- **Tướng viện trợ có thể gục trong trận mà vẫn còn nguyên trong bản lưu**, kể cả khi đội thua. Build đã lưu được bảo toàn.
+- Khi cân bằng, mỗi thử thách cần có cách hóa giải mà người chơi có thể nhận ra và thực hiện. Kiểm tra cả trường hợp đội hiện tại tự vượt trận và trường hợp tướng mượn quá mạnh khiến cách chơi nào cũng như nhau.
+- Còn mở việc giới hạn số lần mượn, cách tính mốc 50% trên bản đồ rẽ nhánh và phạm vi chọn đội hình cũ khi đã qua nhiều Act.
 
 ### Run thử 10 trận (bản tối giản, chốt 15/12, cài 0.78)
 - Đội cố định 3 tướng (chưa có màn chọn 5 lấy 3). Bản đồ 10 tầng sinh ngẫu nhiên, đi trái sang phải, mỗi tầng 2–3 nút nối rẽ nhánh không cắt chéo.
@@ -305,7 +311,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Kiểu sát thương (chốt 14/12): diện rộng, lan sét**, bù cho Blight đơn mục tiêu.
 - **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
 - **Bộ chiêu (khung do chủ dự án đặt, 14/12):**
-  - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì giáng **6 tia sét: mỗi tia đánh kẻ địch còn nhiều % máu nhất 60% sát thương cơ bản, rồi lan sang 2 kẻ địch kế tiếp (theo % máu) 50%** (sửa 16/12, bản 0.88. Lịch sử: 6 tia 35% ngẫu nhiên quá yếu → 0.84: 6 đợt × 40% lên toàn bộ địch, quét sạch bãi ngay lượt 2 → bản này: tổng tương đương khi đông quái nhưng không quét sạch, mạnh hơn khi ít quái). **Đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống** (chốt 15/12). Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
+  - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì tự giáng **6 tia sét**. Trước mỗi tia, xếp địch còn sống trên sân theo tỷ lệ máu giảm dần, hòa thì ưu tiên ô nhỏ. Tia chính đánh mục tiêu đầu tiên với hệ số **60%** nếu còn từ 3 địch, **75%** nếu còn 2, **90%** nếu chỉ còn 1. Lan sang tối đa hai địch kế tiếp, mỗi địch chịu 50% sát thương cơ bản. Khi địch gục, tính lại hệ số từ tia tiếp theo. **Đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống** (chốt 15/12). Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
   - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Lôi Giáp cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
   - **Chiêu 2, Chưởng Tâm Lôi** (掌心雷, hồi 1; đổi từ "Nhất Thiểm" 14/12, thuật pháp sấm sét dân gian Đạo giáo): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác: 25% sát thương của đòn chính (chốt 14/12, ăn theo mọi cộng thêm của đòn chính như Ấn Hoả, ×2). Sau đòn chính, loại mục tiêu chính và địch đã gục. Ưu tiên tỷ lệ máu cao nhất, rồi máu hiện tại cao nhất. Nếu vẫn hòa, chọn ngẫu nhiên, giữ kết quả trong lượt để xem trước và thi triển trùng nhau.
   - **Lôi Kiếp là nội tại** (chốt 14/12): không bị cấm chiêu khoá. Đủ 6 tầng thì tự kích ngay; nếu đang trong lượt địch thì kích sau khi đòn của địch xong.
@@ -316,13 +322,14 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 | | Tên | Hiệu ứng |
 |---|---|---|
 | **Nội tại** | **Huyết Chiến** (血戰) / **Blood War** (đổi tên 16/12) | Hút máu 50% tổng máu địch thực mất do đòn trực tiếp. Quỷ tộc tăng lượng hồi lên 60%, làm tròn xuống một lần sau khi cộng thưởng. Khiên và sát thương dư không cho hút máu. **Vào trận ở thế Công.** |
-| **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Rudhira Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công:** mọi đòn ×1,5; mỗi 1 sát thương gây ra được **0,5 Chiến Ý**. **Thế Thủ:** Khiêu khích, **không được đánh thường** (nút "Giữ thế" để qua lượt); mỗi 1 sát thương **thực nhận** (sau khiên) được **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
-| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Tiêu hết Chiến Ý. Sát thương bằng 100% sát thương cơ bản + 2 × Chiến Ý, kể cả nửa điểm. Thế Công nhân toàn bộ kết quả với 1,5. Dưới 15 đánh một địch. Đủ 15 đánh tất cả địch còn sống cùng lúc bằng một cú đấm. |
+| **Chiêu 1** | **Huyết Quỷ Quyền Thức** / **Rudhira Fistwork** (làm lại 16/12, thay Bất Hoại) · đổi thế, không hồi chiêu | Mỗi lượt đổi thế 1 lần, **không mất lượt**. **Thế Công** nhân sát thương mọi đòn lên 1,5 lần. Mỗi điểm sát thương gây ra sau Khiên tích **1 Chiến Ý**. **Thế Thủ** khiêu khích địch và **không được đánh thường**. Dùng Giữ thế để qua lượt. Mỗi điểm sát thương nhận vào, **kể cả phần Khiên đỡ**, tích **1 Chiến Ý**. **Bỏ phản đòn** (nhiều cơ chế quá thì mạnh). Đổi thế thì đổi ảnh |
+| **Chiêu 2** | **Toái Cốt** (碎骨) / **Bonebreaker** · hồi 3 (làm lại 16/12) | Tiêu hết Chiến Ý. Sát thương bằng 100% sát thương cơ bản + 2 × Chiến Ý. Thế Công nhân toàn bộ kết quả với 1,5. Dưới 15 đánh một địch. Đủ 15 đánh tất cả địch còn sống cùng lúc. Đích chính nhận 100%, địch khác nhận 50% trước khi làm tròn xuống và trừ Khiên. Thế Công gây 51 và 25, thế Thủ gây 34 và 17 khi không có hiệu ứng khác. |
 
-- **Chiến Ý** (戰意) có trần 15, vào trận bằng 0 và không tự giảm. Toái Cốt không tự tích Chiến Ý.
+- **Chiến Ý** (戰意) có trần 15, đầu run bằng 0 và không tự giảm. Toái Cốt không tự tích Chiến Ý.
+- **Hiển thị từ 0.97** · Thanh Chiến Ý riêng trên máu Huyết Luyện luôn hiện số điểm hiện tại. Khi chọn mục tiêu, mũi tên chỉ số điểm dự kiến sau lượt. Hủy chọn giữ nguyên điểm. Khi đủ 15, thanh sáng vàng. Giữ thế chỉ kết thúc lượt, không tự cộng điểm.
 - **Một cú đấm diện rộng** tiêu một Ấn nếu đã chọn. Đích chính nhận hiệu ứng Ấn. Tính Vụ Ảnh và khiên riêng cho từng địch. Xử lý xong sát thương trực tiếp trên cả nhóm rồi mới chạy phản ứng. Phong Linh tích một đốm. Huyết Chiến gộp lượng hồi một lần nếu Huyết Luyện còn sống.
 - Thế Thủ giữ Khiêu khích, vẫn được hút máu bằng Toái Cốt. Đổi sang Công trước khi đấm tăng sát thương nhưng bỏ hở đồng đội.
-- Tổ hợp: Lôi Giáp của Lục Thiểm che Huyết Luyện thì nó tích ít Chiến Ý hơn; Toái Cốt diện rộng cùng nhịp với Lôi Kiếp để quét bãi.
+- Lôi Giáp của Lục Thiểm vừa bảo vệ Huyết Luyện vừa giúp giữ nguyên tốc độ tích Chiến Ý khi Thủ. Đòn 12 sát thương bị Khiên đỡ 8 vẫn tích 12 điểm. Phản sét không cộng thêm điểm cho Huyết Luyện. Thiêu Đốt cuối lượt vẫn tích điểm nếu Khiên đỡ hết.
 - Bộ cũ 14/12 (Chiến Huyết, Bất Hoại có phản 50%, Toái Cốt 200% chỉ ngoài thế): đứng thủ cả trận, taunt vô hạn quá mạnh.
 - Đã bỏ: bản đầu (Thế phản đòn hồi 4 + Khiêu khích kèm khiên); luật "dùng Toái Cốt xong lượt sau không được về thế thủ" (thừa).
 - **Chỉ số bản 0.91** · Máu 40 · Sát thương 30/7 · Tốc 6. Ảnh: thế thường `art/huyetluyen.png` (khoanh tay), thế Bất Hoại `art/huyetluyen_the.png` (hạ tấn).
@@ -331,11 +338,15 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
-## 6a. HUD chiến đấu (0.89)
+## 6a. HUD chiến đấu (0.99.7)
 
 - Tướng đến lượt có vòng sáng, chân dung nổi trên thanh lượt và thông tin ở góc trái dưới. Ấn (tên tạm) đặt tách nhẹ bên trái cụm kỹ năng. Có thể chọn Ấn trước hoặc sau chiêu. Chỉ đòn gây sát thương dùng Ấn. Giữ thế, đổi thế, Sát Cơ và Lôi Thần Thủ Hộ không dùng Ấn.
 - Chọn chiêu, chạm mục tiêu để xem trước, chạm lại để xác nhận. Đổi mục tiêu hoặc đổi Ấn để tính lại. Chạm nền trống để hủy. Dự báo máu, khiên, hiệu ứng, mục tiêu nảy và thanh lượt sau chiêu.
-- Tối đa 4 biểu tượng trạng thái dưới thanh máu, còn lại ghi +N. Khi chưa chọn chiêu, chạm một đơn vị để xem bảng ở phía đối diện. Danh sách trạng thái cuộn độc lập, kỹ năng cố định ở đáy, chạm để đọc. Sơ Hở chỉ tăng sát thương từ Vô Ảnh, khác Lộ Sơ Hở tăng sát thương từ mọi nguồn.
+- Tối đa 4 biểu tượng trạng thái dưới thanh máu, còn lại ghi +N. Khi chưa chọn chiêu, chạm một đơn vị để xem chi tiết. Trên màn hình ngang bảng hiện ở phía đối diện. Mỗi mục Hành vi, Hiệu ứng và Kỹ năng có phần nội dung cuộn riêng. Sơ Hở chỉ tăng sát thương từ Vô Ảnh, khác Lộ Sơ Hở tăng sát thương từ mọi nguồn.
+
+- Chạm nút trên thanh máu để xem đòn sắp tới, mục tiêu và lý do chọn đích. Quái thường và tinh anh hiển thị sát thương cùng chân dung tướng bị nhắm hoặc biểu tượng cả đội. Boss giữ cảnh báo chiêu. Tên hành vi nằm trong bảng chi tiết và hướng dẫn Hành vi. Các biểu tượng dùng chung giữa hai nơi và sân đấu.
+- Kết Liễu dùng trái tim nứt, Quấy Rối dùng đồng hồ cát, Trả Đũa dùng mũi tên quay lại, Báo Thù dùng khiên khắc chéo, Điều Tiết dùng cân, Truy Sát dùng tâm ngắm. Viền đỏ báo Khiêu khích. Viền xanh báo dự đoán sau chiêu. Đọc chi tiết không tiêu lượt, Ấn hay đổi mục tiêu. Chạm thanh máu hoặc nhân vật để chọn và xác nhận đòn.
+- APK giữ hướng ngang. Trên màn siêu rộng, giới hạn sân và nút điều khiển trong vùng giữa rộng tối đa 2,25 lần chiều cao. Web có thêm bố cục dọc cho cửa sổ hẹp, bản đồ xếp tầng từ dưới lên. Dùng chung tọa độ vẽ và vùng chạm. Chạy thêm `node tools/check-combat-layout.cjs` với Playwright và Chromium khi sửa giao diện chiến đấu.
 
 ## 6b. Biểu tượng chiêu (chốt 15/12)
 
@@ -357,17 +368,64 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ## Thiết kế sau bản 0.93 · Act 1 · 16/12/2026
 
-**Tiếp tục từ đây** — Bàn hai kỹ năng chủ động của boss cuối Act 1. Chủ dự án chưa ưng các chiêu đã đề xuất. Ưu tiên trao đổi nhanh từng điểm, chốt rồi mới sửa code. Không tự tạo thêm ảnh.
+### Lôi Kiếp và âm thanh (17/12, bản thử 0.99)
+
+- Giữ thứ tự tính sát thương và phản ứng từng nhát. Hoạt ảnh gom tia chính và tia lan vào cùng một nhịp, có vòng sáng sáu dấu và sét phân nhánh. Sáu nhịp mất khoảng 0,93 giây ở 1× khi không có phản ứng chen vào. Cuối chuỗi hiện tổng máu và Khiên thực mất trên từng địch.
+- Hiệu ứng âm thanh chạy tại máy sau lần chạm đầu tiên. Cài đặt lưu bốn mức Tắt, Nhỏ, Vừa, To. Mặc định Vừa. Dự báo và bot không phát âm thanh.
+- Từ 0.99, Lục Thiểm dùng bản thu [Storm, Thunderbolts](https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg) của Jc Guan, PDSounds 301, thuộc phạm vi công cộng. Các đoạn thu đã cắt, điều chỉnh cao độ, lọc và phối stereo trong `thunder.js`. Mỗi tia Lôi Kiếp có một tiếng sét riêng. Tia cuối có đuôi sấm dài 2,35 giây, tiếp tục ngân khi đã chuyển lượt. Chơi nhanh giảm âm lượng các lớp chồng nhau và giữ cao độ gốc của bản phối.
+
+### Trạng thái giữa các trận và bỏ lượt (17/12, bản thử 0.99.5)
+
+- Sau khi thắng, lưu hồi chiêu của từng tướng còn sống, Chiến Ý của Huyết Luyện, trống Lôi Kiếp của Lục Thiểm, Tập Kích chưa dùng của Vô Ảnh và tối đa một Ấn của đội. Nếu hai Ấn giống nhau, tự giữ một. Nút **Đội hình** trên bản đồ cho xem những gì còn lại.
+- Chỉ lượt của chính tướng đó mới giảm hồi chiêu. Ô nghỉ giữ nguyên các tài nguyên và hồi chiêu. Đánh lại dùng đúng trạng thái lúc vào trận. Đấu thử và run mới bắt đầu riêng.
+- Tập Kích do hạ địch cho Vô Ảnh ẩn thân và chí mạng ở lượt kế tiếp, kể cả khi lượt ấy thuộc trận sau. Bỏ lượt sẽ mất cơ hội này. Ẩn thân từ Sát Cơ, dấu Sơ Hở, Khiên, Thiêu Đốt và các hiệu ứng tạm thời khác kết thúc cùng trận. Huyết Luyện vào trận ở thế Công.
+- **Bỏ lượt** cho xem thứ tự hành động tiếp theo trước khi xác nhận. Tướng không đánh, không tiêu Ấn. Hồi chiêu, Thiêu Đốt và nội tại vẫn tính bình thường. Ví dụ, nếu Lục Thiểm mang 5 trống sang trận sau, trống thứ 6 ở đầu lượt vẫn dẫn tới Lôi Kiếp dù chọn bỏ lượt. Huyết Luyện ở thế Thủ dùng **Giữ thế**. Khi Ma Vũ Điểu ẩn trong sương, giữ nút **Chờ lượt** của cơ chế trụ đá.
+- Ma Vũ Điểu dùng hai hình riêng. Dưới đất, nó hạ mình chực vồ (`mavu.webp`). Khi chuẩn bị Không Kích, nó xòe cánh, chìa vuốt và ẩn một phần trong sương (`mavu-air.webp`).
+
+### Đòn cận chiến và diện rộng (17/12, bản thử 0.99.1)
+
+- Vô Ảnh chém kèm tiếng kim loại sắc. Đoạt Mệnh đổi hướng và tiếng chém ở nhát thứ hai nếu địch còn sống. Sát Cơ có tiếng lướt riêng. Huyết Luyện đánh thường có tiếng đấm trầm và sóng xung kích. Toái Cốt có tiếng va đập nặng hơn và chỉ ra một đòn kể cả khi đủ 15 Chiến Ý.
+- Một đợt diện rộng chỉ có một động tác và một tiếng va chạm. Mỗi mục tiêu vẫn có số sát thương và Khiên riêng. Địa Chấn của Thạch Tâm và Phong Nhận của Mê Vụ Phong Linh trúng cả đội trước khi xử lý phản đòn. Nếu Lôi Giáp hạ kẻ ra chiêu, các mục tiêu còn lại vẫn nhận đợt đó. Tia lan từ Ấn Lôi hiện đồng thời.
+- Long Quyển Phong của Ma Vũ Điểu giữ ba đợt riêng, mỗi đợt quét toàn đội. Lôi Kiếp giữ sáu tia. Chưởng Tâm Lôi vẫn có nhịp nảy.
+- Bản phối cục bộ trong `melee.js` dùng các nguồn CC0 [37 Hits/Punches](https://opengameart.org/content/37-hitspunches) của Independent.nu, [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) và [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) của artisticdude.
+
+### Vật phẩm chiến đấu (17/12, bản thử 0.96)
+
+- **Thuốc hồi máu** chỉ cho phép tướng đang đến lượt tự uống. Xác nhận uống kết thúc lượt, vẫn tính Thiêu Đốt, hiệu ứng và hồi chiêu như thường lệ. Không tiêu Ấn để uống thuốc. Không thể uống khi đầy máu, bị Thối Rữa hoặc đã gục.
+- Thử 2 bình chung cho cả run. Mỗi bình hồi 40% máu tối đa làm tròn lên rồi tính thưởng tộc, tối đa bằng phần còn thiếu. Vô Ảnh hồi tối đa 8, Lục Thiểm 10, Huyết Luyện 19 nhờ thưởng Quỷ. Không bổ sung bình khi Nghỉ chân.
+- Bản đồ cho xem số lượng và công dụng. Trong trận, nút bình thuốc nằm dưới Mục tiêu. Hủy giữ nguyên lượt và lựa chọn đang nhắm. Khi thắng, số lượng còn lại chuyển sang trận sau. Đánh lại hoặc tiếp tục trận dang dở khôi phục cả máu lẫn vật phẩm đầu trận. Run cũ nhận 2 bình. Đấu thử dùng kho riêng.
+- **Hướng hỗ trợ chủ động, chưa chốt món cụ thể.** Bản thử có tùy chọn Bom Khói, mặc định tắt trong Cài đặt → Thử nghiệm. Một quả riêng mỗi run, tốn một lượt để ném, giảm 50% sát thương trực tiếp cả đội phải chịu trong lượt kế tiếp của phe địch. Làm tròn xuống từng nhát, tối thiểu 1 nếu có sát thương, tính trước Khiên. Không giảm Thiêu Đốt và Bùng Cháy. Khói tan kể cả khi địch không tấn công. Tắt rồi bật lại không cấp thêm.
+- Khi vào trận Địa Hỏa Long đầy máu ở bản 0.99.6, đội có thể thắng với đủ ba tướng bằng hai bình thuốc hoặc một bình và Bom Khói. Xem chuỗi thao tác trong `tests/preview.test.cjs`. Chưa kết luận cân bằng toàn run.
+
+### Cột đá và cú bổ nhào (17/12, bản thử 0.95)
+
+- Ma Vũ Điểu ẩn trong sương. Sau cú bổ nhào thị uy, đồng đội gợi ý đánh đổ cột đá để chắn đòn tiếp theo. Thôn Thiên bên dưới là bản thử cũ.
+- **Chốt cách A, sinh đề từ lời giải.** Khi mở tương tác, dùng bản sao trạng thái trận và luật chiến đấu thật để thử các chuỗi hành động hợp lệ trước cú bổ nhào. Xét sát thương cơ bản, kỹ năng, Ấn, nội tại, trang bị, hiệu ứng phụ, số lần đánh và thứ tự lượt. Sau mỗi hành động cập nhật cả tài nguyên, hồi chiêu và trạng thái của các đơn vị.
+- Chọn khoảng sát thương từ kết quả đạt được. Chạy lại ít nhất một chuỗi với đúng ngưỡng và luật đổ/vỡ của cột để xác nhận chắn được đòn trước hạn. Chỉ đưa đề đã kiểm chứng cho người chơi. Giữ nguyên đề sau khi công bố, kể cả khi người chơi chọn sai.
+- **Ấn luôn tùy chọn.** Mỗi đề phải có ít nhất một chuỗi đã kiểm chứng không dùng Ấn. Có thể dùng Ấn để tạo thêm cách giải. Nếu chưa xác nhận được chuỗi không dùng Ấn, chưa được đưa đề đó vào trận.
+- Bản thử dùng hai trụ, mỗi lần từ lần bay thứ hai đưa ra một trụ nếu còn. Tính tổng sau cả chuỗi đánh của một chiêu. Đủ khoảng thì khóa trụ, chắn hoàn toàn và gây Choáng 1 lượt. Vượt ngưỡng thì trụ vỡ. Có thể chờ hoặc dùng chiêu hỗ trợ trong lúc boss bay.
+- Mô phỏng tối đa 100 nhánh, sâu tối đa 5 hành động, thử đánh thường, kỹ năng sát thương khả dụng và chờ. Dùng khoảng ±8% làm tròn xuống. Nếu còn trụ nhưng chưa xác nhận được lời giải, boss đáp xuống an toàn, không tiêu trụ. Khi hết trụ, Không Kích vẫn gây sát thương.
+- Đánh đá không hút máu, không kết liễu và không đánh lan sang boss. Lôi Kiếp đã đủ trống sẽ đợi boss xuống. Tốc độ thay đổi và các đòn nhiều nhát dùng chung luật dự báo và thi triển.
+
+#### Ma Vũ Điểu · Boss cuối Act 1 · Bản thử 0.95
+
+- Chim săn mồi lớn, lông đen tuyền bóng loáng, vuốt sắc, dáng oai phong và linh hoạt. Dưới đất thủ thế chiến đấu. Trên không chỉ để lộ một phần cơ thể sau màn sương. Act 1 để ngỏ nguồn gốc màn sương.
+- Giữ hành vi đơn giản. Đòn đơn tập trung vào địch có tỷ lệ HP còn lại thấp nhất.
+- Nội tại **Không Kích** kích hoạt ở lượt 1, 5, 9… của boss. Bay vào sương đen, không thể bị chọn làm mục tiêu, chuẩn bị bổ xuống quét toàn đội. Thử 20 sát thương mỗi tướng. Toàn đội bắt đầu với 20 Khiên.
+- Vật chắn có số lượng hữu hạn. Giải đúng cần được thưởng ngoài việc chắn đòn. Va vào trụ đá làm boss Choáng 1 lượt.
+- **Phong Nhận** bắn lưỡi dao gió vào một mục tiêu, gây 150% sát thương cơ bản và Chậm, hồi 3 lượt.
+- **Long Quyển Phong** tạo lốc xoáy đánh toàn đội 3 lần, mỗi lần 20% sát thương cơ bản, hồi 6 lượt.
+- Thử 405 HP, 10 sát thương, 5 Tốc. Bay trước khi đội hành động, đáp xuống ở lượt kế tiếp của boss. Ưu tiên Phong Nhận khi có đích, rồi Long Quyển Phong, rồi đánh thường. Nếu không có đòn hợp lệ thì chờ.
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.94 (42) đã có hai boss. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.99.7 (54) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 
 Các thông số sau dùng để chơi thử những điểm còn mở bên dưới, chưa chốt cân bằng.
 
-- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Mục tiêu để tra quy tắc.
+- Lính và tinh anh bốc hành vi theo bảng WEIGHTS khi tạo đội hình, lưu cùng trận. Mở Hành vi để tra quy tắc.
 - Bản đồ mới có nhánh Địa Hỏa Long tầng 5. Vòng chiêu là Trảo → Cuồng Triều → đánh thường. Thiêu Đốt mất một tầng sau lượt nạn nhân. Cuồng Triều kích nổ và giữ nguyên số tầng còn lại.
 - Tầng 10 chỉ có Thôn Thiên. Tạm dùng hình SVG và đánh thường. Thử 415 HP, 10 sát thương, 3 Tốc. Truy Sát chọn tướng hiện hình có sát thương cơ bản cao nhất, hòa chọn ô trước. Nuốt tốn lượt, bỏ qua Khiêu khích, bỏ qua lần nuốt nếu chỉ còn một tướng. Đánh thường vẫn chịu Khiêu khích.
 - Nuốt lượt 2 thì đến lượt 5 của boss mới tiêu hóa. Khiên 83, phá vỡ phản 124 sát thương, trả tướng về với máu đang có và tính lại thời gian chờ một lượt. Nếu không còn ai ở ngoài cứu thì đội thua.
@@ -381,7 +439,7 @@ Các thông số sau dùng để chơi thử những điểm còn mở bên dư�
 
 ### Địa Hỏa Long · Infernal Drake
 
-Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Tạm thử 195 HP, 10 sát thương cơ bản, Tốc 7, tổng 300 điểm stat. Thay đề xuất cũ 223/6/7.
+Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Bản thử 0.99.6 có 221 HP, 7 sát thương cơ bản và Tốc 6. Tổng ngân sách vẫn là 221 + 7 × 7 + 6 × 5 = 300 điểm. Khi thời điểm hành động và Tốc bằng nhau, tướng đi trước rồng.
 
 | Tên đã chốt | Quy tắc |
 |---|---|
@@ -389,7 +447,11 @@ Miniboss Linh tộc hệ Hỏa, dùng Điều Tiết. Mạch địa hỏa ngầm
 | Địa Nham Trảo · Magma Claw | Đơn mục tiêu 150% sát thương cơ bản, Thiêu Đốt 2 lượt, mỗi lượt 5% HP tối đa mục tiêu. |
 | Địa Hỏa Cuồng Triều · Molten Deluge | Toàn đội 75% sát thương cơ bản. Nổ 5% HP tối đa mỗi tầng còn lại rồi áp lại đúng số tầng ấy. Còn 1 nổ 5% và giữ 1, còn 2 nổ 10% và giữ 2, không có tầng thì không tự cháy. |
 
-Tính thưởng Linh tộc +20% cho phần trực tiếp thì đòn thường 12, chiêu 1 là 18, chiêu 2 là 9 mỗi đích trước hiệu ứng khác. Còn mở lịch chiêu, cách làm tròn Thiêu Đốt và quan hệ với Bén Lửa cũ. Bộ PNG gốc trong [art/infernal-drake](art/infernal-drake/) gồm hình boss và ba biểu tượng kỹ năng. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
+Sau thưởng Linh tộc 20% và làm tròn xuống, đòn thường gây 8, Trảo gây 12 và Cuồng Triều gây 6 mỗi tướng trước hiệu ứng khác. Trảo để lại 6 máu nếu Vô Ảnh đang đầy máu và không có Khiên. Nếu Vô Ảnh dùng Sát Cơ trước, Trảo chuyển sang Lục Thiểm khi cả đội đầy máu.
+
+Điều Tiết xét riêng sát thương của đòn hiện tại, Khiên và Thiêu Đốt đến đợt quét kế tiếp. Rồng ưu tiên đưa thêm một tướng vào ngưỡng gục bởi Cuồng Triều. Sau đó mới xét hạ trực tiếp hoặc bằng Thiêu Đốt, rồi đến người còn thiếu ít sát thương nhất để vào ngưỡng. Nếu mọi mục tiêu hợp lệ đều sẽ gục, rồng đánh người còn ít máu cộng Khiên nhất. Vẫn tuân theo Khiêu khích và ẩn thân. Không đoán hành động sắp tới của người chơi.
+
+Bộ PNG gốc trong [art/infernal-drake](art/infernal-drake/) gồm hình boss và ba biểu tượng kỹ năng. Tạm dùng hình hiện tại, sau này có thể hạ trọng tâm và cho dáng gù hơn. Không gen lại để tiết kiệm quota.
 
 ### Boss cuối Act 1 · Thôn Thiên (tên tạm)
 
