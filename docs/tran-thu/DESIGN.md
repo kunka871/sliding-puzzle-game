@@ -392,6 +392,11 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Long Quyển Phong của Ma Vũ Điểu giữ ba đợt riêng, mỗi đợt quét toàn đội. Lôi Kiếp giữ sáu tia. Chưởng Tâm Lôi vẫn có nhịp nảy.
 - Bản phối cục bộ trong `melee.js` dùng các nguồn CC0 [37 Hits/Punches](https://opengameart.org/content/37-hitspunches) của Independent.nu, [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) và [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) của artisticdude.
 
+### Hành trang (18/12, [bản mẫu độc lập](vat-pham/README.md))
+
+- Mọi người đeo Tiềm Long Giới Chỉ dùng chung mốc Tốc thấp nhất trong số đơn vị sống không đeo nhẫn của cả hai phe, trừ 0,5. Cập nhật khi thành phần đơn vị sống thay đổi.
+- Mãnh Sư Hộ Uyển có mặt sư tử chạm nổi thấp, ôm theo độ cong thân đồng. Xem hình trong bản mẫu. Chưa ghép cơ chế trang bị vào 0.99.9.
+
 ### Vật phẩm chiến đấu (17/12, bản thử 0.96)
 
 - **Thuốc hồi máu** chỉ cho phép tướng đang đến lượt tự uống. Xác nhận uống kết thúc lượt, vẫn tính Thiêu Đốt, hiệu ứng và hồi chiêu như thường lệ. Không tiêu Ấn để uống thuốc. Không thể uống khi đầy máu, bị Thối Rữa hoặc đã gục.
