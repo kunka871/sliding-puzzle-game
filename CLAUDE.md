@@ -1,6 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.99.7 (54)
+## Bàn giao cho Claude · Luân Hồi Đạo 0.100.0 (57)
+
+Review [PR #5](https://github.com/kunka871/sliding-puzzle-game/pull/5) so với `codex/hanh-vi-combat`. Kiểm tra HEAD mới nhất. Mốc 72c710f đã có khóa ngang, cdd3b5e là bản mẫu độc lập. Phần tích hợp thật nằm sau hai mốc đó. So sánh với thiết kế 2b9d229 và phần Hành trang trong DESIGN. Xem kỹ thời điểm kích hoạt nhẫn, chuỗi giáp, sát thương gương và lưu thuốc. Chạy thêm `node tools/check-items.cjs`. Ghi kết luận trên PR theo AGENTS.md, không tự gộp.
+
+## Mốc cũ · 0.99.7 (54)
 
 Nhánh `codex/hanh-vi-combat` nối tiếp `codex/act1-094` của PR #3. Bản chơi thử 0.99.7 ở commit `e5d1f98`. Khi review, lấy SHA mới nhất của PR, đối chiếu với nhánh đích và ghi kết luận theo [AGENTS.md](AGENTS.md). Không sửa trực tiếp trên nhánh Codex.
 
@@ -8,7 +12,7 @@ Nhánh `codex/hanh-vi-combat` nối tiếp `codex/act1-094` của PR #3. Bản c
 
 ### Ưu tiên kiểm tra
 
-- **Giao diện 0.99.7** · Chạm biểu tượng trên đầu quái để xem đòn kế và hành vi. Chạm thanh máu để chọn đích. Mở và đóng chi tiết khi đang xem trước phải giữ chiêu, Ấn, mục tiêu và lượt. Kiểm tra cả nhóm bốn địch, Khiêu khích, ẩn thân, dự báo hạ gục và khi Ma Vũ Điểu bay vào sương. APK giữ hướng ngang. Web hỗ trợ cả cửa sổ dọc và màn siêu rộng.
+- **Giao diện 0.99.9** · Chạm biểu tượng trên đầu quái để xem đòn kế và hành vi. Chạm thanh máu để chọn đích. Mở và đóng chi tiết khi đang xem trước phải giữ chiêu, Ấn, mục tiêu và lượt. Kiểm tra cả nhóm bốn địch, Khiêu khích, ẩn thân, dự báo hạ gục và khi Ma Vũ Điểu bay vào sương. APK và web chỉ chơi ngang, kể cả màn siêu rộng. Cửa sổ dọc chỉ hiện lời nhắc xoay ngang.
 - **Cân bằng 0.99.6** · Toái Cốt đủ 15 Chiến Ý gây 100% lên đích chính và 50% lên từng đích phụ. Địa Hỏa Long có 221 máu, 7 sát thương, 6 Tốc. Điều Tiết tính riêng Trảo và đánh thường. Kiểm tra đòn thực tế so với dự báo khi đổi đích.
 - **Xuyên trận 0.99.5** · Kiểm tra hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích từ hạ địch và Ấn khi qua ô nghỉ, tải lại, đánh lại và bắt đầu run mới. Bỏ lượt vẫn tính hiệu ứng cuối lượt.
 - **Các bản trước** · Kiểm tra trụ đá chặn Không Kích, thuốc tốn lượt, Chiến Ý khi Khiên đỡ sát thương, hiệu ứng âm thanh và số nhịp của đòn diện rộng. Bom Khói là tùy chọn thử nghiệm, mặc định tắt.

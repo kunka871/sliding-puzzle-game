@@ -1,6 +1,6 @@
 # Luân Hồi Đạo: thiết kế hiện hành (source of truth)
 
-Cập nhật: 2026-12-18. Bản 0.99.7 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật: 2026-12-18. Bản 0.99.9 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
@@ -338,7 +338,10 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Đã bỏ: ý cánh cổng làm khiên (sáo mòn, giống La Sinh Môn trong Naruto và Braum).
 - **Hình tượng (chốt 14/12):** quỷ võ sư Tu La bốn tay; da đồng đỏ, sừng, tóc trắng búi cao, cởi trần, quần võ đen, đai đỏ sẫm, tay quấn băng thấm máu. **Hai ảnh:** thế thường (khinh địch, tay vẫy gọi) và thế phản đòn (đứng tấn, tay thủ, khí đỏ sẫm bao quanh); trong game đổi ảnh khi vào thế. Phản đòn có hoạt ảnh gạt rồi đánh trả. Tránh giống Akuma (Street Fighter): không tóc đỏ dựng, không võ phục đen, không chuỗi hạt, không chữ phát sáng. Đã bỏ: quỷ chuông đồng.
 
-## 6a. HUD chiến đấu (0.99.7)
+## 6a. HUD chiến đấu (0.99.9)
+
+- Viền vàng và dấu thoi đánh dấu lượt hiện tại và chiêu đang chọn. Khi xem trước, thanh lượt và viền máu của mục tiêu chuyển xanh ngọc. Nếu máu thay đổi, thanh máu hiển thị số hiện tại → số dự kiến. Hủy chiêu khôi phục số máu hiện tại / tối đa.
+- Trên bản đồ, dấu thoi vàng đánh dấu các điểm có thể đi. Thanh đội và nút Đội hình nằm cùng cụm trên màn ngang từ 640 px. Màn hẹp tách nút để chừa chỗ cho túi thuốc.
 
 - Tướng đến lượt có vòng sáng, chân dung nổi trên thanh lượt và thông tin ở góc trái dưới. Ấn (tên tạm) đặt tách nhẹ bên trái cụm kỹ năng. Có thể chọn Ấn trước hoặc sau chiêu. Chỉ đòn gây sát thương dùng Ấn. Giữ thế, đổi thế, Sát Cơ và Lôi Thần Thủ Hộ không dùng Ấn.
 - Chọn chiêu, chạm mục tiêu để xem trước, chạm lại để xác nhận. Đổi mục tiêu hoặc đổi Ấn để tính lại. Chạm nền trống để hủy. Dự báo máu, khiên, hiệu ứng, mục tiêu nảy và thanh lượt sau chiêu.
@@ -346,7 +349,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 - Chạm nút trên thanh máu để xem đòn sắp tới, mục tiêu và lý do chọn đích. Quái thường và tinh anh hiển thị sát thương cùng chân dung tướng bị nhắm hoặc biểu tượng cả đội. Boss giữ cảnh báo chiêu. Tên hành vi nằm trong bảng chi tiết và hướng dẫn Hành vi. Các biểu tượng dùng chung giữa hai nơi và sân đấu.
 - Kết Liễu dùng trái tim nứt, Quấy Rối dùng đồng hồ cát, Trả Đũa dùng mũi tên quay lại, Báo Thù dùng khiên khắc chéo, Điều Tiết dùng cân, Truy Sát dùng tâm ngắm. Viền đỏ báo Khiêu khích. Viền xanh báo dự đoán sau chiêu. Đọc chi tiết không tiêu lượt, Ấn hay đổi mục tiêu. Chạm thanh máu hoặc nhân vật để chọn và xác nhận đòn.
-- APK giữ hướng ngang. Trên màn siêu rộng, giới hạn sân và nút điều khiển trong vùng giữa rộng tối đa 2,25 lần chiều cao. Web có thêm bố cục dọc cho cửa sổ hẹp, bản đồ xếp tầng từ dưới lên. Dùng chung tọa độ vẽ và vùng chạm. Chạy thêm `node tools/check-combat-layout.cjs` với Playwright và Chromium khi sửa giao diện chiến đấu.
+- APK giữ hướng ngang. Trên màn siêu rộng, giới hạn sân và nút điều khiển trong vùng giữa rộng tối đa 2,25 lần chiều cao. Web chỉ chơi ngang. Khi cửa sổ dọc hoặc vuông, ẩn sân và nút điều khiển, hiện lời nhắc xoay ngang. Đổi hướng khi đang chọn chiêu phải giữ nguyên mục tiêu và Ấn. Dùng chung tọa độ vẽ và vùng chạm. Chạy thêm `node tools/check-combat-layout.cjs` với Playwright và Chromium khi sửa giao diện chiến đấu.
 
 ## 6b. Biểu tượng chiêu (chốt 15/12)
 
@@ -389,6 +392,25 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Long Quyển Phong của Ma Vũ Điểu giữ ba đợt riêng, mỗi đợt quét toàn đội. Lôi Kiếp giữ sáu tia. Chưởng Tâm Lôi vẫn có nhịp nảy.
 - Bản phối cục bộ trong `melee.js` dùng các nguồn CC0 [37 Hits/Punches](https://opengameart.org/content/37-hitspunches) của Independent.nu, [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) và [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) của artisticdude.
 
+### Hành trang (0.100.0 · bản thử trong run)
+
+Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding-puzzle-game/blob/2b9d229262394d94e8d55636e88a5f133724851f/docs/tran-thu/THIET-KE-VAT-PHAM.md), bổ sung quy tắc nhiều nhẫn và hình hộ uyển đã chốt với chủ dự án. [Bản mẫu độc lập](vat-pham/README.md) là tư liệu thiết kế. Mã dùng trong game nằm ở `games/tran-thu/gear` và `index.html`.
+
+- Mỗi tướng có ba ô dùng chung. Đội được đeo trùng, mỗi người chỉ một bản mỗi món. Khi nhặt có thể đeo ngay, thay một món nếu đầy ô hoặc cất túi. Món thay về túi. Chỉ tháo, chuyển, đổi người gánh ở Nghỉ chân. Gục mất đồ đang đeo. Khóa trong trận, chạm tướng rồi mở Đồ để xem.
+- **Huyết Cổ** cộng 50% hút máu trước thưởng tộc, làm tròn xuống một lần theo lượng máu mất của cả đợt. Giảm 30% trần máu, cắt phần vượt trần, tháo không hồi.
+- **Mãnh Sư Hộ Uyển** chạm nổi thấp sát thân đồng. Cuối lượt gây trên 12 sát thương thực vào máu và Khiên địch, nhận 6 Khiên gốc cộng dồn (7 với Quỷ) và Khiêu khích tới đầu lượt tiếp. Loại trụ và sát thương dư. Tàng hình được ưu tiên.
+- **Nguyệt Hoa Bảo Giám** chia đòn đơn chủ động cho mọi địch hợp lệ. Ấn và Sơ Hở chỉ áp lên đích chính. Xét kết liễu riêng từng địch. Tia nảy, phản đòn, Toái Cốt diện rộng, Lôi Kiếp và trụ giữ cơ chế riêng.
+- **Tiềm Long Giới Chỉ** hạ địch trong lượt mình thì lập tức có một lượt thêm, tối đa một lần mỗi lượt. Không kích hoạt từ phản ứng ngoài lượt. Tất cả nhẫn lấy Tốc thấp nhất của đơn vị sống không đeo nhẫn trên cả hai phe trừ 0,5. Bỏ qua hiệu ứng đổi Tốc khác.
+- **Huyết Khế** còn tối đa nửa máu thì +30% sát thương cơ bản, +2 Tốc trừ khi đeo nhẫn. Giữ nguyên thời điểm lượt đang chờ.
+- **Đồng Sinh Giáp** chỉ chia từ người đeo sang người được chọn. Mỗi bên nhận nửa đòn. Một người gục khiến người kia mất nửa trần máu của chính mình.
+- **Hoán Cốt Đan** không chiếm ô, nhặt tối đa một viên mỗi run. Có thể cất và dùng sau trên bản đồ. Đổi điểm vĩnh viễn trong run sau xác nhận. Trước thưởng tộc mỗi máu giá 1, sát thương giá 7, Tốc giá 5. Giữ sàn gốc 10 máu, 2 sát thương và 2 Tốc. Đổi theo bội 10 điểm nếu có Tốc hoặc 7 điểm giữa sát thương và máu.
+
+**Thông số và cách xử lý đang thử, chờ đánh giá**
+
+- Mỗi trận thắng trước tầng cuối nhận một món. Nếu chưa nhặt đan, xác suất là 8%. Còn lại chia đều sáu trang bị. Chưa triển khai cửa hàng, chọn một trong ba hay đồ riêng từng tướng.
+- Gương giảm 20% trước khi chia, từng đích làm tròn theo luật sát thương hiện hành. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Nhẫn có thể nối lượt nếu chính lượt thêm lại hạ địch.
+- Giáp cho người đeo chịu phần lẻ của đòn, người gánh trừ Khiên trước và tích Chiến Ý Thủ. Phần chuyển không kích hoạt chia tiếp hay phản đòn. Chốt các đích của đòn diện rộng trước khi chuyển. Đứt liên kết trừ thẳng máu, làm tròn lên, một lần cho mỗi cặp kể cả nối ngược. Không chuyển sát thương Thiêu Đốt. Nếu cả đội cùng gục với địch thì tính thua.
+
 ### Vật phẩm chiến đấu (17/12, bản thử 0.96)
 
 - **Thuốc hồi máu** chỉ cho phép tướng đang đến lượt tự uống. Xác nhận uống kết thúc lượt, vẫn tính Thiêu Đốt, hiệu ứng và hồi chiêu như thường lệ. Không tiêu Ấn để uống thuốc. Không thể uống khi đầy máu, bị Thối Rữa hoặc đã gục.
@@ -419,7 +441,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.99.7 (54) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.100.0 (57) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

@@ -3,7 +3,7 @@ const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
-const sizes=[[826,402],[568,320],[480,320],[667,375],[915,412],[1024,768],[1280,720],[1680,720],[1920,540],[320,568],[390,844],[768,1024]];
+const sizes=[[826,402],[568,320],[480,320],[667,375],[915,412],[1024,768],[1280,720],[1680,720],[1920,540]];
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
   try{
@@ -28,9 +28,19 @@ const sizes=[[826,402],[568,320],[480,320],[667,375],[915,412],[1024,768],[1280,
       })));
     };
     const tap=sel=>p.locator(sel).first().tap();
+    async function checkPortrait(width,height){
+      await p.setViewportSize({width,height});
+      await p.waitForSelector('#rotateNotice');
+      await check('#rotateNotice');
+      assert.equal(await p.locator('body > :visible:not(#rotateNotice)').count(),0);
+      assert.equal(await p.locator('button:visible').count(),0);
+    }
+    for(const [w,h] of [[320,568],[390,844],[768,1024]])await checkPortrait(w,h);
     for(const [width,height] of sizes){
       await p.setViewportSize({width,height});
       await p.evaluate(()=>{showHome();SET.smoke=true});
+      await p.waitForSelector('#home .hb button');
+      assert.equal(await p.locator('#rotateNotice').isVisible(),false);
       await check('#home .hb button');
       await p.evaluate(()=>{leaveHome();newRun()});
       await check('#map .ok,#mgear,#bag,#carry');
@@ -45,6 +55,13 @@ const sizes=[[826,402],[568,320],[480,320],[667,375],[915,412],[1024,768],[1280,
       assert.equal(await p.locator('.aimBox').count(),4);
       await tap('#acts .mk');await tap('#acts .big');await tap('#h_u3 .bar');
       await p.waitForSelector('.aimBox.after');
+      if(width===826){
+        await checkPortrait(402,826);
+        await p.touchscreen.tap(201,413);
+        await p.setViewportSize({width,height});
+        await p.waitForSelector('.aimBox.after');
+        assert.ok(await p.evaluate(()=>S.turn===0&&armed===0&&mode==='atk'&&forecast&&picks[0]===foes()[0]));
+      }
       await tap('#h_u3 .aimBox');
       assert.match(await p.locator('#inspect').innerText(),/Trả Đũa/);
       await check('#inspect button');
