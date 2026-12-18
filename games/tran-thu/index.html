@@ -320,57 +320,29 @@ body.onmap #map{display:block}
  #inspect nav button{min-height:34px}
  #inspect .crest{width:2.3em}
 }
-/* Cửa sổ dọc trên web, giữ đồng minh bên trái. */
+#rotateNotice{display:none}
 @media(orientation:portrait){
- body.onhome #home{justify-content:center;align-items:flex-end}
- #home .homePanel{width:min(89vw,400px);margin:0 0 6vh;max-height:56vh;padding:2vh}
- #home .heroes{inset:1vh 3vw 56vh}
- #home .heroes img{height:min(59vw,36vh)}
- #home .heroes img:nth-child(2){height:min(53vw,32vh)}
- #home .heroes img:nth-child(3){height:min(37vw,22vh)}
- #home .t1{font-size:clamp(26px,8vw,44px)}
- #home .t2{margin-bottom:2vh}
- #home .sigil{display:none}
- #home .hb button,#home .hb .main{min-height:clamp(40px,7.8vh,56px);font-size:14px}
- #home .hb{gap:6px}
- #map .mh{inset:5px 52px auto 10px;justify-content:flex-start;gap:6px}
- #map .tt{font-size:clamp(12px,3.75vw,19px);letter-spacing:0}
- #map .fl{padding-left:6px;font-size:11px}
- #map .leg{top:50px;flex-wrap:wrap;gap:3px 10px;padding-inline:5px}
- #map .team{bottom:58px;gap:5px}
- #map .tm{padding:4px;font-size:10px}
- #map .tm .pt{display:none}
- #map .tm .bar{width:clamp(62px,23vw,110px)}
- #carry,#bag{bottom:7px}
- #map .nd{width:clamp(30px,5vh,46px)}
- #map .nd.cuoi,#map .nd.drake{width:clamp(34px,6vh,53px)}
- #modal .box.options{height:min(92vh,590px)}
- .settings{grid-template-columns:1fr;grid-template-rows:auto 1fr}
- .settings nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px}
- #modal .settings nav button{font-size:11px;justify-content:center;flex-direction:column;min-width:0;padding:4px 1px;text-align:center}
- #modal .settings .pref{flex-wrap:wrap}
- #modal .settings .pref button{font-size:11px;min-width:37px}
- #tl{width:min(91vw,530px);top:6px}
- #menu,#aimHelp,#supplies{top:55px}
- #aimHelp{height:44px;padding-inline:7px;font-size:11px}
- #supplies{left:calc(var(--gutter) + 92px);display:flex;gap:3px}
- #supplies .supply{padding-inline:3px;font-size:11px}
- #emk{right:8px;top:102px;font-size:10px}
- .future:after{display:none}
- #perch{left:67%;bottom:auto;top:52%;width:min(43vw,174px);font-size:11px}
- #acts{bottom:1.6vh;right:50%;transform:translateX(50%);gap:2vw}
- #acts .sk .ic,#acts .sk.big .ic{height:clamp(44px,14vw,71px);width:clamp(44px,14vw,71px)}
- #acts .lb{font-size:clamp(9px,2.8vw,13px)}
- #acts .stock .mk .ic{width:34px;height:34px}
- #who{bottom:clamp(86px,23vw,128px);max-width:66vw}
- #who .nm{font-size:16px}
- #who .tx{font-size:11px}
- #passTurn.skip,#passTurn:not(.skip){bottom:clamp(86px,23vw,128px);left:auto;right:var(--gutter);max-width:31vw;font-size:12px}
- #inspect,#inspect.right{width:min(96vw,460px);max-height:min(78vh,600px);left:0;right:0;margin:auto;padding:14px;font-size:14px}
- .aimBox.boss{font-size:clamp(11px,3vw,14px)}
+  body > :not(#rotateNotice){display:none!important}
+  #rotateNotice{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    width:100%;height:100%;padding:6vw;text-align:center;gap:14px;
+    background:linear-gradient(#070d19a6,#060b13ee),url(bg1.jpg) center/cover;
+    color:#ffe3a5;text-shadow:0 2px 8px #000;
+  }
+  #rotateNotice svg{width:clamp(48px,19vw,92px);height:auto}
+  #rotateNotice strong{font:700 clamp(26px,8vw,44px)/1.1 'Cormorant SC',serif}
+  #rotateNotice span{color:#f4e9d4;font-size:clamp(13px,4vw,18px)}
 }
 </style>
 <link rel="stylesheet" href="polish.css"></head><body>
+<div id="rotateNotice" role="status">
+  <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="8" y="24" width="48" height="28" rx="5"/>
+    <path d="M49 35v6M15 17a21 21 0 0 1 34 0m-10-1 10 1 1-10"/>
+  </svg>
+  <strong>Luân Hồi Đạo</strong>
+  <span>Xoay ngang màn hình để chơi</span>
+</div>
 <canvas id="cv"></canvas>
 <div id="ui">
   <div id="tl"><div class="cap">Thứ tự lượt</div><div id="bar"></div></div>
@@ -1178,16 +1150,6 @@ function spr(u){
 }
 function geo(u){
   const img=spr(u),ih=img.naturalHeight||img.height||1,iw=img.naturalWidth||img.width||1;
-  if(VW<=VH){
-    // Dùng cùng phép chiếu cho tranh, thanh máu, hiệu ứng và vùng chạm.
-    const solo=u.side==='E'&&foes().length===1;
-    const i=u.side==='E'?foes().indexOf(u):u.slot;
-    const [x,y]=u.side==='P'?[.50,.60]:solo?[.75,u.air?.46:.56]:
-      u.side==='A'?(i===0?[.36,.68]:i===1?[.135,.68]:[.21,.43]):
-      [.627+(i%2)*.24,i<2?.68:.43];
-    const h=Math.min(u.h*VW*1.12,(solo?.22:.147)*VH,(solo?.44:.232)*VW*ih/iw);
-    return {x:x*VW,y:y*VH,w:h*iw/ih,h};
-  }
   const stage=Math.min(VW,2.25*VH),height=Math.min(VH,VW*.64);
   const h=u.id==='mavu'?Math.min(u.h*height,stage*(u.air?.355:.44)*ih/iw):u.h*height;
   return {x:VW/2+(u.pos[0]-.5)*stage,y:(u.pos[1]-(u.lift||0))*VH,w:h*iw/ih,h};
@@ -1488,6 +1450,7 @@ function vignette(){const k=VW+'x'+VH+'x'+DPR;if(VIGK===k)return VIG;VIGK=k;VIG=
   const r=g.createRadialGradient(VW/2,VH*.55,VH*.35,VW/2,VH*.55,Math.max(VW*.62,VH*.72));r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=r;g.fillRect(0,0,VW,VH);
   const b=g.createLinearGradient(0,VH*.78,0,VH);b.addColorStop(0,'rgba(0,0,0,0)');b.addColorStop(1,'rgba(5,3,8,.55)');g.fillStyle=b;g.fillRect(0,VH*.78,VW,VH*.22);return VIG}
 function frame1(now){
+  if(VW<=VH)return;
   const t=now/1000;
   cx.setTransform(DPR,0,0,DPR,0,0);
   const sk=SET.shake?Math.max(0,1-(now-shakeT)/250):0;cx.translate(sk?Math.sin(now/18)*shakeA*sk:0,sk?Math.cos(now/23)*shakeA*.4*sk:0);if(!sk)shakeA=5;
@@ -1832,7 +1795,7 @@ function render(){
   { // đẩy bảng trên đầu cho khỏi chồng nhau: con nào ở trên/sau thì nhích lên
     const L=S.units.filter(alive).map(u=>{const el=$('h_'+u.uid);el.style.transform='translate(-50%,-100%)';let r=el.getBoundingClientRect();
       if(u.side==='E'){
-        const limit=VW<=VH?VW*(foes().length===1?.48:.24):Math.min(VW,VH*2.25)*(foes().length===1 ? .41 : foes().length===4 ? .125 : .153)-3;
+        const limit=Math.min(VW,VH*2.25)*(foes().length===1 ? .41 : foes().length===4 ? .125 : .153)-3;
         const sx=Math.min(1,limit/Math.max(r.width,el.scrollWidth));
         if(sx<1){el.style.transform='translate(-50%,-100%) scaleX('+sx+')';r=el.getBoundingClientRect()}
       }
@@ -1993,7 +1956,7 @@ function tapUnit(id){
   picks=[u];return refreshAim();
 }
 addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!$('inspect').hidden)closeInfo();
+  if(VW>VH&&e.key==='Escape'&&!$('inspect').hidden)closeInfo();
 });
 function closeInfo(){inspected=null;$('inspect').hidden=true}
 function unitSkills(u){
@@ -2076,7 +2039,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.99.8';
+const VER='0.99.9';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -2255,9 +2218,8 @@ function showMap(){closeInfo();document.querySelectorAll('.flt').forEach(e=>e.re
 function renderMap(){
   if(!RUN||!document.body.classList.contains('onmap'))return;
   const el=$('map'),W2=VW,H2=VH,x0=W2*.062,x1=W2*.93,y0=66,y1=H2-55,av=avail(),nf=nextFloor();
-  const vertical=W2<=H2;
-  const X=(f,i)=>vertical?W2*(i+.5)/RUN.map[f].length:x0+(x1-x0)*f/(FLOORS-1);
-  const Y=(f,i)=>{if(vertical)return H2-124-(H2-232)*f/(FLOORS-1);const row=RUN.map[f],y=H2<390?(i+.5)/row.length:row[i].y;return y0+(y1-y0)*y};
+  const X=f=>x0+(x1-x0)*f/(FLOORS-1);
+  const Y=(f,i)=>{const row=RUN.map[f],y=H2<390?(i+.5)/row.length:row[i].y;return y0+(y1-y0)*y};
   const visited=new Set(RUN.path.map(([f,i])=>f+'_'+i));
   let lines='';RUN.map.forEach((row,f)=>row.forEach((nd,i)=>nd.to.forEach(j=>{const on=visited.has(f+'_'+i)&&visited.has((f+1)+'_'+j);
     const nx=f===RUN.f&&i===RUN.i&&RUN.jump==null;lines+='<line x1="'+X(f,i)+'" y1="'+Y(f,i)+'" x2="'+X(f+1,j)+'" y2="'+Y(f+1,j)+'" class="'+(on?'on':nx?'nx':'')+'"/>'})));

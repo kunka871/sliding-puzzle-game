@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-18
+- **0.99.9 · Khóa ngang** — Giữ sensorLandscape cho APK. Bỏ bố cục dọc trên web, chỉ hiện lời nhắc xoay ngang khi màn hình dọc. Kiểm tra xoay giữa lúc xem trước đòn đánh.
 - **0.99.8 · Giao diện** — Làm rõ lượt, chiêu chọn, hồi chiêu và dự báo máu. Dùng biểu tượng nét cho Vô Ảnh. Chỉnh bản đồ, cụm Đội hình, trang chủ và cài đặt. Giữ nguyên cơ chế và vật phẩm.
 - **0.99.7 · Giao diện chiến đấu** — Thay tên hành vi trên đầu quái bằng biểu tượng chạm được. Bảng chi tiết tách hành vi, hiệu ứng và kỹ năng, đọc được cả dự báo. Điều chỉnh sân và nút theo tỷ lệ màn hình, thêm bố cục dọc trên web. Giữ nguyên luật chiến đấu.
 - **0.99.6 · Toái Cốt** — Đủ 15 Chiến Ý, mục tiêu chính nhận toàn bộ sát thương, mỗi địch khác nhận 50%. Giữ luật áp Ấn, hút máu và phản ứng sau đòn.

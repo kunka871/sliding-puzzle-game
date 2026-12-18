@@ -8,7 +8,7 @@ Nhánh `codex/hanh-vi-combat` nối tiếp `codex/act1-094` của PR #3. Bản c
 
 ### Ưu tiên kiểm tra
 
-- **Giao diện 0.99.7** · Chạm biểu tượng trên đầu quái để xem đòn kế và hành vi. Chạm thanh máu để chọn đích. Mở và đóng chi tiết khi đang xem trước phải giữ chiêu, Ấn, mục tiêu và lượt. Kiểm tra cả nhóm bốn địch, Khiêu khích, ẩn thân, dự báo hạ gục và khi Ma Vũ Điểu bay vào sương. APK giữ hướng ngang. Web hỗ trợ cả cửa sổ dọc và màn siêu rộng.
+- **Giao diện 0.99.9** · Chạm biểu tượng trên đầu quái để xem đòn kế và hành vi. Chạm thanh máu để chọn đích. Mở và đóng chi tiết khi đang xem trước phải giữ chiêu, Ấn, mục tiêu và lượt. Kiểm tra cả nhóm bốn địch, Khiêu khích, ẩn thân, dự báo hạ gục và khi Ma Vũ Điểu bay vào sương. APK và web chỉ chơi ngang, kể cả màn siêu rộng. Cửa sổ dọc chỉ hiện lời nhắc xoay ngang.
 - **Cân bằng 0.99.6** · Toái Cốt đủ 15 Chiến Ý gây 100% lên đích chính và 50% lên từng đích phụ. Địa Hỏa Long có 221 máu, 7 sát thương, 6 Tốc. Điều Tiết tính riêng Trảo và đánh thường. Kiểm tra đòn thực tế so với dự báo khi đổi đích.
 - **Xuyên trận 0.99.5** · Kiểm tra hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích từ hạ địch và Ấn khi qua ô nghỉ, tải lại, đánh lại và bắt đầu run mới. Bỏ lượt vẫn tính hiệu ứng cuối lượt.
 - **Các bản trước** · Kiểm tra trụ đá chặn Không Kích, thuốc tốn lượt, Chiến Ý khi Khiên đỡ sát thương, hiệu ứng âm thanh và số nhịp của đòn diện rộng. Bom Khói là tùy chọn thử nghiệm, mặc định tắt.
