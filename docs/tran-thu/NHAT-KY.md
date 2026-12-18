@@ -4,6 +4,10 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-18
+- **0.99.6 · Toái Cốt** — Đủ 15 Chiến Ý, mục tiêu chính nhận toàn bộ sát thương, mỗi địch khác nhận 50%. Giữ luật áp Ấn, hút máu và phản ứng sau đòn.
+- **0.99.6 · Địa Hỏa Long** — Chuyển 1 sát thương và 1 Tốc thành 12 máu, được 221 HP, 7 sát thương, 6 Tốc. Điều Tiết tính riêng đòn thường và Trảo khi chọn thêm mục tiêu cho Cuồng Triều. Ghi từng lượt rồng vào nhật ký trận.
+
 ### 2026-12-17
 - **0.99.5 · Kế thừa trạng thái** — Giữ hồi chiêu, Chiến Ý, trống Lôi Kiếp, Tập Kích do hạ địch và Ấn sau khi thắng. Xem ở Đội hình trên bản đồ. Bỏ lượt vẫn tính hồi chiêu và hiệu ứng cuối lượt. Vẽ lại Ma Vũ Điểu với hai dáng dưới đất và trong sương.
 - **0.99.4 · Khiên và Chiến Ý** — Khi ở thế Thủ, Huyết Luyện tích 1 Chiến Ý mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ. Tính cả Thiêu Đốt và sát thương lan. Nhận Khiên đơn thuần không cộng điểm. Giữ nguyên thế Công và trần 15.
