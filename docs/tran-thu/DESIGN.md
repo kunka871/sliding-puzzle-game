@@ -398,7 +398,9 @@ Tạm gác Quy Nhất Châu đến khi có thêm tướng. Ba phương án đư�
 
 Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang màu sắc thần bí, rồi mô tả rõ tác dụng và cái giá. Với trang bị kích hoạt, mô tả trực tiếp cách dùng, không đặt tên riêng cho thao tác kích hoạt.
 
-[Năm mô tả nháp chờ duyệt](MO-TA-TRANG-BI.md) gồm cả Nghịch Lưu Sa Lậu, món đang thiết kế cho bản sau.
+[Các mô tả nháp chờ duyệt](MO-TA-TRANG-BI.md) gồm cả Nghịch Lưu Sa Lậu và Sinh Mệnh Đăng.
+
+**Sinh Mệnh Đăng (生命燈)** thay tên Hoãn Tử Đăng. Ngọn đèn cháy bằng chính sinh mệnh của người đeo. Các thông số trong bản nháp còn chờ duyệt.
 
 ### Hành trang (0.100.0 · bản thử trong run)
 

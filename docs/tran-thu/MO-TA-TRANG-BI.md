@@ -42,9 +42,19 @@ Chọn một đồng đội gánh chịu 50% sát thương nhận vào. Khi mộ
 
 Khi máu còn không quá 50%, tăng 2 Tốc và 30% sát thương cơ bản.
 
+## Sinh Mệnh Đăng (生命燈)
+
+*Trang bị bị động*
+
+> *“Ngọn đèn không cần dầu. Đến lần thứ ba thắp lại, hắn mới hiểu nó đốt thứ gì.”*
+
+Trì hoãn 50% sát thương sau Khiên đến cuối lượt tiếp theo của người đeo. Khi còn nợ sát thương, có thể bỏ lượt để ngọn đèn đốt 10% máu tối đa gốc và xóa toàn bộ nợ. Mỗi lần đốt tiếp tục hạ trần máu đến hết trận. Khi trần máu được khôi phục, máu hiện tại giữ nguyên.
+
 ---
 
 **Ghi chú cho đợt duyệt sau**
+
+- Sinh Mệnh Đăng đã chốt tên và hình tượng đèn đốt sinh mệnh người đeo. Tỉ lệ trì hoãn, mức giảm trần máu và giới hạn xóa nợ còn chờ duyệt.
 
 - Nghịch Lưu Sa Lậu (逆流沙漏) có khung đồng cổ chạm khắc, cát vàng phát sáng chảy ngược. Khi duyệt, bổ sung việc kích hoạt không tốn lượt, cả hai hồi chiêu theo sang trận sau và chốt cách làm tròn khi số lượt bị đánh cắp là số lẻ.
 - Có thể nối các lời dẫn qua nhiều Act nếu phù hợp với cốt truyện, chẳng hạn hé lộ dần số phận người thợ rèn.
