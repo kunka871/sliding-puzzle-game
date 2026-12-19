@@ -43,7 +43,7 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 ### Run thử 10 trận (bản tối giản, chốt 15/12, cài 0.78)
 - Đội cố định 3 tướng (chưa có màn chọn 5 lấy 3). Bản đồ 10 tầng sinh ngẫu nhiên, đi trái sang phải, mỗi tầng 2–3 nút nối rẽ nhánh không cắt chéo.
 - Nút: **Trận thường** (lính ngẫu nhiên), **Tinh anh** (1 tinh anh + 3 lính), **Nghỉ chân** (tướng còn sống hồi 40% máu tối đa; Quỷ +20% theo luật tộc), **Trận cuối** tầng 10 (2 tinh anh cùng lúc, tạm thay trùm). Tầng 1 chỉ trận thường; tầng 2 có thể tinh anh; tầng 9 luôn có ít nhất 1 Nghỉ chân.
-- Bản 0.102.1 thử giảm 10% sát thương gốc của bốn quái thường và hai tinh anh. Giữ nguyên máu, hệ số tăng 5% máu và sát thương mỗi tầng, cùng toàn bộ thông số boss. Máu đội giữ nguyên giữa các trận; tướng gục mất luôn trong run; gục hết là thua run. Tự lưu sau mỗi nút.
+- Từ 0.103.0, bốn quái thường và hai tinh anh đổi 10% điểm Công gốc sang Máu theo đúng ngân sách. Giữ nguyên tăng trưởng 5% máu và sát thương mỗi tầng cùng toàn bộ thông số boss. Máu đội giữ nguyên giữa các trận; tướng gục mất luôn trong run; gục hết là thua run. Tự lưu sau mỗi nút.
 - **Cài đặt:** tốc độ hoạt ảnh 1x/2x/3x, rung màn hình. **Thử nghiệm:** bất tử, ép trận kế (lính / từng tinh anh / trận cuối), nhảy tầng, hồi đầy + hồi sinh, thắng ngay, đánh lại, +1 Ấn, bỏ run.
 - **Báo cáo lỗi:** game ghi diễn biến, thao tác và mọi lỗi vào nhật ký trên máy (800 dòng gần nhất); nút Xuất báo cáo cho Chép hoặc Chia sẻ để dán vào chat. Không tự gửi đi đâu.
 - **Màn hình chính (0.79):** Tiếp tục (hiện tầng đang đi), Run mới (hỏi lại nếu đang có run), Cài đặt, Thoát (trên APK). Từ Cài đặt có "Về menu chính". Rời giữa trận hoặc tắt app giữa trận: khi Tiếp tục, trận đó đánh lại từ đầu với máu trước trận (không mất trận, không lách được).
@@ -169,6 +169,17 @@ Trong bản thử, dùng bảng này thay cho các con số cũ ở từng hồ 
 | Quỷ Nha | 35 | 25 | 8 |
 | Lữ Khách | 45 | 35 | 4 |
 | Phong Linh | 50 | 25 | 5 |
+
+**Quy đổi bản 0.103.0** — Chuyển mỗi điểm Công cắt đi thành một điểm Máu trước thưởng tộc, giữ phần lẻ đến khi sinh quái. 7 điểm Công bằng 1 sát thương cơ bản. Máu chỉ làm tròn sau thưởng tộc và tăng trưởng tầng. Sát thương vẫn làm tròn xuống khi đánh.
+
+| Đơn vị | Điểm Máu sau đổi | Điểm Công sau đổi | Máu sau thưởng tộc, chưa tăng tầng |
+|---|---:|---:|---:|
+| Giáp Trùng | 62,5 | 22,5 | 75 |
+| Quỷ Nha | 37,5 | 22,5 | 45 |
+| Lữ Khách | 48,5 | 31,5 | 48,5 |
+| Phong Linh | 52,5 | 22,5 | 52,5 |
+| Thạch Tâm | 64 | 36 | 64 |
+| Liệp Khuyển | 42,5 | 22,5 | 51 |
 
 Đo riêng số hành động của mỗi phe. Mục tiêu khoảng chục lượt ra quyết định của người chơi, theo dõi thêm số lượt quái và số lần chúng kịp ra chiêu.
 
@@ -472,11 +483,19 @@ Một tia sét lớn phân nhánh đến từng địch. Sáu dấu trống trê
 - **Chưởng Tâm Lôi** — Nếu đích chính đã có dấu trước khi tung chiêu, đẩy lùi lượt kế của nó một chút, hiển thị trước trên thanh lượt. Đánh sang địch mới thì chuyển dấu, không làm chậm. Giữ hồi chiêu và sát thương để thử. Theo dõi khả năng liên tục trì hoãn boss đơn.
 - **Dẫn Lôi Châm · ý tưởng cũ, tạm gác khi bàn luật gốc** — Thử cho đòn đánh thường của Lục Thiểm ghim một châm trước khi xét đủ trống. Đánh thường lần nữa chuyển châm. Chưởng Tâm Lôi và sét phản không thay đổi đích. Có châm thì sáu tia tập trung, mỗi tia 90% sát thương cơ bản, không lan. Nếu không có đích mang châm hợp lệ, các tia còn lại theo luật gốc. Xóa châm sau đợt sét hoặc khi kết thúc trận. Không thêm thao tác lúc nội tại kích hoạt.
 
-### Vật phẩm khiêu chiến · đang thảo luận
+### Trang bị kích hoạt và Sinh Mệnh Đăng · 0.103.0
+
+Trong lượt của tướng đeo, chạm nút Đồ dưới bình thuốc. Nút hiện số nợ khi có nợ. Chỉ số hồi của trang bị theo lượt người dùng và được lưu qua trận giống kỹ năng. Khi tháo, chuyển đồ, hồi chiêu và nợ của tướng cũ vẫn theo người đó.
+
+- **Nghịch Lưu Sa Lậu** — Miễn lượt, chọn kỹ năng bản thân đang hồi N lượt. Kỹ năng sẵn sàng ngay, Sa Lậu hồi N lượt. Lần tiếp theo dùng đúng kỹ năng đó, cộng một lần nửa N làm tròn lên vào hồi chiêu. Ví dụ lấy 3 lượt của Đoạt Mệnh, lần tới hồi 5 lượt. Nếu chưa dùng, khoản phải trả giữ sang trận sau.
+- **Sinh Mệnh Đăng** — Sau Khiên, hoãn nửa sát thương mỗi lần nhận, phần lẻ chịu ngay. Trả nợ bằng máu cuối lượt kế của người đeo, bỏ qua Khiên. Nợ phát sinh trong lượt của mình dời tới lượt sau. Nợ chưa trả theo tướng qua trận. Khi có nợ, có thể Bỏ lượt, Giữ thế hoặc nhường bằng Lệnh và chọn đốt đèn. Trần máu giảm 10% trần đầu trận sau trang bị, làm tròn lên, xóa nợ hiện tại. Không thể đốt nếu trần sẽ xuống dưới 1. Được đốt nhiều lần. Hết trận trả lại trần nhưng không hồi máu. Đứt Đồng Sinh là mất máu trực tiếp.
+- **Tiên Phong Lệnh** — Áp dụng luật nhường và hồi tăng dần bên dưới. Khi chỉ còn một tướng, không có đồng đội để nhường.
+
+### Vật phẩm khiêu chiến · 0.103.0
 
 Tạm gác Đồng Quy Ấn vì tác động quá rộng và lợi ích chủ yếu nằm ở việc dồn sát thương. Tạm gác Đoạt Hồn Linh vì phải theo dõi liên kết và chờ năm lượt. Dành ý tưởng trận pháp dùng máu của cả hai phe cho [boss tương lai](BAI-DO.md#huyết-sát-kỳ).
 
-Lưu [năm ý tưởng để bàn lần lượt](VAT-PHAM-KHIEU-CHIEN.md). Món đầu là thư khiêu chiến buộc vào mũi tên. Mỗi cuộc quyết đấu tiêu hao một phong thư, dù thắng hay thua. Có thể khiêu chiến cả miniboss và boss cuối Act. Hai phe chọn kín một đấu sĩ mỗi bên. AI chọn theo cơ hội thắng, hoàn toàn không biết lựa chọn của người chơi. Đấu tay đôi, Tốc cao đi trước, đấu sĩ thua chết. Phe thắng nhận thưởng. Tên món và phần thưởng Sĩ khí tăng sát thương cơ bản cả đội đến hết trận vẫn đang bàn.
+[Sinh Tử Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md) là vật phẩm tiêu hao. Có thư thì ngay trước trận được chọn cử một tướng ra đấu hoặc giữ thư. Địch chọn kín trước theo ước lượng số đòn và thời gian hạ từng thành viên đối phương. Xác nhận mới trừ một thư, đánh lại hoặc tải lại giữ cặp cũ. Tốc cao đi trước, hòa Tốc ưu tiên người chơi. Tướng ngoài cuộc tạm dừng. Khi một đấu sĩ gục, khôi phục đội, giữ máu, hồi chiêu và hiệu ứng còn lại. Người thắng và đồng đội còn sống nhận Sĩ khí +10% Công đến hết trận. Nếu cùng gục thì không có Sĩ khí. Đội hết người vẫn thua. Có thể đấu cả hai boss. Mức thưởng và xử lý hòa Tốc đang thử.
 
 ### Tiên Phong Lệnh (先鋒令) · thiết kế ngày 19/12
 
@@ -499,7 +518,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 - Mỗi tướng có ba ô dùng chung. Đội được đeo trùng, mỗi người chỉ một bản mỗi món. Khi nhặt có thể đeo ngay, thay một món nếu đầy ô hoặc cất túi. Món thay về túi. Chỉ tháo, chuyển, đổi người gánh ở Nghỉ chân. Gục mất đồ đang đeo. Khóa trong trận, chạm tướng rồi mở Đồ để xem.
 - **Huyết Cổ** cộng 50% hút máu trước thưởng tộc, làm tròn xuống một lần theo lượng máu mất của cả đợt. Giảm 30% trần máu, cắt phần vượt trần, tháo không hồi.
-- **Mãnh Sư Hộ Uyển** chạm nổi thấp sát thân đồng. Cuối lượt gây trên 12 sát thương thực vào máu và Khiên địch, nhận 6 Khiên gốc cộng dồn (7 với Quỷ) và Khiêu khích tới đầu lượt tiếp. Loại trụ và sát thương dư. Tàng hình được ưu tiên.
+- **Mãnh Sư Hộ Uyển** chạm nổi thấp sát thân đồng. Cuối lượt gây trên 12 sát thương thực vào máu và Khiên địch, nhận 6 Khiên gốc cộng dồn, áp thưởng tộc như các Khiên khác (Huyết Luyện nhận 7) và Khiêu khích tới đầu lượt tiếp. Loại trụ và sát thương dư. Tàng hình được ưu tiên.
 - **Nguyệt Hoa Bảo Giám** chia đòn đơn chủ động cho mọi địch hợp lệ. Ấn và Sơ Hở chỉ áp lên đích chính. Xét kết liễu riêng từng địch. Toái Cốt được chia ở mọi mức Chiến Ý. Tia nảy, phản đòn, Lôi Kiếp và trụ giữ cơ chế riêng.
 - **Tiềm Long Giới Chỉ** hạ địch trong lượt mình thì lập tức có một lượt thêm, tối đa một lần mỗi lượt. Không kích hoạt từ phản ứng ngoài lượt. Tất cả nhẫn lấy Tốc thấp nhất của đơn vị sống không đeo nhẫn trên cả hai phe trừ 0,5. Bỏ qua hiệu ứng đổi Tốc khác.
 - **Huyết Khế** còn tối đa nửa máu thì +30% sát thương cơ bản, +2 Tốc trừ khi đeo nhẫn. Giữ nguyên thời điểm lượt đang chờ.
@@ -508,7 +527,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 **Thông số và cách xử lý đang thử, chờ đánh giá**
 
-- Mỗi trận thắng trước tầng cuối nhận một món. Nếu chưa nhặt đan, xác suất là 8%. Còn lại chia đều cho sáu trang bị chung và những món riêng chưa sở hữu của tướng còn sống. Có 11 món có thể rơi khi đủ đội. Sáu món chung có thể lặp. Chưa có cửa hàng hay chọn một trong ba. Tiên Phong Lệnh, Sinh Mệnh Đăng và Nghịch Lưu Sa Lậu còn ở bản thiết kế.
+- Mỗi trận thắng trước tầng cuối nhận một món. Nếu chưa nhặt đan, xác suất là 8%. Còn lại chia đều cho chín trang bị chung, Chiến Thư và trang bị riêng chưa sở hữu của tướng còn sống. Đủ đội có 15 món có thể rơi. Mỗi tướng giữ tối đa một bản của từng trang bị. Thư cất trong túi chung, không chiếm ô đeo.
 - Gương giảm 20% trước khi chia, từng đích làm tròn theo luật sát thương hiện hành. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Lượt thêm của Tiềm Long không thể sinh lượt thêm khác.
 - Giáp cho người đeo chịu phần lẻ của đòn, người gánh trừ Khiên trước và tích Chiến Ý Thủ. Phần chuyển không kích hoạt chia tiếp hay phản đòn. Chốt các đích của đòn diện rộng trước khi chuyển. Đứt liên kết trừ thẳng máu, làm tròn lên, một lần cho mỗi cặp kể cả nối ngược. Không chuyển sát thương Thiêu Đốt. Nếu cả đội cùng gục với địch thì tính thua.
 
@@ -542,7 +561,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.102.1 (61) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.103.0 (62) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

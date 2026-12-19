@@ -2,6 +2,8 @@
 
 Lưu ngày 19/12/2026 để duyệt lại cùng đợt biên tập vật phẩm. Các chi tiết trong lời dẫn vẫn là gợi ý cho cốt truyện. Khi duyệt phần tác dụng, đối chiếu với [thiết kế hiện hành](DESIGN.md).
 
+Từ bản 0.103.0, Sa Lậu, Sinh Mệnh Đăng và Tiên Phong Lệnh có thể rơi cùng với [Sinh Tử Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md). Các thông số dưới đây đang được thử.
+
 ## Nghịch Lưu Sa Lậu
 
 *Trang bị kích hoạt*
@@ -124,5 +126,5 @@ Thay Lôi Kiếp bằng triệu hồi Lôi Hổ. Dùng một lượt khi đủ s
 
 - Sinh Mệnh Đăng đã chốt tên và hình tượng đèn đốt sinh mệnh người đeo. Tỉ lệ trì hoãn, mức giảm trần máu và giới hạn xóa nợ còn chờ duyệt.
 
-- Nghịch Lưu Sa Lậu (逆流沙漏) có khung đồng cổ chạm khắc, cát vàng phát sáng chảy ngược. Khi duyệt, bổ sung việc kích hoạt không tốn lượt, cả hai hồi chiêu theo sang trận sau và chốt cách làm tròn khi số lượt bị đánh cắp là số lẻ.
+- Nghịch Lưu Sa Lậu (逆流沙漏) có khung đồng cổ chạm khắc, cát vàng phát sáng chảy ngược. Bản thử kích hoạt không tốn lượt, giữ cả hai hồi chiêu qua trận và làm tròn lên khi tính số lượt phải trả.
 - Có thể nối các lời dẫn qua nhiều Act nếu phù hợp với cốt truyện, chẳng hạn hé lộ dần số phận người thợ rèn.

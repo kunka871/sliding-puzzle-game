@@ -60,6 +60,17 @@ function describe(){
     'Mỗi lần lưỡi đao chạm vào chiến khôi, người đội lại nghe thêm một nhịp tim.',
     'Quỷ tộc thời thượng cổ tin rằng sinh mệnh vốn là thứ hữu hạn. Muốn sống lâu hơn, chỉ có thể đoạt lấy của kẻ khác.'
   ][item-HALO]];
+  if(item>=SAND)return [GEAR_DESC[item],[
+    'Kỹ năng chịu thêm lượt hồi kể cả khi sang trận sau.',
+    'Có thể đốt nhiều lần. Hết trận chỉ khôi phục trần máu.',
+    'Lượt cũ của đồng đội bị xóa. Hồi còn lại được giữ qua trận.',
+    'Thua mất đấu sĩ. Thư dùng một lần, không cần đeo.'
+  ][item-SAND],[
+    'Cát vàng chưa kịp rơi đã tìm đường trở lại.',
+    'Đến lần thứ ba thắp đèn, hắn mới hiểu nó đốt thứ gì.',
+    'Mũi tên vừa rời dây, người đứng sau đã kịp bước lên đỡ.',
+    'Mũi tên cắm trước doanh môn, trên thân buộc một phong thư.'
+  ][item-SAND]];
   switch(item){
     case 0:{
       const cap=maxHp(hero,own?p.gear.filter(x=>x!==0):p.gear.concat(0));
@@ -87,6 +98,7 @@ function describe(){
 }
 function actions(){
   const p=party[hero],own=hero===source;
+  if(item===LETTER)return mode===0?button('Cất thư','stash',true):'<span class="note">Có thể gửi thư ngay trước trận.</span>';
   if(mode===2&&item!==PILL)return '<span class="note">Đổi đồ tại Nghỉ chân · Tướng gục sẽ mất đồ đang đeo.</span>';
   if(item===BOND&&!own&&party.filter(v=>!v.dead).length<2)return '<span class="note">Cần một đồng đội còn sống.</span>'+(mode===0?button('Cất túi','stash'):'');
   if(mode===0&&source!==null)return '<span class="note">Chỉ đổi đồ đang đeo tại Nghỉ chân.</span>';
@@ -121,7 +133,8 @@ function render(){
   const [good,cost,note]=describe();
   let label=source===null?(item===6?'Phụ trợ hiếm':mode===0?'Vừa nhặt':'Trang bị chung'):'Đang đeo · '+party[source].name;
   if(OWNER[item])label='Trang bị riêng · '+party[ownerOf(item)].name;
-  const icon=art(item===3&&awake?11:item);
+  if(item===LETTER)label='Thư khiêu chiến · Tiêu hao';
+  const icon=item===3&&awake?'<i class="art awake" style="--x:100%;--y:100%"></i>':art(item);
   const image=item===3?'<button data-do="wake" title="Xem nhẫn thức tỉnh" aria-label="Xem nhẫn thức tỉnh">'+icon+'</button>':icon;
   if(item===3)label+=awake?' · Đã thức tỉnh':' · Chạm để xem thức tỉnh';
   $('#item').innerHTML='<div class="scroll"><div class="name">'+image+'<div><span class="kicker">'+label+'</span><h2>'+names[item]+'</h2></div></div>'+
@@ -136,7 +149,7 @@ function takeOff(i,id){
 }
 function equip(replace=-1,link=-1){
   const p=party[hero];
-  if(mode===2||p.dead||p.gear.includes(item)||(OWNER[item]&&hero!==ownerOf(item)))return;
+  if(item===LETTER||mode===2||p.dead||p.gear.includes(item)||(OWNER[item]&&hero!==ownerOf(item)))return;
   if(p.gear.length===3&&replace<0){
     dialog('Thay món nào?', '<p>'+p.name+' đã đủ 3 ô. Món bị thay sẽ về túi chung.</p>'+
       p.gear.map((id,i)=>'<button class="choice" data-do="replace:'+i+'">'+art(id)+names[id]+'</button>').join(''));

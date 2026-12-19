@@ -1,8 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.102.1 (61)
+## Bàn giao cho Claude · Luân Hồi Đạo 0.103.0 (62)
 
-Bản 0.102.1 giảm hút máu gốc của Huyết Luyện còn 25%. Toái Cốt đủ 15 Chiến Ý chỉ đánh một địch. Thử riêng đòn trần, Bảo Giám và Ấn Lôi. Địch mất đủ 51 máu thì hồi 15, đeo Cổ Thư hồi 30 trước khi tính phần dư vào Chiến Khôi. Kiểm tra quái thường và tinh anh giảm 10% Công gốc, giữ nguyên boss. Kiểm thử đã bao gồm cả 11 món có thể rơi. Các mục trong review của Claude tại 4f4ebda vẫn chờ xử lý riêng, gồm lỗi Lôi Thú đầu lượt và giới hạn Tiềm Long tối đa một lượt thêm đã chốt.
+Đã xử lý review 4f4ebda tại d703c21 và cập nhật mô tả thưởng tộc Mãnh Sư. Re-review trên HEAD mới nhất của PR #6. Kiểm tra đặc biệt chuyển 10% điểm Công của quái sang Máu, di trú túi 11 lên 15, hồi chiêu và nợ theo lượt người dùng, Tiên Phong Lệnh khi hòa thời gian, đấu kín và tải lại. Chạy thêm `node tools/check-artifacts.cjs` trên Chromium. Xem các mức tạm thử trong DESIGN.md. Chưa kiểm tra Android thật hay cân bằng dài hạn.
+
+Bản 0.102.1 giảm hút máu gốc của Huyết Luyện còn 25%. Toái Cốt đủ 15 Chiến Ý chỉ đánh một địch. Thử riêng đòn trần, Bảo Giám và Ấn Lôi. Địch mất đủ 51 máu thì hồi 15, đeo Cổ Thư hồi 30 trước khi tính phần dư vào Chiến Khôi. Kiểm tra quái thường và tinh anh giảm 10% Công gốc, giữ nguyên boss. Kiểm thử đã bao gồm cả 11 món có thể rơi.
 
 Bản 0.102.0 thêm Dưỡng thương. Trên bản đồ → Đội hình, chọn Vô Ảnh khi còn 3/18 máu. Thử đổi người, hủy nghỉ và vào trận. Đánh lại hoặc tải lại vẫn chỉ có hai tướng trên sân. Khi thắng, Vô Ảnh trở lại với 13/18 máu, giữ hồi chiêu và Tập Kích. Thử thêm Đồng Sinh Giáp khi một người nghỉ, ô Nghỉ chân, thay đổi trần máu bằng Hoán Cốt và thua khi tướng cuối trên sân gục. Chạy `node tools/check-recovery.cjs` với Playwright và Chromium.
 

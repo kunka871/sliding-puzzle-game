@@ -104,7 +104,7 @@ button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 .g1{background:url(gear/ho-uyen.png) center/cover}
 .g2{background-position:66.667% 0}.g3{background-position:100% 0}
 .g4{background-position:0 100%}.g5{background-position:33.333% 100%}
-.g6{background-position:66.667% 100%}.g11{background-position:100% 100%}
+.g6{background-position:66.667% 100%}.gAwake{background-position:100% 100%}
 #modal .loot{display:flex;align-items:center;gap:10px;text-align:left;color:#ffe2a3;width:100%}
 #modal .loot+small{display:block;text-align:center;color:#c2b59c;margin-top:6px}
 .gearIcon.g7{background:url(gear/hoan.webp) center/cover}
@@ -137,4 +137,38 @@ button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
   #modal .roster .carryRow{min-height:46px;padding:3px;gap:7px}
   #modal .roster .restNote,.roster .carryStats small{font-size:10.5px}
   #modal .roster [data-rest]{min-height:39px;width:105px;padding:2px;font-size:11px}
+}
+/* Món kích hoạt trên sân và hộp chọn đấu sĩ */
+.gearIcon.g11{background:url(gear/sand.svg) center/cover}
+.gearIcon.g12{background:url(gear/lamp.svg) center/cover}
+.gearIcon.g13{background:url(gear/order.svg) center/cover}
+.gearIcon.g14{background:url(gear/letter.svg) center/cover}
+#relics{color:#ffe0a1;line-height:1.2;font-size:11px;min-height:40px;padding:3px 5px;border-color:#a08350}
+#relics i{width:26px;height:26px}
+#modal .artifacts{width:min(92vw,468px);max-height:91vh;overflow:auto;padding:12px 16px}
+#modal .artifacts h3{display:flex;align-items:center;gap:10px;font-size:17px;margin:0}
+#modal .artifacts i{width:34px;height:34px}
+#modal .artifacts p{margin:5px 0;color:#d8dfeb;font-size:13px}
+#modal .artifacts button{min-height:40px;margin-top:5px;padding:6px 10px;font-size:13px}
+#modal .artifacts small{color:var(--jade);font-size:12px}
+#modal .artifacts button:has(small){display:flex;justify-content:space-between;align-items:center;gap:6px}
+#modal .artifacts section+section{margin-top:8px;padding-top:8px;border-top:1px solid #78644188}
+@media(max-height:370px){
+  #supplies{gap:3px}
+  #supplies .supply{min-height:36px;padding:3px}
+  #modal .artifacts{padding:8px 12px}
+  #modal .artifacts p{font-size:12px}
+}
+#modal .relicList{width:min(94vw,600px)}
+#modal .relicList section{display:grid;grid-template-columns:1.08fr 1fr;gap:12px;align-items:center}
+#modal .relicList section h3{font-size:15px;gap:7px}
+#modal .relicList section button{margin:2px 0}
+#modal .relicList section p{margin:3px 0}
+@media(max-width:610px),(max-height:370px){
+  #modal .relicList section{gap:6px}
+  #modal .relicList section+section{margin-top:3px;padding-top:3px}
+  #modal .relicList section h3{font-size:13px}
+  #modal .relicList section i{width:24px;height:24px}
+  #modal .relicList section button{font-size:11px;padding:4px;min-height:37px}
+  #modal .relicList section small,#modal .relicList section p{font-size:11px}
 }

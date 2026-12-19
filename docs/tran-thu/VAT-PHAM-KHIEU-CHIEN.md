@@ -1,6 +1,6 @@
 # Luân Hồi Đạo · Năm ý tưởng vật phẩm để bàn lần lượt
 
-Bản nháp 19/12/2026. Món 1 đã chốt loại vật phẩm, cách chọn đấu sĩ và điều kiện thắng. Tên và phần thưởng vẫn đang bàn. Các món này chưa có trong game.
+Bản nháp 19/12/2026. Món 1 đã chốt loại vật phẩm, cách chọn đấu sĩ và điều kiện thắng. Tên và phần thưởng vẫn đang bàn. Bản 0.103.0 đã đưa món đầu vào chơi thử theo [DESIGN](DESIGN.md#vật-phẩm-khiêu-chiến--01030). Bốn ý tưởng còn lại chưa triển khai.
 
 ## 1. Sinh Tử Chiến Thư · tên tạm
 

@@ -58,14 +58,19 @@ test('Ngân sách gốc trước các hệ số và 4 tổ hợp trận thườn
     Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     ${script.slice(0, draw)}
     FIGHT='linh';
-    ({ cost:DMG_COST, heroes:TEAM, mobs:FOES, groups:Array.from({length:100},()=>lineup()) })
+    ({ cost:DMG_COST, heroes:TEAM, mobs:FOES, elites:ELITES, groups:Array.from({length:100},()=>lineup()) })
   `, ctx);
   assert.equal(stats.cost,7);
   for (const u of [...stats.heroes,...stats.mobs]) {
     const bonus = u.tribe==='Yêu' ? 1.2 : 1;
-    const base = stats.mobs.includes(u) ? u.dmg / .9 : u.dmg;
-    const budget = (u.hp + base * stats.cost)/bonus + 5*u.spd;
+    const budget = (u.hp + u.dmg * stats.cost)/bonus + 5*u.spd;
     assert.ok(Math.abs(budget-100)<1e-8,u.id);
+  }
+  // Giữ chính xác tổng điểm riêng của từng tinh anh trước khi chuyển Công sang Máu.
+  for(const [i,u] of stats.elites.entries()){
+    const bonus=u.tribe==='Yêu'?1.2:1;
+    const total=(u.hp+u.dmg*stats.cost)/bonus+5*u.spd;
+    assert.ok(Math.abs(total-[112.5,90][i])<1e-8,u.id);
   }
   const sets = new Set();
   for (const group of stats.groups) {
