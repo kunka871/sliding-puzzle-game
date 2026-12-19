@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[Huyết Quỷ Cổ Thư](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Chốt tên bí kíp riêng của Huyết Luyện. Lời dẫn về thủy tổ Quỷ tộc còn chờ duyệt.
 - **[Trang bị riêng Huyết Luyện](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Ghi nháp Chiến Khôi chuyển hồi dư thành giáp giữ qua trận và bí kíp bỏ thế Thủ để tăng hút máu, mở đòn 200% sau đánh thường. Chờ duyệt luật chi tiết và thử cân bằng.
 - **[Đồng Quy Ấn](VAT-PHAM-KHIEU-CHIEN.md)** — Gác bản cũ. Đề xuất bảo vệ một đồng đội khi địch tung đòn kết liễu, chưa chốt.
 - **[Huyết Sát Kỳ](BAI-DO.md#huyết-sát-kỳ)** — Trận pháp máu quá mạnh cho vật phẩm. Lưu bốn hướng cho boss về sau, chưa chốt hiệu ứng.

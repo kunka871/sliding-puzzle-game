@@ -407,12 +407,12 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 [Bản mô tả hai món](MO-TA-TRANG-BI.md#trang-bị-riêng-của-huyết-luyện--bản-nháp) đang thảo luận, chưa triển khai.
 
 - **Huyết Quỷ Chiến Khôi** — Hồi phục dư biến thành giáp. Thử cho mang giáp dư từ món này sang trận sau trước khi cân nhắc giảm sức mạnh.
-- **Bí kíp** — Bỏ thế Thủ, gấp đôi hút máu cơ bản. Thay đổi thế bằng đòn tấn công 200% sát thương cơ bản cần đánh thường trước.
+- **Huyết Quỷ Cổ Thư** — Bỏ thế Thủ, gấp đôi hút máu cơ bản. Thay đổi thế bằng đòn tấn công 200% sát thương cơ bản cần đánh thường trước.
 
 **Đề xuất để thử, chưa chốt**
 
 - Mỗi điểm hồi hợp lệ vượt trần máu đổi thành một điểm Khiên riêng, chưa đặt trần. Tính thưởng Quỷ tộc một lần khi hồi máu. Hồi bị chặn không sinh Khiên. Theo dõi riêng phần Khiên của Chiến Khôi để tránh mang cả Lôi Giáp hay Khiên từ nguồn khác sang trận sau.
-- Bất Thoái Quyền Phổ là tên tạm. Giữ thế Công và quy tắc tích Chiến Ý khi tấn công. Hút máu cơ bản 50% lên 100% trước thưởng tộc, cộng Huyết Cổ riêng. Đòn mới tốn một lượt, chỉ sáng nếu hành động ngay trước đó của Huyết Luyện là đánh thường. Không tự lặp. Cần bàn việc giữ quyền dùng đòn này qua trận.
+- Huyết Quỷ Cổ Thư giữ thế Công và quy tắc tích Chiến Ý khi tấn công. Hút máu cơ bản 50% lên 100% trước thưởng tộc, cộng Huyết Cổ riêng. Đòn mới tốn một lượt, chỉ sáng nếu hành động ngay trước đó của Huyết Luyện là đánh thường. Không tự lặp. Cần bàn việc giữ quyền dùng đòn này qua trận.
 - Khi không có hiệu ứng khác và địch đủ máu, không Khiên, đánh thường gây 6 rồi đòn mới gây 12, đủ 15 Chiến Ý sau hai lượt. Kiểm tra xem người chơi có thường xuyên lặp chuỗi này hay chịu đổi nhịp để dùng Toái Cốt sớm. Mãnh Sư Hộ Uyển cần trên 12 sát thương nên đòn 12 chưa kích hoạt Khiêu khích.
 - Khi đầy máu, Toái Cốt lấy 20 máu thực của mỗi địch trong nhóm ba con sẽ cho 36 Khiên với Chiến Khôi, 72 nếu thêm bí kíp, 108 nếu đeo thêm Huyết Cổ. Đây là tính toán theo đề xuất. Khi chơi thử, theo dõi giáp tồn qua tầng và máu của hai đồng đội khi Huyết Luyện mất Khiêu khích từ thế Thủ.
 

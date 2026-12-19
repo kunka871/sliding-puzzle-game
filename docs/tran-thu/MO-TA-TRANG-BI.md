@@ -70,11 +70,11 @@ Lần đầu dùng mỗi trận, Lệnh hồi 2 lượt. Mỗi lần dùng tiế
 
 Lượng hồi phục vượt quá máu tối đa chuyển thành giáp. Giáp còn lại từ Chiến Khôi theo Huyết Luyện sang trận sau. Thử giữ nguyên lượng giáp này trước khi cân nhắc giảm sức mạnh.
 
-### Bất Thoái Quyền Phổ · tên đề xuất
+### Huyết Quỷ Cổ Thư (血鬼古書)
 
 *Bí kíp · Huyết Luyện*
 
-> *“Trang đầu chỉ vẽ một bước tiến. Những trang dạy cách lui đều đã bị xé đi.”*
+> *“Thủy tổ Quỷ tộc truyền lại ba mươi sáu thức quyền. Không một thế thủ.”*
 
 Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Chiêu đổi thế trở thành một đòn tấn công gây 200% sát thương cơ bản, chỉ mở sau khi đánh thường.
 
