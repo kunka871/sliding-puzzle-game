@@ -310,7 +310,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - **Vai (chốt 14/12): gánh sát thương (damage carry).** Hệ quả: tướng 3 nên là hỗ trợ hoặc đỡ đòn để đội cân.
 - **Kiểu sát thương (chốt 14/12): diện rộng, lan sét**, bù cho Blight đơn mục tiêu.
 - **Đòn đặc trưng "Lục Thiểm" (chốt 14/12):** tích đủ 6 trống thì tung 6 nhát sét liên hoàn, mỗi nhát vào một kẻ địch ngẫu nhiên (trùng được). Cảm hứng tên: "Nhất Thiểm" (Issen, một nhát chớp) nâng thành sáu nhát; chỉ lấy tinh thần nhanh gọn, không lấy cơ chế phản đòn theo thời điểm.
-- **Bộ chiêu (khung do chủ dự án đặt, 14/12):**
+- **Bộ chiêu cũ (14/12)** — Xem [thiết kế Lôi Kiếp chủ động ngày 19/12](#lôi-kiếp-chủ-động).
   - **Nội tại Lôi Kiếp:** tích 1 tầng (1 trống) mỗi khi có 1 mục tiêu nhận sát thương hệ Lôi trong trận. Đủ 6 tầng thì tự giáng **6 tia sét**. Trước mỗi tia, xếp địch còn sống trên sân theo tỷ lệ máu giảm dần, hòa thì ưu tiên ô nhỏ. Tia chính đánh mục tiêu đầu tiên với hệ số **60%** nếu còn từ 3 địch, **75%** nếu còn 2, **90%** nếu chỉ còn 1. Lan sang tối đa hai địch kế tiếp, mỗi địch chịu 50% sát thương cơ bản. Khi địch gục, tính lại hệ số từ tia tiếp theo. **Đầu mỗi lượt của Lục Thiểm tự gõ thêm 1 trống** (chốt 15/12). Giật xong, **đội nhận thẳng 1 Ấn Lôi** (chốt 14/12, bỏ ý ấn ký trên mục tiêu vì quá mạnh). 6 tia sét **không** tích tầng Lôi Kiếp và **không** tính vào bộ đếm 3 đòn tạo Ấn: mỗi lần Lôi Kiếp chỉ cho đúng 1 Ấn.
   - **Chiêu 1, Lôi Thần Thủ Hộ** (hồi 3): tạo Lôi Giáp cho 1 đồng minh chỉ định (kể cả chính mình); địch đánh vào bị phản sát thương hệ Lôi. Số liệu (chốt 14/12): Khiên = 20% máu tối đa người nhận, tồn tại tới khi vỡ; khi khiên còn, mỗi lần bị đánh trúng thì kẻ đánh nhận 50% sát thương cơ bản của Lục Thiểm (hệ Lôi); khiên vỡ thì hết phản. Mỗi lần phản tích 1 tầng Lôi Kiếp và tính vào bộ đếm 3 đòn.
   - **Chiêu 2, Chưởng Tâm Lôi** (掌心雷, hồi 1; đổi từ "Nhất Thiểm" 14/12, thuật pháp sấm sét dân gian Đạo giáo): 1 tia sét vào kẻ địch chỉ định, 150% sát thương cơ bản, nảy sang tối đa 1 kẻ địch khác: 25% sát thương của đòn chính (chốt 14/12, ăn theo mọi cộng thêm của đòn chính như Ấn Hoả, ×2). Sau đòn chính, loại mục tiêu chính và địch đã gục. Ưu tiên tỷ lệ máu cao nhất, rồi máu hiện tại cao nhất. Nếu vẫn hòa, chọn ngẫu nhiên, giữ kết quả trong lượt để xem trước và thi triển trùng nhau.
@@ -416,13 +416,21 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 - Khi không có hiệu ứng khác và địch đủ máu, không Khiên, đánh thường gây 6 rồi đòn mới gây 12, đủ 15 Chiến Ý sau hai lượt. Kiểm tra xem người chơi có thường xuyên lặp chuỗi này hay chịu đổi nhịp để dùng Toái Cốt sớm. Mãnh Sư Hộ Uyển cần trên 12 sát thương nên đòn 12 chưa kích hoạt Khiêu khích.
 - Khi đầy máu, Toái Cốt lấy 20 máu thực của mỗi địch trong nhóm ba con sẽ cho 36 Khiên với Chiến Khôi, 72 nếu thêm bí kíp, 108 nếu đeo thêm Huyết Cổ. Đây là tính toán theo đề xuất. Khi chơi thử, theo dõi giáp tồn qua tầng và máu của hai đồng đội khi Huyết Luyện mất Khiêu khích từ thế Thủ.
 
-### Lục Thiểm · Lôi Kiếp và trang bị riêng đang thảo luận
+### Lôi Kiếp chủ động
 
-Người chơi khó đọc sát thương từng địch, cảm thấy từng tia yếu và thiếu cách điều hướng. Giữ Lôi Kiếp tự kích hoạt. Các hướng dưới đây chưa chốt.
+**Chốt thiết kế ngày 19/12 · chưa triển khai**
 
-- **Hiển thị cho mọi bộ đồ** — Giữ nhịp giật nhanh. Cho số máu và Khiên thực mất cộng dồn tại thanh máu từng địch trong lúc sét đánh. Giữ kết quả khoảng hai giây, không chặn lượt sau. Ghi chi tiết từng địch vào nhật ký.
-- **Mốc so sánh** — Với chỉ số gốc, địch đủ máu, không Khiên, không kháng và không hiệu ứng khác, ba địch chịu tổng 60 sát thương, hai địch 48, một địch 36. Địa Hỏa Long kháng Lôi 50% nên chỉ nhận 18. Với ba địch, mỗi tia gây 4 vào đích chính và 3 vào mỗi đích lan.
-**Đề xuất cho bộ kỹ năng gốc, chưa chốt**
+- Đủ 6 trống, nút Lôi Kiếp sáng trong lượt của Lục Thiểm. Người chơi tự chọn thời điểm dùng. Đủ trống vẫn có thể đánh thường hoặc chọn hành động khác. Dùng Lôi Kiếp tiêu 6 trống và hết lượt.
+- Sáu nhịp sát thương riêng. Mỗi nhịp đánh đồng thời toàn bộ địch còn sống có thể trúng đòn, mỗi địch chịu 30% sát thương cơ bản. Hệ số cố định kể cả khi chỉ còn một địch. Tính Khiên, máu và phản ứng theo từng nhịp.
+- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Hệ số của Chưởng Tâm Lôi và cách tích trống của Lôi Thần Thủ Hộ còn đang bàn.
+
+**Đề xuất hình ảnh và âm thanh, chờ duyệt**
+
+Một tia sét lớn phân nhánh đến từng địch. Sáu dấu trống trên nút lần lượt tắt theo sáu nhịp sét. Giữ đường dẫn trong suốt chiêu, nhấn tiếng sấm và độ sáng ở nhịp cuối. Mỗi địch có một số sát thương cộng dồn, tách phần Khiên hấp thụ. Giữ tổng khoảng hai giây trong khi lượt sau tiếp tục.
+
+**Mốc kiểm tra trên thang ×10** — Với 45 điểm sát thương gốc theo ngân sách trước quy đổi, thưởng Linh tộc 20% và làm tròn xuống từng nhịp, địch trung tính mất 23 máu mỗi nhịp, 138 máu nếu trúng đủ sáu nhịp. Ba địch mất tổng 414, bốn địch 552 nếu đều đủ máu và không có Khiên.
+
+**Các hướng trước đây đã gác lại**
 
 - **Dẫn Lôi** — Đích chính gần nhất trúng đánh thường hoặc Chưởng Tâm Lôi của Lục Thiểm mang dấu sét. Tính cả đòn trúng Khiên. Tia nảy, phản sét và Lôi Kiếp không đổi dấu. Chỉ một địch mang dấu. Cập nhật trước khi xét tự kích hoạt, xóa khi đích gục hoặc hết trận.
 - **Lôi Kiếp** — Vẫn tự giáng sáu tia khi đủ trống. Mỗi tia ưu tiên địch mang dấu. Nếu thiếu đích hợp lệ thì dùng luật chọn theo tỷ lệ máu hiện tại. Thử chuyển bớt sát thương lan sang đích chính. Với chỉ số gốc và địch trung tính, mỗi tia gây 6 vào đích chính và 2 vào mỗi đích lan, tối đa hai đích lan. Giữ tổng cho từng số lượng địch. Khi cân bằng với trang bị, cần kiểm tra làm tròn và kháng riêng.
