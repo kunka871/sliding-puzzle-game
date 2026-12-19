@@ -402,6 +402,10 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 **Sinh Mệnh Đăng (生命燈)** thay tên Hoãn Tử Đăng. Ngọn đèn cháy bằng chính sinh mệnh của người đeo. Các thông số trong bản nháp còn chờ duyệt.
 
+### Vật phẩm khiêu chiến · đang thảo luận
+
+Lưu [năm ý tưởng để bàn lần lượt](VAT-PHAM-KHIEU-CHIEN.md). Món đầu tiên chuyển từ Sinh Tử Khế sang hình tượng thư khiêu chiến buộc vào mũi tên bắn sang phía địch. Cần đơn giản hóa cách phân thắng thua. Tên và luật mới chưa chốt.
+
 ### Tiên Phong Lệnh (先鋒令) · thiết kế ngày 19/12
 
 Hình tượng một lệnh bài cổ xưa có hoa văn chạm khắc. A dùng Lệnh cho B. A được tính là Bỏ lượt, xử lý hiệu ứng cuối lượt, hồi chiêu và xếp lượt kế theo Tốc như thường lệ. B hành động ngay sau A theo luật lượt bình thường. Thời điểm đang chờ của các đơn vị khác giữ nguyên. Hai người đeo có thể cùng hỗ trợ một chủ lực.
