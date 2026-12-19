@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[Vật phẩm khiêu chiến](VAT-PHAM-KHIEU-CHIEN.md)** — Gác Đoạt Hồn Linh vì liên kết rườm rà và thời gian chờ dài. Chuyển sang Phá Quân Kỳ.
 - **[Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md)** — Cho phép khiêu chiến cả miniboss và boss cuối Act, kể cả khi boss đứng một mình.
 - **[Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md)** — Chốt vật phẩm tiêu hao. Mỗi cuộc quyết đấu dùng hết một phong thư, dù thắng hay thua. Có thư khác thì được cử lại cùng đấu sĩ.
 - **Thư khiêu chiến** — Mỗi bên chọn kín một đấu sĩ. AI xét cơ hội thắng mà không biết người chơi chọn ai. Tốc cao ra đòn trước, người thua chết. Phe thắng có thưởng, đang cân nhắc [Sĩ khí](VAT-PHAM-KHIEU-CHIEN.md).

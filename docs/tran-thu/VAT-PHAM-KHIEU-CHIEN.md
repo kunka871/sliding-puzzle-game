@@ -25,17 +25,21 @@ Một phong thư khiêu chiến buộc vào mũi tên, bắn sang trận tuyến
 
 **Hướng cũ đã gác lại** — Sinh Tử Khế từng dùng cược máu để so sát thương trong ba lượt hoặc cược vào khả năng dùng Khiên đỡ trọn một đòn.
 
-## 2. Đoạt Hồn Linh · chờ bàn
+## 2. Đoạt Hồn Linh · gác lại
+
+Phải theo dõi liên kết giữa hai đơn vị và chờ năm lượt mới phân thắng thua. Giữ ý tưởng để tham khảo.
 
 > *“Chuông reo ba tiếng. Kẻ còn giữ nó sẽ phải trả lời.”*
 
 Người dùng giữ chuông trước. Khi người giữ gây sát thương trực tiếp lên đối thủ đã chọn, chuông chuyển chủ và mạnh hơn. Đến mốc định trước trên thanh lượt, chuông nổ trên người đang giữ nó.
 
-## 3. Phá Quân Kỳ · chờ bàn
+## 3. Phá Quân Kỳ · đang bàn
 
 > *“Hai quân cùng dựng một ngọn cờ, đến cuối cùng chỉ một bên được mang về.”*
 
-Hai bên khởi đầu với ba điểm mỗi bên. Gây sát thương trực tiếp lên đối thủ để cướp một điểm, tối đa một điểm mỗi hành động. Ai chiếm đủ sáu điểm trước được thêm một lượt, bên thua bị choáng một lượt.
+**Đề xuất rút gọn, chưa chốt** — Dùng một lượt để dựng cờ giữa sân. Đơn vị đầu tiên của bất kỳ phe nào hạ được đối thủ sẽ giành cờ và được hành động thêm một lần ngay sau đó. Cờ biến mất sau khi có người đoạt cờ.
+
+**Bản đầu** — Hai bên khởi đầu với ba điểm mỗi bên. Gây sát thương trực tiếp lên đối thủ để cướp một điểm, tối đa một điểm mỗi hành động. Ai chiếm đủ sáu điểm trước được thêm một lượt, bên thua bị choáng một lượt.
 
 ## 4. Đồng Quy Ấn · chờ bàn
 
