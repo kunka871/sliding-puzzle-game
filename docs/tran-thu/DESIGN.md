@@ -416,6 +416,11 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 - Khi không có hiệu ứng khác và địch đủ máu, không Khiên, đánh thường gây 6 rồi đòn mới gây 12, đủ 15 Chiến Ý sau hai lượt. Kiểm tra xem người chơi có thường xuyên lặp chuỗi này hay chịu đổi nhịp để dùng Toái Cốt sớm. Mãnh Sư Hộ Uyển cần trên 12 sát thương nên đòn 12 chưa kích hoạt Khiêu khích.
 - Khi đầy máu, Toái Cốt lấy 20 máu thực của mỗi địch trong nhóm ba con sẽ cho 36 Khiên với Chiến Khôi, 72 nếu thêm bí kíp, 108 nếu đeo thêm Huyết Cổ. Đây là tính toán theo đề xuất. Khi chơi thử, theo dõi giáp tồn qua tầng và máu của hai đồng đội khi Huyết Luyện mất Khiêu khích từ thế Thủ.
 
+### Trang bị riêng của Lục Thiểm
+
+- **[Âm Dương Lôi Hoàn](MO-TA-TRANG-BI.md)** — Giữ hướng dùng Kim Lôi Giáp và Kim Lôi Thương cùng lúc. Đánh đổi đang đề xuất là bỏ 2 trống nhận ngay và tăng hồi chiêu thêm 1 lượt.
+- **Lôi Hổ Phù** — Ý tưởng triệu hồi thay Lôi Kiếp, chưa duyệt. Đủ 6 trống thì dùng một lượt gọi hổ, giữ 6 trống làm nguồn duy trì. Mỗi hành động tấn công chủ động của đồng đội khác có thể gọi hổ đánh theo một lần, tiêu 1 trống. Dùng chung trống với Chưởng Tâm Lôi. Hổ tan khi cạn trống. Đòn hổ không tự tích trống và không gọi thêm đòn đánh theo. Cần thử tương tác với Kim Lôi Thương để tránh vòng lặp.
+
 ### Kim Lôi Thần Khí
 
 Chiêu 1 của Lục Thiểm có hai dạng tùy phe của mục tiêu. Tên đã chốt ngày 19/12, chưa triển khai. Đánh thường vẫn tích 1 trống.

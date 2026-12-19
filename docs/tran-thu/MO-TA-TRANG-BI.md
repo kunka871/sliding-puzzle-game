@@ -82,6 +82,22 @@ Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Ch
 
 ## Trang bị riêng của Lục Thiểm · đề xuất chưa duyệt
 
+### Âm Dương Lôi Hoàn · giữ lại để cân chỉnh
+
+*Trang bị riêng · Lục Thiểm*
+
+> *“Hai chiếc vòng bị chia lìa suốt trăm năm, vậy mà sấm sét vẫn tìm được đường nối chúng.”*
+
+Kim Lôi Thần Khí cho phép chọn một đồng minh và một kẻ địch để thi triển đồng thời Kim Lôi Giáp và Kim Lôi Thương. Đề xuất bỏ 2 trống nhận ngay và tăng hồi chiêu thêm 1 lượt.
+
+### Lôi Hổ Phù · ý tưởng mới, chưa duyệt
+
+*Trang bị riêng · Lục Thiểm*
+
+> *“Đêm ấy, sau tiếng trống thứ sáu, người ta nghe thấy tiếng gầm.”*
+
+Thay Lôi Kiếp bằng triệu hồi Lôi Hổ. Dùng một lượt khi đủ sáu trống. Sáu trống trở thành nguồn duy trì hổ. Mỗi khi một đồng đội khác chủ động tấn công, hổ tiêu một trống để vồ theo đích chính và phóng sét lan. Lục Thiểm tiếp tục tích trống như thường. Cạn trống thì hổ tan. Có thể dùng Chưởng Tâm Lôi để tiêu hết trống và kết thúc triệu hồi sớm.
+
 ### Dẫn Lôi Châm · tạm gác khi bàn cách điều hướng Lôi Kiếp bằng kỹ năng gốc
 
 *Trang bị bị động · Lục Thiểm*
