@@ -76,6 +76,11 @@ Mọi con số còn ở thang cũ; sẽ nhân ×10 toàn bộ sau khi gộp PR. 
 - Dùng: menu chọn tướng, chỉ số giảm, chỉ số tăng (Máu / Sát thương / Tốc). Ngang giá theo bảng điểm chỉ số (mức có thể lớn, cân sau).
 - Viên mất sau khi dùng; đổi vĩnh viễn, không đảo ngược. Giữ mức sàn chỉ số; Tốc giữ bước 2 và chẵn lẻ.
 
+## Lục Thiểm · nguồn trống (chốt 19/12)
+
+- Ấn Lôi do bất kỳ tướng nào dùng: mỗi tia lan cho Lục Thiểm +1 trống. Khi Lục Thiểm đang hóa Lôi Thú, trống đó thành tia bắn Con Mồi ngay trong lượt của đồng đội.
+- Lý do: Ấn Lôi là hệ của Lục Thiểm; đồng đội dùng Ấn Lôi để nuôi trống là sợi dây phối hợp đội. Con số (có giới hạn trống mỗi đòn hay không) chủ dự án tự cân.
+
 ## Đang bàn dở
 
 - **Đồ Đặc biệt Huyết Luyện**, ứng viên: Truyền Huyết (hút máu dư truyền sang đồng đội thấp máu nhất), Song Thế (đổi thế để lại dư chấn), Toái Giáp (Toái Cốt phá sạch Khiên trước khi đánh), Nâng trần Chiến Ý lên 25. Đề xuất giữ Truyền Huyết + Song Thế + một trong hai món còn lại.
