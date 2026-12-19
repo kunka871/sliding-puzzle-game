@@ -60,6 +60,26 @@ Bỏ lượt để đưa lượt sắp tới của một đồng đội lên đ�
 
 Lần đầu dùng mỗi trận, Lệnh hồi 2 lượt. Mỗi lần dùng tiếp trong trận tăng thêm 2 lượt hồi. Thời gian hồi còn lại được giữ sang trận sau.
 
+## Trang bị riêng của Huyết Luyện · bản nháp
+
+### Huyết Quỷ Chiến Khôi
+
+*Trang bị bị động · Huyết Luyện*
+
+> *“Mỗi lần lưỡi đao chạm vào chiến khôi, người đội lại nghe thêm một nhịp tim.”*
+
+Lượng hồi phục vượt quá máu tối đa chuyển thành giáp. Giáp còn lại từ Chiến Khôi theo Huyết Luyện sang trận sau. Thử giữ nguyên lượng giáp này trước khi cân nhắc giảm sức mạnh.
+
+### Bất Thoái Quyền Phổ · tên đề xuất
+
+*Bí kíp · Huyết Luyện*
+
+> *“Trang đầu chỉ vẽ một bước tiến. Những trang dạy cách lui đều đã bị xé đi.”*
+
+Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Chiêu đổi thế trở thành một đòn tấn công gây 200% sát thương cơ bản, chỉ mở sau khi đánh thường.
+
+[Quy tắc đề xuất để thử và các tương tác cần kiểm tra](DESIGN.md#trang-bị-riêng-của-huyết-luyện).
+
 ---
 
 **Ghi chú cho đợt duyệt sau**
