@@ -74,7 +74,7 @@ Lượng hồi phục vượt quá máu tối đa chuyển thành giáp. Giáp c
 
 *Bí kíp · Huyết Luyện*
 
-> *“Thủy tổ Quỷ tộc truyền lại ba mươi sáu thức quyền. Không một thế thủ.”*
+> *“Quỷ tộc thời thượng cổ tin rằng sinh mệnh vốn là thứ hữu hạn. Muốn sống lâu hơn, chỉ có thể đoạt lấy của kẻ khác.”*
 
 Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Chiêu đổi thế trở thành một đòn tấn công gây 200% sát thương cơ bản, chỉ mở sau khi đánh thường.
 
