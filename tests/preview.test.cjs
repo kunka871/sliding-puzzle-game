@@ -791,3 +791,27 @@ test('Hành trang · di trú túi 7 ô, đồ riêng không rơi trùng hoặc r
   assert.ok(inv.bag.every(Number.isInteger));inv.party[0].gear=[BOOK];inv.bag[HELM]=1;
   Math.random=()=>.999;rollLoot(run);assert.equal(inv.drops[BOND],1);
 `));
+
+test('Chiến Khôi · 12 máu chỉ tạo 12 Khiên, dự báo và nguồn Khiên khác độc lập',()=>run(`
+  FIGHT=null;RUN={hp:{},dead:[]};CUR={floor:0,kind:'linh'};
+  Object.assign(inventory(RUN).party[0],{gear:[HELM,BOOK],points:[12,58,30]});
+  newGame();const h=heroes()[0],f=foes()[0];
+  h.sh=9;h.helmShield=2;h.cy=15;turn(h);
+  const {after}=await predict(S,'tc',f,-1);
+  assert.equal(h.helmShield,2);assert.equal(h.sh,9);
+  assert.equal(after.units[0].helmShield,12);assert.equal(after.units[0].sh,19);
+  await heroAct('tc',[f]);assert.equal(h.sh,19);
+  turn(h);await heroAct('atk',[foes().find(alive)]);assert.equal(h.sh,19);
+  assert.equal(carryTeam().team.huyetluyen.helmShield,12);
+`));
+test('Chiến Khôi · lưu cũ 300 Khiên, hạ trần khi đổi điểm và cộng riêng Phước lành',()=>run(`
+  FIGHT=null;RUN={hp:{},dead:[],carry:{team:{huyetluyen:{helmShield:300,cdk:{}}},marks:[]}};
+  const p=inventory(RUN).party[0];p.gear=[HELM];CUR={floor:9,kind:'cuoi'};
+  newGame();assert.equal(heroes()[0].sh,60);
+  limitHelmCarry(RUN);const prior=RUN.carry.team.huyetluyen;assert.equal(prior.helmShield,40);
+  p.points=[12,58,30];limitHelmCarry(RUN);assert.equal(prior.helmShield,12);
+  newGame();assert.equal(heroes()[0].sh,32);
+  p.gear.push(GU);limitHelmCarry(RUN);assert.equal(prior.helmShield,8);
+  p.gear.pop();limitHelmCarry(RUN);assert.equal(prior.helmShield,8);
+  p.gear=[];limitHelmCarry(RUN);assert.equal(prior.helmShield,undefined);
+`));

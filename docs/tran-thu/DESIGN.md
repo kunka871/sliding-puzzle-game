@@ -408,15 +408,15 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 [Bản mô tả hai món](MO-TA-TRANG-BI.md#trang-bị-riêng-của-huyết-luyện--bản-nháp) được thử trong 0.101.0.
 
-- **Huyết Quỷ Chiến Khôi** — Hồi phục dư biến thành giáp. Thử cho mang giáp dư từ món này sang trận sau trước khi cân nhắc giảm sức mạnh.
+- **Huyết Quỷ Chiến Khôi** — Hồi phục dư biến thành giáp. Từ 0.101.1, Khiên từ Chiến Khôi tối đa bằng 100% máu tối đa hiện tại. Giữ phần còn lại qua trận sau. Trần này chỉ áp dụng cho Chiến Khôi.
 - **Huyết Quỷ Cổ Thư** — Bỏ thế Thủ, gấp đôi hút máu cơ bản. Thay đổi thế bằng đòn tấn công 200% sát thương cơ bản cần đánh thường trước.
 
-**Đề xuất để thử, chưa chốt**
+**Cách tính trong bản thử**
 
-- Mỗi điểm hồi hợp lệ vượt trần máu đổi thành một điểm Khiên riêng, chưa đặt trần. Tính thưởng Quỷ tộc một lần khi hồi máu. Hồi bị chặn không sinh Khiên. Theo dõi riêng phần Khiên của Chiến Khôi để tránh mang cả Lôi Giáp hay Khiên từ nguồn khác sang trận sau.
+- Mỗi điểm hồi hợp lệ vượt trần máu đổi thành một điểm Khiên riêng đến khi đạt trần. Cắt phần vượt trần khi nạp bản lưu cũ hoặc giảm máu tối đa ngoài trận. Tính thưởng Quỷ tộc một lần khi hồi máu. Hồi bị chặn không sinh Khiên. Theo dõi riêng phần Khiên của Chiến Khôi để tránh mang cả Lôi Giáp hay Khiên từ nguồn khác sang trận sau.
 - Huyết Quỷ Cổ Thư giữ thế Công và quy tắc tích Chiến Ý khi tấn công. Hút máu cơ bản 50% lên 100% trước thưởng tộc, cộng Huyết Cổ riêng. Đòn mới tốn một lượt, chỉ sáng nếu hành động ngay trước đó của Huyết Luyện là đánh thường. Không tự lặp. Tạm gọi là Huyết Quyền. Bản thử xóa quyền dùng đòn này qua trận.
 - Khi không có hiệu ứng khác và địch đủ máu, không Khiên, đánh thường gây 6 rồi đòn mới gây 12, đủ 15 Chiến Ý sau hai lượt. Kiểm tra xem người chơi có thường xuyên lặp chuỗi này hay chịu đổi nhịp để dùng Toái Cốt sớm. Mãnh Sư Hộ Uyển cần trên 12 sát thương nên đòn 12 chưa kích hoạt Khiêu khích.
-- Khi đầy máu, Toái Cốt lấy 20 máu thực của mỗi địch trong nhóm ba con sẽ cho 36 Khiên với Chiến Khôi, 72 nếu thêm bí kíp, 108 nếu đeo thêm Huyết Cổ. Đây là tính toán theo đề xuất. Khi chơi thử, theo dõi giáp tồn qua tầng và máu của hai đồng đội khi Huyết Luyện mất Khiêu khích từ thế Thủ.
+- Khi còn đầy máu với 40 máu tối đa, Toái Cốt hút từ 60 máu thực mất tạo 36 Khiên nếu chỉ có Chiến Khôi. Đeo thêm Cổ Thư thì lượng hồi dư là 72 nhưng chỉ giữ được 40 Khiên. Đeo thêm Huyết Cổ thì trần còn 28. Khiên từ Kim Lôi Giáp vẫn cộng riêng.
 
 ### Trang bị riêng của Lục Thiểm
 
@@ -535,7 +535,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.101.0 (58) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.101.1 (59) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

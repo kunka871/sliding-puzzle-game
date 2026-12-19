@@ -68,7 +68,7 @@ Lần đầu dùng mỗi trận, Lệnh hồi 2 lượt. Mỗi lần dùng tiế
 
 > *“Mỗi lần lưỡi đao chạm vào chiến khôi, người đội lại nghe thêm một nhịp tim.”*
 
-Lượng hồi phục vượt quá máu tối đa chuyển thành giáp. Giáp còn lại từ Chiến Khôi theo Huyết Luyện sang trận sau. Thử giữ nguyên lượng giáp này trước khi cân nhắc giảm sức mạnh.
+Mỗi điểm hồi dư tạo 1 Khiên. Khiên từ Chiến Khôi có thể tích tối đa bằng 100% máu tối đa hiện tại. Phần còn lại được giữ qua trận sau.
 
 ### Huyết Quỷ Cổ Thư (血鬼古書)
 

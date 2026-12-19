@@ -525,7 +525,7 @@ const GEAR_DESC=[
   'Đổi điểm chỉ số ngoài trận.',
   'Chọn cả đồng minh và địch. Mỗi lần Thương dẫn sét mất 25% Khiên gốc của Giáp, làm tròn lên. Vỡ Giáp mất cả hai.',
   'Thay Chưởng Tâm Lôi bằng Thú Hồn Thức Tỉnh. Đủ 6 trống, hóa thú và chọn Con Mồi. Mỗi lần tích trống đổi thành tiêu trống giáng sét 150%.',
-  'Mỗi điểm hồi dư chuyển thành 1 Khiên. Phần Khiên này theo bạn qua trận sau.',
+  'Mỗi điểm hồi dư tạo 1 Khiên, tối đa bằng 100% máu tối đa. Giữ phần Khiên này qua trận sau.',
   'Luôn ở thế Công, gấp đôi hút máu cơ bản. Sau đánh thường có thể dùng Huyết Quyền gây 200% sát thương cơ bản.'
 ];
 const hasGear=(h,key)=>!!h?.gear?.includes(key);
@@ -565,6 +565,14 @@ function outfitted(b,run=RUN){
   return {...b,gear:[...gear],bond:TEAM[link]?.id,hp:gearCap(i,gear,points),
     dmg:damageFrom(points[1])*(b.id==='voanh'?1.2:1),spd:points[2]/5,
     ls:(b.ls||0)*(gear.includes(BOOK)?2:1)+(gear.includes(GU)?.5:0)};
+}
+// Chỉ cắt phần Chiến Khôi khi nạp run cũ hoặc thay đổi máu tối đa ngoài trận.
+function limitHelmCarry(run){
+  const prior=run?.carry?.team?.huyetluyen;
+  if(!prior?.helmShield)return;
+  const hero=outfitted(HL,run);
+  if(hasGear(hero,HELM))prior.helmShield=Math.min(prior.helmShield,hero.hp);
+  else delete prior.helmShield;
 }
 function rollLoot(run){
   const inv=inventory(run);
@@ -626,7 +634,7 @@ function carryTeam(){
   for(const h of heroes().filter(alive)){
     const entry=team[h.id]={cdk:{...h.cdk}};
     if(h.id==='huyetluyen')entry.cy=h.cy||0;
-    if(hasGear(h,HELM))entry.helmShield=h.helmShield||0;
+    if(hasGear(h,HELM))entry.helmShield=Math.min(h.max,h.helmShield||0);
     if(h.id==='lucthiem')entry.drum=h.drum;
     if(h.id==='voanh')entry.ambush=!!h.ambush;
   }
@@ -644,7 +652,7 @@ function spawnHero(b){
   if(!prior)return h;
   h.cdk={...prior.cdk};
   if(b.id==='huyetluyen')h.cy=prior.cy;
-  if(hasGear(h,HELM)){h.helmShield=prior.helmShield||0;h.sh+=h.helmShield}
+  if(hasGear(h,HELM)){h.helmShield=Math.min(h.max,prior.helmShield||0);h.sh+=h.helmShield}
   if(b.id==='lucthiem'){h.drum=prior.drum;delete h.cdk.pl}
   if(b.id==='voanh'&&prior.ambush){
     h.ambush=h.empNext=h.stealth=true;
@@ -1142,8 +1150,13 @@ function heal(u,n){
   if(u.rot>0){if(!FAST)float(u,'chặn hồi','#c58cff');return false}
   const gain=Math.min(u.max-u.hp,n);u.hp+=gain;
   if(hasGear(u,HELM)&&n>gain){
-    u.helmShield=(u.helmShield||0)+n-gain;u.sh+=n-gain;
-    if(!FAST)float(u,'Khiên +'+(n-gain),'#ffd27e');
+    const current=u.helmShield||0;
+    const added=Math.min(n-gain,u.max-current);
+    if(added>0){
+      u.helmShield=current+added;
+      u.sh+=added;
+      if(!FAST)float(u,'Khiên +'+added,'#ffd27e');
+    }
   }
   refreshGear(S);if(!FAST&&gain>0)float(u,'+'+gain,'#5fdc7a');return true;
 }
@@ -1849,6 +1862,7 @@ function effects(u,compact=false){
   if(u.stealth)add('◐','Ẩn Thân','Không thể bị chọn làm mục tiêu. Vẫn chịu đòn diện rộng. Hiện thân khi ra đòn hoặc hết lượt kế.','','#d9c4fa');
   if(u.empNext||u.emp)add('✶','Chí Mạng',(u.emp?'Lượt này':'Lượt kế')+', mọi nhát đánh gây 150% sát thương.');
   if(u.sh)add(u.aeg?'ϟ':'⬟',u.aeg?'Kim Lôi Giáp':'Khiên','Chặn '+u.sh+' sát thương.'+(u.aeg?' Phản sét 50% một lần mỗi lượt. Giáp còn '+u.goldLeft+' điểm.':''),u.sh,'#93dcff');
+  if(!compact&&hasGear(u,HELM))add('⬟','Huyết Quỷ Chiến Khôi','Khiên từ hồi dư được giữ qua trận sau.',(u.helmShield||0)+'/'+u.max);
   if(u.veil)add('≋','Vụ Ảnh','Đòn tiếp theo đánh trúng chỉ gây 1 sát thương.','','#b1dfed');
   if(u.rage)add('♦','Thị Huyết','Sát thương cơ bản tăng '+(u.rage*50)+'%. Mỗi lượt tăng thêm 1 tầng.',u.rage,'#ff9586');
   if(u.rot)add('☣','Thối Rữa','Không thể hồi máu. Nhận thêm '+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương.'+(u.rot>=3?' Chỉ có thể đánh thường.':''),u.rot);
@@ -2092,7 +2106,7 @@ function showCarry(){
   const rows=TEAM.map(b=>{
     const hero=outfitted(b);
     const entry=carry?.team[b.id];
-    const resource=b.id==='huyetluyen'?'Chiến Ý '+(entry?.cy||0)+'/15'+(hasGear(hero,HELM)&&entry?.helmShield?' · Khiên '+entry.helmShield:''):
+    const resource=b.id==='huyetluyen'?'Chiến Ý '+(entry?.cy||0)+'/15'+(hasGear(hero,HELM)&&entry?.helmShield?' · Chiến Khôi '+entry.helmShield+'/'+hero.hp:''):
       b.id==='lucthiem'?'Trống '+(entry?.drum||0)+'/6':entry?.ambush?'Tập Kích sẵn sàng':'Chưa có Tập Kích';
     const cooldowns=kitOf(hero).map(it=>it.k).filter(k=>SK[k]?.cd&&entry?.cdk[k]>0)
       .map(k=>SK[k].n+' còn '+entry.cdk[k]+' lượt');
@@ -2315,7 +2329,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.101.0';
+const VER='0.101.1';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -2632,7 +2646,7 @@ async function copyRep(){
 }
 function shareRep(){const t=report();if(window.AndroidApp)return AndroidApp.share(t);if(navigator.share)navigator.share({text:t}).catch(()=>{})}
 function boot(){$('aimHelp').innerHTML=glyph('guide')+'Hành vi';$('menu').innerHTML=glyph('gear');dbg('== Mở game v'+VER+' '+innerWidth+'x'+innerHeight);
-  try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}if(RUN&&!RUN.map)RUN=null;showHome()}
+  try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}if(RUN&&!RUN.map)RUN=null;limitHelmCarry(RUN);showHome()}
 // ----- Màn hình chính -----
 function showHome(){
   FIGHT=null;closeInfo();document.querySelectorAll('.flt').forEach(e=>e.remove());

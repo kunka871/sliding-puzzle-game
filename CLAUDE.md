@@ -1,6 +1,8 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.101.0 (58)
+## Bàn giao cho Claude · Luân Hồi Đạo 0.101.1 (59)
+
+Bản 0.101.1 giới hạn phần Khiên của Chiến Khôi ở 100% máu tối đa sau trang bị. Thử nạp run cũ có 300 Khiên, đổi còn 12 máu bằng Hoán Cốt, thêm Huyết Cổ và kiểm tra Khiên riêng của Ma Vũ Điểu. Chạy thêm `node tools/check-survival.cjs` để so sánh cùng 300 chuỗi bốn trận với các cách bảo vệ Vô Ảnh và Lục Thiểm. Mô phỏng giả định có sẵn đồ và hai bình thuốc, không dùng để suy ra tỉ lệ thắng thực tế.
 
 Review [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6) trên HEAD mới nhất của `codex/loi-thu-0101`, so với `codex/vat-pham-act1` (PR #5). Thử nhanh từ menu chính → Cài đặt → Thử trang bị riêng. Lục Thiểm đi trước với 6 trống. Chọn Hóa thú rồi chạm hai lần lên một địch. Chọn Thần Khí, chạm một đồng minh và một địch theo thứ tự tùy ý rồi xác nhận bằng cách chạm lại. Đánh lại để thử Lôi Kiếp chủ động thay cho hóa thú.
 

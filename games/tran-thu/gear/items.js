@@ -230,8 +230,7 @@ root.addEventListener('click',e=>{
   render();
 });
 function commit(){
-  const prior=RUN.carry?.team.huyetluyen;
-  if(prior&&!party[ownerOf(HELM)].gear.includes(HELM))delete prior.helmShield;
+  limitHelmCarry(RUN);
   party.forEach((p,i)=>RUN.hp[TEAM[i].id]=p.hp);
   if(mode===0&&!drops.some(Boolean)){mode=2;selectFirst()}
   saveRun();renderMap();
