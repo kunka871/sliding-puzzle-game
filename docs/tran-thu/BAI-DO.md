@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Quy Nhất Châu** (歸一珠) · Hội tụ sát thương vào một đích. Giữ ba hướng chưa chốt — gộp đòn diện rộng hoặc nhiều nhát thành một đòn, đánh thường đánh dấu cho chiêu diện rộng kế của đồng minh, hoặc kích hoạt để chuyển một phần sát thương từ các địch khác sang đích đã chọn tới đầu lượt kế. | Mới có ba tướng, ít người tận dụng được. Xem lại khi có thêm tướng với bộ kỹ năng đa dạng hơn. | 19/12 |
 | **Chiến ý / tính cách địch** (Nhát bỏ chạy, Liều mạng, buff chiến ý cho nhau) | Chưa cân bằng được | 12/12 |
 | **Xuất huyết "tích đủ thì gục"**. Hai phương án dở dang: tầng theo số đòn trúng; "vạch đỏ" trên thanh máu (10/25/45/70%) | Chưa tìm được dạng hợp lý | 12/12 |
 | **Độc chặn hồi máu** | Giữ độc ở dạng cơ bản trước | 12/12 |

@@ -394,6 +394,8 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 
 ### Cách trình bày trang bị · 19/12
 
+Tạm gác Quy Nhất Châu đến khi có thêm tướng. Ba phương án được lưu trong [Bãi đỗ](BAI-DO.md).
+
 Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang màu sắc thần bí, rồi mô tả rõ tác dụng và cái giá. Với trang bị kích hoạt, mô tả trực tiếp cách dùng, không đặt tên riêng cho thao tác kích hoạt.
 
 [Năm mô tả nháp chờ duyệt](MO-TA-TRANG-BI.md) gồm cả Nghịch Lưu Sa Lậu, món đang thiết kế cho bản sau.

@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Quy Nhất Châu** — Tạm cất vào [Bãi đỗ](BAI-DO.md) đến khi có thêm tướng. Giữ cả ba hướng thiết kế để duyệt sau.
 - **Mô tả trang bị** — Đặt lời dẫn thần bí trước tác dụng, bỏ tên riêng của thao tác kích hoạt. Lưu [năm bản nháp](MO-TA-TRANG-BI.md) để duyệt lại cùng đợt.
 
 ### 2026-12-18
