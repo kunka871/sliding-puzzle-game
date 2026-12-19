@@ -416,13 +416,24 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 - Khi không có hiệu ứng khác và địch đủ máu, không Khiên, đánh thường gây 6 rồi đòn mới gây 12, đủ 15 Chiến Ý sau hai lượt. Kiểm tra xem người chơi có thường xuyên lặp chuỗi này hay chịu đổi nhịp để dùng Toái Cốt sớm. Mãnh Sư Hộ Uyển cần trên 12 sát thương nên đòn 12 chưa kích hoạt Khiêu khích.
 - Khi đầy máu, Toái Cốt lấy 20 máu thực của mỗi địch trong nhóm ba con sẽ cho 36 Khiên với Chiến Khôi, 72 nếu thêm bí kíp, 108 nếu đeo thêm Huyết Cổ. Đây là tính toán theo đề xuất. Khi chơi thử, theo dõi giáp tồn qua tầng và máu của hai đồng đội khi Huyết Luyện mất Khiêu khích từ thế Thủ.
 
+### Kim Lôi Thần Khí
+
+Chiêu 1 của Lục Thiểm có hai dạng tùy phe của mục tiêu. Tên đã chốt ngày 19/12, chưa triển khai. Đánh thường vẫn tích 1 trống.
+
+- **Kim Lôi Giáp** — Chọn đồng minh để tạo Khiên. Khi đồng minh bị đánh, sét phản vào kẻ tấn công và Lục Thiểm tích 1 trống.
+- **Kim Lôi Thương** — Chọn địch để đặt hiệu ứng. Khi mục tiêu bị đánh, sét giáng thêm vào chính nó và Lục Thiểm tích 1 trống.
+
+Thông số đang bàn gồm 2 trống ngay khi thi triển, hiệu lực 2 lượt cho cả hai dạng và Khiên bằng 20% máu tối đa cho dạng Giáp.
+
+Gợi ý hình ảnh cho Thần Khí (神器) là sét vàng kết thành giáp hoặc thương (槍). Mũi thương ghim trên mục tiêu suốt thời gian hiệu lực, sáng lên mỗi lần dẫn sét.
+
 ### Lôi Kiếp chủ động
 
 **Chốt thiết kế ngày 19/12 · chưa triển khai**
 
 - Đủ 6 trống, nút Lôi Kiếp sáng trong lượt của Lục Thiểm. Người chơi tự chọn thời điểm dùng. Đủ trống vẫn có thể đánh thường hoặc chọn hành động khác. Dùng Lôi Kiếp tiêu 6 trống và hết lượt.
 - Sáu nhịp sát thương riêng. Mỗi nhịp đánh đồng thời toàn bộ địch còn sống có thể trúng đòn, mỗi địch chịu 30% sát thương cơ bản. Hệ số cố định kể cả khi chỉ còn một địch. Tính Khiên, máu và phản ứng theo từng nhịp.
-- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Hệ số của Chưởng Tâm Lôi và cách tích trống của Lôi Thần Thủ Hộ còn đang bàn.
+- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Hệ số của Chưởng Tâm Lôi và thông số của [Kim Lôi Thần Khí](#kim-lôi-thần-khí) còn đang bàn.
 
 **Đề xuất hình ảnh và âm thanh, chờ duyệt**
 

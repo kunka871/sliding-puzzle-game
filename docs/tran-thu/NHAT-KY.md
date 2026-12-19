@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[Kim Lôi Thần Khí](DESIGN.md#kim-lôi-thần-khí)** — Chốt tên chiêu 1 của Lục Thiểm. Chọn đồng minh dùng Kim Lôi Giáp, chọn địch dùng Kim Lôi Thương. Đánh thường giữ mức 1 trống.
 - **[Lôi Kiếp chủ động](DESIGN.md#lôi-kiếp-chủ-động)** — Nút riêng khi đủ 6 trống, dùng mất lượt. Sáu nhịp đánh toàn bộ địch, mỗi nhịp 30% sát thương cơ bản trên mỗi địch. Đang chọn hình ảnh sét.
 - **Lục Thiểm** — Bàn hướng dùng mục tiêu chính gần nhất để điều khiển Lôi Kiếp ngay trong bộ kỹ năng gốc. Đề xuất chia lại sát thương và thêm hiệu ứng cho Chưởng Tâm Lôi khi đánh tiếp cùng đích. Chưa chốt.
 - **Lục Thiểm** — Ghi nhận khó đọc sát thương Lôi Kiếp và khó điều hướng. Đang bàn hiển thị số cộng dồn từng mục tiêu và trang bị Dẫn Lôi Châm, chưa thay đổi gameplay.
