@@ -96,7 +96,7 @@ Kim Lôi Thần Khí cho phép chọn một đồng minh và một kẻ địch 
 
 > *“Người ta dùng da của nó làm mặt trống, dùng xương của nó làm dùi. Chẳng ai biết vì sao mỗi đêm giông bão, chiếc trống lại tự mình cất tiếng.”*
 
-Khi đeo, Lục Thiểm chiến đấu trong chân thân Lôi Thú. Tăng máu tối đa, giảm sát thương cơ bản. Đánh thường vồ một địch và phóng sét lan ra các địch còn lại. Chưởng Tâm Lôi nhường chỗ cho nội tại giảm sát thương nhận vào theo số trống đang giữ. Dùng Lôi Kiếp tiêu hết trống và mất lớp bảo vệ này cho đến khi tích lại.
+Khi đủ 6 trống, đòn đánh thường hóa thành một loạt sét. Đề xuất thử 6 tia cùng giáng lên mục tiêu đã chọn, mỗi tia gây 50% sát thương cơ bản. Đòn đánh giữ nguyên số trống. Khi dùng trống cho kỹ năng, Lục Thiểm phải tích đủ 6 trống lần nữa để lấy lại đòn đánh cường hóa.
 
 ### Lôi Hổ Phù · tạm gác hướng triệu hồi
 
