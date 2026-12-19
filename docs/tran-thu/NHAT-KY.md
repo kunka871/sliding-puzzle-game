@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[Custom](BAI-DO.md)** — Ghi ý tưởng thử các tổ hợp hiếm trong chế độ tùy chỉnh sau này, tách kết quả khỏi tiến trình chính.
 - **[Trang bị riêng Lục Thiểm](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Giữ ý tưởng Âm Dương Lôi Hoàn để cân chỉnh. Đang tìm món thứ hai đổi hẳn cách chơi.
 - **[Kim Lôi Thần Khí](DESIGN.md#kim-lôi-thần-khí)** — Chốt tên chiêu 1 của Lục Thiểm. Chọn đồng minh dùng Kim Lôi Giáp, chọn địch dùng Kim Lôi Thương. Đánh thường giữ mức 1 trống.
 - **[Lôi Kiếp chủ động](DESIGN.md#lôi-kiếp-chủ-động)** — Nút riêng khi đủ 6 trống, dùng mất lượt. Sáu nhịp đánh toàn bộ địch, mỗi nhịp 30% sát thương cơ bản trên mỗi địch. Đang chọn hình ảnh sét.

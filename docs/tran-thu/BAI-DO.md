@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Custom** · Chơi thử các tổ hợp tướng và trang bị theo ý muốn. Kết quả không tính vào tiến trình chính. | Dành cho giai đoạn sau. Người chơi có thể thử lại một tổ hợp hiếm gặp trong run ngẫu nhiên. | 19/12 |
 | **Huyết Sát Kỳ** · Trận pháp cho boss tương lai. Xem [bốn hướng hiệu ứng](#huyết-sát-kỳ). | Tác động quá mạnh lên cả chiến trường nếu dùng làm vật phẩm thông thường. Chưa chọn boss hay Act. | 19/12 |
 | **Quy Nhất Châu** (歸一珠) · Hội tụ sát thương vào một đích. Giữ ba hướng chưa chốt — gộp đòn diện rộng hoặc nhiều nhát thành một đòn, đánh thường đánh dấu cho chiêu diện rộng kế của đồng minh, hoặc kích hoạt để chuyển một phần sát thương từ các địch khác sang đích đã chọn tới đầu lượt kế. | Mới có ba tướng, ít người tận dụng được. Xem lại khi có thêm tướng với bộ kỹ năng đa dạng hơn. | 19/12 |
 | **Chiến ý / tính cách địch** (Nhát bỏ chạy, Liều mạng, buff chiến ý cho nhau) | Chưa cân bằng được | 12/12 |

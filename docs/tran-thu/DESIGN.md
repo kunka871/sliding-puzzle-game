@@ -30,6 +30,8 @@ Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã
 - **Bản đồ rẽ nhánh:** trận thường, trận khó, shop, hồi máu, sự kiện, trùm. Có vàng để mua ở shop.
 - **Phần thưởng nhiều loại:** buff, giảm sức địch, hồi máu, hồi sinh, đồ, Ấn, quân mới.
 - **Đồ:** mỗi run build lại từ đầu. Đồ có nội tại thiên về cơ chế hơn chỉ số, ghép được (chi tiết chưa chốt).
+- **Cân bằng tổ hợp** — Khi đánh giá sức mạnh, xét cả khả năng ghép đủ bộ trong một run ngẫu nhiên. Có thể giữ những tổ hợp rất mạnh nếu chúng hiếm gặp.
+- **[Custom](BAI-DO.md)** — Ý tưởng cho giai đoạn sau. Nếu triển khai, kết quả chơi tùy chỉnh không tính vào tiến trình chính.
 - **Mỗi run chơi một Act**, lưu sau mỗi nút. Mỗi Act có bộ địch và trùm riêng. Qua Act mới, build lại từ đầu. Độ phức tạp tăng dần, chỉ số gốc giữ nguyên.
 
 ### Viện trợ giữa các Act (thiết kế, chưa cài trong 0.94)
