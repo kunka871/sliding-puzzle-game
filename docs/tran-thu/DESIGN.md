@@ -424,7 +424,7 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 - **[Lôi Thú Di Cổ](MO-TA-TRANG-BI.md)** — Gác hướng đấu sĩ. Đang bàn trang bị thiên về sát thương duy trì, cường hóa đánh thường thành nhiều tia sét khi đủ 6 trống.
   - Đề xuất thử, chưa chốt. Kiểm tra trống khi chọn đánh thường. Nếu đã đủ 6, thay đòn thường bằng 6 tia cùng đánh một địch, mỗi tia 50% sát thương cơ bản. Trọn loạt tốn một lượt và giữ nguyên trống. Các tia dừng khi mục tiêu gục. Chỉ kích hoạt Kim Lôi Thương một lần cho cả loạt.
   - Giữ nguyên hai cách xả trống bằng Chưởng Tâm Lôi và Lôi Kiếp. Hết cường hóa khi dưới 6 trống. Theo dõi khả năng giữ đủ 6 trống qua nhiều trận và dùng Chưởng Tâm Lôi làm đòn kết thúc.
-  - Mốc tính thử trên thang ×10, một địch trung tính đủ máu và không Khiên. Với 50% mỗi tia, ba lượt đánh cường hóa gây 684. Nếu dùng Chưởng Tâm Lôi ở 90% mỗi trống rồi đánh thường hai lượt, tổng là 616 khi không có nguồn tích trống khác ngoài đầu lượt và đánh thường.
+  - Mốc tính thử trên thang ×10, một địch trung tính đủ máu và không Khiên. Với 50% mỗi tia, ba lượt đánh cường hóa gây 684. Nếu dùng Chưởng Tâm Lôi ở 90% mỗi trống rồi đánh thường hai lượt, tổng là 416 + 77 + 77 = 570 khi không có nguồn tích trống khác ngoài đầu lượt và đánh thường.
 - **Lôi Hổ Phù** — Tạm gác phương án triệu hồi thay Lôi Kiếp. Đủ 6 trống thì dùng một lượt gọi hổ, giữ 6 trống làm nguồn duy trì. Mỗi hành động tấn công chủ động của đồng đội khác có thể gọi hổ đánh theo một lần, tiêu 1 trống. Dùng chung trống với Chưởng Tâm Lôi. Hổ tan khi cạn trống. Đòn hổ không tự tích trống và không gọi thêm đòn đánh theo. Cần thử tương tác với Kim Lôi Thương để tránh vòng lặp.
 
 ### Kim Lôi Thần Khí
