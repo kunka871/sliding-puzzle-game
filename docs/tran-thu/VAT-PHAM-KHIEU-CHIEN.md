@@ -10,6 +10,7 @@ Một phong thư khiêu chiến buộc vào mũi tên, bắn sang trận tuyến
 
 - **Vật phẩm tiêu hao** — Mỗi cuộc quyết đấu tiêu hao một phong Chiến Thư, dù thắng hay thua. Nếu còn thư, người chơi có thể cử lại đấu sĩ đã thắng.
 - Mỗi phe chọn kín một đấu sĩ của mình. Người chơi tự chọn. AI cử người mà nó đánh giá có cơ hội thắng cao nhất, hoàn toàn không biết lựa chọn của người chơi. Chỉ công khai khi cả hai đã chọn xong.
+- Có thể khiêu chiến cả miniboss và boss cuối Act, gồm Địa Hỏa Long và Ma Vũ Điểu. Nếu boss đứng một mình, nó đương nhiên ứng chiến. Nếu có đồng đội, AI vẫn chọn kín theo luật chung.
 - Hai đấu sĩ đánh tay đôi. Ai có Tốc cao hơn ra đòn trước. Bên thua mất đấu sĩ đó.
 - Phe thắng được thưởng sau cuộc đấu.
 
@@ -19,6 +20,7 @@ Một phong thư khiêu chiến buộc vào mũi tên, bắn sang trận tuyến
 - AI khóa lựa chọn trước khi mở màn chọn của người chơi. Có thể so cơ hội thắng trung bình của từng ứng viên trước mọi đấu sĩ hợp lệ bên người chơi.
 - Hai đấu sĩ mang theo máu, khiên, hồi chiêu và hiệu ứng hiện tại. Các đơn vị còn lại tạm dừng và không can thiệp. Người thắng trở về với trạng thái còn lại.
 - **Sĩ khí** — Toàn bộ đơn vị còn sống của phe thắng, kể cả đấu sĩ, tăng 10% sát thương cơ bản đến hết trận hiện tại. Áp dụng cho cả hai phe theo cùng một luật. Không cộng dồn, không mang sang trận sau. Tính trước bước làm tròn cuối.
+- Khi boss đứng một mình, hạ được nó là thắng trận ngay nên Sĩ khí không còn dịp phát huy. Nếu boss thắng và đội người chơi vẫn còn người, chính boss sẽ hưởng Sĩ khí trong phần còn lại của trận.
 - Còn cần bàn cách xử lý Tốc bằng nhau, cả hai cùng gục, trận đấu kéo dài và việc dùng thư có tốn lượt hay không.
 
 **Hướng cũ đã gác lại** — Sinh Tử Khế từng dùng cược máu để so sát thương trong ba lượt hoặc cược vào khả năng dùng Khiên đỡ trọn một đòn.
