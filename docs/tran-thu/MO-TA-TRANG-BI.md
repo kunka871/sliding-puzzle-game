@@ -90,7 +90,15 @@ Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Ch
 
 Kim Lôi Thần Khí cho phép chọn một đồng minh và một kẻ địch để thi triển đồng thời Kim Lôi Giáp và Kim Lôi Thương. Đề xuất bỏ 2 trống nhận ngay và tăng hồi chiêu thêm 1 lượt.
 
-### Lôi Hổ Phù · ý tưởng mới, chưa duyệt
+### Lôi Thú Di Cổ · đề xuất đang bàn
+
+*Trang bị riêng · Lục Thiểm*
+
+> *“Người ta dùng da của nó làm mặt trống, dùng xương của nó làm dùi. Chẳng ai biết vì sao mỗi đêm giông bão, chiếc trống lại tự mình cất tiếng.”*
+
+Khi đeo, Lục Thiểm chiến đấu trong chân thân Lôi Thú. Tăng máu tối đa, giảm sát thương cơ bản. Đánh thường vồ một địch và phóng sét lan ra các địch còn lại. Chưởng Tâm Lôi nhường chỗ cho nội tại giảm sát thương nhận vào theo số trống đang giữ. Dùng Lôi Kiếp tiêu hết trống và mất lớp bảo vệ này cho đến khi tích lại.
+
+### Lôi Hổ Phù · tạm gác hướng triệu hồi
 
 *Trang bị riêng · Lục Thiểm*
 
