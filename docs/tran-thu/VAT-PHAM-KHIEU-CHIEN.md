@@ -45,7 +45,15 @@ Người dùng giữ chuông trước. Khi người giữ gây sát thương tr�
 
 **Bản đầu** — Hai bên khởi đầu với ba điểm mỗi bên. Gây sát thương trực tiếp lên đối thủ để cướp một điểm, tối đa một điểm mỗi hành động. Ai chiếm đủ sáu điểm trước được thêm một lượt, bên thua bị choáng một lượt.
 
-## 4. Đồng Quy Ấn · chờ bàn
+## 4. Thế Mệnh Phù · hướng thay thế đang đề xuất
+
+> *“Trên lá phù viết tên người được cứu. Kẻ điểm chỉ mới là người trả giá.”*
+
+Chọn một đồng đội khác để bảo vệ. Lần tới người đó sắp gục vì một đòn của địch, lá phù cháy và người dùng nhận thay trọn đòn, kể cả khi chính mình có thể gục. Đòn nhẹ vẫn đi qua như thường. Nếu là đòn diện rộng, người dùng chịu cả phần của mình lẫn phần nhận thay. Đề xuất dùng một lần trong trận, chưa chốt cách kích hoạt.
+
+### Đồng Quy Ấn · gác bản cũ
+
+Tác động lên quá nhiều cơ chế cùng lúc, chủ yếu khuyến khích dồn sát thương trước khi địch kịp đáp trả.
 
 > *“Muốn lấy mạng ta, trước hết hãy đặt mạng mình lên bàn cân.”*
 
