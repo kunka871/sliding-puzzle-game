@@ -5,6 +5,8 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **0.102.1 · Huyết Luyện** — Hút máu cơ bản 25%, sau thưởng Quỷ là 30%. Toái Cốt chỉ đánh một địch ở mọi mức Chiến Ý. Giữ luật Bảo Giám, Ấn Lôi và Chiến Khôi.
+- **0.102.1 · Quái thường và tinh anh** — Thử giảm 10% sát thương gốc, giữ máu, tốc, tăng trưởng theo tầng và thông số boss. Giữ nguyên Lôi Kiếp, Lôi Thú và cách rơi 11 món để đánh giá riêng.
 - **[0.102.0 · Dưỡng thương](DESIGN.md#dưỡng-thương)** — Đổi quân số lấy hồi phục. Một tướng nghỉ trọn trận, khi đội thắng trở lại với 70% máu tối đa sau trang bị, làm tròn gần nhất và giữ tài nguyên cá nhân. Không hồi sinh tướng đã gục.
 - **0.101.1 · Huyết Quỷ Chiến Khôi** — Giới hạn Khiên từ hồi dư ở 100% máu tối đa hiện tại trong trận và qua trận. Hoán Cốt giảm còn 12 máu thì giữ tối đa 12 Khiên từ mũ. Vô Ảnh và Lục Thiểm giữ nguyên chỉ số.
 - **0.101.0 · Lôi Thú** — Lôi Kiếp chủ động và Chưởng Tâm Lôi cùng dùng trống. Thử Kim Lôi Thần Khí hai dạng, Âm Dương Lôi Hoàn, Lôi Thú Di Cổ, Huyết Quỷ Chiến Khôi và Huyết Quỷ Cổ Thư. Có trận thử trong Cài đặt. Chân thân bỏ sáu trống trên lưng, bộ đếm vẫn hiện trên giao diện.

@@ -64,14 +64,14 @@ function describe(){
     case 0:{
       const cap=maxHp(hero,own?p.gear.filter(x=>x!==0):p.gear.concat(0));
       return ['+50% hút máu. Cộng với Huyết Chiến trước khi làm tròn.','−30% máu tối đa. Tháo ra không hồi máu.',
-        own?'Tháo ra còn '+p.hp+'/'+cap+' máu.':'Đeo vào còn '+Math.min(p.hp,cap)+'/'+cap+' máu.'+(hero===0?' Huyết Chiến và Huyết Cổ cộng thành 100% trước thưởng tộc Quỷ.':'')];
+        own?'Tháo ra còn '+p.hp+'/'+cap+' máu.':'Đeo vào còn '+Math.min(p.hp,cap)+'/'+cap+' máu.'+(hero===0?' Tổng hút máu '+(lifeSteal(HL,p.gear.concat(GU))*100)+'% trước thưởng tộc Quỷ.':'')];
     }
     case 1:return ['Gây trên 12 sát thương trong lượt mình → cuối lượt nhận '+(hero===0?'7 Khiên (6 gốc + thưởng tộc Quỷ).':'6 Khiên.'),
       'Khiêu khích tới đầu lượt kế. Tàng hình được ưu tiên.',
       'Cộng mọi đích, kể cả Khiên địch. Bỏ qua trụ đá. Khiên cộng dồn đến khi vỡ.'];
     case 2:return ['Chia đều đòn đơn chủ động cho mọi địch hợp lệ. Xét kết liễu từng đích.',
       'Tổng sát thương giảm 20%. Ấn và Sơ Hở chỉ áp lên đích chính.',
-      'Trừ sét Lôi Thú, Lôi Kiếp, Toái Cốt diện rộng, phản đòn và trụ đá.'];
+      'Áp dụng cả với Toái Cốt. Trừ sét Lôi Thú, Lôi Kiếp, phản đòn và trụ đá.'];
     case 3:return ['Hạ địch trong lượt mình → thêm ngay 1 lượt. Tối đa 1 lần mỗi lượt.',
       'Tốc bằng đơn vị sống chậm nhất không đeo nhẫn trừ 0,5. Bỏ qua mọi tăng giảm Tốc.',
       'Dùng chung mốc. Không tính phản đòn ngoài lượt.'];

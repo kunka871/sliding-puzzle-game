@@ -51,19 +51,20 @@ for (const kind of ['linh', 'tinhanh', 'drake', 'cuoi']) {
   });
 }
 
-test('0.90 · Đúng ngân sách trước thưởng tộc và đủ 4 tổ hợp trận thường', () => {
+test('Ngân sách gốc trước các hệ số và 4 tổ hợp trận thường', () => {
   const ctx = vm.createContext({});
   const stats = vm.runInContext(`
     let seed = 9876;
     Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     ${script.slice(0, draw)}
     FIGHT='linh';
-    ({ cost:DMG_COST, units:[...TEAM,...FOES], groups:Array.from({length:100},()=>lineup()) })
+    ({ cost:DMG_COST, heroes:TEAM, mobs:FOES, groups:Array.from({length:100},()=>lineup()) })
   `, ctx);
   assert.equal(stats.cost,7);
-  for (const u of stats.units) {
+  for (const u of [...stats.heroes,...stats.mobs]) {
     const bonus = u.tribe==='Yêu' ? 1.2 : 1;
-    const budget = (u.hp + u.dmg * stats.cost)/bonus + 5*u.spd;
+    const base = stats.mobs.includes(u) ? u.dmg / .9 : u.dmg;
+    const budget = (u.hp + base * stats.cost)/bonus + 5*u.spd;
     assert.ok(Math.abs(budget-100)<1e-8,u.id);
   }
   const sets = new Set();
