@@ -90,7 +90,7 @@ Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Ch
 
 Kim Lôi Thần Khí cho phép chọn một đồng minh và một kẻ địch để thi triển đồng thời Kim Lôi Giáp và Kim Lôi Thương. Trong mỗi lượt, Giáp và Thương có thể kích hoạt tối đa một lần mỗi hiệu ứng.
 
-**Đánh đổi đề xuất** — Mỗi lần Kim Lôi Thương kích hoạt sẽ tiêu hao 25% lượng Khiên ban đầu của Kim Lôi Giáp. Khiên vỡ thì cả hai hiệu ứng kết thúc.
+**Mức thử** — Mỗi lần Kim Lôi Thương kích hoạt tiêu hao 25% lượng Khiên ban đầu của Kim Lôi Giáp. Khiên vỡ thì cả hai hiệu ứng kết thúc. Nếu địch mang Thương gục, đồng minh vẫn giữ phần Khiên còn lại.
 
 ### Lôi Thú Di Cổ · đề xuất đang bàn
 

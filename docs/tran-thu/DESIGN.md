@@ -420,7 +420,8 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 ### Trang bị riêng của Lục Thiểm
 
-- **[Âm Dương Lôi Hoàn](MO-TA-TRANG-BI.md)** — Giữ hướng dùng Kim Lôi Giáp và Kim Lôi Thương cùng lúc. Đánh đổi đang đề xuất là mỗi lần Thương kích hoạt tiêu hao 25% lượng Khiên ban đầu của Giáp. Khiên của Giáp vỡ thì cả hai hiệu ứng kết thúc.
+- **[Âm Dương Lôi Hoàn](MO-TA-TRANG-BI.md)** — Dùng đồng thời Kim Lôi Giáp và Kim Lôi Thương để tích trống nhanh hơn, đổi lại Khiên hao nhanh hơn. Mức thử là 25% lượng Khiên ban đầu mỗi lần Thương kích hoạt. Khiên của Giáp vỡ thì cả hai hiệu ứng kết thúc. Nếu địch mang Thương gục, đồng minh giữ phần Khiên còn lại.
+  - Với 80 Khiên ban đầu, hai lần Thương kích hoạt ở hai lượt khác nhau tiêu tổng cộng 40 Khiên. Lượng hao phụ thuộc số lần kích hoạt. Giữ 2 trống ban đầu và hồi chiêu gốc của Kim Lôi Thần Khí trong bản thử này.
 - **[Lôi Thú Di Cổ](MO-TA-TRANG-BI.md)** — Gác hướng đấu sĩ. Đang bàn trang bị thiên về sát thương duy trì, cường hóa đánh thường thành nhiều tia sét khi đủ 6 trống.
   - Đề xuất thử, chưa chốt. Kiểm tra trống khi chọn đánh thường. Nếu đã đủ 6, thay đòn thường bằng 6 tia cùng đánh một địch, mỗi tia 50% sát thương cơ bản. Trọn loạt tốn một lượt và giữ nguyên trống. Các tia dừng khi mục tiêu gục. Chỉ kích hoạt Kim Lôi Thương một lần cho cả loạt.
   - Giữ nguyên hai cách xả trống bằng Chưởng Tâm Lôi và Lôi Kiếp. Hết cường hóa khi dưới 6 trống. Theo dõi khả năng giữ đủ 6 trống qua nhiều trận và dùng Chưởng Tâm Lôi làm đòn kết thúc.
