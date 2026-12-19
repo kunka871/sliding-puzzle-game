@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Huyết Sát Kỳ** · Trận pháp cho boss tương lai. Xem [bốn hướng hiệu ứng](#huyết-sát-kỳ). | Tác động quá mạnh lên cả chiến trường nếu dùng làm vật phẩm thông thường. Chưa chọn boss hay Act. | 19/12 |
 | **Quy Nhất Châu** (歸一珠) · Hội tụ sát thương vào một đích. Giữ ba hướng chưa chốt — gộp đòn diện rộng hoặc nhiều nhát thành một đòn, đánh thường đánh dấu cho chiêu diện rộng kế của đồng minh, hoặc kích hoạt để chuyển một phần sát thương từ các địch khác sang đích đã chọn tới đầu lượt kế. | Mới có ba tướng, ít người tận dụng được. Xem lại khi có thêm tướng với bộ kỹ năng đa dạng hơn. | 19/12 |
 | **Chiến ý / tính cách địch** (Nhát bỏ chạy, Liều mạng, buff chiến ý cho nhau) | Chưa cân bằng được | 12/12 |
 | **Xuất huyết "tích đủ thì gục"**. Hai phương án dở dang: tầng theo số đòn trúng; "vạch đỏ" trên thanh máu (10/25/45/70%) | Chưa tìm được dạng hợp lý | 12/12 |
@@ -37,3 +38,12 @@
 - **Hổ và Thối rữa để dành (15/12):** hình hắc hổ (tranh Blight) để dành cho nhân vật khác; cơ chế Thối rữa/Hủ Thực (tầng +sát thương nhận, chặn hồi máu, khoá chiêu) để dành cho nhân vật khác, nên có giới hạn tầng.
 | **Hệ thống item (định hướng 15/12):** mỗi nhân vật mang tối đa 3 item; có item chung và **item riêng cho từng nhân vật** (vd Lục Thiểm: mỗi lần tích trống được nhân đôi). Run trong đầu chủ dự án dài khoảng **100 ván**. Lưu ý khi bàn: 100 ván × 2–3 phút ≈ 3–5 giờ/run, dài cho mobile; cân bằng nhân vật gốc phải chừa chỗ cho item | Thuộc Giai đoạn 2 (phần thưởng, shop); bàn khi xong cân bằng đội 3 tướng | 15/12 |
 | **Ý tưởng item cho Huyết Luyện** (từ các mốc Toái Cốt đã bỏ): Toái giáp (Toái Cốt vỡ khiên + Lộ sơ hở); Truyền Huyết (máu hút từ Toái Cốt chia cả đội); nâng trần Chiến Ý / mở mốc cao hơn | Toái Cốt giữ một mốc 15 cho vừa phải, chừa chỗ cho item | 16/12 |
+
+## Huyết Sát Kỳ
+
+Tên tạm cho cơ chế boss về sau. Cờ dựng giữa sân. Mỗi khi một đơn vị thuộc bất kỳ phe nào mất máu, một phần trận pháp hiện ra dưới chân cờ. Bốn hướng dưới đây là các phương án riêng, chưa chốt hiệu ứng nào.
+
+- **Tụ Huyết** — Cờ tích máu đã mất của hai phe. Ai dùng lượt nhổ cờ thì lấy lượng máu đó để tự hồi.
+- **Huyết Tế** — Khi trận pháp hoàn thành, đơn vị có tỷ lệ máu thấp nhất bị hiến tế. Những người còn sống được hồi máu.
+- **Nghịch Mệnh** — Khi trận pháp hoàn thành, hai đơn vị có tỷ lệ máu cao nhất và thấp nhất đổi tỷ lệ máu cho nhau.
+- **Huyết Chiến** — Càng nhiều lần đổ máu, cả hai phe càng gây nhiều sát thương và hồi máu kém đi.

@@ -404,7 +404,7 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 ### Vật phẩm khiêu chiến · đang thảo luận
 
-Tạm gác Đoạt Hồn Linh vì phải theo dõi liên kết và chờ năm lượt. Đang bàn Phá Quân Kỳ theo hướng cắm cờ giữa sân, dùng máu mất của cả hai phe để vẽ trận pháp. Tác dụng chưa chốt.
+Tạm gác Đoạt Hồn Linh vì phải theo dõi liên kết và chờ năm lượt. Dành ý tưởng trận pháp dùng máu của cả hai phe cho [boss tương lai](BAI-DO.md#huyết-sát-kỳ).
 
 Lưu [năm ý tưởng để bàn lần lượt](VAT-PHAM-KHIEU-CHIEN.md). Món đầu là thư khiêu chiến buộc vào mũi tên. Mỗi cuộc quyết đấu tiêu hao một phong thư, dù thắng hay thua. Có thể khiêu chiến cả miniboss và boss cuối Act. Hai phe chọn kín một đấu sĩ mỗi bên. AI chọn theo cơ hội thắng, hoàn toàn không biết lựa chọn của người chơi. Đấu tay đôi, Tốc cao đi trước, đấu sĩ thua chết. Phe thắng nhận thưởng. Tên món và phần thưởng Sĩ khí tăng sát thương cơ bản cả đội đến hết trận vẫn đang bàn.
 
