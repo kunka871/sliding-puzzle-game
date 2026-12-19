@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Nhượng Tiên Phù** — Chọn phương án A. Tốn hành động của người nhường, đồng đội hành động ngay và giữ lượt gốc. Cho phép nhiều người nhường cùng một chủ lực. Các chi tiết còn lại chờ duyệt.
 - **Sinh Mệnh Đăng** — Đổi tên Hoãn Tử Đăng. Đèn đốt sinh mệnh của người đeo. Lưu [mô tả nháp](MO-TA-TRANG-BI.md) để duyệt cùng đợt.
 - **Quy Nhất Châu** — Tạm cất vào [Bãi đỗ](BAI-DO.md) đến khi có thêm tướng. Giữ cả ba hướng thiết kế để duyệt sau.
 - **Mô tả trang bị** — Đặt lời dẫn thần bí trước tác dụng, bỏ tên riêng của thao tác kích hoạt. Lưu [năm bản nháp](MO-TA-TRANG-BI.md) để duyệt lại cùng đợt.

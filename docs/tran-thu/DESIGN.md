@@ -402,6 +402,17 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 **Sinh Mệnh Đăng (生命燈)** thay tên Hoãn Tử Đăng. Ngọn đèn cháy bằng chính sinh mệnh của người đeo. Các thông số trong bản nháp còn chờ duyệt.
 
+### Nhượng Tiên Phù · thiết kế ngày 19/12
+
+**Đã chọn phương án A.** Người đeo dùng hành động hiện tại để đồng đội có thêm một lượt ngay lập tức. Người nhường kết thúc lượt và được xếp lượt kế theo Tốc bình thường. Người nhận vẫn giữ mốc lượt gốc. Cả hai xử lý hồi chiêu và hiệu ứng như một lượt đầy đủ của từng người. Lượt được nhường không thể dùng để nhường tiếp. Hai tướng có thể cùng hỗ trợ một chủ lực bằng hai lá phù riêng.
+
+**Đề xuất chờ duyệt**
+
+- Phù hồi 4 lượt của người đeo, bắt đầu đếm sau lượt kích hoạt và giữ hồi chiêu qua trận. Không phạt thêm thời gian chờ.
+- Nhường là thao tác dùng trang bị, không kích hoạt xóa nợ của Sinh Mệnh Đăng. Nợ đến hạn vẫn phải trả khi kết thúc lượt.
+- Lượt được nhường có thể kích hoạt Tiềm Long Giới Chỉ. Giải quyết chuỗi lượt thêm trước khi trở về lịch gốc. Khi dự báo, hiển thị cả lượt được nhường và lượt gốc.
+- Thử với hai tướng Tốc cao hỗ trợ một chủ lực đeo nhẫn. Nếu cần cân bằng, ưu tiên điều chỉnh hồi chiêu của Phù.
+
 ### Hành trang (0.100.0 · bản thử trong run)
 
 Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding-puzzle-game/blob/2b9d229262394d94e8d55636e88a5f133724851f/docs/tran-thu/THIET-KE-VAT-PHAM.md), bổ sung quy tắc nhiều nhẫn và hình hộ uyển đã chốt với chủ dự án. [Bản mẫu độc lập](vat-pham/README.md) là tư liệu thiết kế. Mã dùng trong game nằm ở `games/tran-thu/gear` và `index.html`.
