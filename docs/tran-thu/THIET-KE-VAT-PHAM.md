@@ -44,6 +44,7 @@ Mọi con số còn ở thang cũ; sẽ nhân ×10 toàn bộ sau khi gộp PR. 
 - Ấn và Sơ Hở chỉ áp lên đích được chọn.
 - Tia nảy, Lôi Kiếp, Toái Cốt diện rộng, phản sát thương giữ luật riêng.
 - Mỗi đích xét kết liễu riêng. Không lan sang trụ đá.
+- Chỉ có 1 địch chọn được thì không chia, không giảm (chốt 19/12).
 
 ### Tiềm Long Giới Chỉ (潛龍戒指) · Sleeping Dragon Ring
 - Hình ảnh: nhẫn có con rồng cuộn quanh vòng, mắt nhắm; mở mắt khi được lượt thêm. Nguồn: "Tiềm long vật dụng" (Kinh Dịch).
