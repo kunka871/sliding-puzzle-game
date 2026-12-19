@@ -56,13 +56,13 @@ Trì hoãn 50% sát thương sau Khiên đến cuối lượt tiếp theo của 
 
 > *“Mũi tên đã rời dây. Vậy mà người đứng sau ta vẫn kịp bước lên đỡ.”*
 
-Bỏ lượt để một đồng đội được hành động ngay.
+Bỏ lượt để đưa lượt sắp tới của một đồng đội lên đầu thanh hành động. Thời gian chờ lượt kế tiếp của đồng đội ấy bắt đầu tính lại từ lúc này.
 
 ---
 
 **Ghi chú cho đợt duyệt sau**
 
-- Tiên Phong Lệnh dùng hình lệnh bài. Chốt cách xếp lượt trong DESIGN trước khi ghi rõ đồng đội được thêm lượt hay được đưa lượt sắp tới lên đầu.
+- Tiên Phong Lệnh dùng hình lệnh bài quân sự.
 
 - Sinh Mệnh Đăng đã chốt tên và hình tượng đèn đốt sinh mệnh người đeo. Tỉ lệ trì hoãn, mức giảm trần máu và giới hạn xóa nợ còn chờ duyệt.
 

@@ -406,10 +406,9 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 Hình tượng lệnh bài quân sự. A dùng Lệnh cho B. A được tính là Bỏ lượt, xử lý hiệu ứng cuối lượt, hồi chiêu và xếp lượt kế theo Tốc như thường lệ. B hành động ngay sau A theo luật lượt bình thường. Thời điểm đang chờ của các đơn vị khác giữ nguyên. Hai người đeo có thể cùng hỗ trợ một chủ lực.
 
-**Cần xác nhận mốc lượt của B.** Giả sử A đang ở mốc 0, địch ở 3, B ở 5 và mỗi lượt của B cách nhau 10 đơn vị thời gian nếu không có hiệu ứng khác.
+**Đã chốt thứ tự hành động.** Lệnh đưa lượt đang chờ của B lên đầu thanh lượt. B dùng lượt đó ngay, rồi xếp lượt kế tiếp theo Tốc tính từ thời điểm vừa hành động. Giữ nguyên thứ tự mới do Lệnh tạo ra. Mốc chờ cũ của B bị xóa.
 
-- Phương án A đã chọn trước đó cho B thêm một lượt tại mốc 0 và giữ lượt ở mốc 5.
-- Cách diễn đạt mới đưa lượt sắp tới của B lên đầu thanh lượt. B hành động ở mốc 0, rồi được xếp lại ở mốc 10. Mốc 5 được bỏ trống.
+Ví dụ, A dùng Lệnh ở mốc 0 khi địch đang chờ ở mốc 3, B ở mốc 5 và C ở mốc 8. Nếu chu kỳ của B là 10 và không có hiệu ứng khác, B hành động ngay tại mốc 0 rồi chờ đến mốc 10. Địch và C vẫn giữ mốc 3 và 8.
 
 **Đề xuất chờ duyệt**
 
