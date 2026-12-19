@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[Kim Lôi Thần Khí](DESIGN.md#kim-lôi-thần-khí)** — Chốt giới hạn riêng cho Giáp và Thương, mỗi hiệu ứng kích hoạt tối đa một lần mỗi lượt, kể cả đòn nhiều nhát và phản ứng dây chuyền.
 - **[Lôi Thú Di Cổ](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Gác hướng đấu sĩ, thử hướng cường hóa đòn đánh thường thành nhiều tia sét khi đủ 6 trống. Số tia, hệ số và cách tiêu trống còn đang bàn.
 - **[Lôi Thú Di Cổ](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Đổi hướng chân thân Lục Thiểm sang đấu sĩ nhiều máu, đánh diện rộng. Đang bàn cách giữ trống để phòng thủ và xả trống để tấn công.
 - **[Custom](BAI-DO.md)** — Ghi ý tưởng thử các tổ hợp hiếm trong chế độ tùy chỉnh sau này, tách kết quả khỏi tiến trình chính.

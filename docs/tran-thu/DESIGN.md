@@ -420,7 +420,7 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 ### Trang bị riêng của Lục Thiểm
 
-- **[Âm Dương Lôi Hoàn](MO-TA-TRANG-BI.md)** — Giữ hướng dùng Kim Lôi Giáp và Kim Lôi Thương cùng lúc. Đánh đổi đang đề xuất là bỏ 2 trống nhận ngay và tăng hồi chiêu thêm 1 lượt.
+- **[Âm Dương Lôi Hoàn](MO-TA-TRANG-BI.md)** — Giữ hướng dùng Kim Lôi Giáp và Kim Lôi Thương cùng lúc. Đánh đổi đang đề xuất là mỗi lần Thương kích hoạt tiêu hao 25% lượng Khiên ban đầu của Giáp. Khiên của Giáp vỡ thì cả hai hiệu ứng kết thúc.
 - **[Lôi Thú Di Cổ](MO-TA-TRANG-BI.md)** — Gác hướng đấu sĩ. Đang bàn trang bị thiên về sát thương duy trì, cường hóa đánh thường thành nhiều tia sét khi đủ 6 trống.
   - Đề xuất thử, chưa chốt. Kiểm tra trống khi chọn đánh thường. Nếu đã đủ 6, thay đòn thường bằng 6 tia cùng đánh một địch, mỗi tia 50% sát thương cơ bản. Trọn loạt tốn một lượt và giữ nguyên trống. Các tia dừng khi mục tiêu gục. Chỉ kích hoạt Kim Lôi Thương một lần cho cả loạt.
   - Giữ nguyên hai cách xả trống bằng Chưởng Tâm Lôi và Lôi Kiếp. Hết cường hóa khi dưới 6 trống. Theo dõi khả năng giữ đủ 6 trống qua nhiều trận và dùng Chưởng Tâm Lôi làm đòn kết thúc.
@@ -433,6 +433,11 @@ Chiêu 1 của Lục Thiểm có hai dạng tùy phe của mục tiêu. Tên đ�
 
 - **Kim Lôi Giáp** — Chọn đồng minh để tạo Khiên. Khi đồng minh bị đánh, sét phản vào kẻ tấn công và Lục Thiểm tích 1 trống.
 - **Kim Lôi Thương** — Chọn địch để đặt hiệu ứng. Khi mục tiêu bị đánh, sét giáng thêm vào chính nó và Lục Thiểm tích 1 trống.
+
+**Luật đã chốt** — Trong lượt của bất kỳ đơn vị nào, Kim Lôi Giáp và Kim Lôi Thương mỗi hiệu ứng chỉ kích hoạt tối đa một lần. Giới hạn tính riêng cho từng hiệu ứng và đặt lại khi bắt đầu lượt mới. Các hành động, nhát đánh và phản ứng trong cùng lượt dùng chung giới hạn này. Áp dụng cả khi chưa đeo Âm Dương Lôi Hoàn.
+
+- Đoạt Mệnh chém hai nhát hoặc Lôi Kiếp giật sáu lần trong một lượt đều chỉ kích hoạt Thương tối đa một lần.
+- Khi kẻ mang Thương đánh người có Giáp, sét phản của Giáp có thể kích hoạt Thương nếu Thương còn hiệu lực. Hai hiệu ứng cộng tối đa 2 trống trong lượt đó.
 
 Thông số đang bàn gồm 2 trống ngay khi thi triển, hiệu lực 2 lượt cho cả hai dạng và Khiên bằng 20% máu tối đa cho dạng Giáp.
 
