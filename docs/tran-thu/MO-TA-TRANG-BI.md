@@ -80,6 +80,16 @@ Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Ch
 
 [Quy tắc đề xuất để thử và các tương tác cần kiểm tra](DESIGN.md#trang-bị-riêng-của-huyết-luyện).
 
+## Trang bị riêng của Lục Thiểm · đề xuất chưa duyệt
+
+### Dẫn Lôi Châm
+
+*Trang bị bị động · Lục Thiểm*
+
+> *“Giữa đồng trống, người ta dựng cột đồng để dẫn sét. Lục Thiểm chỉ cần một cây kim.”*
+
+Đánh thường ghim châm vào mục tiêu. Lôi Kiếp kế tiếp tự giáng vào kẻ mang châm, mỗi tia gây 90% sát thương cơ bản và mất phần lan. Nếu mục tiêu gục, các tia còn lại trở về quy tắc thông thường.
+
 ---
 
 **Ghi chú cho đợt duyệt sau**

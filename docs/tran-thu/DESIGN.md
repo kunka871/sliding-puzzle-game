@@ -416,6 +416,14 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 - Khi không có hiệu ứng khác và địch đủ máu, không Khiên, đánh thường gây 6 rồi đòn mới gây 12, đủ 15 Chiến Ý sau hai lượt. Kiểm tra xem người chơi có thường xuyên lặp chuỗi này hay chịu đổi nhịp để dùng Toái Cốt sớm. Mãnh Sư Hộ Uyển cần trên 12 sát thương nên đòn 12 chưa kích hoạt Khiêu khích.
 - Khi đầy máu, Toái Cốt lấy 20 máu thực của mỗi địch trong nhóm ba con sẽ cho 36 Khiên với Chiến Khôi, 72 nếu thêm bí kíp, 108 nếu đeo thêm Huyết Cổ. Đây là tính toán theo đề xuất. Khi chơi thử, theo dõi giáp tồn qua tầng và máu của hai đồng đội khi Huyết Luyện mất Khiêu khích từ thế Thủ.
 
+### Lục Thiểm · Lôi Kiếp và trang bị riêng đang thảo luận
+
+Người chơi khó đọc sát thương từng địch, cảm thấy từng tia yếu và thiếu cách điều hướng. Giữ Lôi Kiếp tự kích hoạt. Các hướng dưới đây chưa chốt.
+
+- **Hiển thị cho mọi bộ đồ** — Giữ nhịp giật nhanh. Cho số máu và Khiên thực mất cộng dồn tại thanh máu từng địch trong lúc sét đánh. Giữ kết quả khoảng hai giây, không chặn lượt sau. Ghi chi tiết từng địch vào nhật ký.
+- **Mốc so sánh** — Với chỉ số gốc, địch đủ máu, không Khiên, không kháng và không hiệu ứng khác, ba địch chịu tổng 60 sát thương, hai địch 48, một địch 36. Địa Hỏa Long kháng Lôi 50% nên chỉ nhận 18. Với ba địch, mỗi tia gây 4 vào đích chính và 3 vào mỗi đích lan.
+- **Dẫn Lôi Châm** — Thử cho đòn đánh thường của Lục Thiểm ghim một châm trước khi xét đủ trống. Đánh thường lần nữa chuyển châm. Chưởng Tâm Lôi và sét phản không thay đổi đích. Có châm thì sáu tia tập trung, mỗi tia 90% sát thương cơ bản, không lan. Nếu không có đích mang châm hợp lệ, các tia còn lại theo luật gốc. Xóa châm sau đợt sét hoặc khi kết thúc trận. Không thêm thao tác lúc nội tại kích hoạt.
+
 ### Vật phẩm khiêu chiến · đang thảo luận
 
 Tạm gác Đồng Quy Ấn vì tác động quá rộng và lợi ích chủ yếu nằm ở việc dồn sát thương. Tạm gác Đoạt Hồn Linh vì phải theo dõi liên kết và chờ năm lượt. Dành ý tưởng trận pháp dùng máu của cả hai phe cho [boss tương lai](BAI-DO.md#huyết-sát-kỳ).

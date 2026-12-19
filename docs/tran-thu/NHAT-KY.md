@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Lục Thiểm** — Ghi nhận khó đọc sát thương Lôi Kiếp và khó điều hướng. Đang bàn hiển thị số cộng dồn từng mục tiêu và trang bị Dẫn Lôi Châm, chưa thay đổi gameplay.
 - **[Huyết Quỷ Cổ Thư](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Chốt tên bí kíp riêng của Huyết Luyện. Chọn [lời dẫn](MO-TA-TRANG-BI.md) về niềm tin của Quỷ tộc thời thượng cổ rằng muốn sống lâu hơn phải đoạt lấy sinh mệnh của kẻ khác.
 - **[Trang bị riêng Huyết Luyện](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Ghi nháp Chiến Khôi chuyển hồi dư thành giáp giữ qua trận và bí kíp bỏ thế Thủ để tăng hút máu, mở đòn 200% sau đánh thường. Chờ duyệt luật chi tiết và thử cân bằng.
 - **[Đồng Quy Ấn](VAT-PHAM-KHIEU-CHIEN.md)** — Gác bản cũ. Đề xuất bảo vệ một đồng đội khi địch tung đòn kết liễu, chưa chốt.
