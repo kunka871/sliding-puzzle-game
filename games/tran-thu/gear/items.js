@@ -72,7 +72,7 @@ function describe(){
     case 2:return ['Chia đều đòn đơn chủ động cho mọi địch hợp lệ. Xét kết liễu từng đích.',
       'Tổng sát thương giảm 20%. Ấn và Sơ Hở chỉ áp lên đích chính.',
       'Áp dụng cả với Toái Cốt. Trừ sét Lôi Thú, Lôi Kiếp, phản đòn và trụ đá.'];
-    case 3:return ['Hạ địch trong lượt mình → thêm ngay 1 lượt. Tối đa 1 lần mỗi lượt.',
+    case 3:return ['Hạ địch trong lượt mình → thêm ngay 1 lượt. Lượt thêm không sinh lượt mới.',
       'Tốc bằng đơn vị sống chậm nhất không đeo nhẫn trừ 0,5. Bỏ qua mọi tăng giảm Tốc.',
       'Dùng chung mốc. Không tính phản đòn ngoài lượt.'];
     case 4:return ['Khi còn tối đa 50% máu, +30% sát thương cơ bản và +2 Tốc.','Hồi vượt nửa máu sẽ mất hiệu ứng.',

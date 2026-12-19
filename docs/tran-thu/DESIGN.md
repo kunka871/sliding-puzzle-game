@@ -429,7 +429,7 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 - **[Âm Dương Lôi Hoàn](MO-TA-TRANG-BI.md)** — Dùng đồng thời Kim Lôi Giáp và Kim Lôi Thương để tích trống nhanh hơn, đổi lại Khiên hao nhanh hơn. Mức thử là 25% lượng Khiên ban đầu mỗi lần Thương kích hoạt. Khiên của Giáp vỡ thì cả hai hiệu ứng kết thúc. Nếu địch mang Thương gục, đồng minh giữ phần Khiên còn lại.
   - Với 80 Khiên ban đầu, hai lần Thương kích hoạt ở hai lượt khác nhau tiêu tổng cộng 40 Khiên. Lượng hao phụ thuộc số lần kích hoạt. Giữ 2 trống ban đầu và hồi chiêu gốc của Kim Lôi Thần Khí trong bản thử này.
-- **[Lôi Thú Di Cổ](MO-TA-TRANG-BI.md)** — Bản 0.101.0 thay Chưởng Tâm Lôi bằng Thú Hồn Thức Tỉnh. Khi đủ 6 trống, chọn một Con Mồi và hóa thú ngay trong lượt. Không giáng sét ngay lúc biến hình. Mỗi trống đáng lẽ nhận được đổi thành tiêu 1 trống, gây 150% sát thương cơ bản cho Con Mồi. Giữ quyền chọn mục tiêu của đòn thường. Chỉ sét của thú khóa đích. Không tự kích hoạt Thương, tích trống hay Ấn từ tia này.
+- **[Lôi Thú Di Cổ](MO-TA-TRANG-BI.md)** — Bản 0.101.0 thay Chưởng Tâm Lôi bằng Thú Hồn Thức Tỉnh. Khi đủ 6 trống, chọn một Con Mồi và hóa thú ngay trong lượt. Không giáng sét ngay lúc biến hình. Mỗi trống đáng lẽ nhận được đổi thành tiêu 1 trống, gây 150% sát thương cơ bản cho Con Mồi. Giữ quyền chọn mục tiêu của đòn thường. Chỉ sét của thú khóa đích. Không tự kích hoạt Thương, tích trống hay Ấn từ tia này. Mỗi tia lan của Ấn Lôi do đồng đội dùng cũng tiêu một trống để giật Con Mồi ngay. Tia đầu lượt tính vào Mãnh Sư và Tiềm Long. Khi đánh thường hoặc sét Giáp, Thương hạ Con Mồi, trống từ đòn đó được tích ở dạng người.
   - Khóa Lôi Kiếp trong dạng thú. Hết trống hoặc Con Mồi gục thì hoàn hình. Giữ trống dư, không chuyển mục tiêu. Tránh tiêu trống khi chim đang bay. Qua trận giữ số trống, xóa mục tiêu. Chân thân dùng `loithu.webp`, không có trống trên lưng.
   - Chủ ý cho phép tổng sát thương cao hơn dạng thường. Trên thang hiện tại mỗi tia gây 11 vào địch trung tính, tối đa 66 qua sáu lần, chưa tính đòn đánh kèm. Chưởng 6 trống gây 41 ngay. Lôi Kiếp gây 12 mỗi địch sau làm tròn từng đợt. Chờ xem lại khi chuyển sang ×10.
   - Ô thử riêng ở Cài đặt cho Lục Thiểm đi trước với 6 trống, cả hai tướng đeo sẵn đồ riêng. Trận này không ghi vào run. Chi phí Thương khi có Lôi Hoàn làm tròn lên từng lần theo 25% Giáp ban đầu. Giáp vàng chịu đòn trước các Khiên khác. Nếu không có địch chọn được, có thể dùng Giáp riêng.
@@ -457,7 +457,7 @@ Gợi ý hình ảnh cho Thần Khí (神器) là sét vàng kết thành giáp 
 
 - Đủ 6 trống, nút Lôi Kiếp sáng trong lượt của Lục Thiểm. Người chơi tự chọn thời điểm dùng. Đủ trống vẫn có thể đánh thường hoặc chọn hành động khác. Dùng Lôi Kiếp tiêu 6 trống và hết lượt.
 - Sáu nhịp sát thương riêng. Mỗi nhịp đánh đồng thời toàn bộ địch còn sống có thể trúng đòn, mỗi địch chịu 30% sát thương cơ bản. Hệ số cố định kể cả khi chỉ còn một địch. Tính Khiên, máu và phản ứng theo từng nhịp.
-- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Chưởng tiêu toàn bộ trống hiện có, tối thiểu 1, gây 90% mỗi trống trong một đòn. Không hồi chiêu. Lôi Kiếp cấp một Ấn Lôi. Đầu mỗi lượt Lục Thiểm nhận một trống.
+- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Chưởng tiêu toàn bộ trống hiện có, tối thiểu 1, gây 90% mỗi trống trong một đòn. Không hồi chiêu. Lôi Kiếp cấp một Ấn Lôi. Đầu mỗi lượt, khi đánh thường, Giáp phản sét, Thương dẫn sét và mỗi tia lan của Ấn Lôi kể cả do đồng đội dùng, Lục Thiểm nhận một trống. Bị Thôn Thiên nuốt thì Giáp và Thương kết thúc.
 
 **Đề xuất hình ảnh và âm thanh, chờ duyệt**
 
@@ -509,7 +509,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 **Thông số và cách xử lý đang thử, chờ đánh giá**
 
 - Mỗi trận thắng trước tầng cuối nhận một món. Nếu chưa nhặt đan, xác suất là 8%. Còn lại chia đều cho sáu trang bị chung và những món riêng chưa sở hữu của tướng còn sống. Có 11 món có thể rơi khi đủ đội. Sáu món chung có thể lặp. Chưa có cửa hàng hay chọn một trong ba. Tiên Phong Lệnh, Sinh Mệnh Đăng và Nghịch Lưu Sa Lậu còn ở bản thiết kế.
-- Gương giảm 20% trước khi chia, từng đích làm tròn theo luật sát thương hiện hành. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Nhẫn có thể nối lượt nếu chính lượt thêm lại hạ địch.
+- Gương giảm 20% trước khi chia, từng đích làm tròn theo luật sát thương hiện hành. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Lượt thêm của Tiềm Long không thể sinh lượt thêm khác.
 - Giáp cho người đeo chịu phần lẻ của đòn, người gánh trừ Khiên trước và tích Chiến Ý Thủ. Phần chuyển không kích hoạt chia tiếp hay phản đòn. Chốt các đích của đòn diện rộng trước khi chuyển. Đứt liên kết trừ thẳng máu, làm tròn lên, một lần cho mỗi cặp kể cả nối ngược. Không chuyển sát thương Thiêu Đốt. Nếu cả đội cùng gục với địch thì tính thua.
 
 ### Vật phẩm chiến đấu (17/12, bản thử 0.96)

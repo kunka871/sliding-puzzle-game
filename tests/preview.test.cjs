@@ -923,3 +923,43 @@ test('Chiến lợi phẩm · cả 11 món đều có thể rơi khi đủ độ
     if(dead.length===0)assert.equal(possible.size,11);
   }
 `));
+
+test('Lôi Thú · giải cứu đầu lượt tính từ thời điểm của Lục Thiểm',()=>run(`
+  const boss=mk(DEVOURER,'E');boss.uid='u3';boss.sh=boss.initial=5;boss.captive=va.uid;
+  S.units=[lt,va,boss];S.clock=40;va.hidden=true;lt.hunt=boss;lt.drum=6;
+  boss.t=80;lt.t=61;startHeroTurn(lt);await battleEngine(S,true).beginHunt(lt);
+  assert.equal(va.t,73.5);assert.equal(nextActor(),lt);assert.equal(lt.drum,5);
+`));
+test('Lôi Thú · tia đầu lượt góp sát thương Mãnh Sư và kích Tiềm Long, kể cả khi xem trước',()=>run(`
+  lt.gear=[RING,LION,BEAST];lt.hunt=a;lt.drum=6;a.hp=9;turn(lt);
+  await battleEngine(S,true).beginHunt(lt);
+  const after=(await predict(S,'atk',b,-1)).after;
+  assert.ok(!lt.bonusTurn);assert.ok(after.units[2].bonusTurn);assert.equal(after.units[2].sh,6);
+  await heroAct('atk',[b]);assert.ok(lt.bonusTurn);assert.equal(lt.sh,6);
+`));
+test('Lôi Thú · đòn đánh thường hạ Con Mồi vẫn cho một trống',()=>run(`
+  lt.hunt=a;lt.drum=3;a.hp=1;turn(lt);await heroAct('atk',[a]);
+  assert.ok(!lt.hunt);assert.equal(lt.drum,4);
+`));
+test('Đoạt Mệnh · tính cả phần kết liễu cho Mãnh Sư',()=>run(`
+  va.gear=[LION];a.max=100;a.hp=20;va.dmg=4.8;turn(va);
+  await heroAct('ks',[a]);assert.ok(a.dead);assert.equal(va.sh,6);
+`));
+test('Thôn Thiên · nuốt Lục Thiểm kết thúc cả Giáp và Thương, giữ Khiên khác',()=>run(`
+  const boss=mk(DEVOURER,'E');boss.uid='u3';boss.n=1;S.units=[hl,lt,boss];
+  lt.gear=[HALO];hl.sh=4;turn(lt);await heroAct('ag',[hl,boss]);
+  assert.equal(hl.sh,13);await enemyTurn(boss);
+  assert.ok(lt.hidden);assert.equal(hl.sh,4);assert.ok(!hl.aeg&&!boss.spearBy);
+`));
+test('Tiềm Long · bốn địch một máu chỉ cho hai lượt liên tiếp',()=>run(`
+  va.gear=[RING];S.units.pop();for(const f of foes())f.hp=1;
+  turn(va);await heroAct('atk',[a]);assert.equal(nextActor(),va);
+  startHeroTurn(va);await heroAct('atk',[b]);assert.notEqual(nextActor(),va);
+  assert.ok(!va.bonusTurn);
+`));
+test('Ấn Lôi của đồng đội · từng tia lan cho trống hoặc giật Con Mồi',()=>run(`
+  S.marks.A=['Lôi'];turn(va);
+  const human=(await predict(S,'atk',a,0)).after;assert.equal(human.units[2].drum,4);
+  lt.hunt=a;lt.drum=6;armed=0;await heroAct('atk',[a]);
+  assert.equal(lt.drum,2);assert.equal(a.hp,54-7-4*11);
+`));

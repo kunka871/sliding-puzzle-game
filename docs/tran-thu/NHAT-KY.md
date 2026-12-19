@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Review Claude · PR #6** — Sửa thời điểm giải cứu và tính trang bị ở tia đầu lượt, trống khi hạ mồi, sát thương kết liễu, Giáp và Thương khi bị nuốt. Tiềm Long chỉ thêm một lượt. Tia lan của Ấn Lôi do đồng đội dùng vẫn cấp trống hoặc kích Lôi Thú.
 - **0.102.1 · Huyết Luyện** — Hút máu cơ bản 25%, sau thưởng Quỷ là 30%. Toái Cốt chỉ đánh một địch ở mọi mức Chiến Ý. Giữ luật Bảo Giám, Ấn Lôi và Chiến Khôi.
 - **0.102.1 · Quái thường và tinh anh** — Thử giảm 10% sát thương gốc, giữ máu, tốc, tăng trưởng theo tầng và thông số boss. Giữ nguyên Lôi Kiếp, Lôi Thú và cách rơi 11 món để đánh giá riêng.
 - **[0.102.0 · Dưỡng thương](DESIGN.md#dưỡng-thương)** — Đổi quân số lấy hồi phục. Một tướng nghỉ trọn trận, khi đội thắng trở lại với 70% máu tối đa sau trang bị, làm tròn gần nhất và giữ tài nguyên cá nhân. Không hồi sinh tướng đã gục.

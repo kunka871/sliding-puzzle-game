@@ -521,7 +521,7 @@ const GEAR_DESC=[
   '+50% hút máu · −30% máu tối đa.',
   'Gây trên 12 sát thương trong lượt mình nhận 6 Khiên gốc và Khiêu khích tới lượt kế.',
   'Chia đòn đơn chủ động cho mọi địch hợp lệ. Tổng sát thương giảm 20%.',
-  'Hạ địch trong lượt mình được thêm một lượt. Tốc thấp hơn đơn vị chậm nhất không đeo nhẫn 0,5.',
+  'Hạ địch trong lượt mình được thêm một lượt. Lượt thêm không sinh lượt mới. Tốc thấp hơn đơn vị chậm nhất không đeo nhẫn 0,5.',
   'Còn tối đa nửa máu được +30% sát thương cơ bản và +2 Tốc khi xếp lượt.',
   'Đồng đội gánh nửa đòn. Khi một người gục, người kia mất nửa máu tối đa.',
   'Đổi điểm chỉ số ngoài trận.',
@@ -940,6 +940,7 @@ async function devourTurn(u,p){
   p=plan(u,heroes());
   if(p.k==='swallow'){
     const h=p.t;u.captive=h.uid;u.countdown=3;h.hidden=true;
+    if(h.goldTurns)clearGold(h);
     u.initial=u.sh=Math.floor(u.max/5);
     log('Nuốt '+h.sn+' · Phá '+u.sh+' khiên trong 3 lượt boss');
     if(!FAST){mistFx(h,'Bị nuốt');float(u,'Nuốt '+h.sn,'#ffc798',true);render();await W(570)}
@@ -1052,7 +1053,7 @@ async function hit(src,tgt,mult,aoe,o={}){
   if(o.drum)await drums(src);
   if(o.finish){
     for(const {target:x} of hits)if(!x.dead&&x.side==='E'&&x.hp<x.max*.1){
-      o.finish.extra+=x.hp;x.hp=0;x.dead=true;
+      credit(src,x,x.hp,0);o.finish.extra+=x.hp;x.hp=0;x.dead=true;
       if(trial){trial.execute=x.uid;(trial.executions??=[]).push(x.uid)}
       onKill(src);if(!FAST)float(x,'☠ Kết liễu!','#ff5a5a',true);
     }
@@ -1121,6 +1122,7 @@ function absorb(t,n){
 }
 async function drums(u,n=1){
   if(!u.kiep||!alive(u))return;
+  if(u.hunt?.dead)u.hunt=null;
   if(!u.hunt){u.drum=Math.min(u.kiep,u.drum+n);return}
   const prey=u.hunt;
   if(prey.air)return;
@@ -1131,7 +1133,10 @@ async function drums(u,n=1){
   if(!u.drum||!alive(prey)||u.dead)u.hunt=null;
 }
 async function beginHunt(u){
+  S.clock=u.t;active=u;
   await drums(u);
+  // Đầu lượt và hành động dùng hai engine khác nhau. Mang kết quả sang cả bản dự báo.
+  u.opening={damage:damageThisTurn,killed};
   if(heroes().every(x=>x.dead))S.over='lose';
   else if(foes().every(x=>x.dead))S.over='win';
 }
@@ -1222,6 +1227,7 @@ async function enemyTurn(u){
 }
 async function resolve(kind,targets,index){
   const h=nextActor(S);active=h;
+  if(h.opening){damageThisTurn=h.opening.damage;killed=h.opening.killed}
   if(unavailable(h,kind))throw Error('Chưa thể dùng '+kind);
   if(kind==='lk'&&!foes().some(f=>alive(f)&&!f.air))throw Error('Không có mục tiêu');
   if(kind==='ag'){
@@ -1327,13 +1333,15 @@ async function endTurn(u){
   if(u.stealth&&u.stT!==S.turn)u.stealth=false;
   if(u.preyOn&&u.preySet!==S.turn){u.preyOn.prey=null;u.preyOn=null} // dấu mục tiêu hết sau lượt kế của Vô Ảnh // hết lượt mà chưa ra đòn: mất tàng hình (tàng hình mới có trong lượt này thì giữ)
   settleBonds();
+  delete u.opening;
+  const wasBonus=u.bonusTurn;
   u.bonusTurn=false;
   if(alive(u)&&active===u){
     if(hasGear(u,LION)&&damageThisTurn>12){
       shield(u,6);u.lion=true;
       if(!FAST)float(u,'Mãnh Sư · Khiêu khích','#ffd477');
     }
-    if(hasGear(u,RING)&&killed&&foes().some(alive)){
+    if(!wasBonus&&hasGear(u,RING)&&killed&&foes().some(alive)){
       u.bonusTurn=true;
       if(!FAST)float(u,'Tiềm Long · Thêm lượt','#87f3da');
     }
@@ -2280,7 +2288,7 @@ function unitSkills(u){
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
     voanh:{n:'Tập Kích',d:'Hạ gục địch để ẩn thân. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5). Tập Kích chưa dùng được giữ sang trận tiếp theo.'},
-    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Tích 1 trống đầu lượt và 1 khi đánh thường. Giữ tối đa 6 trống qua các trận.'},
+    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Tích 1 trống đầu lượt, khi đánh thường, khi Giáp phản sét hoặc Thương dẫn sét. Mỗi tia lan của Ấn Lôi cũng cho 1 trống, kể cả khi đồng đội dùng. Tối đa 6 trống.'},
   };
   if(u.id==='huyetluyen'){
     const pct=u.ls*100;
