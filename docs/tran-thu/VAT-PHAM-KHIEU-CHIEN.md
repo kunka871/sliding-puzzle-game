@@ -1,20 +1,25 @@
 # Luân Hồi Đạo · Năm ý tưởng vật phẩm để bàn lần lượt
 
-Bản nháp 19/12/2026. Đang bàn món 1. Tên, con số và cách phân thắng thua đều có thể đổi. Các món này chưa có trong game.
+Bản nháp 19/12/2026. Đang bàn món 1. Món 1 đã chốt cách chọn đấu sĩ và điều kiện thắng. Tên và phần thưởng vẫn đang bàn. Các món này chưa có trong game.
 
-## 1. Sinh Tử Khế · đang chuyển hướng sang thư khiêu chiến
+## 1. Sinh Tử Chiến Thư · tên tạm
 
-**Ý của chủ dự án** — Một phong thư khiêu chiến buộc vào mũi tên, bắn sang trận tuyến đối phương như trong phim cổ trang. Giữ tinh thần thách đấu có đặt cược, làm điều kiện thắng dễ hiểu hơn.
+Một phong thư khiêu chiến buộc vào mũi tên, bắn sang trận tuyến đối phương.
 
-**Phương án ban đầu** — Mỗi bên đặt 30% máu hiện tại. Sau ba lượt riêng của mỗi bên, ai gây nhiều sát thương trực tiếp lên đối phương hơn nhận cả hai phần cược. Hòa hoàn trả.
+### Luật đã chốt
 
-**Đề xuất mới, chưa chốt** — Tên thử *Chiến Thư* (戰書).
+- Mỗi phe chọn kín một đấu sĩ của mình. Người chơi tự chọn. AI cử người mà nó đánh giá có cơ hội thắng cao nhất, hoàn toàn không biết lựa chọn của người chơi. Chỉ công khai khi cả hai đã chọn xong.
+- Hai đấu sĩ đánh tay đôi. Ai có Tốc cao hơn ra đòn trước. Bên thua mất đấu sĩ đó.
+- Phe thắng được thưởng sau cuộc đấu.
 
-> *“Mũi tên cắm phập dưới chân tướng địch. Trong thư chỉ có một dòng. ‘Một chiêu của ngươi, ta xin đứng đây nhận đủ.’”*
+### Đề xuất để thử, chưa chốt
 
-Chọn một kẻ địch sắp đánh đơn. Hai bên đặt cược cùng một lượng máu. Người gửi thư đứng ra nhận đòn đó thay cho mục tiêu ban đầu. Nếu đòn đánh làm người gửi mất máu, bên ra đòn thắng. Nếu Khiên đỡ hết, người gửi thắng. Bên thắng nhận cả hai phần cược. Tính toàn bộ các nhát của một đòn, chỉ xét máu mất do chính đòn đó. Không cộng phần máu đặt cược vào kết quả.
+- AI khóa lựa chọn trước khi mở màn chọn của người chơi. Có thể so cơ hội thắng trung bình của từng ứng viên trước mọi đấu sĩ hợp lệ bên người chơi.
+- Hai đấu sĩ mang theo máu, khiên, hồi chiêu và hiệu ứng hiện tại. Các đơn vị còn lại tạm dừng và không can thiệp. Người thắng trở về với trạng thái còn lại.
+- **Sĩ khí** — Toàn bộ đơn vị còn sống của phe thắng, kể cả đấu sĩ, tăng 10% sát thương cơ bản đến hết trận hiện tại. Áp dụng cho cả hai phe theo cùng một luật. Không cộng dồn, không mang sang trận sau. Tính trước bước làm tròn cuối.
+- Còn cần bàn cách xử lý Tốc bằng nhau, cả hai cùng gục, trận đấu kéo dài và chi phí kích hoạt.
 
-Cần bàn điều kiện thắng trước khi chốt mức cược, chi phí kích hoạt và cách xử lý khi đòn bị hủy. Lưu ý nguy cơ luôn biết chắc phần thắng nhờ dự báo sát thương.
+**Hướng cũ đã gác lại** — Sinh Tử Khế từng dùng cược máu để so sát thương trong ba lượt hoặc cược vào khả năng dùng Khiên đỡ trọn một đòn.
 
 ## 2. Đoạt Hồn Linh · chờ bàn
 

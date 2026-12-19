@@ -404,7 +404,7 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 ### Vật phẩm khiêu chiến · đang thảo luận
 
-Lưu [năm ý tưởng để bàn lần lượt](VAT-PHAM-KHIEU-CHIEN.md). Món đầu tiên chuyển từ Sinh Tử Khế sang hình tượng thư khiêu chiến buộc vào mũi tên bắn sang phía địch. Cần đơn giản hóa cách phân thắng thua. Tên và luật mới chưa chốt.
+Lưu [năm ý tưởng để bàn lần lượt](VAT-PHAM-KHIEU-CHIEN.md). Món đầu là thư khiêu chiến buộc vào mũi tên. Hai phe chọn kín một đấu sĩ mỗi bên. AI chọn theo cơ hội thắng, hoàn toàn không biết lựa chọn của người chơi. Đấu tay đôi, Tốc cao đi trước, đấu sĩ thua chết. Phe thắng nhận thưởng. Tên món và phần thưởng Sĩ khí tăng sát thương cơ bản cả đội đến hết trận vẫn đang bàn.
 
 ### Tiên Phong Lệnh (先鋒令) · thiết kế ngày 19/12
 

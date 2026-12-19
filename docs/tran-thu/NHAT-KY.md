@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Thư khiêu chiến** — Mỗi bên chọn kín một đấu sĩ. AI xét cơ hội thắng mà không biết người chơi chọn ai. Tốc cao ra đòn trước, người thua chết. Phe thắng có thưởng, đang cân nhắc [Sĩ khí](VAT-PHAM-KHIEU-CHIEN.md).
 - **Vật phẩm khiêu chiến** — Lưu [năm ý tưởng](VAT-PHAM-KHIEU-CHIEN.md). Bàn món đầu theo hướng thư khiêu chiến buộc vào mũi tên, điều kiện thắng dễ hiểu.
 - **Tiên Phong Lệnh** — Tạm chốt hồi 2, 4, 6, 8… lượt theo số lần dùng trong trận. Sang trận mới đặt lại số lần dùng, giữ thời gian hồi còn lại. Hình tượng lệnh bài cổ xưa có hoa văn chạm khắc. Cân bằng sau.
 - **Tiên Phong Lệnh** — Đổi tên Nhượng Tiên Phù, dùng hình lệnh bài. Người nhường được tính là Bỏ lượt. Đưa lượt đang chờ của người nhận lên đầu, xóa mốc cũ và giữ thứ tự mới. Lượt kế tính theo Tốc từ thời điểm hành động mới.
