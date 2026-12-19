@@ -36,7 +36,8 @@ Mọi con số còn ở thang cũ; sẽ nhân ×10 toàn bộ sau khi gộp PR. 
 - Hình ảnh: hộ uyển đồng có đầu sư tử, há miệng gầm khi kích hoạt.
 - Tổng sát thương người đeo gây ra trong lượt của mình > 12 (mọi đích, tính cả phần Khiên địch đỡ, không tính trụ đá) → cuối lượt nhận 6 Khiên (tồn tại đến khi vỡ, cộng dồn) và bị khiêu khích tới đầu lượt kế của mình.
 - Tàng hình ưu tiên hơn khiêu khích.
-- Còn mở: mức 6 Khiên; khiêu khích có vô tình thành buff cho Huyết Luyện không.
+- Khiên đi qua thưởng tộc như mọi Khiên khác: Huyết Luyện (Quỷ ×1,2) nhận 7 (chốt 19/12).
+- Còn mở: khiêu khích có vô tình thành buff cho Huyết Luyện không.
 
 ### Nguyệt Hoa Bảo Giám (月華寶鑑) · Moonlit Mirror
 - Đòn đơn mục tiêu do người đeo chủ động chọn (đánh thường, Đoạt Mệnh, đòn chính Chưởng Tâm Lôi) được chia đều cho mọi địch chọn được; tổng sát thương giảm (% cân sau).
