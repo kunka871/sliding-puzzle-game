@@ -815,3 +815,52 @@ test('Chiến Khôi · lưu cũ 300 Khiên, hạ trần khi đổi điểm và c
   p.gear.pop();limitHelmCarry(RUN);assert.equal(prior.helmShield,8);
   p.gear=[];limitHelmCarry(RUN);assert.equal(prior.helmShield,undefined);
 `));
+
+test('Dưỡng thương · chỉ một tướng đủ điều kiện, đổi hoặc hủy trước trận, tự trở lại khi thắng',()=>run(`
+  FIGHT=null;newRun();
+  toggleRecovery('voanh');assert.ok(!RUN.recovery);
+  RUN.hp.voanh=3;RUN.hp.lucthiem=6;
+  RUN.carry={marks:[],team:{voanh:{cdk:{ks:2},ambush:true}}};
+  const party=inventory(RUN).party;party[0].gear=[BOND];party[0].link=1;
+  toggleRecovery('voanh');toggleRecovery('lucthiem');assert.equal(RUN.recovery,'lucthiem');
+  toggleRecovery('lucthiem');assert.ok(!RUN.recovery);
+  toggleRecovery('voanh');enterNode(0);
+  assert.equal(heroes().length,2);assert.ok(!heroes().some(h=>h.id==='voanh'));
+  assert.equal(heroes()[0].bond,null);assert.equal(party[0].link,1);
+  toggleRecovery('lucthiem');assert.equal(RUN.fight.recovery,'voanh');
+  assert.equal(RUN.hp.voanh,3);runEnd(true);
+  assert.equal(RUN.hp.voanh,13);assert.ok(!RUN.recovery);
+  assert.deepEqual(RUN.carry.team.voanh,{cdk:{ks:2},ambush:true});
+  showMap();enterNode(avail()[0]);assert.equal(heroes().length,3);
+  assert.equal(heroes()[1].hp,13);assert.equal(heroes()[0].bond,'voanh');
+`));
+
+test('Dưỡng thương · Nghỉ chân không tính là trận, không tiêu trống hay hồi chiêu của tướng nghỉ',()=>run(`
+  FIGHT=null;newRun();RUN.hp.lucthiem=1;
+  RUN.carry={marks:[],team:{lucthiem:{cdk:{ag:1},drum:5}}};
+  RUN.map[0][0].k='nghi';toggleRecovery('lucthiem');enterNode(0);
+  assert.equal(RUN.hp.lucthiem,11);assert.equal(RUN.recovery,'lucthiem');
+  enterNode(avail()[0]);assert.ok(!heroes().some(h=>h.id==='lucthiem'));
+  runEnd(true);assert.equal(RUN.hp.lucthiem,18);
+  assert.deepEqual(RUN.carry.team.lucthiem,{cdk:{ag:1},drum:5});
+`));
+
+test('Dưỡng thương · tính theo trần máu sau Hoán Cốt, hủy nếu đã đạt mốc, giữ Khiên Chiến Khôi',()=>run(`
+  FIGHT=null;newRun();RUN.hp.huyetluyen=8;
+  const p=inventory(RUN).party[0];p.gear=[HELM];
+  RUN.carry={marks:[],team:{huyetluyen:{cdk:{},cy:7,helmShield:10}}};
+  toggleRecovery('huyetluyen');assert.equal(RUN.recovery,'huyetluyen');
+  p.points=[12,58,30];saveRun();assert.ok(!RUN.recovery);
+  RUN.hp.huyetluyen=2;toggleRecovery('huyetluyen');enterNode(0);runEnd(true);
+  assert.equal(RUN.hp.huyetluyen,8);
+  assert.deepEqual(RUN.carry.team.huyetluyen,{cdk:{},cy:7,helmShield:10});
+`));
+
+test('Dưỡng thương · không hồi sinh, không bỏ trống đội và không cứu run nếu toàn đội ra trận gục',()=>run(`
+  FIGHT=null;newRun();RUN.hp={voanh:3,huyetluyen:0,lucthiem:0};RUN.dead=['huyetluyen','lucthiem'];
+  toggleRecovery('voanh');assert.ok(!RUN.recovery);
+  RUN.dead.pop();RUN.hp.lucthiem=5;toggleRecovery('huyetluyen');assert.ok(!RUN.recovery);
+  toggleRecovery('voanh');enterNode(0);assert.equal(heroes().length,1);
+  const only=heroes()[0];only.hp=0;only.dead=true;await endTurn(only);
+  assert.equal(S.over,'lose');runEnd(false);assert.equal(RUN,null);
+`));

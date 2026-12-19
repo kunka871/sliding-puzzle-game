@@ -379,6 +379,13 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Hiệu ứng âm thanh chạy tại máy sau lần chạm đầu tiên. Cài đặt lưu bốn mức Tắt, Nhỏ, Vừa, To. Mặc định Vừa. Dự báo và bot không phát âm thanh.
 - Từ 0.99, Lục Thiểm dùng bản thu [Storm, Thunderbolts](https://commons.wikimedia.org/wiki/File:Storm_thunderbolts.ogg) của Jc Guan, PDSounds 301, thuộc phạm vi công cộng. Các đoạn thu đã cắt, điều chỉnh cao độ, lọc và phối stereo trong `thunder.js`. Mỗi tia Lôi Kiếp có một tiếng sét riêng. Tia cuối có đuôi sấm dài 2,35 giây, tiếp tục ngân khi đã chuyển lượt. Chơi nhanh giảm âm lượng các lớp chồng nhau và giữ cao độ gốc của bản phối.
 
+### Dưỡng thương
+
+- Từ bản 0.102.0, chạm chân dung trên bản đồ hoặc mở **Đội hình → Dưỡng thương**. Chọn tối đa một tướng còn sống dưới ngưỡng hồi. Có thể đổi người hoặc hủy trước trận. Cần ít nhất một tướng khác còn sống để ra trận.
+- Tướng nghỉ vắng mặt suốt trận kế tiếp, kể cả khi đánh lại hoặc tải lại. Đồng Sinh Giáp tạm ngừng liên kết với người nghỉ. Nếu mọi tướng trên sân gục, run kết thúc.
+- Khi đội thắng, tướng nghỉ tự trở lại với **70% máu tối đa sau trang bị**, làm tròn đến số nguyên gần nhất. Ví dụ Vô Ảnh còn 3/18 hay 10/18 đều trở lại với 13/18. Giữ nguyên hồi chiêu, Chiến Ý, trống, Tập Kích và Khiên Chiến Khôi của tướng nghỉ. Ấn của đội theo kết quả trận vừa đánh.
+- Ô Nghỉ chân vẫn hồi máu theo luật riêng. Tướng đã chọn sẽ nghỉ trận chiến kế tiếp nếu còn đủ điều kiện. Nếu đổi đồ hoặc hồi máu khiến tướng đạt ngưỡng, game tự hủy lựa chọn.
+
 ### Trạng thái giữa các trận và bỏ lượt (17/12, bản thử 0.99.5)
 
 - Sau khi thắng, lưu hồi chiêu của từng tướng còn sống, Chiến Ý của Huyết Luyện, trống Lôi Kiếp của Lục Thiểm, Tập Kích chưa dùng của Vô Ảnh và tối đa một Ấn của đội. Nếu hai Ấn giống nhau, tự giữ một. Nút **Đội hình** trên bản đồ cho xem những gì còn lại.
@@ -535,7 +542,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.101.1 (59) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Luân Hồi Đạo là tên tạm. Bản thử 0.102.0 (60) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

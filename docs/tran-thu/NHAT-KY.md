@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[0.102.0 · Dưỡng thương](DESIGN.md#dưỡng-thương)** — Đổi quân số lấy hồi phục. Một tướng nghỉ trọn trận, khi đội thắng trở lại với 70% máu tối đa sau trang bị, làm tròn gần nhất và giữ tài nguyên cá nhân. Không hồi sinh tướng đã gục.
 - **0.101.1 · Huyết Quỷ Chiến Khôi** — Giới hạn Khiên từ hồi dư ở 100% máu tối đa hiện tại trong trận và qua trận. Hoán Cốt giảm còn 12 máu thì giữ tối đa 12 Khiên từ mũ. Vô Ảnh và Lục Thiểm giữ nguyên chỉ số.
 - **0.101.0 · Lôi Thú** — Lôi Kiếp chủ động và Chưởng Tâm Lôi cùng dùng trống. Thử Kim Lôi Thần Khí hai dạng, Âm Dương Lôi Hoàn, Lôi Thú Di Cổ, Huyết Quỷ Chiến Khôi và Huyết Quỷ Cổ Thư. Có trận thử trong Cài đặt. Chân thân bỏ sáu trống trên lưng, bộ đếm vẫn hiện trên giao diện.
 - **[Âm Dương Lôi Hoàn](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Đổi độ bền Khiên lấy tốc độ tích trống. Tạm tính mỗi lần Thương kích hoạt hao 25% Khiên ban đầu, hai lần hao một nửa.

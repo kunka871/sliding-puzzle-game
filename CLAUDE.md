@@ -1,6 +1,8 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.101.1 (59)
+## Bàn giao cho Claude · Luân Hồi Đạo 0.102.0 (60)
+
+Bản 0.102.0 thêm Dưỡng thương. Trên bản đồ → Đội hình, chọn Vô Ảnh khi còn 3/18 máu. Thử đổi người, hủy nghỉ và vào trận. Đánh lại hoặc tải lại vẫn chỉ có hai tướng trên sân. Khi thắng, Vô Ảnh trở lại với 13/18 máu, giữ hồi chiêu và Tập Kích. Thử thêm Đồng Sinh Giáp khi một người nghỉ, ô Nghỉ chân, thay đổi trần máu bằng Hoán Cốt và thua khi tướng cuối trên sân gục. Chạy `node tools/check-recovery.cjs` với Playwright và Chromium.
 
 Bản 0.101.1 giới hạn phần Khiên của Chiến Khôi ở 100% máu tối đa sau trang bị. Thử nạp run cũ có 300 Khiên, đổi còn 12 máu bằng Hoán Cốt, thêm Huyết Cổ và kiểm tra Khiên riêng của Ma Vũ Điểu. Chạy thêm `node tools/check-survival.cjs` để so sánh cùng 300 chuỗi bốn trận với các cách bảo vệ Vô Ảnh và Lục Thiểm. Mô phỏng giả định có sẵn đồ và hai bình thuốc, không dùng để suy ra tỉ lệ thắng thực tế.
 
@@ -8,7 +10,7 @@ Review [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6) trên HEA
 
 - Kiểm tra giới hạn riêng từng lượt của Giáp và Thương, phản sét, Địa Chấn và kết thúc săn khi Con Mồi gục. Hệ số 150% mỗi trống của Lôi Thú được phép mạnh hơn bản gốc. Hình thú không đeo trống trên lưng.
 - Kiểm tra trạng thái qua trận, dự báo, Khiên của Chiến Khôi, quyền dùng Huyết Quyền, giới hạn người đeo và bản lưu cũ. Đối chiếu [thông số thử](docs/tran-thu/DESIGN.md#trang-bị-riêng-của-lục-thiểm). Vẫn dùng thang HP gốc. Khi chuyển sang ×10 cần đo lại làm tròn từng nhịp sét và hao Khiên.
-- Chạy `node --test tests/*.test.cjs` và bốn kịch bản Chromium trong `tools/check-*.cjs`. Chưa thử trên máy Android thật.
+- Chạy `node --test tests/*.test.cjs` và các kịch bản Chromium trong `tools/check-*.cjs`. Chưa thử trên máy Android thật.
 
 ## Mốc cũ · 0.100.0 (57)
 

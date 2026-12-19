@@ -111,3 +111,30 @@ button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 .gearIcon.g8{background:url(gear/dico.webp) center/cover}
 .gearIcon.g9{background:url(gear/khoi.webp) center/cover}
 .gearIcon.g10{background:url(gear/cothu.webp) center/cover}
+
+/* Dưỡng thương · đội hình trước trận */
+#map .team button.tm{font-family:inherit;color:var(--ivory);text-align:left;min-height:40px}
+#map .tm .bar{display:block}
+#map .tm.resting{background:#11413ef5;color:var(--jade);box-shadow:inset 0 0 0 1px #64cfb9}
+#map .tm.resting .bar{background:none;border:0;box-shadow:none}
+#map .tm.resting .bar .hp{display:none}
+#map .tm.resting .bar span{color:var(--jade);font-weight:700}
+#map #carry.restReady{color:var(--jade);box-shadow:inset 0 0 0 1px #71ceb485}
+#modal .box.roster{max-width:570px;line-height:1.36;padding:12px 16px}
+.roster h3{display:flex;align-items:center;justify-content:space-between}
+.roster h3 small{font:500 12px 'Be Vietnam Pro',sans-serif;color:#bdcde1;letter-spacing:0}
+#modal .roster .restNote{color:var(--jade);font-size:12px;margin:6px 0}
+#modal .roster .carryRow{padding:5px;border-radius:6px;min-height:55px}
+.carryStats{flex:1}
+.carryStats span{color:#a6ead7}
+#modal .roster [data-rest]{width:118px;margin:0;font-size:12px;padding:4px 6px;line-height:1.4}
+#modal .roster [data-rest] small{font-size:11px;color:var(--jade)}
+#modal .roster .resting{background:#16403888;box-shadow:inset 0 0 0 1px #70cdb766}
+#modal .roster .resting button{color:var(--jade);background:#112825;border-color:#6aac98}
+@media(max-height:370px){
+  #modal .box.roster{font-size:11px;line-height:1.23;padding:7px 10px;max-height:94vh}
+  #modal .roster h3{font-size:18px;margin:0}
+  #modal .roster .carryRow{min-height:46px;padding:3px;gap:7px}
+  #modal .roster .restNote,.roster .carryStats small{font-size:10.5px}
+  #modal .roster [data-rest]{min-height:39px;width:105px;padding:2px;font-size:11px}
+}

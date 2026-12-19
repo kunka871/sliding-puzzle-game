@@ -647,6 +647,7 @@ function spawnHero(b){
     if(h.id==='huyetluyen'){h.gear=[HELM,BOOK];h.ls*=2}
   }
   if(!CUR)return h;
+  if(h.bond&&h.bond===CUR.recovery)h.bond=null;
   h.hp=Math.min(h.max,RUN.hp[b.id]??h.max);
   const prior=RUN.carry?.team[b.id];
   if(!prior)return h;
@@ -660,7 +661,7 @@ function spawnHero(b){
   }
   return h;
 }
-function newGame(){forecast=inspected=null;const m=CUR&&!["drake","cuoi"].includes(CUR.kind)?1+.05*CUR.floor:1,team=CUR?TEAM.filter(b=>!RUN.dead.includes(b.id)):TEAM;
+function newGame(){forecast=inspected=null;const m=CUR&&!["drake","cuoi"].includes(CUR.kind)?1+.05*CUR.floor:1,team=CUR?TEAM.filter(b=>!RUN.dead.includes(b.id)&&b.id!==CUR.recovery):TEAM;
   S={units:[...team.map(spawnHero),...buildEncounter().map(f=>mk({...f,hp:Math.round(f.hp*m),dmg:f.dmg*m},'E'))],turn:0,over:null,marks:{A:CUR&&RUN.carry?[...RUN.carry.marks]:[],E:[]},log:'Trận bắt đầu.'};document.body.classList.remove('onmap','onhome');if(!FAST)dbg('== Trận '+(CUR?'tầng '+(CUR.floor+1)+' ('+CUR.kind+')':'tự do')+': '+S.units.map(u=>u.sn||u.name).join(', ')+' | máu đội '+heroes().map(h=>h.hp+'/'+h.max).join(' '));armed=-1;S.units.forEach((u,i)=>u.uid='u'+i);
   // Mỗi trận giữ bản sao riêng. Đánh lại khôi phục tài nguyên đầu trận.
   refreshGear(S,true);
@@ -2101,6 +2102,19 @@ function offerSmoke(){
     },closeM);
   $('confirmGame').className='primary';
 }
+// Nghỉ trọn một trận. Mốc máu tính sau trang bị, không áp dụng thưởng hồi máu.
+const recoveryHP=hero=>Math.round(hero.hp*7/10);
+function canRecover(b){
+  if(!b||RUN.dead.includes(b.id)||!(RUN.hp[b.id]>0))return false;
+  return RUN.hp[b.id]<recoveryHP(outfitted(b))&&TEAM.some(x=>x!==b&&!RUN.dead.includes(x.id)&&RUN.hp[x.id]>0);
+}
+function toggleRecovery(id){
+  if(!RUN||CUR||RUN.fight||S)return;
+  if(RUN.recovery===id)delete RUN.recovery;
+  else if(canRecover(TEAM.find(b=>b.id===id)))RUN.recovery=id;
+  else return;
+  saveRun();renderMap();showCarry();
+}
 function showCarry(){
   const carry=RUN.carry;
   const rows=TEAM.map(b=>{
@@ -2111,11 +2125,21 @@ function showCarry(){
     const cooldowns=kitOf(hero).map(it=>it.k).filter(k=>SK[k]?.cd&&entry?.cdk[k]>0)
       .map(k=>SK[k].n+' còn '+entry.cdk[k]+' lượt');
     const status=RUN.dead.includes(b.id)?'Đã gục':resource+'<small>'+(cooldowns.join(' · ')||'Không có chiêu đang hồi')+'</small>';
-    return '<div class="carryRow"><span class="pt" style="'+face(b)+'"></span><div><b>'+b.sn+'</b> · '+status+'</div></div>';
+    const selected=RUN.recovery===b.id;
+    const hp=RUN.hp[b.id],target=recoveryHP(hero);
+    const action=canRecover(b)?
+      '<button data-rest="'+b.id+'" aria-pressed="'+selected+'" onclick="toggleRecovery(this.dataset.rest)">'+
+      (selected?'Hủy nghỉ':'Dưỡng thương')+'<small>'+hp+' → '+target+' máu</small></button>':'';
+    return '<div class="carryRow'+(selected?' resting':'')+'"><span class="pt" style="'+face(b)+'"></span>'+
+      '<div class="carryStats"><b>'+b.sn+'</b> <span>'+hp+'/'+hero.hp+'</span> · '+status+'</div>'+action+'</div>';
   }).join('');
-  $('mbox').innerHTML='<h3>Trước trận tiếp theo</h3>'+rows+
-    '<p>Ấn của đội · <b>'+(carry?.marks.length?carry.marks.join(' · '):'Chưa có')+'</b></p>'+
-    '<p>Nghỉ chân để hồi máu và đổi trang bị. Chỉ Khiên từ Chiến Khôi được giữ qua trận.</p><button onclick="closeM();loadout()">Hành trang</button><button onclick="closeM()">Đóng</button>';
+  const selected=TEAM.find(b=>b.id===RUN.recovery);
+  const note=selected?selected.sn+' sẽ nghỉ trọn trận kế. Thắng trận, trở lại với '+recoveryHP(outfitted(selected))+' máu.':
+    'Chọn một tướng nghỉ trọn trận kế để hồi lên 70% máu khi đội thắng. Cần ít nhất một tướng ra trận.';
+  $('mbox').className='box roster';
+  $('mbox').innerHTML='<h3>Đội hình <small>Ấn · '+(carry?.marks.length?carry.marks.join(' · '):'Chưa có')+'</small></h3>'+
+    '<p class="restNote">'+note+'</p>'+rows+
+    '<div class="pair"><button onclick="closeM();loadout()">Hành trang</button><button class="primary" onclick="closeM()">Đóng</button></div>';
   $('modal').style.display='flex';
 }
 function showBag(){
@@ -2329,7 +2353,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='0.101.1';
+const VER='0.102.0';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -2463,7 +2487,10 @@ window.addEventListener('unhandledrejection',e=>dbg('!! LỖI promise '+((e.reas
 const NODE={drake:{ic:'♨',n:'Địa Hỏa Long',c:'#ff883c'},linh:{ic:'⚔️',n:'Trận thường',c:'#c9b38a'},tinhanh:{ic:'☠️',n:'Tinh anh',c:'#e0574f'},nghi:{ic:'🔥',n:'Nghỉ chân',c:'#ffb04a'},cuoi:{ic:'🦅',n:'Ma Vũ Điểu',c:'#ff3b3b'}};
 const FLOORS=10, REST=.4, STEP=.05; // chốt 15/12: 10 tầng, nghỉ hồi 40%, quái +5% mỗi tầng
 let RUN=null,CUR=null,NEXT=null; // NEXT: ép trận kế (mục thử nghiệm)
-function saveRun(){try{RUN?localStorage.setItem('tt_run',JSON.stringify(RUN)):localStorage.removeItem('tt_run')}catch(e){}}
+function saveRun(){
+  // Nghỉ chân, đổi đồ hoặc dùng đan có thể khiến lựa chọn trên bản đồ không còn hợp lệ.
+  if(RUN?.recovery&&!canRecover(TEAM.find(b=>b.id===RUN.recovery)))delete RUN.recovery;
+  try{RUN?localStorage.setItem('tt_run',JSON.stringify(RUN)):localStorage.removeItem('tt_run')}catch(e){}}
 function genMap(){
   const M=[];
   for(let f=0;f<FLOORS;f++){const n=f===FLOORS-1?1:2+(Math.random()<.55?1:0),row=[];
@@ -2491,9 +2518,29 @@ function enterNode(i){
       const h0=RUN.hp[b.id];RUN.hp[b.id]=Math.min(b.hp,h0+n);out.push(b.sn+' +'+(RUN.hp[b.id]-h0))}
     saveRun();dbg('   Nghỉ: '+out.join(', '));showMap();
     $('mbox').innerHTML='<h3>🔥 Nghỉ chân</h3><p>Đội nghỉ bên đường, hồi '+REST*100+'% máu tối đa.</p><p>'+out.join(' · ')+'</p><button onclick="closeM();loadout()">Sắp xếp hành trang</button><button onclick="closeM()">Lên đường</button>';$('modal').style.display='flex';return}
-  const ov=NEXT||{};NEXT=null;CUR={kind:f===FLOORS-1?'cuoi':ov.kind||nd.k,elite:ov.elite||null,floor:f};RUN.fight=CUR;saveRun();newGame()}
+  const ov=NEXT||{};NEXT=null;CUR={kind:f===FLOORS-1?'cuoi':ov.kind||nd.k,elite:ov.elite||null,floor:f};
+  if(RUN.recovery){
+    CUR.recovery=RUN.recovery;
+    delete RUN.recovery;
+    dbg('Dưỡng thương · '+CUR.recovery+' nghỉ trọn trận');
+  }
+  RUN.fight=CUR;saveRun();newGame()}
 function runEnd(w){
-  if(w)RUN.carry=carryTeam();
+  let recovered='';
+  if(w){
+    const carry=carryTeam();
+    const b=TEAM.find(x=>x.id===CUR.recovery);
+    if(b){
+      // Không có lượt nên giữ hồi chiêu, trạng thái và tài nguyên của riêng tướng nghỉ.
+      const prior=RUN.carry?.team[b.id];
+      if(prior)carry.team[b.id]=prior;
+      const hero=outfitted(b),hp=RUN.hp[b.id];
+      RUN.hp[b.id]=Math.max(hp,recoveryHP(hero));
+      recovered='<p class="dose">Dưỡng thương · '+b.sn+' trở lại · '+hp+' → '+RUN.hp[b.id]+'/'+hero.hp+' máu</p>';
+      dbg('Dưỡng thương · '+b.sn+' trở lại với '+RUN.hp[b.id]+'/'+hero.hp+' máu');
+    }
+    RUN.carry=carry;
+  }
   RUN.fight=null;RUN.potions=S.potions;RUN.smokeUsed=S.smokeUsed;
   for(const h of heroes()){if(h.dead){if(!RUN.dead.includes(h.id))RUN.dead.push(h.id);RUN.hp[h.id]=0}else RUN.hp[h.id]=h.hp}
   const f=CUR.floor,st=heroes().map(x=>x.sn+': '+(x.dead?'gục':x.hp+'/'+x.max)).join(' · ');CUR=null;
@@ -2503,9 +2550,9 @@ function runEnd(w){
   if(f<FLOORS-1)rollLoot(RUN);
   saveRun();
   if(f>=FLOORS-1){RUN=null;saveRun();dbg('== Run THẮNG');
-    $('mbox').innerHTML='<h3>Vượt quan đạo!</h3><p>Đội đã đi hết '+FLOORS+' tầng.</p><p>'+st+'</p><button onclick="closeM();newRun()">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
+    $('mbox').innerHTML='<h3>Vượt quan đạo!</h3><p>Đội đã đi hết '+FLOORS+' tầng.</p><p>'+st+'</p>'+recovered+'<button onclick="closeM();newRun()">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
   const prize=inventory(RUN).drops.findIndex(Boolean);
-  $('mbox').innerHTML='<h3>Thắng!</h3><p>Tầng '+(f+1)+'/'+FLOORS+' · sau '+S.turn+' lượt.</p><p>'+st+'</p>'+(RUN.dead.length?'<p>Tướng đã gục không quay lại trong run này.</p>':'')+'<button class="loot" onclick="closeM();showMap();loadout()"><i class="gearIcon g'+prize+'"></i>'+GEAR[prize]+' · Xem và dùng</button><small>Cất vào túi nếu về bản đồ</small><button onclick="stashLoot(RUN);saveRun();closeM();showMap()">Về bản đồ</button>';$('modal').style.display='flex'}
+  $('mbox').innerHTML='<h3>Thắng!</h3><p>Tầng '+(f+1)+'/'+FLOORS+' · sau '+S.turn+' lượt.</p><p>'+st+'</p>'+recovered+(RUN.dead.length?'<p>Tướng đã gục không quay lại trong run này.</p>':'')+'<button class="loot" onclick="closeM();showMap();loadout()"><i class="gearIcon g'+prize+'"></i>'+GEAR[prize]+' · Xem và dùng</button><small>Cất vào túi nếu về bản đồ</small><button onclick="stashLoot(RUN);saveRun();closeM();showMap()">Về bản đồ</button>';$('modal').style.display='flex'}
 
 function showMap(){closeInfo();document.querySelectorAll('.flt').forEach(e=>e.remove());S=null;mode=null;picks=[];busy=false;document.body.classList.add('onmap');renderMap()}
 function renderMap(){
@@ -2518,10 +2565,15 @@ function renderMap(){
     const nx=f===RUN.f&&i===RUN.i&&RUN.jump==null;lines+='<line x1="'+X(f,i)+'" y1="'+Y(f,i)+'" x2="'+X(f+1,j)+'" y2="'+Y(f+1,j)+'" class="'+(on?'on':nx?'nx':'')+'"/>'})));
   let nodes='';RUN.map.forEach((row,f)=>row.forEach((nd,i)=>{const T=NODE[nd.k],ok=f===nf&&av.includes(i),cur=f===RUN.f&&i===RUN.i,vis=visited.has(f+'_'+i);
     nodes+='<button class="nd '+nd.k+(ok?' ok':'')+(cur?' cur':'')+(vis?' vis':'')+(f<nf&&!vis?' past':'')+'" style="left:'+X(f,i)+'px;top:'+Y(f,i)+'px;--c:'+T.c+'" aria-label="Tầng '+(f+1)+' · '+T.n+'" '+(ok?'onclick="enterNode('+i+')"':'disabled')+' title="'+T.n+'">'+(['drake','cuoi'].includes(nd.k)?'':glyph(nd.k))+'</button>'}));
-  const team=TEAM.map(x=>outfitted(x)).map(b=>{const d=RUN.dead.includes(b.id),hp=RUN.hp[b.id];return '<div class="tm'+(d?' dead':'')+'"><div class="pt" style="background-image:url('+(b.img||'voanh.png')+');background-size:'+((b.cp||'').split('/')[1]||'230%')+';background-position:'+((b.cp||'50% 5%').split('/')[0])+'"></div><div><b>'+b.sn+'</b><div class="bar"><i class="hp" style="width:'+(d?0:hp/b.hp*100)+'%"></i><span>'+(d?'gục':hp+'/'+b.hp)+'</span></div></div></div>'}).join('');
+  const team=TEAM.map(x=>outfitted(x)).map(b=>{
+    const d=RUN.dead.includes(b.id),hp=RUN.hp[b.id],rest=RUN.recovery===b.id;
+    const label=rest?'Nghỉ 1 trận':d?'gục':hp+'/'+b.hp;
+    return '<button class="tm'+(d?' dead':rest?' resting':'')+'" onclick="showCarry()" aria-label="'+b.sn+' · '+label+' · Đội hình">'+
+      '<span class="pt" style="'+face(b)+'"></span><span><b>'+b.sn+'</b><span class="bar"><i class="hp" style="width:'+(d?0:hp/b.hp*100)+'%"></i><span>'+label+'</span></span></span></button>';
+  }).join('');
   el.innerHTML='<div class="mh"><div class="tt">Chương 1 · Quan đạo sương mù</div><div class="fl">Tầng '+Math.min(FLOORS,nf+1)+'/'+FLOORS+'</div></div>'+
     '<button class="supply" id="bag" aria-label="Vật phẩm chiến đấu" onclick="showBag()">'+glyph('potion')+'×'+(RUN.potions??START_POTIONS)+(SET.smoke?'<span class="haze">'+glyph('smoke')+'×'+(RUN.smokeUsed?0:1)+'</span>':'')+'</button>'+
-    '<svg class="roads" width="'+W2+'" height="'+H2+'">'+lines+'</svg>'+nodes+'<div class="partyDock"><div class="team">'+team+'</div><button id="carry" onclick="showCarry()">'+glyph('party')+'Đội hình</button></div>'+
+    '<svg class="roads" width="'+W2+'" height="'+H2+'">'+lines+'</svg>'+nodes+'<div class="partyDock"><div class="team">'+team+'</div><button id="carry" class="'+(TEAM.some(canRecover)?'restReady':'')+'" onclick="showCarry()">'+glyph('party')+'Đội hình</button></div>'+
     '<div class="leg">'+Object.entries(NODE).map(([k,t])=>'<span><i style="color:'+t.c+'">'+glyph(k)+'</i>'+t.n+'</span>').join('')+'</div><button id="mgear" aria-label="Cài đặt" onclick="openSettings()">'+glyph('gear')+'</button>'}
 
 // ----- Cài đặt -----
