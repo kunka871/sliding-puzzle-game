@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **[Phá Quân Kỳ](VAT-PHAM-KHIEU-CHIEN.md)** — Bàn hướng trận pháp hình thành mỗi khi có người mất máu. Giữ các phương án cũ để so sánh.
 - **[Vật phẩm khiêu chiến](VAT-PHAM-KHIEU-CHIEN.md)** — Gác Đoạt Hồn Linh vì liên kết rườm rà và thời gian chờ dài. Chuyển sang Phá Quân Kỳ.
 - **[Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md)** — Cho phép khiêu chiến cả miniboss và boss cuối Act, kể cả khi boss đứng một mình.
 - **[Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md)** — Chốt vật phẩm tiêu hao. Mỗi cuộc quyết đấu dùng hết một phong thư, dù thắng hay thua. Có thư khác thì được cử lại cùng đấu sĩ.

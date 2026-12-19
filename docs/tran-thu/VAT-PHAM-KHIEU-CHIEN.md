@@ -37,7 +37,11 @@ Người dùng giữ chuông trước. Khi người giữ gây sát thương tr�
 
 > *“Hai quân cùng dựng một ngọn cờ, đến cuối cùng chỉ một bên được mang về.”*
 
-**Đề xuất rút gọn, chưa chốt** — Dùng một lượt để dựng cờ giữa sân. Đơn vị đầu tiên của bất kỳ phe nào hạ được đối thủ sẽ giành cờ và được hành động thêm một lần ngay sau đó. Cờ biến mất sau khi có người đoạt cờ.
+**Hướng đang bàn** — Cắm cờ giữa chiến trường. Mỗi khi một đơn vị bất kỳ mất máu, máu của đơn vị đó vẽ thêm một phần trận pháp dưới chân cờ.
+
+**Đề xuất thử, chưa chốt** — Cứ một máu thực mất thì cờ tích một điểm, tối đa 12. Khiên hấp thụ hết đòn thì cờ không nhận gì. Hiện số máu tích được trên cờ. Ngay khi cờ có máu, bất kỳ đơn vị nào của cả hai phe cũng có thể dùng lượt của mình để nhổ cờ và tự hồi bằng số điểm đã tích, tối đa đến đầy máu. Trận pháp tan ngay khi có người nhổ cờ. Cần cân nhắc chi phí cắm cờ và cách AI quyết định giành cờ.
+
+**Phương án tranh lượt trước đó** — Dùng một lượt để dựng cờ giữa sân. Đơn vị đầu tiên của bất kỳ phe nào hạ được đối thủ sẽ giành cờ và được hành động thêm một lần ngay sau đó. Cờ biến mất sau khi có người đoạt cờ.
 
 **Bản đầu** — Hai bên khởi đầu với ba điểm mỗi bên. Gây sát thương trực tiếp lên đối thủ để cướp một điểm, tối đa một điểm mỗi hành động. Ai chiếm đủ sáu điểm trước được thêm một lượt, bên thua bị choáng một lượt.
 
