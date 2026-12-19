@@ -404,15 +404,17 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 ### Tiên Phong Lệnh (先鋒令) · thiết kế ngày 19/12
 
-Hình tượng lệnh bài quân sự. A dùng Lệnh cho B. A được tính là Bỏ lượt, xử lý hiệu ứng cuối lượt, hồi chiêu và xếp lượt kế theo Tốc như thường lệ. B hành động ngay sau A theo luật lượt bình thường. Thời điểm đang chờ của các đơn vị khác giữ nguyên. Hai người đeo có thể cùng hỗ trợ một chủ lực.
+Hình tượng một lệnh bài cổ xưa có hoa văn chạm khắc. A dùng Lệnh cho B. A được tính là Bỏ lượt, xử lý hiệu ứng cuối lượt, hồi chiêu và xếp lượt kế theo Tốc như thường lệ. B hành động ngay sau A theo luật lượt bình thường. Thời điểm đang chờ của các đơn vị khác giữ nguyên. Hai người đeo có thể cùng hỗ trợ một chủ lực.
 
 **Đã chốt thứ tự hành động.** Lệnh đưa lượt đang chờ của B lên đầu thanh lượt. B dùng lượt đó ngay, rồi xếp lượt kế tiếp theo Tốc tính từ thời điểm vừa hành động. Giữ nguyên thứ tự mới do Lệnh tạo ra. Mốc chờ cũ của B bị xóa.
 
 Ví dụ, A dùng Lệnh ở mốc 0 khi địch đang chờ ở mốc 3, B ở mốc 5 và C ở mốc 8. Nếu chu kỳ của B là 10 và không có hiệu ứng khác, B hành động ngay tại mốc 0 rồi chờ đến mốc 10. Địch và C vẫn giữ mốc 3 và 8.
 
-**Đề xuất chờ duyệt**
+**Hồi chiêu tạm chốt, cân bằng sau.** Lần đầu dùng trong trận, Lệnh hồi 2 lượt của người đeo. Mỗi lần dùng tiếp trong cùng trận tăng thêm 2 lượt (2, 4, 6, 8…). Bắt đầu đếm sau lượt kích hoạt. Sang trận mới, số lần dùng trở về 0, thời gian hồi còn lại vẫn giữ nguyên. Ví dụ, nếu cuối trận còn hồi 3 lượt thì sang trận vẫn phải chờ 3 lượt. Lần đầu dùng được trong trận mới sẽ hồi 2 lượt.
 
-- Lệnh hồi 4 lượt của người đeo, bắt đầu đếm sau lượt kích hoạt và giữ hồi chiêu qua trận. Không phạt thêm thời gian chờ.
+**Cần thử khi cân bằng**
+
+- Theo dõi tần suất dùng ngay đầu trận và việc hai tướng thay phiên dùng Lệnh cho cùng một chủ lực.
 - Kiểm tra tương tác với xóa nợ của Sinh Mệnh Đăng theo luật Bỏ lượt, lượt thêm của Tiềm Long Giới Chỉ và giới hạn nhường tiếp trong lượt vừa nhận.
 
 ### Hành trang (0.100.0 · bản thử trong run)

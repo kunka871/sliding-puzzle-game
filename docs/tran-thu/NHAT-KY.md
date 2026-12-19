@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Tiên Phong Lệnh** — Tạm chốt hồi 2, 4, 6, 8… lượt theo số lần dùng trong trận. Sang trận mới đặt lại số lần dùng, giữ thời gian hồi còn lại. Hình tượng lệnh bài cổ xưa có hoa văn chạm khắc. Cân bằng sau.
 - **Tiên Phong Lệnh** — Đổi tên Nhượng Tiên Phù, dùng hình lệnh bài. Người nhường được tính là Bỏ lượt. Đưa lượt đang chờ của người nhận lên đầu, xóa mốc cũ và giữ thứ tự mới. Lượt kế tính theo Tốc từ thời điểm hành động mới.
 - **Nhượng Tiên Phù** — Phương án A ban đầu, đã được thay thế bằng quy tắc Tiên Phong Lệnh ở trên. Tốn hành động của người nhường, đồng đội hành động ngay và giữ lượt gốc. Cho phép nhiều người nhường cùng một chủ lực. Các chi tiết còn lại chờ duyệt.
 - **Sinh Mệnh Đăng** — Đổi tên Hoãn Tử Đăng. Đèn đốt sinh mệnh của người đeo. Lưu [mô tả nháp](MO-TA-TRANG-BI.md) để duyệt cùng đợt.

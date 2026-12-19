@@ -56,13 +56,15 @@ Trì hoãn 50% sát thương sau Khiên đến cuối lượt tiếp theo của 
 
 > *“Mũi tên đã rời dây. Vậy mà người đứng sau ta vẫn kịp bước lên đỡ.”*
 
-Bỏ lượt để đưa lượt sắp tới của một đồng đội lên đầu thanh hành động. Thời gian chờ lượt kế tiếp của đồng đội ấy bắt đầu tính lại từ lúc này.
+Bỏ lượt để đưa lượt sắp tới của một đồng đội lên đầu thanh hành động. Đồng đội đó hành động ngay rồi chờ lượt kế theo Tốc của mình.
+
+Lần đầu dùng mỗi trận, Lệnh hồi 2 lượt. Mỗi lần dùng tiếp trong trận tăng thêm 2 lượt hồi. Thời gian hồi còn lại được giữ sang trận sau.
 
 ---
 
 **Ghi chú cho đợt duyệt sau**
 
-- Tiên Phong Lệnh dùng hình lệnh bài quân sự.
+- Tiên Phong Lệnh là một lệnh bài cổ xưa có hoa văn chạm khắc. Mức hồi 2, 4, 6, 8… sẽ được cân bằng sau.
 
 - Sinh Mệnh Đăng đã chốt tên và hình tượng đèn đốt sinh mệnh người đeo. Tỉ lệ trì hoãn, mức giảm trần máu và giới hạn xóa nợ còn chờ duyệt.
 
