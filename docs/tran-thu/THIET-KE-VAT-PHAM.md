@@ -46,7 +46,7 @@ Mọi con số còn ở thang cũ; sẽ nhân ×10 toàn bộ sau khi gộp PR. 
 
 ### Tiềm Long Giới Chỉ (潛龍戒指) · Sleeping Dragon Ring
 - Hình ảnh: nhẫn có con rồng cuộn quanh vòng, mắt nhắm; mở mắt khi được lượt thêm. Nguồn: "Tiềm long vật dụng" (Kinh Dịch).
-- Hạ gục địch trong lượt của mình → được thêm 1 lượt ngay (tối đa 1 lần mỗi lượt). Hạ gục bằng phản ứng ngoài lượt không tính.
+- Hạ gục địch trong lượt của mình → được thêm 1 lượt ngay. Chỉ 1 lượt thêm, không nối: lượt thêm có hạ địch cũng không sinh lượt nữa (chốt 19/12). Hạ gục bằng phản ứng ngoài lượt không tính.
 - Cái giá: Tốc người đeo luôn = Tốc thấp nhất trong các unit còn sống khác − 0.5 (sau ×10: −5). Tính lại mỗi khi danh sách unit đổi. Mọi hiệu ứng cộng/trừ Tốc lên người đeo vô tác dụng.
 - Tổ hợp đã biết: đeo nhẫn rồi dùng Hoán Cốt Đan đổi hết Tốc sang chỉ số khác. Giữ, theo dõi.
 
