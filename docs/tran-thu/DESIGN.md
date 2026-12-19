@@ -392,6 +392,12 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 - Long Quyển Phong của Ma Vũ Điểu giữ ba đợt riêng, mỗi đợt quét toàn đội. Lôi Kiếp giữ sáu tia. Chưởng Tâm Lôi vẫn có nhịp nảy.
 - Bản phối cục bộ trong `melee.js` dùng các nguồn CC0 [37 Hits/Punches](https://opengameart.org/content/37-hitspunches) của Independent.nu, [RPG Sound Pack](https://opengameart.org/content/rpg-sound-pack) và [Swishes Sound Pack](https://opengameart.org/content/swishes-sound-pack) của artisticdude.
 
+### Cách trình bày trang bị · 19/12
+
+Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang màu sắc thần bí, rồi mô tả rõ tác dụng và cái giá. Với trang bị kích hoạt, mô tả trực tiếp cách dùng, không đặt tên riêng cho thao tác kích hoạt.
+
+[Năm mô tả nháp chờ duyệt](MO-TA-TRANG-BI.md) gồm cả Nghịch Lưu Sa Lậu, món đang thiết kế cho bản sau.
+
 ### Hành trang (0.100.0 · bản thử trong run)
 
 Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding-puzzle-game/blob/2b9d229262394d94e8d55636e88a5f133724851f/docs/tran-thu/THIET-KE-VAT-PHAM.md), bổ sung quy tắc nhiều nhẫn và hình hộ uyển đã chốt với chủ dự án. [Bản mẫu độc lập](vat-pham/README.md) là tư liệu thiết kế. Mã dùng trong game nằm ở `games/tran-thu/gear` và `index.html`.

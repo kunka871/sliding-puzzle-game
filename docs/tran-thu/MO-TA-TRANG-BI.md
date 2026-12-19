@@ -1,0 +1,50 @@
+# Mô tả trang bị · Bản nháp chờ duyệt
+
+Lưu ngày 19/12/2026 để duyệt lại cùng đợt biên tập vật phẩm. Các chi tiết trong lời dẫn vẫn là gợi ý cho cốt truyện. Khi duyệt phần tác dụng, đối chiếu với [thiết kế hiện hành](DESIGN.md).
+
+## Nghịch Lưu Sa Lậu
+
+*Trang bị kích hoạt*
+
+> *“Người ta nói mỗi hạt cát trong bình đều thuộc về một khoảnh khắc chưa từng xảy ra.”*
+
+Lập tức hoàn tất hồi chiêu của một kỹ năng bản thân. Trang bị hồi bằng số lượt đánh cắp. Kỹ năng được chọn chịu thêm 50% số lượt đã đánh cắp trong lần hồi kế tiếp.
+
+## Huyết Cổ
+
+*Trang bị bị động*
+
+> *“Nó không bao giờ để vật chủ chết đói. Bởi nó cũng cần phải ăn.”*
+
++50% hút máu, giảm 30% máu tối đa.
+
+## Tiềm Long Giới Chỉ
+
+*Trang bị bị động*
+
+> *“Con rồng trên chiếc nhẫn đã ngủ suốt ba trăm năm. Cho đến khi giọt máu đầu tiên rơi xuống.”*
+
+Hạ gục địch trong lượt bản thân được hành động thêm một lượt. Tốc luôn thấp hơn 0,5 so với đơn vị còn sống chậm nhất không đeo nhẫn.
+
+## Đồng Sinh Giáp
+
+*Trang bị bị động*
+
+> *“Người thợ rèn đã chết từ lâu. Bộ giáp vẫn còn nhịp tim.”*
+
+Chọn một đồng đội gánh chịu 50% sát thương nhận vào. Khi một trong hai gục, người còn lại mất 50% máu tối đa của chính mình.
+
+## Huyết Khế
+
+*Trang bị bị động*
+
+> *“Kẻ ký tên đã quên mình từng cầu xin điều gì. Thứ bên kia khế ước thì chưa.”*
+
+Khi máu còn không quá 50%, tăng 2 Tốc và 30% sát thương cơ bản.
+
+---
+
+**Ghi chú cho đợt duyệt sau**
+
+- Nghịch Lưu Sa Lậu (逆流沙漏) có khung đồng cổ chạm khắc, cát vàng phát sáng chảy ngược. Khi duyệt, bổ sung việc kích hoạt không tốn lượt, cả hai hồi chiêu theo sang trận sau và chốt cách làm tròn khi số lượt bị đánh cắp là số lẻ.
+- Có thể nối các lời dẫn qua nhiều Act nếu phù hợp với cốt truyện, chẳng hạn hé lộ dần số phận người thợ rèn.

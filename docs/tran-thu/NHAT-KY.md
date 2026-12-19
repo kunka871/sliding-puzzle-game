@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Quyết định thiết kế
 
+### 2026-12-19
+- **Mô tả trang bị** — Đặt lời dẫn thần bí trước tác dụng, bỏ tên riêng của thao tác kích hoạt. Lưu [năm bản nháp](MO-TA-TRANG-BI.md) để duyệt lại cùng đợt.
+
 ### 2026-12-18
 - **0.100.0 · Hành trang trong run** — Ghép sáu trang bị và Hoán Cốt Đan vào thưởng trận, bản đồ, Nghỉ chân, lưu run, chiến đấu và dự báo. Dùng thang số hiện tại. Xem thông số thử trong DESIGN.
 - **Hành trang · bản mẫu riêng** — Các nhẫn lấy chung mốc từ đơn vị sống chậm nhất không đeo nhẫn. Mặt sư tử chạm nổi thấp sát thân hộ uyển. [Đánh giá và hướng dẫn](vat-pham/README.md).
