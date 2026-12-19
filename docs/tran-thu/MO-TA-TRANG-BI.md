@@ -82,7 +82,7 @@ Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Ch
 
 ## Trang bị riêng của Lục Thiểm · đề xuất chưa duyệt
 
-### Dẫn Lôi Châm
+### Dẫn Lôi Châm · tạm gác khi bàn cách điều hướng Lôi Kiếp bằng kỹ năng gốc
 
 *Trang bị bị động · Lục Thiểm*
 

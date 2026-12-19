@@ -422,7 +422,12 @@ Người chơi khó đọc sát thương từng địch, cảm thấy từng tia
 
 - **Hiển thị cho mọi bộ đồ** — Giữ nhịp giật nhanh. Cho số máu và Khiên thực mất cộng dồn tại thanh máu từng địch trong lúc sét đánh. Giữ kết quả khoảng hai giây, không chặn lượt sau. Ghi chi tiết từng địch vào nhật ký.
 - **Mốc so sánh** — Với chỉ số gốc, địch đủ máu, không Khiên, không kháng và không hiệu ứng khác, ba địch chịu tổng 60 sát thương, hai địch 48, một địch 36. Địa Hỏa Long kháng Lôi 50% nên chỉ nhận 18. Với ba địch, mỗi tia gây 4 vào đích chính và 3 vào mỗi đích lan.
-- **Dẫn Lôi Châm** — Thử cho đòn đánh thường của Lục Thiểm ghim một châm trước khi xét đủ trống. Đánh thường lần nữa chuyển châm. Chưởng Tâm Lôi và sét phản không thay đổi đích. Có châm thì sáu tia tập trung, mỗi tia 90% sát thương cơ bản, không lan. Nếu không có đích mang châm hợp lệ, các tia còn lại theo luật gốc. Xóa châm sau đợt sét hoặc khi kết thúc trận. Không thêm thao tác lúc nội tại kích hoạt.
+**Đề xuất cho bộ kỹ năng gốc, chưa chốt**
+
+- **Dẫn Lôi** — Đích chính gần nhất trúng đánh thường hoặc Chưởng Tâm Lôi của Lục Thiểm mang dấu sét. Tính cả đòn trúng Khiên. Tia nảy, phản sét và Lôi Kiếp không đổi dấu. Chỉ một địch mang dấu. Cập nhật trước khi xét tự kích hoạt, xóa khi đích gục hoặc hết trận.
+- **Lôi Kiếp** — Vẫn tự giáng sáu tia khi đủ trống. Mỗi tia ưu tiên địch mang dấu. Nếu thiếu đích hợp lệ thì dùng luật chọn theo tỷ lệ máu hiện tại. Thử chuyển bớt sát thương lan sang đích chính. Với chỉ số gốc và địch trung tính, mỗi tia gây 6 vào đích chính và 2 vào mỗi đích lan, tối đa hai đích lan. Giữ tổng cho từng số lượng địch. Khi cân bằng với trang bị, cần kiểm tra làm tròn và kháng riêng.
+- **Chưởng Tâm Lôi** — Nếu đích chính đã có dấu trước khi tung chiêu, đẩy lùi lượt kế của nó một chút, hiển thị trước trên thanh lượt. Đánh sang địch mới thì chuyển dấu, không làm chậm. Giữ hồi chiêu và sát thương để thử. Theo dõi khả năng liên tục trì hoãn boss đơn.
+- **Dẫn Lôi Châm · ý tưởng cũ, tạm gác khi bàn luật gốc** — Thử cho đòn đánh thường của Lục Thiểm ghim một châm trước khi xét đủ trống. Đánh thường lần nữa chuyển châm. Chưởng Tâm Lôi và sét phản không thay đổi đích. Có châm thì sáu tia tập trung, mỗi tia 90% sát thương cơ bản, không lan. Nếu không có đích mang châm hợp lệ, các tia còn lại theo luật gốc. Xóa châm sau đợt sét hoặc khi kết thúc trận. Không thêm thao tác lúc nội tại kích hoạt.
 
 ### Vật phẩm khiêu chiến · đang thảo luận
 

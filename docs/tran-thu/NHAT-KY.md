@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-19
+- **Lục Thiểm** — Bàn hướng dùng mục tiêu chính gần nhất để điều khiển Lôi Kiếp ngay trong bộ kỹ năng gốc. Đề xuất chia lại sát thương và thêm hiệu ứng cho Chưởng Tâm Lôi khi đánh tiếp cùng đích. Chưa chốt.
 - **Lục Thiểm** — Ghi nhận khó đọc sát thương Lôi Kiếp và khó điều hướng. Đang bàn hiển thị số cộng dồn từng mục tiêu và trang bị Dẫn Lôi Châm, chưa thay đổi gameplay.
 - **[Huyết Quỷ Cổ Thư](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Chốt tên bí kíp riêng của Huyết Luyện. Chọn [lời dẫn](MO-TA-TRANG-BI.md) về niềm tin của Quỷ tộc thời thượng cổ rằng muốn sống lâu hơn phải đoạt lấy sinh mệnh của kẻ khác.
 - **[Trang bị riêng Huyết Luyện](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Ghi nháp Chiến Khôi chuyển hồi dư thành giáp giữ qua trận và bí kíp bỏ thế Thủ để tăng hút máu, mở đòn 200% sau đánh thường. Chờ duyệt luật chi tiết và thử cân bằng.
