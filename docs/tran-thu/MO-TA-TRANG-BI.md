@@ -50,17 +50,19 @@ Khi máu còn không quá 50%, tăng 2 Tốc và 30% sát thương cơ bản.
 
 Trì hoãn 50% sát thương sau Khiên đến cuối lượt tiếp theo của người đeo. Khi còn nợ sát thương, có thể bỏ lượt để ngọn đèn đốt 10% máu tối đa gốc và xóa toàn bộ nợ. Mỗi lần đốt tiếp tục hạ trần máu đến hết trận. Khi trần máu được khôi phục, máu hiện tại giữ nguyên.
 
-## Nhượng Tiên Phù (讓先符)
+## Tiên Phong Lệnh (先鋒令)
 
 *Trang bị kích hoạt*
 
 > *“Mũi tên đã rời dây. Vậy mà người đứng sau ta vẫn kịp bước lên đỡ.”*
 
-Dùng hành động của bạn để một đồng đội được hành động ngay. Đồng đội vẫn giữ lượt kế tiếp và không thể dùng lượt vừa nhận để nhường tiếp.
+Bỏ lượt để một đồng đội được hành động ngay.
 
 ---
 
 **Ghi chú cho đợt duyệt sau**
+
+- Tiên Phong Lệnh dùng hình lệnh bài. Chốt cách xếp lượt trong DESIGN trước khi ghi rõ đồng đội được thêm lượt hay được đưa lượt sắp tới lên đầu.
 
 - Sinh Mệnh Đăng đã chốt tên và hình tượng đèn đốt sinh mệnh người đeo. Tỉ lệ trì hoãn, mức giảm trần máu và giới hạn xóa nợ còn chờ duyệt.
 

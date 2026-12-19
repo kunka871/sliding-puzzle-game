@@ -402,16 +402,19 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
 
 **Sinh Mệnh Đăng (生命燈)** thay tên Hoãn Tử Đăng. Ngọn đèn cháy bằng chính sinh mệnh của người đeo. Các thông số trong bản nháp còn chờ duyệt.
 
-### Nhượng Tiên Phù · thiết kế ngày 19/12
+### Tiên Phong Lệnh (先鋒令) · thiết kế ngày 19/12
 
-**Đã chọn phương án A.** Người đeo dùng hành động hiện tại để đồng đội có thêm một lượt ngay lập tức. Người nhường kết thúc lượt và được xếp lượt kế theo Tốc bình thường. Người nhận vẫn giữ mốc lượt gốc. Cả hai xử lý hồi chiêu và hiệu ứng như một lượt đầy đủ của từng người. Lượt được nhường không thể dùng để nhường tiếp. Hai tướng có thể cùng hỗ trợ một chủ lực bằng hai lá phù riêng.
+Hình tượng lệnh bài quân sự. A dùng Lệnh cho B. A được tính là Bỏ lượt, xử lý hiệu ứng cuối lượt, hồi chiêu và xếp lượt kế theo Tốc như thường lệ. B hành động ngay sau A theo luật lượt bình thường. Thời điểm đang chờ của các đơn vị khác giữ nguyên. Hai người đeo có thể cùng hỗ trợ một chủ lực.
+
+**Cần xác nhận mốc lượt của B.** Giả sử A đang ở mốc 0, địch ở 3, B ở 5 và mỗi lượt của B cách nhau 10 đơn vị thời gian nếu không có hiệu ứng khác.
+
+- Phương án A đã chọn trước đó cho B thêm một lượt tại mốc 0 và giữ lượt ở mốc 5.
+- Cách diễn đạt mới đưa lượt sắp tới của B lên đầu thanh lượt. B hành động ở mốc 0, rồi được xếp lại ở mốc 10. Mốc 5 được bỏ trống.
 
 **Đề xuất chờ duyệt**
 
-- Phù hồi 4 lượt của người đeo, bắt đầu đếm sau lượt kích hoạt và giữ hồi chiêu qua trận. Không phạt thêm thời gian chờ.
-- Nhường là thao tác dùng trang bị, không kích hoạt xóa nợ của Sinh Mệnh Đăng. Nợ đến hạn vẫn phải trả khi kết thúc lượt.
-- Lượt được nhường có thể kích hoạt Tiềm Long Giới Chỉ. Giải quyết chuỗi lượt thêm trước khi trở về lịch gốc. Khi dự báo, hiển thị cả lượt được nhường và lượt gốc.
-- Thử với hai tướng Tốc cao hỗ trợ một chủ lực đeo nhẫn. Nếu cần cân bằng, ưu tiên điều chỉnh hồi chiêu của Phù.
+- Lệnh hồi 4 lượt của người đeo, bắt đầu đếm sau lượt kích hoạt và giữ hồi chiêu qua trận. Không phạt thêm thời gian chờ.
+- Kiểm tra tương tác với xóa nợ của Sinh Mệnh Đăng theo luật Bỏ lượt, lượt thêm của Tiềm Long Giới Chỉ và giới hạn nhường tiếp trong lượt vừa nhận.
 
 ### Hành trang (0.100.0 · bản thử trong run)
 
