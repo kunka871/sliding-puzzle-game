@@ -13,6 +13,11 @@ root.innerHTML=`<link rel="stylesheet" href="gear/style.css">
 const $=selector=>root.querySelector(selector);
 const modal=$('#popup');
 const names=GEAR;
+const ownerOf=id=>TEAM.findIndex(x=>x.id===OWNER[id]);
+function chooseOwner(){
+  const i=ownerOf(item);
+  if(i>=0&&!party[i].dead)hero=i;
+}
 const stats=['Máu','Sát thương','Tốc'];
 const fmt=value=>Number(value.toFixed(2)).toLocaleString('vi-VN');
 const art=i=>'<i aria-hidden="true" class="art i'+i+'" style="--x:'+i%4*100/3+'%;--y:'+(i>3?100:0)+'%"></i>';
@@ -44,6 +49,17 @@ function partyRow(p,i){
 }
 function describe(){
   const p=party[hero],own=hero===source;
+  if(OWNER[item])return [GEAR_DESC[item],[
+    'Mỗi hiệu ứng chỉ kích hoạt một lần mỗi lượt.',
+    'Không thể dùng Lôi Kiếp trong dạng thú. Con Mồi gục hoặc cạn trống thì hoàn hình.',
+    'Hồi máu bị chặn không sinh Khiên.',
+    'Mất khả năng chuyển sang thế Thủ.'
+  ][item-HALO],[
+    'Hai chiếc vòng bị chia lìa suốt trăm năm, vậy mà sấm sét vẫn tìm được đường nối chúng.',
+    'Người ta dùng da của nó làm mặt trống, dùng xương của nó làm dùi. Đêm giông, chiếc trống lại tự mình cất tiếng.',
+    'Mỗi lần lưỡi đao chạm vào chiến khôi, người đội lại nghe thêm một nhịp tim.',
+    'Quỷ tộc thời thượng cổ tin rằng sinh mệnh vốn là thứ hữu hạn. Muốn sống lâu hơn, chỉ có thể đoạt lấy của kẻ khác.'
+  ][item-HALO]];
   switch(item){
     case 0:{
       const cap=maxHp(hero,own?p.gear.filter(x=>x!==0):p.gear.concat(0));
@@ -55,7 +71,7 @@ function describe(){
       'Cộng mọi đích, kể cả Khiên địch. Bỏ qua trụ đá. Khiên cộng dồn đến khi vỡ.'];
     case 2:return ['Chia đều đòn đơn chủ động cho mọi địch hợp lệ. Xét kết liễu từng đích.',
       'Tổng sát thương giảm 20%. Ấn và Sơ Hở chỉ áp lên đích chính.',
-      'Trừ tia nảy, Lôi Kiếp, Toái Cốt diện rộng, phản đòn và trụ đá.'];
+      'Trừ sét Lôi Thú, Lôi Kiếp, Toái Cốt diện rộng, phản đòn và trụ đá.'];
     case 3:return ['Hạ địch trong lượt mình → thêm ngay 1 lượt. Tối đa 1 lần mỗi lượt.',
       'Tốc bằng đơn vị sống chậm nhất không đeo nhẫn trừ 0,5. Bỏ qua mọi tăng giảm Tốc.',
       'Dùng chung mốc. Không tính phản đòn ngoài lượt.'];
@@ -75,6 +91,8 @@ function actions(){
   if(item===BOND&&!own&&party.filter(v=>!v.dead).length<2)return '<span class="note">Cần một đồng đội còn sống.</span>'+(mode===0?button('Cất túi','stash'):'');
   if(mode===0&&source!==null)return '<span class="note">Chỉ đổi đồ đang đeo tại Nghỉ chân.</span>';
   const stash=mode===0?button('Cất túi','stash'):'';
+  if(OWNER[item]&&hero!==ownerOf(item))return '<span class="cost">Chỉ '+party[ownerOf(item)].name+' có thể đeo.</span>'+stash;
+  if(own&&OWNER[item])return button('Tháo về túi','remove',true);
   if(item===6)return stash+button('Dùng cho '+p.name,'pill',true);
   if(own)return button('Chuyển','transfer',false,party.filter(v=>!v.dead).length<2)+(item===5?button('Đổi liên kết','relink',false,party.filter(v=>!v.dead).length<2):'')+button('Tháo về túi','remove',true);
   if(p.gear.includes(item))return '<span class="cost">'+p.name+' đã đeo món này.</span>'+stash;
@@ -83,7 +101,7 @@ function actions(){
 }
 function selectFirst(){
   const available=mode===0?drops:bag;
-  item=available.findIndex(Boolean);source=null;
+  item=available.findIndex(Boolean);source=null;chooseOwner();
   if(item<0&&mode!==0){
     source=party.findIndex(p=>!p.dead&&p.gear.length);
     if(source>=0){hero=source;item=party[source].gear[0]}
@@ -102,11 +120,14 @@ function render(){
   }
   const [good,cost,note]=describe();
   let label=source===null?(item===6?'Phụ trợ hiếm':mode===0?'Vừa nhặt':'Trang bị chung'):'Đang đeo · '+party[source].name;
-  const icon=art(item===3&&awake?7:item);
+  if(OWNER[item])label='Trang bị riêng · '+party[ownerOf(item)].name;
+  const icon=art(item===3&&awake?11:item);
   const image=item===3?'<button data-do="wake" title="Xem nhẫn thức tỉnh" aria-label="Xem nhẫn thức tỉnh">'+icon+'</button>':icon;
   if(item===3)label+=awake?' · Đã thức tỉnh':' · Chạm để xem thức tỉnh';
   $('#item').innerHTML='<div class="scroll"><div class="name">'+image+'<div><span class="kicker">'+label+'</span><h2>'+names[item]+'</h2></div></div>'+
-    '<p class="effect good">'+good+'</p><p class="effect cost">'+cost+'</p><p class="note">'+note+'</p></div><div class="actions">'+actions()+'</div>';
+    (OWNER[item]?'<p class="note"><i>“'+note+'”</i></p>':'')+
+    '<p class="effect good">'+good+'</p><p class="effect cost">'+cost+'</p>'+
+    (OWNER[item]?'':'<p class="note">'+note+'</p>')+'</div><div class="actions">'+actions()+'</div>';
 }
 function takeOff(i,id){
   party[i].gear.splice(party[i].gear.indexOf(id),1);
@@ -115,7 +136,7 @@ function takeOff(i,id){
 }
 function equip(replace=-1,link=-1){
   const p=party[hero];
-  if(mode===2||p.dead||p.gear.includes(item))return;
+  if(mode===2||p.dead||p.gear.includes(item)||(OWNER[item]&&hero!==ownerOf(item)))return;
   if(p.gear.length===3&&replace<0){
     dialog('Thay món nào?', '<p>'+p.name+' đã đủ 3 ô. Món bị thay sẽ về túi chung.</p>'+
       p.gear.map((id,i)=>'<button class="choice" data-do="replace:'+i+'">'+art(id)+names[id]+'</button>').join(''));
@@ -177,7 +198,7 @@ root.addEventListener('click',e=>{
   switch(op){
     case 'close':modal.close();return;
 
-    case 'bag':item=i;source=null;break;
+    case 'bag':item=i;source=null;chooseOwner();break;
     case 'slot':source=hero=i;item=party[i].gear[j];break;
     case 'hero':
       hero=i;
@@ -209,6 +230,8 @@ root.addEventListener('click',e=>{
   render();
 });
 function commit(){
+  const prior=RUN.carry?.team.huyetluyen;
+  if(prior&&!party[ownerOf(HELM)].gear.includes(HELM))delete prior.helmShield;
   party.forEach((p,i)=>RUN.hp[TEAM[i].id]=p.hp);
   if(mode===0&&!drops.some(Boolean)){mode=2;selectFirst()}
   saveRun();renderMap();

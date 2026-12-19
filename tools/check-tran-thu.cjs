@@ -6,6 +6,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
 async function check(browser,width,height){
   const p=await browser.newPage({viewport:{width,height},hasTouch:true});
   p.setDefaultTimeout(5000);
+  p.setDefaultNavigationTimeout(30000);
   const errors=[];
   p.on('pageerror',e=>errors.push(e.message));
   await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));

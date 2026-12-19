@@ -100,3 +100,10 @@ label{display:grid;gap:.3em;font-size:.94em}
 .belt .tile:disabled{display:none}
 #item .btn{white-space:normal}
 @media(orientation:portrait){:host #rotate{display:block}}
+
+.belt{overflow-x:auto;padding:4px}
+.belt .tile{flex:none}
+.art.i7{background:url(hoan.webp) center/cover}
+.art.i8{background:url(dico.webp) center/cover}
+.art.i9{background:url(khoi.webp) center/cover}
+.art.i10{background:url(cothu.webp) center/cover}

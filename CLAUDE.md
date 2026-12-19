@@ -1,6 +1,14 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.100.0 (57)
+## Bàn giao cho Claude · Luân Hồi Đạo 0.101.0 (58)
+
+Review [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6) trên HEAD mới nhất của `codex/loi-thu-0101`, so với `codex/vat-pham-act1` (PR #5). Thử nhanh từ menu chính → Cài đặt → Thử trang bị riêng. Lục Thiểm đi trước với 6 trống. Chọn Hóa thú rồi chạm hai lần lên một địch. Chọn Thần Khí, chạm một đồng minh và một địch theo thứ tự tùy ý rồi xác nhận bằng cách chạm lại. Đánh lại để thử Lôi Kiếp chủ động thay cho hóa thú.
+
+- Kiểm tra giới hạn riêng từng lượt của Giáp và Thương, phản sét, Địa Chấn và kết thúc săn khi Con Mồi gục. Hệ số 150% mỗi trống của Lôi Thú được phép mạnh hơn bản gốc. Hình thú không đeo trống trên lưng.
+- Kiểm tra trạng thái qua trận, dự báo, Khiên của Chiến Khôi, quyền dùng Huyết Quyền, giới hạn người đeo và bản lưu cũ. Đối chiếu [thông số thử](docs/tran-thu/DESIGN.md#trang-bị-riêng-của-lục-thiểm). Vẫn dùng thang HP gốc. Khi chuyển sang ×10 cần đo lại làm tròn từng nhịp sét và hao Khiên.
+- Chạy `node --test tests/*.test.cjs` và bốn kịch bản Chromium trong `tools/check-*.cjs`. Chưa thử trên máy Android thật.
+
+## Mốc cũ · 0.100.0 (57)
 
 Review [PR #5](https://github.com/kunka871/sliding-puzzle-game/pull/5) so với `codex/hanh-vi-combat`. Kiểm tra HEAD mới nhất. Mốc 72c710f đã có khóa ngang, cdd3b5e là bản mẫu độc lập. Phần tích hợp thật nằm sau hai mốc đó. So sánh với thiết kế 2b9d229 và phần Hành trang trong DESIGN. Xem kỹ thời điểm kích hoạt nhẫn, chuỗi giáp, sát thương gương và lưu thuốc. Chạy thêm `node tools/check-items.cjs`. Ghi kết luận trên PR theo AGENTS.md, không tự gộp.
 

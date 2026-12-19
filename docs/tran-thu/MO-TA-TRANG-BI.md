@@ -80,7 +80,7 @@ Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Ch
 
 [Quy tắc đề xuất để thử và các tương tác cần kiểm tra](DESIGN.md#trang-bị-riêng-của-huyết-luyện).
 
-## Trang bị riêng của Lục Thiểm · đề xuất chưa duyệt
+## Trang bị riêng của Lục Thiểm · bản thử 0.101.0
 
 ### Âm Dương Lôi Hoàn · giữ lại để cân chỉnh
 
@@ -92,13 +92,13 @@ Kim Lôi Thần Khí cho phép chọn một đồng minh và một kẻ địch 
 
 **Mức thử** — Mỗi lần Kim Lôi Thương kích hoạt tiêu hao 25% lượng Khiên ban đầu của Kim Lôi Giáp. Khiên vỡ thì cả hai hiệu ứng kết thúc. Nếu địch mang Thương gục, đồng minh vẫn giữ phần Khiên còn lại.
 
-### Lôi Thú Di Cổ · đề xuất đang bàn
+### Lôi Thú Di Cổ · bản thử 0.101.0
 
 *Trang bị riêng · Lục Thiểm*
 
 > *“Người ta dùng da của nó làm mặt trống, dùng xương của nó làm dùi. Chẳng ai biết vì sao mỗi đêm giông bão, chiếc trống lại tự mình cất tiếng.”*
 
-Khi đủ 6 trống, đòn đánh thường hóa thành một loạt sét. Đề xuất thử 6 tia cùng giáng lên mục tiêu đã chọn, mỗi tia gây 50% sát thương cơ bản. Đòn đánh giữ nguyên số trống. Khi dùng trống cho kỹ năng, Lục Thiểm phải tích đủ 6 trống lần nữa để lấy lại đòn đánh cường hóa.
+Thay Chưởng Tâm Lôi bằng Thú Hồn Thức Tỉnh. Đủ 6 trống, chọn một Con Mồi và hóa thú ngay, vẫn còn lượt hành động. Mỗi lần đáng lẽ nhận một trống, Lôi Thú tiêu một trống để giáng sét gây 150% sát thương cơ bản vào Con Mồi. Không dùng được Lôi Kiếp trong dạng thú. Khi hết trống hoặc Con Mồi gục, Lục Thiểm trở lại nguyên hình và giữ số trống còn dư.
 
 ### Lôi Hổ Phù · tạm gác hướng triệu hồi
 

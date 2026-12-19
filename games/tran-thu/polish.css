@@ -104,6 +104,10 @@ button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
 .g1{background:url(gear/ho-uyen.png) center/cover}
 .g2{background-position:66.667% 0}.g3{background-position:100% 0}
 .g4{background-position:0 100%}.g5{background-position:33.333% 100%}
-.g6{background-position:66.667% 100%}.g7{background-position:100% 100%}
+.g6{background-position:66.667% 100%}.g11{background-position:100% 100%}
 #modal .loot{display:flex;align-items:center;gap:10px;text-align:left;color:#ffe2a3;width:100%}
 #modal .loot+small{display:block;text-align:center;color:#c2b59c;margin-top:6px}
+.gearIcon.g7{background:url(gear/hoan.webp) center/cover}
+.gearIcon.g8{background:url(gear/dico.webp) center/cover}
+.gearIcon.g9{background:url(gear/khoi.webp) center/cover}
+.gearIcon.g10{background:url(gear/cothu.webp) center/cover}
