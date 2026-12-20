@@ -1,6 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Path of Infinity v1.0.2 (65)
+## Bàn giao cho Claude · đo ngân sách sức mạnh
+
+[PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10) nối tiếp #9, giữ nguyên game v1.0.2. Xem [phương pháp và số liệu](docs/tran-thu/NGAN-SACH.md). Review cách ghép seed, chi phí trước thưởng tộc, hồi thực và Khiên trong `tools/budget`. Chạy `node --test tests/*.test.cjs`. Chưa chốt giá hoặc trần chung.
+
+## Bàn giao trước · Path of Infinity v1.0.2 (65)
 
 [PR #9](https://github.com/kunka871/sliding-puzzle-game/pull/9) nối tiếp #8. Kiểm tra Công và Tốc cố định qua tầng, hệ số máu đạt 1,30 ở tầng 9 trước làm tròn. Hai boss giữ nguyên. Chạy `node --test tests/*.test.cjs`. Chưa thêm hồi máu tự nhiên hoặc đổi bộ chiêu của Lục Thiểm.
 
