@@ -1,6 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Path of Infinity v1.0.0 (63)
+## Bàn giao cho Claude · Path of Infinity v1.0.1 (64)
+
+[PR #8](https://github.com/kunka871/sliding-puzzle-game/pull/8) nối tiếp #7. Kiểm tra nhận một trong hai món, bỏ qua đan, cất hoặc đeo, tiếp tục run khi chưa nhận và chống nhận hai lần. Chạy `node --test tests/*.test.cjs`, `node tools/check-items.cjs`, `node tools/check-recovery.cjs` và `node tools/check-tran-thu.cjs`. Lôi Kiếp đầu lượt mới là ý tưởng đang bàn.
+
+## Bàn giao trước · Path of Infinity v1.0.0 (63)
 
 Bản thử [PR #7](https://github.com/kunka871/sliding-puzzle-game/pull/7) nối tiếp 0.103.0 ở #6. Chủ dự án sẽ duyệt số cân bằng. Xem [quy tắc thử](docs/tran-thu/DESIGN.md#quy-tắc-thử-v100) trước khi dùng bảng cũ. Kiểm tra lại riêng Hoán Cốt, kháng của Địa Hỏa Long, Đoạt Mệnh với Bảo Giám và trụ đá. Chạy `node --test tests/*.test.cjs` và các lệnh `node tools/check-*.cjs` lần lượt.
 

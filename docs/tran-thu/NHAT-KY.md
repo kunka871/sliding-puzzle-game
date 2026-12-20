@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 ## Quyết định thiết kế
 
 ### 2026-12-20
+- **v1.0.1 (64)** · Chọn một trong hai món sau trận. Thử giảm 75% trọng số món đã sở hữu, cho cả hai món vừa hiện nghỉ một lần thưởng. Giữ xác suất 8% cho đan trên cả cặp đủ điều kiện. Chưa đổi Lôi Kiếp.
 - **Path of Infinity v1.0.0 (63)** · Tên và mốc phiên bản tạm cho bản duyệt, nối tiếp Luân Hồi Đạo 0.103.0. Giữ thư mục, mã gói và khóa lưu.
 - **Thử chuẩn hóa** · [Công nguyên, công thức chung và bảng so sánh](DESIGN.md#quy-tắc-thử-v100). Thử Sĩ khí +1 Công, Huyết Khế +2 Công, Thị Huyết +2 Công mỗi lượt. Giữ Kim Lôi Giáp và Ấn Kim để đánh giá riêng.
 - **Bảo Giám** · Đã áp dụng quyết định chỉ giảm 20% khi có ít nhất hai đích hợp lệ. Mỗi đợt chia giữ đủ tổng sát thương đã làm tròn trước Khiên.

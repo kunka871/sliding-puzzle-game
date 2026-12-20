@@ -554,7 +554,9 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 **Thông số và cách xử lý đang thử, chờ đánh giá**
 
-- Mỗi trận thắng trước tầng cuối nhận một món. Nếu chưa nhặt đan, xác suất là 8%. Còn lại chia đều cho chín trang bị chung, Chiến Thư và trang bị riêng chưa sở hữu của tướng còn sống. Đủ đội có 15 món có thể rơi. Mỗi tướng giữ tối đa một bản của từng trang bị. Thư cất trong túi chung, không chiếm ô đeo.
+- **v1.0.1 · Chọn 1 trong 2.** Mỗi trận thắng trước tầng cuối cho hai món khác nhau. Chạm để so sánh, xác nhận một món để mở Hành trang hoặc cất vào túi. Lưu cặp đề nghị trước khi chọn. Tải lại giữ nguyên cặp và chỉ nhận một món. Bản cũ đã nhận một món vẫn giữ món đó.
+- **Tỉ lệ thử.** Cả hai món vừa xuất hiện đều nghỉ một lần thưởng kế tiếp. Đồ đã có trong túi hoặc đang đeo có trọng số 1, đồ chưa có là 4. Đồ riêng loại khỏi danh sách nếu đã có hoặc chủ nhân gục. Mỗi tướng đeo tối đa một bản mỗi món. Chiến Thư cất trong túi, không chiếm ô đeo.
+- **Hoán Cốt Đan** có 8% cơ hội xuất hiện trong cả cặp khi đủ điều kiện. Nếu bỏ qua vẫn có thể gặp lại sau một lần thưởng khác. Một khi nhận, đan không xuất hiện lại trong run.
 - Bảo Giám chỉ giảm 20% khi chia cho ít nhất hai địch hợp lệ. Một đích nhận trọn đòn. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Lượt thêm của Tiềm Long không thể sinh lượt thêm khác.
 - Giáp cho người đeo chịu phần lẻ của đòn, người gánh trừ Khiên trước và tích Chiến Ý Thủ. Phần chuyển không kích hoạt chia tiếp hay phản đòn. Chốt các đích của đòn diện rộng trước khi chuyển. Đứt liên kết trừ thẳng máu, làm tròn lên, một lần cho mỗi cặp kể cả nối ngược. Không chuyển sát thương Thiêu Đốt. Nếu cả đội cùng gục với địch thì tính thua.
 
@@ -588,7 +590,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 ### Bản chơi được và hướng thiết kế
 
-- Path of Infinity là tên tạm. Bản thử v1.0.0 (63) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Path of Infinity là tên tạm. Bản thử v1.0.1 (64) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

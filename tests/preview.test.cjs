@@ -598,7 +598,7 @@ test('Qua trận · hạ địch giữ Tập Kích, hồi chiêu, trống, Chi�
   Object.assign(hl,{hp:16,cy:12,stance:true,sh:9,burn:2,aeg:lt,cdk:{tc:1}});
   lt.drum=5;lt.cdk.ag=2;S.marks.A=['Lôi'];S.marks.E=['Hoả'];
   turn(va);await heroAct('ks',[a]);assert.equal(S.over,'win');
-  runEnd(true);enterNode(0);
+  runEnd(true);takeLoot(RUN,RUN.inventory.offer[0]);enterNode(0);
   RUN=JSON.parse(JSON.stringify(RUN));assert.ok(RUN.hp.huyetluyen>16);
   CUR=RUN.fight={floor:2,kind:'linh'};newGame();
   const [h,v,l]=heroes();
@@ -729,9 +729,9 @@ test('Run · mất đồ khi gục, không mất đồ trong túi, viên đan đ
   inv.party[0].gear=[BOND];inv.party[0].link=1;inv.party[1].gear=[GU,LION];inv.bag[1]=2;
   va.dead=true;va.hp=0;Math.random=()=>0;
   runEnd(true);assert.equal(inv.party[1].gear.length,0);assert.equal(inv.bag[1],2);
-  assert.equal(inv.party[0].link,undefined);assert.equal(inv.drops[6],1);
+  assert.equal(inv.party[0].link,undefined);assert.ok(takeLoot(RUN,PILL));assert.equal(inv.drops[6],1);
   stashLoot(RUN);inv.bag[6]=0;rollLoot(RUN);assert.equal(inv.drops[6],0);
-  assert.equal(inv.drops[0],1);
+  assert.ok(!inv.offer.includes(PILL));assert.ok(!inv.offer.includes(GU));
 `));
 
 test('Đồng Sinh · diện rộng khóa đích gánh trước nhát đầu, không phụ thuộc thứ tự đội',()=>run(`
@@ -809,7 +809,7 @@ test('Hành trang · di trú túi 7 ô, đồ riêng không rơi trùng hoặc r
   inv.bag.length=7;inv.bag[1]=1;stashLoot(run);
   assert.equal(inv.bag.length,15);assert.equal(inv.bag[1],1);
   assert.ok(inv.bag.every(Number.isInteger));inv.party[0].gear=[BOOK];inv.bag[HELM]=1;
-  Math.random=()=>.55;rollLoot(run);assert.equal(inv.drops[BOND],1);
+  Math.random=()=>.55;rollLoot(run);assert.equal(inv.offer.length,2);assert.ok(inv.offer.every(id=>!OWNER[id]));
 `));
 
 test('Chiến Khôi · 12 máu chỉ tạo 12 Khiên, dự báo và nguồn Khiên khác độc lập',()=>run(`
@@ -851,7 +851,7 @@ test('Dưỡng thương · chỉ một tướng đủ điều kiện, đổi ho�
   assert.equal(RUN.hp.voanh,3);runEnd(true);
   assert.equal(RUN.hp.voanh,13);assert.ok(!RUN.recovery);
   assert.deepEqual(RUN.carry.team.voanh,{cdk:{ks:2},ambush:true});
-  showMap();enterNode(avail()[0]);assert.equal(heroes().length,3);
+  takeLoot(RUN,RUN.inventory.offer[0]);showMap();enterNode(avail()[0]);assert.equal(heroes().length,3);
   assert.equal(heroes()[1].hp,13);assert.equal(heroes()[0].bond,'voanh');
 `));
 
@@ -913,11 +913,12 @@ test('Chiến lợi phẩm · cả 15 món đều có thể rơi khi đủ độ
     const possible=new Set();
     for(let i=0;i<=100;i++){
       const run={dead};
-      const rolls=[i===0?0:.5,(i-.5)/100];Math.random=()=>rolls.shift();
+      const rolls=[i===0?0:.5,(i+.5)/101,.5,.6];Math.random=()=>rolls.shift();
       rollLoot(run);
-      const drops=inventory(run).drops;
-      assert.equal(drops.filter(Boolean).length,1);
-      possible.add(drops.findIndex(Boolean));
+      const {offer,drops}=inventory(run);
+      assert.equal(offer.length,2);assert.notEqual(offer[0],offer[1]);
+      assert.ok(!drops.some(Boolean));
+      for(const id of offer)possible.add(id);
     }
     assert.deepEqual([...possible].sort((a,b)=>a-b),GEAR.map((_,i)=>i).filter(i=>!dead.includes(OWNER[i])));
     if(dead.length===0)assert.equal(possible.size,15);
@@ -1120,4 +1121,55 @@ test('v1 · Ấn Mộc chỉ hút máu thực mất, Ấn Thổ cộng thưởng
   await heroAct('tc',[a]);assert.equal(hl.hp,11);
   turn(hl);hl.dmg=3;S.marks.A=['Thổ'];armed=0;
   await heroAct('atk',[c]);assert.equal(hl.sh,3);
+`));
+
+test('Phần thưởng · bốc một lần, giữ qua tải lại, chỉ nhận đúng một món',()=>run(`
+  let r={dead:[]};
+  rollLoot(r);const offered=[...r.inventory.offer];
+  r=JSON.parse(JSON.stringify(r));rollLoot(r);
+  assert.deepEqual(r.inventory.offer,offered);
+  assert.equal(takeLoot(r,-1),false);
+  assert.ok(takeLoot(r,offered[1]));
+  assert.equal(takeLoot(r,offered[0]),false);
+  rollLoot(r);assert.ok(!r.inventory.offer);
+  stashLoot(r);stashLoot(r);
+  assert.equal(r.inventory.bag[offered[1]],1);
+  assert.equal(r.inventory.bag.reduce((a,b)=>a+b),1);
+  rollLoot(r);assert.ok(r.inventory.offer.every(id=>!offered.includes(id)));
+`));
+test('Phần thưởng · có trong túi hoặc đang đeo giảm 75% trọng số, không phạt thêm bản thứ hai',()=>run(`
+  const r={dead:[]},inv=inventory(r);
+  inv.party[0].gear=[MIRROR];inv.bag[LION]=2;
+  const pool=lootPool(r,inv);
+  const weight=id=>pool.find(x=>x.id===id)?.weight;
+  assert.equal(weight(MIRROR),weight(RING)/4);
+  assert.equal(weight(LION),weight(RING)/4);
+  inv.lastOffer=[GU,MIRROR];assert.ok(!lootPool(r,inv).some(x=>x.id===MIRROR));
+  inv.lastOffer=[SAND,BOND];assert.ok(lootPool(r,inv).some(x=>x.id===MIRROR));
+`));
+test('Phần thưởng · Đan có 8% cơ hội trong cả cặp, bỏ qua vẫn có thể gặp lại sau một trận',()=>run(`
+  const r={dead:[]},inv=inventory(r);
+  Math.random=()=>.08;rollLoot(r);assert.ok(!inv.offer.includes(PILL));
+  takeLoot(r,inv.offer[0]);stashLoot(r);
+  Math.random=()=>.0799;rollLoot(r);assert.ok(inv.offer.includes(PILL));
+  takeLoot(r,inv.offer.find(id=>id!==PILL));stashLoot(r);assert.ok(!inv.pillFound);
+  rollLoot(r);assert.ok(!inv.offer.includes(PILL));
+  takeLoot(r,inv.offer[0]);stashLoot(r);rollLoot(r);
+  assert.ok(takeLoot(r,PILL));assert.ok(inv.pillFound);
+  stashLoot(r);inv.bag[PILL]=0;
+  for(let i=0;i<5;i++){
+    rollLoot(r);assert.ok(!inv.offer.includes(PILL));
+    takeLoot(r,inv.offer[0]);stashLoot(r);
+  }
+`));
+test('Phần thưởng · tải bản cũ đang chờ cất đồ và giữ luật cả đội khi chỉ còn Vô Ảnh',()=>run(`
+  const r={dead:['lucthiem','huyetluyen']},inv=inventory(r);
+  inv.drops[LION]=1;rollLoot(r);assert.ok(!inv.offer);
+  stashLoot(r);assert.equal(inv.bag[LION],1);
+  inv.bag.fill(1);inv.pillFound=true;
+  for(let i=0;i<100;i++){
+    rollLoot(r);assert.equal(new Set(inv.offer).size,2);
+    assert.ok(inv.offer.every(id=>GEAR[id]&&!OWNER[id]&&!inv.lastOffer?.includes(id)));
+    takeLoot(r,inv.offer[0]);stashLoot(r);
+  }
 `));

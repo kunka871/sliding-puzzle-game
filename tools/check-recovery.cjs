@@ -54,7 +54,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');
     await p.waitForSelector('.loot');
     assert.ok((await p.locator('#mbox').innerText()).includes('3 → 13/18'));
-    await btn('Về bản đồ');
+    await tap('.loot');await tap('#keepLoot');
     assert.equal(await ev('RUN.hp.voanh'),13);
     assert.equal(await ev('RUN.carry.team.voanh.cdk.ks'),3);
     await ev('RUN.map[1].forEach(n=>n.k="linh");renderMap()');

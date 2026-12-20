@@ -36,7 +36,7 @@ async function check(browser,width,height){
       await tap('#passTurn');await tap('#confirmGame');
       await p.waitForFunction(()=>!busy&&!!actor()&&S.turn>0);
       await evaluate(`heroes()[0].cy=12;heroes()[1].cdk.sm=2;heroes()[2].drum=5;S.marks.A=['Lôi']`);
-      await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');await btn('Về bản đồ');
+      await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');await tap('.loot');await tap('#keepLoot');
       await p.reload();await tap('#home .main');
       await tap('#carry');
       const note=await p.locator('#mbox').innerText();

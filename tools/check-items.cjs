@@ -15,8 +15,41 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     const tap=sel=>p.locator(sel).first().tap();
     const act=async(...steps)=>{for(const cmd of steps)await tap('[data-do="'+cmd+'"]')};
     const ev=code=>p.evaluate(code);
-    await ev('leaveHome();newRun();enterNode(0);inventory(RUN).drops[0]=1;winNow()');
+    // Bốc thật, đóng game khi chưa chọn, rồi đổi ý trước khi cất.
+    await ev('leaveHome();newRun();enterNode(0);winNow()');
+    await p.waitForSelector('.loot');
+    const pair=await ev('RUN.inventory.offer');
+    assert.equal(new Set(pair).size,2);
+    assert.ok(await p.locator('#keepLoot').isDisabled());
+    await tap('.loot');await p.reload();await tap('#home .main');
+    assert.deepEqual(await ev('RUN.inventory.offer'),pair);
+    assert.ok(await p.locator('#useLoot').isDisabled());
+    for(const id of pair)await tap('[data-loot="'+id+'"]');
+    await tap('#keepLoot');
+    assert.deepEqual(await ev('RUN.inventory.bag.filter(Boolean)'),[1]);
+    assert.equal(await ev('RUN.inventory.bag['+pair[1]+']'),1);
+    await p.reload();await tap('#home .main');
+    assert.deepEqual(await ev('RUN.inventory.lastOffer'),pair);
+    assert.ok(!await p.locator('.loot').first().isVisible());
+    // Hai mô tả dài trên màn ngang nhỏ, có cả thông báo dưỡng thương.
+    await ev('newRun();enterNode(0);inventory(RUN).offer=[BEAST,LAMP];winNow()');
+    await p.waitForSelector('.loot');
+    await ev("showLoot('Huyết Luyện 31/40 · Vô Ảnh 9/18','<p class=dose>Dưỡng thương · Lục Thiểm 3 → 18/25 máu</p>',17)");
     await tap('.loot');
+    for(const [width,height] of [[480,320],[568,320],[826,402],[1024,768],[1920,540]]){
+      await p.setViewportSize({width,height});
+      assert.ok(await ev("document.getElementById('mbox').scrollWidth<=document.getElementById('mbox').clientWidth+1"));
+      assert.deepEqual(await p.locator('.spoils button').evaluateAll(nodes=>nodes.filter(el=>{
+        const r=el.getBoundingClientRect();
+        return r.top<0||r.bottom>innerHeight||!el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+      }).map(el=>el.id||el.outerHTML.slice(0,50))),[],width+'×'+height);
+      if(process.env.LOOT_SCREEN&&width===826)await p.screenshot({path:process.env.LOOT_SCREEN});
+    }
+    await tap('#keepLoot');
+    await p.setViewportSize({width:826,height:402});
+    await ev('newRun();enterNode(0);inventory(RUN).offer=[GU,MIRROR];winNow()');
+    await tap('[data-loot="0"]');
+    await tap('#useLoot');
     await p.waitForSelector('[data-do="equip"]');
     if(process.env.ITEM_SHOTS)await p.screenshot({path:'/tmp/testgear.jpg'});
     await act('equip');
