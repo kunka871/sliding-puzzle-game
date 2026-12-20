@@ -1,0 +1,39 @@
+name: Phòng họp · mở một bàn
+description: Một câu hỏi thiết kế cần chủ dự án chốt. Claude và Codex góp ý bằng bình luận ký tên.
+title: "Bàn: "
+labels: ["phòng họp"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Mỗi bàn chỉ một câu hỏi. Luật dùng phòng họp: `docs/PHONG-HOP.md`. Sổ chốt: `docs/tran-thu/QUYET-DINH.md`.
+  - type: textarea
+    id: cau-hoi
+    attributes:
+      label: Câu hỏi cần chốt
+      description: Một câu, trả lời được bằng một lựa chọn.
+    validations:
+      required: true
+  - type: textarea
+    id: boi-canh
+    attributes:
+      label: Bối cảnh và ràng buộc
+      description: Vì sao phải quyết bây giờ, điều gì đã chốt liên quan, giới hạn phải giữ.
+  - type: textarea
+    id: phuong-an
+    attributes:
+      label: Các phương án đã biết
+      description: Liệt kê A, B, C… AI có thể bổ sung trong bình luận.
+  - type: textarea
+    id: phan-xu
+    attributes:
+      label: Cần đo hoặc thử gì để phân xử
+      description: Phép đo, mô phỏng hay playtest nào sẽ cho biết phương án nào đúng.
+  - type: dropdown
+    id: uu-tien
+    attributes:
+      label: Mức ưu tiên
+      options:
+        - Chặn việc khác, cần chốt sớm
+        - Bình thường
+        - Để sau
