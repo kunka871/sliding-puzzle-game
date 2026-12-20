@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Path of Infinity · Ngân sách sức mạnh</title>
+<style>
+:root{color-scheme:dark;--ink:#f2ead9;--muted:#b9bab7;--gold:#efc37f;--jade:#71d3c0;--line:#343d40;--bg:#10171b}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at top right,#243138,transparent 55%),#0c1215;margin:0;color:var(--ink);font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:auto;padding:25px 0 45px}
+header,.row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:22px}
+header strong{font:700 18px Georgia,serif;letter-spacing:2px;color:var(--gold)}
+h1,h2{font-family:Georgia,serif;margin:0;line-height:1.2}h1{font-size:clamp(28px,4vw,42px);font-weight:500}h2{font-size:24px}p{margin:6px 0;color:var(--muted)}
+small,label,th,.note{color:var(--muted);font-size:13px}
+button,input,select{font:inherit;border:1px solid #465457;background:#152025;color:var(--ink);padding:9px 11px;border-radius:6px;max-width:100%}
+select,input{width:100%;margin-top:5px;font-size:15px}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+button:disabled{opacity:.5;cursor:wait}button.main{background:var(--gold);color:#1a1916;border:0;font-weight:700;padding:11px 22px}
+nav{display:flex;gap:10px;margin:20px 0 14px}
+nav button{flex:1;display:flex;align-items:center;gap:12px;text-align:left;overflow:hidden;padding:0 10px;background:linear-gradient(105deg,#1d2a30,#141e22);font-weight:600}
+nav button[aria-pressed=true]{background:linear-gradient(110deg,#4b3e2c,#1a1d1d)}
+nav img{width:80px;height:74px;object-fit:cover;object-position:50% 22%;filter:drop-shadow(0 4px 5px #0007)}
+form,section,details{background:#121b20;border:1px solid var(--line);padding:18px 22px;margin:12px 0;border-radius:9px}
+fieldset{padding:0;margin:0;border:0;min-width:0}
+.grid{display:grid;gap:12px;grid-template-columns:2fr 1.4fr repeat(3,1fr)}
+#status{margin-right:auto}form .row{margin-top:14px}
+progress{width:100%;accent-color:var(--jade)}#output:empty{display:none}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 12px}
+.kpis div{border-left:2px solid #455358;padding-left:14px}
+b{color:var(--gold)}.kpis strong{display:block;font-size:clamp(18px,2vw,25px);color:var(--jade)}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+td,th{padding:8px 10px;border-bottom:1px solid var(--line)}th{font-weight:500}th:first-child,td:first-child{text-align:left}
+tr.test{color:var(--gold);background:#292821}tr.pick{background:#1d3635;color:var(--jade)}
+td.bar{width:23%;min-width:145px}.bar div{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.bar span{flex:1;background:#2a393e;height:7px;position:relative;border-radius:5px}
+.bar i{display:block;background:var(--jade);height:100%;border-radius:5px}.test i{background:var(--gold)}
+.bar em{position:absolute;top:-3px;height:13px;width:2px;background:var(--gold)}.bar output{min-width:48px}
+#summary{margin:15px 0;color:var(--ink);background:#19252a;padding:12px 14px;border-left:3px solid var(--gold)}
+#price{width:82px;margin:0 4px}summary{color:var(--gold)}[hidden]{display:none!important}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid label:first-child{grid-column:span 2}.kpis{grid-template-columns:repeat(2,1fr)}nav img{width:60px;height:60px}nav button{gap:5px;padding:0 5px}section,form,details{padding:14px}td,th{padding:6px}}
+@media(max-width:550px){nav button{flex-direction:column;justify-content:center;padding:5px 0;font-size:13px}nav img{width:70px}nav{gap:6px}.grid label:nth-child(-n+2){grid-column:1/-1}.grid{gap:7px}input,select{padding:8px 5px}.kpis div{padding-left:8px}header strong{font-size:15px}.row{gap:8px}}
+</style>
+<main>
+<header><strong>PATH OF INFINITY</strong><small>ACT I　/　CÔNG CỤ THIẾT KẾ</small></header>
+<h1>Định giá hút máu</h1>
+<p>Giữ nguyên đội hình và bản đồ. So sánh việc tăng hút máu với mua thêm điểm Máu cho cùng một tướng.</p>
+<nav aria-label="Tướng cần đo"></nav>
+<label id="presets" hidden>Kết quả có sẵn<select id="samples"><option value="">Chọn một lần đo</option></select></label>
+<form>
+<fieldset class="grid">
+<label>Trang bị đội<select id="build">
+<option value="pact">Chiến Khôi · Huyết Khế · Lôi Hoàn</option>
+<option value="noHelm">Bỏ Chiến Khôi</option><option value="noPact">Bỏ Huyết Khế</option>
+<option value="gu">Thay Huyết Khế bằng Huyết Cổ</option><option value="bare">Cả đội không đồ</option></select></label>
+<label>Đường tầng 5<select id="route"><option value="normal">Tránh Địa Hỏa Long</option><option value="drake">Đánh Địa Hỏa Long</option></select></label>
+<label>Thêm điểm %<input required id="bonus" type="number" value="10" min="1" max="100"></label>
+<label>Số bản đồ<input required id="n" type="number" min="1" max="5000" value="200"></label>
+<label>Thử tới điểm<input required id="max" type="number" min="1" max="40" value="12"></label>
+</fieldset>
+<div class="row"><label>Seed đầu <input style="width:105px;margin:0" required id="seed" type="number" min="1" max="1000000000" value="1"></label>
+<small id="status" role="status"></small><button type="button" hidden id="stop">Dừng</button><button class="main" id="run">Chạy mô phỏng</button></div>
+<progress hidden></progress>
+</form>
+<section hidden id="results">
+<div class="row"><h2 id="heading"></h2><button id="csv">Tải CSV ↓</button></div>
+<p id="setup" class="note"></p>
+<div class="kpis" id="kpis"></div>
+<div class="row"><label>Đối chiếu với <input type="number" min="0" max="12" id="price" value="4"> điểm Máu gốc</label><small>Vạch vàng đánh dấu tỷ lệ thắng khi tăng hút máu.</small></div>
+<div id="summary"></div>
+<div class="scroll"><table><thead><tr><th>Thay đổi</th><th>HP tối đa</th><th>Đội thắng</th><th>Gặp boss</th><th>Sống đến cuối</th><th>Tầng qua</th><th>Hút thực</th><th>Khiên tạo</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Gặp boss và sống đến cuối tính theo tướng đang xét trên tổng số bản đồ. Ba cột cuối là trung bình mỗi run. Khiên tạo tính cả phần chưa dùng.</p>
+</section>
+<details><summary>Cách đo và giới hạn</summary>
+<p>Bot ưu tiên Nghỉ chân, rồi trận thường, rồi tinh anh. Cả đội có hai bình thuốc và giữ máu, hồi chiêu, tài nguyên qua trận. Không nhặt thêm đồ, không Dưỡng thương. Các nhánh dùng cùng bản đồ và cùng chuỗi số ngẫu nhiên đầu mỗi tầng.</p>
+<p>Điểm Máu tính trước thưởng tộc và trang bị. Tăng hút máu cộng thẳng vào tỷ lệ sau trang bị. Hút thực chỉ tính phần vào thanh máu từ đòn đánh, sau khi xử lý tộc, làm tròn và chặn hồi.</p>
+<p>So sánh số bản đồ chỉ một trong hai nhánh thắng. Khi số lần đảo kết quả ít, hoặc các mốc cho kết quả lên xuống thất thường, hãy thử thêm seed và đội hình. Giá trị có thể thay đổi đột ngột khi chạm ngưỡng làm tròn, kích hoạt trang bị hoặc đổi mục tiêu của địch.</p>
+<p>Mọi phép thử chạy trên máy của bạn. Kết quả thuộc về chiến thuật của bot. Không thay đổi bản lưu, chỉ số hay giới hạn trong game.</p>
+</details>
+</main>
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent);
+const form=document.querySelector('form'),progress=document.querySelector('progress');
+const key=c=>[c.hero,c.build,c.drake,c.bonus,c.n,c.max,c.seed].join('/');
+const saved=new Map(data.reports.map(r=>[key(r.cfg),r]));
+const fmt=x=>x.toLocaleString('vi-VN',{maximumFractionDigits:2});
+let hero='huyetluyen',worker,current;
+for(const [id,name] of Object.entries({huyetluyen:'Huyết Luyện',voanh:'Vô Ảnh',lucthiem:'Lục Thiểm'})){
+  const b=document.createElement('button');
+  b.dataset.id=id;b.innerHTML='<img alt="" src="data:image/png;base64,'+data[id]+'">'+name;
+  b.onclick=()=>{hero=id;select()};document.querySelector('nav').append(b);
+}
+function addSample(r){
+  const c=r.cfg;
+  const build=[...$('build').options].find(o=>o.value===c.build)?.textContent;
+  const title=[r.name,build,c.drake?'Đánh rồng':'Tránh rồng','+'+c.bonus+' điểm %',c.n+' bản đồ','seed '+c.seed,'0–'+c.max+' điểm'].join('　/　');
+  $('samples').add(new Option(title,key(c)));
+  $('presets').hidden=false;
+}
+for(const r of saved.values())addSample(r);
+$('samples').onchange=()=>{
+  const r=saved.get($('samples').value);
+  if(!r)return;
+  hero=r.cfg.hero;
+  for(const k of ['seed','bonus','n','max','build'])$(k).value=r.cfg[k];
+  $('route').value=r.cfg.drake?'drake':'normal';
+  select();
+};
+function config(){
+  return {hero,build:$('build').value,drake:$('route').value==='drake',bonus:+$('bonus').value,n:+$('n').value,max:+$('max').value,seed:+$('seed').value};
+}
+function show(r){
+  current=r;
+  $('results').hidden=!r;
+  if(!r)return;
+  const {cfg:c,rows:[a,b]}=r,n=c.n;
+  const pct=x=>fmt(100*x/n)+'%';
+  $('price').max=c.max;
+  if(+$('price').value>c.max)$('price').value=c.max;
+  $('heading').textContent=r.name+'  ·  '+b.ls+'% → '+a.ls+'% hút máu';
+  $('setup').textContent='v'+r.version+'　/　'+n+' bản đồ　/　'+(r.items.join(' · ')||'Không trang bị');
+  const stats=[['Đội thắng',pct(b.win)+' → '+pct(a.win)],['Tướng sống đến cuối',pct(b.alive)+' → '+pct(a.alive)],
+    ['Hút thực mỗi run',fmt(b.heal/n)+' → '+fmt(a.heal/n)],['Khiên từ hồi dư mỗi run',fmt(b.shield/n)+' → '+fmt(a.shield/n)]];
+  $('kpis').innerHTML=stats.map(([label,v])=>'<div><small>'+label+'</small><strong>'+v+'</strong></div>').join('');
+  const top=Math.max(1,...r.rows.map(x=>x.win));
+  const width=x=>100*x.win/top+'%';
+  const ref=r.rows.find(x=>!x.bonus&&x.points===$('price').valueAsNumber);
+  const body=document.querySelector('tbody');
+  body.innerHTML=r.rows.map(x=>'<tr class="'+(x===a?'test':x===ref?'pick':'')+'"><td>'+
+    (x===a?'Hút máu '+x.ls+'%':x.points?'+'+x.points+' điểm':'Gốc')+'</td><td>'+x.hp+
+    '</td><td class="bar"><div><span><i style="width:'+width(x)+'"></i><em style="left:'+width(a)+'"></em></span><output>'+pct(x.win)+
+    '</output></div></td>'+[pct(x.reach),pct(x.alive),fmt(x.floors/n),fmt(x.heal/n),fmt(x.shield/n)].map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+  if(!ref){$('summary').textContent='Chọn một số nguyên từ 0 đến '+c.max;return}
+  const curve=r.rows.slice(1);
+  const first=curve.find(x=>x.win>=a.win);
+  let comparison='Trong khoảng đã đo, chưa có mốc Máu nào đạt số run thắng của nhánh hút máu.';
+  if(first){
+    comparison=first.points?'Mốc đầu tiên đạt hoặc vượt số run thắng của nhánh hút máu là +'+first.points+' điểm Máu.':'Đội gốc đã thắng ít nhất bằng nhánh tăng hút máu.';
+    if(curve.some(x=>x.points>first.points&&x.win<a.win))comparison+=' Các mốc cao hơn có lúc lại thắng ít hơn.';
+  }
+  const change=ref.better-ref.worse;
+  $('summary').textContent='So với '+ref.points+' điểm Máu, nhánh tăng hút máu thắng '+(change===0?'ngang số run':(change>0?'nhiều':'ít')+' hơn '+Math.abs(change)+' run')+
+    '. Có '+ref.better+' bản đồ chỉ nhánh hút máu thắng và '+ref.worse+' bản đồ chỉ nhánh điểm Máu thắng.'+
+    (ref.better+ref.worse<20?' Ít bản đồ đổi kết quả, cần thêm mẫu.':'')+' '+comparison;
+}
+function stop(){
+  worker?.terminate();worker=null;
+  $('run').disabled=false;
+  progress.hidden=$('stop').hidden=true;
+}
+function select(){
+  stop();
+  for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.dataset.id===hero);
+  const c=config(),cache=saved.get(key(c));
+  $('samples').value=cache?key(c):'';
+  show(cache);
+  $('status').textContent=cache?'Đã có kết quả · '+fmt(c.n*(c.max+2))+' run':form.checkValidity()?'Sẽ chạy '+fmt(c.n*(c.max+2))+' run':'Kiểm tra thông số';
+}
+form.oninput=select;
+$('price').oninput=()=>show(current);
+$('stop').onclick=select;
+form.onsubmit=e=>{
+  e.preventDefault();
+  const c=config();
+  function fail(err){stop();$('status').textContent='Lỗi · '+err.message}
+  try{
+    const url=URL.createObjectURL(new Blob([data.worker],{type:'text/javascript'}));
+    try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+    $('stop').hidden=progress.hidden=false;
+    $('run').disabled=true;progress.value=0;$('status').textContent='Đang chạy…';
+    worker.onmessage=({data:d})=>{
+      if(d.error)return fail({message:d.error});
+      if(d.report){if(!saved.has(key(c)))addSample(d.report);saved.set(key(c),d.report);select();return}
+      progress.value=d.done/d.total;
+      $('status').textContent=fmt(d.done)+' / '+fmt(d.total)+' run';
+    };
+    worker.onerror=fail;
+    worker.postMessage(c);
+  }catch(err){fail(err)}
+};
+$('csv').onclick=()=>{
+  const {cfg,rows,version}=current;
+  const keys=Object.keys(rows[0]);
+  const lines=[['version',...Object.keys(cfg).map(k=>'cfg_'+k),...keys],...rows.map(r=>[version,...Object.values(cfg),...keys.map(k=>r[k])])];
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([lines.map(line=>line.join(',')).join('\r\n')],{type:'text/csv'}));
+  link.download=cfg.hero+'-'+cfg.build+'-'+cfg.seed+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+if(saved.size){
+  $('samples').selectedIndex=1;
+  $('samples').onchange();
+}else select();
+</script>
+</html>
