@@ -885,26 +885,42 @@ test('Dưỡng thương · không hồi sinh, không bỏ trống đội và kh�
   assert.equal(S.over,'lose');runEnd(false);assert.equal(RUN,null);
 `));
 
-test('Quái thường và tinh anh · giảm 10% Công một lần, giữ tăng theo tầng và sát thương boss',()=>run(`
+test('Tầng 1–9 · chỉ tăng máu tới 30%, giữ Công và Tốc của cả sáu loại quái',()=>run(`
+  for(const [base,hp,power] of [
+    [FOES[0],[75,86,98],3], [FOES[1],[45,52,59],3],
+    [FOES[2],[49,56,63],4], [FOES[3],[53,60,68],3],
+    [ELITES[0],[64,74,83],6], [ELITES[1],[51,59,66],3]
+  ]){
+    assert.deepEqual([0,4,8].map(f=>scaledEnemy(base,f).hp),hp,base.id);
+    for(let i=0;i<=8;i++){
+      const mob=scaledEnemy(base,i);
+      assert.equal(mob.hp,Math.round(base.hp*(100+i*3.75)/100));
+      assert.equal(mob.dmg,power);
+      assert.equal(mob.spd,base.spd);
+    }
+    assert.equal(scaledEnemy(base,99).hp,hp[2]);
+    assert.equal(scaledEnemy(base,-1).hp,hp[0]);
+  }
+`));
+
+test('Đánh lại giữ nguyên máu, Phong Nhận khớp dự báo và hai boss giữ chỉ số',()=>run(`
   FIGHT=null;RUN={hp:{},dead:[]};
   for(const floor of [0,4,8]){
     CUR={floor,kind:'tinhanh',roster:[{id:'misthound',slot:1},{id:'phonglinh',slot:2}]};
     for(let attempt=0;attempt<2;attempt++){
       newGame();
       const [hound,wind]=foes();
-      const mult=.9*(1+.05*floor);
-      assert.equal(hound.dmg,Math.floor(25/7*1.2*mult));
-      assert.equal(wind.dmg,Math.floor(25/7*1.2*mult));
-      assert.equal(wind.max,Math.round(52.5*(1+.05*floor)));
+      assert.equal(hound.dmg,3);assert.equal(wind.dmg,3);
+      assert.equal(wind.max,[53,60,68][floor/4]);assert.equal(wind.hp,wind.max);
       wind.ch=wind.sk.charge;
-      const n=Math.floor(25/7*mult*1.2);
-      assert.ok(intent(wind).includes(n+' cả đội'));
+      assert.ok(intent(wind).includes('3 cả đội'));
       await enemyTurn(wind);
-      for(const h of heroes())assert.equal(h.max-h.hp,n);
+      for(const h of heroes())assert.equal(h.max-h.hp,3);
     }
   }
-  for(const [kind,floor,power] of [['drake',4,8],['cuoi',9,10]]){
-    CUR={kind,floor};newGame();assert.equal(foes()[0].dmg,power);
+  for(const [kind,floor,hp,power,spd] of [['drake',4,221,8,6],['cuoi',9,405,10,5]]){
+    CUR={kind,floor};newGame();const boss=foes()[0];
+    assert.deepEqual([boss.max,boss.dmg,boss.spd],[hp,power,spd]);
   }
 `));
 

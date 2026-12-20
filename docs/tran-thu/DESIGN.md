@@ -14,7 +14,7 @@ Phần này mô tả bản chờ chủ dự án duyệt. Dùng các số trong b
 
 **Công thức chung** — Sát thương của một chiêu lên một đích bằng **Công × hệ số + số điểm cộng thẳng**. Cả hai thành phần có thể tăng theo số tầng. Nhập tổng của chiêu trước khi chọn số nhát. Chẳng hạn với 7 Công, chiêu nhân đôi và cộng 3 sẽ gây 17. Chia ba nhát thì lần lượt gây 6, 5, 6.
 
-1. Giữ bảng điểm trong bản lưu. 1 Máu giá 1 điểm, 1 Công giá 7 điểm, 1 Tốc giá 5 điểm. Tính thưởng tộc và tăng trưởng tầng trên điểm gốc rồi lấy phần nguyên của Công đúng một lần. Cộng Công từ trang bị và hiệu ứng sau bước này. Không suy ngược ngân sách từ Công hiển thị. Hoán Cốt hiển thị chỉ số sau quy đổi.
+1. Giữ bảng điểm trong bản lưu. 1 Máu giá 1 điểm, 1 Công giá 7 điểm, 1 Tốc giá 5 điểm. Tính thưởng tộc trên điểm gốc rồi lấy phần nguyên của Công đúng một lần. Từ v1.0.2, tầng chỉ ảnh hưởng tới Máu của quái thường và tinh anh. Cộng Công từ trang bị và hiệu ứng sau bước này. Không suy ngược ngân sách từ Công hiển thị. Hoán Cốt hiển thị chỉ số sau quy đổi.
 2. Tính tổng trên từng đích sau thế đánh, chí mạng, dấu, Ấn và kháng. Làm tròn gần nhất, nửa điểm làm tròn lên. Đòn có sát thương tối thiểu 1 cho cả chuỗi, miễn nhiễm vẫn nhận 0. Hiệu ứng trên nhát đầu như Ấn Hỏa chỉ áp khi xử lý nhát đó.
 3. Nhát thứ k nhận phần chênh lệch giữa tổng đến k và tổng đến k−1 sau làm tròn. Mỗi nhát xử lý Khiên, Vụ Ảnh, phản đòn và kết liễu riêng. Không bù sát thương đã bị chặn. Nếu trạng thái hay tập đích thay đổi, nhát kế dùng trạng thái mới.
 4. Bảo Giám chỉ giảm 20% khi chia. Phân bổ phần dư cho phần lẻ lớn nhất, hòa thì ưu tiên đích được chọn rồi thứ tự ô. Phần bằng 0 không kích phản sét, không phá Vụ Ảnh.
@@ -69,8 +69,10 @@ Phần này mô tả bản chờ chủ dự án duyệt. Dùng các số trong b
 
 ### Run thử 10 trận (bản tối giản, chốt 15/12, cài 0.78)
 - Đội cố định 3 tướng (chưa có màn chọn 5 lấy 3). Bản đồ 10 tầng sinh ngẫu nhiên, đi trái sang phải, mỗi tầng 2–3 nút nối rẽ nhánh không cắt chéo.
-- Nút: **Trận thường** (lính ngẫu nhiên), **Tinh anh** (1 tinh anh + 3 lính), **Nghỉ chân** (tướng còn sống hồi 40% máu tối đa; Quỷ +20% theo luật tộc), **Trận cuối** tầng 10 (2 tinh anh cùng lúc, tạm thay trùm). Tầng 1 chỉ trận thường; tầng 2 có thể tinh anh; tầng 9 luôn có ít nhất 1 Nghỉ chân.
-- Từ 0.103.0, bốn quái thường và hai tinh anh đổi 10% điểm Công gốc sang Máu theo đúng ngân sách. Giữ nguyên tăng trưởng 5% máu và sát thương mỗi tầng cùng toàn bộ thông số boss. Máu đội giữ nguyên giữa các trận; tướng gục mất luôn trong run; gục hết là thua run. Tự lưu sau mỗi nút.
+- Bản đồ có **Trận thường** (lính ngẫu nhiên), **Tinh anh** (1 tinh anh và 3 lính), **Nghỉ chân** (tướng còn sống hồi 40% máu tối đa, tộc Quỷ tăng 20% lượng hồi), **Địa Hỏa Long** ở nhánh tầng 5 và **Ma Vũ Điểu** ở tầng 10. Tầng 1 chỉ có trận thường. Tầng 2 có thể gặp tinh anh. Tầng 9 luôn có ít nhất một điểm Nghỉ chân.
+- Từ 0.103.0, bốn quái thường và hai tinh anh đổi 10% điểm Công gốc sang Máu theo đúng ngân sách. Từ v1.0.2, Công và Tốc khi vào trận giữ nguyên qua các tầng. Hiệu ứng trong trận như Thị Huyết vẫn tác động bình thường. Địa Hỏa Long và Ma Vũ Điểu giữ nguyên toàn bộ chỉ số.
+- **Máu quái thường và tinh anh** tăng tuyến tính theo số tầng trên bản đồ, mỗi bước thêm 3,75% máu gốc sau thưởng tộc. Tầng 1 dùng 100%, tầng 5 dùng 115%, tầng 9 chạm trần 130%. Làm tròn đến số nguyên gần nhất sau khi nhân. Đánh lại không cộng thêm lần nữa.
+- **Mục tiêu cân bằng** là đội có một món hợp lối chơi cho mỗi tướng vẫn cần chọn đích và quản lý tài nguyên tốt mới qua run. Đội giữ lượng máu còn lại sau trận. Tướng gục rời đội đến hết run. Cả đội gục thì thua run. Tự lưu sau mỗi nút.
 - **Cài đặt:** tốc độ hoạt ảnh 1x/2x/3x, rung màn hình. **Thử nghiệm:** bất tử, ép trận kế (lính / từng tinh anh / trận cuối), nhảy tầng, hồi đầy + hồi sinh, thắng ngay, đánh lại, +1 Ấn, bỏ run.
 - **Báo cáo lỗi:** game ghi diễn biến, thao tác và mọi lỗi vào nhật ký trên máy (800 dòng gần nhất); nút Xuất báo cáo cho Chép hoặc Chia sẻ để dán vào chat. Không tự gửi đi đâu.
 - **Màn hình chính (0.79):** Tiếp tục (hiện tầng đang đi), Run mới (hỏi lại nếu đang có run), Cài đặt, Thoát (trên APK). Từ Cài đặt có "Về menu chính". Rời giữa trận hoặc tắt app giữa trận: khi Tiếp tục, trận đó đánh lại từ đầu với máu trước trận (không mất trận, không lách được).
@@ -590,7 +592,7 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 
 ### Bản chơi được và hướng thiết kế
 
-- Path of Infinity là tên tạm. Bản thử v1.0.1 (64) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Path of Infinity là tên tạm. Bản thử v1.0.2 (65) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

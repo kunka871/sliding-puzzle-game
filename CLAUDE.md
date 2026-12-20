@@ -1,6 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Path of Infinity v1.0.1 (64)
+## Bàn giao cho Claude · Path of Infinity v1.0.2 (65)
+
+[PR #9](https://github.com/kunka871/sliding-puzzle-game/pull/9) nối tiếp #8. Kiểm tra Công và Tốc cố định qua tầng, hệ số máu đạt 1,30 ở tầng 9 trước làm tròn. Hai boss giữ nguyên. Chạy `node --test tests/*.test.cjs`. Chưa thêm hồi máu tự nhiên hoặc đổi bộ chiêu của Lục Thiểm.
+
+## Bàn giao trước · Path of Infinity v1.0.1 (64)
 
 [PR #8](https://github.com/kunka871/sliding-puzzle-game/pull/8) nối tiếp #7. Kiểm tra nhận một trong hai món, bỏ qua đan, cất hoặc đeo, tiếp tục run khi chưa nhận và chống nhận hai lần. Chạy `node --test tests/*.test.cjs`, `node tools/check-items.cjs`, `node tools/check-recovery.cjs` và `node tools/check-tran-thu.cjs`. Lôi Kiếp đầu lượt mới là ý tưởng đang bàn.
 

@@ -4,7 +4,7 @@ Các game mobile nhỏ viết bằng HTML5 + JavaScript, đóng gói thành APK 
 
 | Game | Thể loại | Trạng thái |
 |---|---|---|
-| [Path of Infinity](games/tran-thu) | Roguelike chiến thuật theo lượt, quái thú Á Đông. Thiết kế: [`docs/tran-thu/DESIGN.md`](docs/tran-thu/DESIGN.md) | Bản duyệt v1.0.1 |
+| [Path of Infinity](games/tran-thu) | Roguelike chiến thuật theo lượt, quái thú Á Đông. Thiết kế: [`docs/tran-thu/DESIGN.md`](docs/tran-thu/DESIGN.md) | Bản duyệt v1.0.2 |
 | [`games/leo-thap`](games/leo-thap) | Roguelite đánh bài theo lượt: chỉ ra quyết định, không cần phản xạ | Bản chơi thử 0.1 |
 | [`games/chuon-chuon`](games/chuon-chuon) | Chạm để bay, né thân tre | 1.1 |
 

@@ -369,11 +369,12 @@ body.onmap #map{display:block}
 // ===== Dữ liệu (theo docs/tran-thu/DESIGN.md; số liệu tạm) =====
 // pos: [x, y chân] theo tỉ lệ màn hình, h: chiều cao theo tỉ lệ chiều cao màn hình
 // Thử 0.90. Đổi ngân sách thành sát thương trước hiệu ứng tộc và hệ số kỹ năng.
-// Điểm phân bổ là dữ liệu gốc. Quy đổi sang Công nguyên một lần sau thưởng tộc và tầng.
+// Điểm phân bổ là dữ liệu gốc. Quy đổi sang Công nguyên một lần sau thưởng tộc.
 const DMG_COST=7, SPD_COST=5;
-function powerFrom(points,tribe,floor=0){
+const FLOORS=10, MAX_MOB_HP_PCT=30;
+function powerFrom(points,tribe){
   const race=tribe==='Yêu'||tribe==='Linh'?120:100;
-  return Math.floor(points*race*(100+5*floor)/(DMG_COST*10000));
+  return Math.floor(points*race/(DMG_COST*100));
 }
 function baseStats(tribe,hp,power,spd){
   return {tribe,allocation:[hp,power,spd*SPD_COST],spd,
@@ -390,7 +391,10 @@ function mobStats(tribe,hp,points,spd){
 }
 function scaledEnemy(f,floor){
   if(!WEIGHTS[f.id])return f;
-  return {...f,hp:Math.round(f.hp*(100+5*floor)/100),dmg:powerFrom(f.allocation[1],f.tribe,floor)};
+  // Tầng đếm từ 0. Quái đạt trần ở tầng ngay trước trận cuối, kể cả khi bỏ qua Địa Hỏa Long.
+  const last=FLOORS-2;
+  const bonus=MAX_MOB_HP_PCT*Math.min(last,Math.max(0,floor))/last;
+  return {...f,hp:Math.round(f.hp*(100+bonus)/100)};
 }
 const FOES=[
  {id:'giaptrung',aim:'avenge',name:'Mê Vụ Giáp Trùng',img:'shellbug.png',cp:'14% 78%/330%',...mobStats('Yêu',60,25,3),slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ mỗi lượt thứ 2 của nó: tạo Khiên cho chính nó và 1 đồng đội thấp máu nhất, bằng 20% máu tối đa của người nhận.'}},
@@ -2838,7 +2842,7 @@ window.addEventListener('unhandledrejection',e=>dbg('!! LỖI promise '+((e.reas
 {const ce=console.error.bind(console);console.error=(...a)=>{dbg('!! console.error '+a.map(x=>x&&x.stack||String(x)).join(' '));ce(...a)}}
 
 const NODE={drake:{ic:'♨',n:'Địa Hỏa Long',c:'#ff883c'},linh:{ic:'⚔️',n:'Trận thường',c:'#c9b38a'},tinhanh:{ic:'☠️',n:'Tinh anh',c:'#e0574f'},nghi:{ic:'🔥',n:'Nghỉ chân',c:'#ffb04a'},cuoi:{ic:'🦅',n:'Ma Vũ Điểu',c:'#ff3b3b'}};
-const FLOORS=10, REST=.4, STEP=.05; // chốt 15/12: 10 tầng, nghỉ hồi 40%, quái +5% mỗi tầng
+const REST=.4;
 let RUN=null,CUR=null,NEXT=null; // NEXT: ép trận kế (mục thử nghiệm)
 function saveRun(){
   // Nghỉ chân, đổi đồ hoặc dùng đan có thể khiến lựa chọn trên bản đồ không còn hợp lệ.
