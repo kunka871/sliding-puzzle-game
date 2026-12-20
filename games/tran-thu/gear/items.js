@@ -18,7 +18,7 @@ function chooseOwner(){
   const i=ownerOf(item);
   if(i>=0&&!party[i].dead)hero=i;
 }
-const stats=['Máu','Sát thương','Tốc'];
+const stats=['Máu','Công','Tốc'];
 const fmt=value=>Number(value.toFixed(2)).toLocaleString('vi-VN');
 const art=i=>'<i aria-hidden="true" class="art i'+i+'" style="--x:'+i%4*100/3+'%;--y:'+(i>3?100:0)+'%"></i>';
 function button(label,action,primary=false,disabled=false){
@@ -81,17 +81,17 @@ function describe(){
       'Khiêu khích tới đầu lượt kế. Tàng hình được ưu tiên.',
       'Cộng mọi đích, kể cả Khiên địch. Bỏ qua trụ đá. Khiên cộng dồn đến khi vỡ.'];
     case 2:return ['Chia đều đòn đơn chủ động cho mọi địch hợp lệ. Xét kết liễu từng đích.',
-      'Tổng sát thương giảm 20%. Ấn và Sơ Hở chỉ áp lên đích chính.',
+      'Chỉ giảm 20% khi chia cho ít nhất 2 địch. Ấn và Sơ Hở chỉ áp lên đích chính.',
       'Áp dụng cả với Toái Cốt. Trừ sét Lôi Thú, Lôi Kiếp, phản đòn và trụ đá.'];
     case 3:return ['Hạ địch trong lượt mình → thêm ngay 1 lượt. Lượt thêm không sinh lượt mới.',
       'Tốc bằng đơn vị sống chậm nhất không đeo nhẫn trừ 0,5. Bỏ qua mọi tăng giảm Tốc.',
       'Dùng chung mốc. Không tính phản đòn ngoài lượt.'];
-    case 4:return ['Khi còn tối đa 50% máu, +30% sát thương cơ bản và +2 Tốc.','Hồi vượt nửa máu sẽ mất hiệu ứng.',
+    case 4:return ['Khi còn tối đa 50% máu, +2 Công và +2 Tốc.','Hồi vượt nửa máu sẽ mất hiệu ứng.',
       (p.hp*2<=maxHp(hero)?'Đang kích hoạt. ':'Chưa kích hoạt. ')+(p.gear.includes(3)?'Nhẫn vô hiệu phần tăng Tốc.':'Tốc mới áp từ lần xếp lượt kế.')];
     case 5:return ['Người đeo chịu nửa đòn. Đồng đội gánh nửa còn lại.',
       'Nếu một người gục, người kia mất 50% máu tối đa của chính mình.',
       own?(p.link==null?'Liên kết đã đứt. Chọn lại tại Nghỉ chân.':'Người gánh đòn cho '+p.name+' là '+party[p.link].name+'.'):'Chọn đồng đội khi đeo. Đổi tại Nghỉ chân.'];
-    case 6:return ['Đổi ngang giá Máu, Sát thương hoặc Tốc. Không tốn ô.',
+    case 6:return ['Đổi ngang giá Máu, Công hoặc Tốc. Không tốn ô.',
       'Chỉ 1 viên mỗi run. Dùng xong mất viên, không thể hoàn tác.',
       'Chỉ dùng ngoài trận. Xem chỉ số trước khi nuốt.'];
   }
@@ -176,8 +176,8 @@ function chooseLink(slot){
 // Hoán Cốt Đan đổi điểm gốc, sau đó áp thưởng tộc và trần từ trang bị.
 function trade(){
   const a=+$('#minus').value,b=+$('#plus').value;
-  const p=party[hero],step=[a,b].includes(2)?10:7;
-  const max=Math.floor((p.points[a]-[10,14,10][a])/step);
+  const p=party[hero],step=[a,b].includes(2)?10:DMG_COST;
+  const max=Math.floor((p.points[a]-[10,2*DMG_COST,2*SPD_COST][a])/step);
   const amount=$('#amount');
   const count=Math.min(max,Math.max(1,+amount.value||1));
   amount.innerHTML=Array.from({length:max},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)*step+' điểm</option>').join('');
@@ -189,7 +189,7 @@ function trade(){
     return;
   }
   const points=p.points.slice();points[a]-=step*count;points[b]+=step*count;
-  const display=(j,x)=>fmt(x/[1,7,5][j]);
+  const display=(j,x)=>fmt(j===0?maxHp(hero,p.gear,[x]):j===1?powerFrom(x,TEAM[hero].tribe):x/SPD_COST);
   $('#preview').innerHTML=[a,b].map(j=>stats[j]+' <b class="'+(j===a?'cost':'good')+'">'+display(j,p.points[j])+' → '+display(j,points[j])+'</b>').join('  ·  ')+
     (p.gear.includes(3)&&[a,b].includes(2)?'<br>Nhẫn vẫn quyết định Tốc trong trận.':'');
   return points;

@@ -1,6 +1,6 @@
-# Luân Hồi Đạo · Codex và Claude
+# Path of Infinity · Codex và Claude
 
-Đọc [CLAUDE.md](CLAUDE.md) để nắm quy ước dự án và đường dẫn tài liệu. Với Luân Hồi Đạo, đọc kế hoạch, nhật ký mới nhất và các mục liên quan trong DESIGN.md trước khi sửa. Chủ dự án chốt thay đổi gameplay.
+Đọc [CLAUDE.md](CLAUDE.md) để nắm quy ước dự án và đường dẫn tài liệu. Với Path of Infinity, đọc kế hoạch, nhật ký mới nhất và các mục liên quan trong DESIGN.md trước khi sửa. Chủ dự án chốt thay đổi gameplay.
 
 ## Làm song song
 

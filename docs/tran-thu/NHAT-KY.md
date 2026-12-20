@@ -1,8 +1,13 @@
-# Nhật ký: Trận Thử
+# Nhật ký · Path of Infinity
 
 Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + sửa `DESIGN.md`.
 
 ## Quyết định thiết kế
+
+### 2026-12-20
+- **Path of Infinity v1.0.0 (63)** · Tên và mốc phiên bản tạm cho bản duyệt, nối tiếp Luân Hồi Đạo 0.103.0. Giữ thư mục, mã gói và khóa lưu.
+- **Thử chuẩn hóa** · [Công nguyên, công thức chung và bảng so sánh](DESIGN.md#quy-tắc-thử-v100). Thử Sĩ khí +1 Công, Huyết Khế +2 Công, Thị Huyết +2 Công mỗi lượt. Giữ Kim Lôi Giáp và Ấn Kim để đánh giá riêng.
+- **Bảo Giám** · Đã áp dụng quyết định chỉ giảm 20% khi có ít nhất hai đích hợp lệ. Mỗi đợt chia giữ đủ tổng sát thương đã làm tròn trước Khiên.
 
 ### 2026-12-19
 - **0.103.0 · Giữ ngân sách** — Chuyển 10% điểm Công đã giảm của bốn quái thường và hai tinh anh sang Máu trước thưởng tộc và tăng tầng. Giữ nguyên boss.

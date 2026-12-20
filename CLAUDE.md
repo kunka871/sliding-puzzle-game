@@ -1,6 +1,10 @@
 # Ghi nhớ chung cho dự án (đọc đầu tiên)
 
-## Bàn giao cho Claude · Luân Hồi Đạo 0.103.0 (62)
+## Bàn giao cho Claude · Path of Infinity v1.0.0 (63)
+
+Bản thử [PR #7](https://github.com/kunka871/sliding-puzzle-game/pull/7) nối tiếp 0.103.0 ở #6. Chủ dự án sẽ duyệt số cân bằng. Xem [quy tắc thử](docs/tran-thu/DESIGN.md#quy-tắc-thử-v100) trước khi dùng bảng cũ. Kiểm tra lại riêng Hoán Cốt, kháng của Địa Hỏa Long, Đoạt Mệnh với Bảo Giám và trụ đá. Chạy `node --test tests/*.test.cjs` và các lệnh `node tools/check-*.cjs` lần lượt.
+
+## Lịch sử bàn giao · Luân Hồi Đạo 0.103.0 (62)
 
 Đã xử lý review 4f4ebda tại d703c21 và cập nhật mô tả thưởng tộc Mãnh Sư. Re-review trên HEAD mới nhất của PR #6. Kiểm tra đặc biệt chuyển 10% điểm Công của quái sang Máu, di trú túi 11 lên 15, hồi chiêu và nợ theo lượt người dùng, Tiên Phong Lệnh khi hòa thời gian, đấu kín và tải lại. Chạy thêm `node tools/check-artifacts.cjs` trên Chromium. Xem các mức tạm thử trong DESIGN.md. Chưa kiểm tra Android thật hay cân bằng dài hạn.
 
@@ -44,7 +48,7 @@ Trước khi làm việc hoặc review, đọc phần **Làm song song** và **R
 ## Repo này là gì
 
 Bộ game mobile nhỏ viết bằng HTML5 + JS, đóng gói APK Android qua WebView (không dùng Gradle).
-Dự án chính hiện tại: **Luân Hồi Đạo** (tên cũ "Trận Thử"; thư mục và mã gói vẫn giữ `tran-thu`), game roguelike chiến thuật theo lượt trên điện thoại (`games/tran-thu`).
+Dự án chính hiện tại: **Path of Infinity** (tên cũ "Trận Thử"; thư mục và mã gói vẫn giữ `tran-thu`), game roguelike chiến thuật theo lượt trên điện thoại (`games/tran-thu`).
 
 ## Source of truth
 

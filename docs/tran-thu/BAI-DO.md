@@ -1,4 +1,4 @@
-# Bãi đỗ ý tưởng: Luân Hồi Đạo
+# Bãi đỗ ý tưởng: Path of Infinity
 
 Ý tưởng hay nhưng chưa làm. Chỉ mở lại khi chủ dự án đồng ý. Ghi kèm lý do cất.
 
@@ -35,7 +35,7 @@
 - **Trống Lôi Kiếp hiển thị bằng game (15/12):** game tự vẽ/làm sáng 6 trống quanh Lục Thiểm theo số tầng Lôi Kiếp (0/6 → 6/6), thay cho con số. Splash art vẫn vẽ đủ 6 trống.
 - **Pháp tướng (15/12):** hình tượng "pháp tướng" (bóng khổng lồ bao quanh người tu luyện) có thể thành chủ đề lớn hơn: chiêu cuối, dạng biến hình, hoặc hệ thống riêng cho một tộc/nhân vật. Hiện chỉ dùng làm hình biểu tượng Lôi Thần Thủ Hộ.
 - **Phóng đại con số (15/12):** sát thương/máu hiện 1 chữ số trông "yếu" so với hình chiêu. Cân nhắc nhân mọi chỉ số hiển thị ×10 (chỉ là thang đo, không đổi cân bằng). Làm khi chốt cân bằng theo run.
-- **Luân hồi làm khung câu chuyện (15/12):** mỗi run thua là một lần chết rồi tái sinh; thứ giữ lại qua các vòng (mảnh ký ức, mảnh sự thật sau sương) chính là tiến trình dài hạn. Gắn với tên game Luân Hồi Đạo. Bàn khi làm Giai đoạn 2–3.
+- **Luân hồi làm khung câu chuyện (15/12):** mỗi run thua là một lần chết rồi tái sinh; thứ giữ lại qua các vòng (mảnh ký ức, mảnh sự thật sau sương) chính là tiến trình dài hạn. Gắn với tên cũ Luân Hồi Đạo. Bàn khi làm Giai đoạn 2–3.
 - **Hổ và Thối rữa để dành (15/12):** hình hắc hổ (tranh Blight) để dành cho nhân vật khác; cơ chế Thối rữa/Hủ Thực (tầng +sát thương nhận, chặn hồi máu, khoá chiêu) để dành cho nhân vật khác, nên có giới hạn tầng.
 | **Hệ thống item (định hướng 15/12):** mỗi nhân vật mang tối đa 3 item; có item chung và **item riêng cho từng nhân vật** (vd Lục Thiểm: mỗi lần tích trống được nhân đôi). Run trong đầu chủ dự án dài khoảng **100 ván**. Lưu ý khi bàn: 100 ván × 2–3 phút ≈ 3–5 giờ/run, dài cho mobile; cân bằng nhân vật gốc phải chừa chỗ cho item | Thuộc Giai đoạn 2 (phần thưởng, shop); bàn khi xong cân bằng đội 3 tướng | 15/12 |
 | **Ý tưởng item cho Huyết Luyện** (từ các mốc Toái Cốt đã bỏ): Toái giáp (Toái Cốt vỡ khiên + Lộ sơ hở); Truyền Huyết (máu hút từ Toái Cốt chia cả đội); nâng trần Chiến Ý / mở mốc cao hơn | Toái Cốt giữ một mốc 15 cho vừa phải, chừa chỗ cho item | 16/12 |

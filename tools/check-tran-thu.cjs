@@ -65,6 +65,7 @@ async function check(browser,width,height){
     await p.selectOption('#forceEnemy','');
     await btn('Báo cáo');await btn('Chép');await btn('Chia sẻ');
     assert.ok(await evaluate('window.copied&&window.copied===window.shared'));
+    assert.ok(await evaluate("window.copied.startsWith('Path of Infinity v'+VER)"));
     await btn('Xóa nhật ký');await btn('Hủy');await btn('Hành trình');
     await btn('Bỏ run và chơi lại');await btn('Hủy');
     await btn('Hồi đầy và hồi sinh');await closed();

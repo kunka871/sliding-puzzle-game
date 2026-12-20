@@ -1,12 +1,39 @@
-# Luân Hồi Đạo: thiết kế hiện hành (source of truth)
+# Path of Infinity · Thiết kế hiện hành
 
-Cập nhật ngày 19/12/2026. Bản 0.99.9 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
+Cập nhật ngày 20/12/2026. Bản 0.99.9 cập nhật giao diện trận đấu ở mục 6a. File này là nguồn chuẩn. GDD trình bày (Claude Doc): https://claude.ai/artifact/2xPKEhFwGxM6u7bKyBhFuw (có phần cũ về vị trí, tầm đánh, chiến ý: **đã lỗi thời**).
 
 Trạng thái: **giai đoạn 1 (xem KE-HOACH.md)**. Bản chơi thử 0.6x đã theo luật mới (sân thử Blight).
 
 ---
 
-**Tên game (chốt 15/12):** **Luân Hồi Đạo** (輪迴道, con đường luân hồi), chủ dự án đặt. Hợp với roguelike: mỗi run là một vòng luân hồi. Tên tiếng Anh: **Path of Infinity** (chốt 15/12; lưu ý mẫu "Path of ..." gợi Path of Exile, tra nhãn hiệu kỹ). Thư mục `games/tran-thu` và mã gói `vn.tranthu.game` giữ nguyên để không mất dữ liệu đã lưu trên máy. Tra nhãn hiệu trước khi phát hành.
+**Path of Infinity** là tên tạm, trước đây là Luân Hồi Đạo. v1.0.0 (63) là bản duyệt nội bộ. Giữ thư mục `games/tran-thu`, mã gói chuẩn `vn.tranthu.game` và gói thử `vn.tranthu.game.mavu` để người chơi có thể cập nhật đúng bản đã cài.
+
+## Quy tắc thử v1.0.0
+
+Phần này mô tả bản chờ chủ dự án duyệt. Dùng các số trong bảng dưới khi đối chiếu với hồ sơ cũ. Tên và cách đánh số phiên bản có thể đổi khi phát hành demo.
+
+**Công thức chung** — Sát thương của một chiêu lên một đích bằng **Công × hệ số + số điểm cộng thẳng**. Cả hai thành phần có thể tăng theo số tầng. Nhập tổng của chiêu trước khi chọn số nhát. Chẳng hạn với 7 Công, chiêu nhân đôi và cộng 3 sẽ gây 17. Chia ba nhát thì lần lượt gây 6, 5, 6.
+
+1. Giữ bảng điểm trong bản lưu. 1 Máu giá 1 điểm, 1 Công giá 7 điểm, 1 Tốc giá 5 điểm. Tính thưởng tộc và tăng trưởng tầng trên điểm gốc rồi lấy phần nguyên của Công đúng một lần. Cộng Công từ trang bị và hiệu ứng sau bước này. Không suy ngược ngân sách từ Công hiển thị. Hoán Cốt hiển thị chỉ số sau quy đổi.
+2. Tính tổng trên từng đích sau thế đánh, chí mạng, dấu, Ấn và kháng. Làm tròn gần nhất, nửa điểm làm tròn lên. Đòn có sát thương tối thiểu 1 cho cả chuỗi, miễn nhiễm vẫn nhận 0. Hiệu ứng trên nhát đầu như Ấn Hỏa chỉ áp khi xử lý nhát đó.
+3. Nhát thứ k nhận phần chênh lệch giữa tổng đến k và tổng đến k−1 sau làm tròn. Mỗi nhát xử lý Khiên, Vụ Ảnh, phản đòn và kết liễu riêng. Không bù sát thương đã bị chặn. Nếu trạng thái hay tập đích thay đổi, nhát kế dùng trạng thái mới.
+4. Bảo Giám chỉ giảm 20% khi chia. Phân bổ phần dư cho phần lẻ lớn nhất, hòa thì ưu tiên đích được chọn rồi thứ tự ô. Phần bằng 0 không kích phản sét, không phá Vụ Ảnh.
+5. Ấn Mộc dùng máu thực mất. Ấn Thổ dùng sát thương trước Khiên. Tính thưởng Quỷ trước khi lấy phần nguyên của hồi phục và Khiên. Giữ ngưỡng kết liễu, thời gian chờ, giá trị hồi thuốc và tỉ lệ Kim Lôi Giáp như cũ.
+
+| Tình huống ở chỉ số gốc, địch đủ máu | 0.103.0 | v1.0.0 |
+|---|---:|---:|
+| Lôi Kiếp mỗi địch trung tính | 12 | 14 |
+| Lôi Kiếp lên Địa Hỏa Long | 6 | 7 |
+| Chưởng Tâm Lôi đủ 6 trống | 41 | 42 |
+| Phản sét mỗi lần | 3 | 4 |
+| Đoạt Mệnh thường | 18 | 18 |
+| Sát Cơ rồi Đoạt Mệnh chí mạng | 42 | 39 |
+| Toái Cốt 15 Chiến Ý, thế Công | 51 | 51 |
+| Đấm thường thế Công qua Bảo Giám, 3 địch | 1 + 1 + 1 | 2 + 2 + 1 theo ưu tiên |
+| Địa Chấn đầu run, mỗi tướng | 2 | 3 |
+| Địa Hỏa Long thường / Trảo / Cuồng Triều | 8 / 12 / 6 | 8 / 12 / 6 |
+
+**Thử trong bản này** — Sĩ khí thêm 1 Công, Huyết Khế thêm 2 Công khi còn tối đa nửa máu, Liệp Khuyển thêm 2 Công sau mỗi lượt của nó. Ưu tiên theo dõi Địa Chấn nhiều lần lên hai tướng mỏng máu và ngưỡng hạ gục của Vô Ảnh. Chưa áp đề xuất đổi Kim Lôi Giáp thành 5 Khiên hay đổi Ấn Kim thành cộng thẳng.
 
 ## 1. Giá trị cốt lõi
 
@@ -108,7 +135,7 @@ Tên Kết Liễu chỉ mô tả lựa chọn mục tiêu. Không thêm sát th�
 | **Truyền khí** | Lấy máu con này cho con kia |
 | **Hút máu** | Gây sát thương thì hồi lại một phần |
 
-**Làm tròn:** tính hết các % rồi làm tròn xuống một lần.
+Dùng [quy tắc làm tròn của v1](#quy-tắc-thử-v100).
 
 ## 4. Nhân vật
 
@@ -149,7 +176,7 @@ Tên Kết Liễu chỉ mô tả lựa chọn mục tiêu. Không thêm sát th�
 | Nhân | Không có cả hai; dùng mọi đồ | **Trở thành:** thân phận để trống, nhận qua sự kiện |
 | Yêu | **Thể chất vượt trội:** +20% Máu và Sát thương cơ bản (làm tròn xuống), Tốc giữ nguyên (tăng Tốc sẽ quá mạnh). Đặc tính tộc phải đúng với mọi con trong tộc | **Thức tỉnh huyết mạch:** một đường cố định nhưng sâu |
 | Quỷ | **Hấp thụ sinh khí** (chốt 14/12, chủ dự án đặt): mọi lượng máu hồi (kể cả hút máu) và Khiên mà con Quỷ nhận vào được +20% (nhân lượng, không phải cộng chỉ số hút máu; khiên nó tạo cho đồng đội không được cộng). Quy ước: mỗi con Quỷ có ít nhất 1 nguồn hồi máu hoặc khiên trong bộ chiêu. Bản chất (miễn nhiễm) để sau | *(đang bàn)* |
-| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, sát thương nguyên tố +20%. Bản chất: miễn Độc (Thối rữa với Linh ghi trong chiêu của Tử Nhận) | **Hấp thụ hành:** đổi và trộn hành |
+| Linh | **Thể năng lượng:** mọi đòn (kể cả đánh thường) là sát thương nguyên tố, thưởng 20% đã tính vào Công trước khi ra đòn. Bản chất: miễn Độc (Thối rữa với Linh ghi trong chiêu của Tử Nhận) | **Hấp thụ hành:** đổi và trộn hành |
 
 - **Đặc tính tộc:** hiện chỉ có thế mạnh; Nhân tộc không có thế mạnh (bù bằng con đường "Trở thành"). **Điểm yếu của tộc tạm cất** (13/12, xem BAI-DO.md); nếu làm lại thì điểm yếu là hạn chế lợi ích từ một nguồn, không trừ chỉ số, và không được chặn hướng build.
 - **Đồ có điều kiện theo tộc:** đồ cơ thể (Sừng, Cánh) theo loài; binh khí chế tác thì Nhân tộc dùng được hết.
@@ -170,7 +197,7 @@ Trong bản thử, dùng bảng này thay cho các con số cũ ở từng hồ 
 | Lữ Khách | 45 | 35 | 4 |
 | Phong Linh | 50 | 25 | 5 |
 
-**Quy đổi bản 0.103.0** — Chuyển mỗi điểm Công cắt đi thành một điểm Máu trước thưởng tộc, giữ phần lẻ đến khi sinh quái. 7 điểm Công bằng 1 sát thương cơ bản. Máu chỉ làm tròn sau thưởng tộc và tăng trưởng tầng. Sát thương vẫn làm tròn xuống khi đánh.
+**Quy đổi bản 0.103.0** — Chuyển mỗi điểm Công cắt đi thành một điểm Máu trước thưởng tộc, giữ phần lẻ đến khi sinh quái. 7 điểm Công bằng 1 sát thương cơ bản. Máu chỉ làm tròn sau thưởng tộc và tăng trưởng tầng. Từ v1, Công được làm tròn xuống trước khi dùng chiêu.
 
 | Đơn vị | Điểm Máu sau đổi | Điểm Công sau đổi | Máu sau thưởng tộc, chưa tăng tầng |
 |---|---:|---:|---:|
@@ -256,8 +283,8 @@ Thiết kế từng con một, có suy tính; không tạo hàng loạt. Năm đ
 **Mê Vụ Liệp Khuyển** (迷霧獵犬) / **Misthound** · Tinh anh 2 · tộc Yêu · do chủ dự án đặt cơ chế, chốt 14/12
 - Hình: chó săn yêu gầy, chân dài, lông xám tro tan vào sương, mắt trắng viền đỏ, vòng cổ da đứt (chó của kẻ đi săn lạc trong sương). Tên tiếng Anh Misthound là ngoại lệ của mẫu "Mistbound X". Prompt ở `art/PROMPTS.md`.
 - Hướng: sát thương to, tăng theo thời gian; **không quá trâu** (máu vừa phải).
-- **Chỉ số (chốt 14/12, theo thử bot):** gốc Máu 40 · Sát thương 5 · Tốc 5 → sau Yêu +20%: 48 / 6 / 5. Sát thương theo lượt: 6 → 9 → 12 → 15... Bot thông minh mất ~45% máu; bot đánh thường thua ~43% số trận (đúng ý: phải đổi cách đánh). Tốc 7 thì thua sạch. Ảnh `art/misthound.png` (bản 1 của Gemini, chốt 14/12).
-- **Nội tại 1: Thị Huyết** (嗜血) / **Bloodthirst**: sau mỗi lượt của nó, sát thương cơ bản +50% (cộng dồn, không giới hạn; mỗi tầng +50% của gốc).
+- **Chỉ số (chốt 14/12, theo thử bot):** gốc Máu 40 · Sát thương 5 · Tốc 5 → sau Yêu +20%: 48 / 6 / 5. Bản v1 dùng 51 máu, 3 Công, 5 Tốc trước tăng trưởng tầng. Sát thương theo lượt là 3 → 5 → 7 → 9… Bot thông minh mất ~45% máu; bot đánh thường thua ~43% số trận (đúng ý: phải đổi cách đánh). Tốc 7 thì thua sạch. Ảnh `art/misthound.png` (bản 1 của Gemini, chốt 14/12).
+- **Nội tại 1: Thị Huyết** (嗜血) / **Bloodthirst**: sau mỗi lượt của nó, +2 Công, cộng dồn không giới hạn.
 - **Nội tại 2: Vụ Ảnh** (霧影) / **Mistveil**: đầu mỗi lượt của nó dựng lại lá chắn: đòn sát thương đầu tiên trúng nó sau đó chỉ gây 1 sát thương.
 - Câu hỏi: chống dồn một đòn to (vd Sát Cơ ×200%), sợ đòn nhiều nhát (Tất Sát, Lôi Kiếp, đòn nảy, tia lan Ấn Lôi). Áp lực thời gian khiến lối tích tầng phải tính nhanh. Hai nội tại cùng một chủ đề nên vẫn tính là 1 cơ chế bậc tinh anh.
 - Đọc hiểu: số tầng nộ cạnh thanh máu; biểu tượng lá chắn sáng khi còn, vỡ khi đã gạt.
@@ -273,7 +300,7 @@ Lý do làm lại: bộ cũ là kiểu tích lũy (chồng Thối rữa, tàng h
 |---|---|---|
 | **Nội tại** | **Tập Kích / Ambush** | Hạ gục một kẻ địch thì **tàng hình đến lượt kế tiếp của nó** (không bị chỉ định, vẫn dính đòn diện rộng). **Ra đòn hoặc hết lượt kế tiếp thì mất tàng hình** (sửa 15/12: không núp lâu được, khác áo Deathstalker Mantle của BG3; bản 0.82: hiện hình lúc ra đòn chứ không phải đầu lượt). Đòn đánh trong lượt đó **chắc chắn chí mạng: ×1,5 sát thương** cho mọi nhát (giảm từ ×2, 15/12), kể cả 2 nhát Đoạt Mệnh (không ngẫu nhiên, để người chơi tính trước được) |
 | **Chiêu 1** | **Sát Cơ / Murder Mark** · hồi 3 | (sửa 15/12) **Không gây sát thương.** Gây **Sơ Hở** (tên tạm) đến hết lượt kế của Vô Ảnh: đòn của Vô Ảnh lên mục tiêu +50%. Đồng thời Vô Ảnh **ẩn mình**: tàng hình, lượt kế mọi nhát chí mạng ×1,5 (như Tập Kích). Combo: Sát Cơ → Đoạt Mệnh chí mạng lên mục tiêu → giết thì tàng hình tiếp |
-| **Chiêu 2** | **Đoạt Mệnh / Kill Secured** · hồi 3 | Chém 2 nhát, mỗi nhát 125% sát thương cơ bản. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
+| **Chiêu 2** | **Đoạt Mệnh / Kill Secured** · hồi 3 | Chém 2 nhát, tổng 250% Công. Mục tiêu còn **dưới 10% máu** sau nhát chém thì bị **kết liễu**. Có chỉ báo trước khi đòn sẽ đưa mục tiêu xuống ngưỡng kết liễu |
 
 - **Chuỗi giết (chốt 15/12): cho phép.** Đòn chí mạng trong lượt tàng hình mà giết thêm thì tàng hình tiếp. Nếu quá mạnh thì địch có cách khắc chế hoặc nerf sau.
 - Số hồi chiêu, ngưỡng 10% và ×2 là số khởi điểm, chỉnh sau khi đo bằng bot trong run.
@@ -442,7 +469,7 @@ Hiển thị tên và loại trang bị, tiếp đến một dòng dẫn mang m�
   - Với 80 Khiên ban đầu, hai lần Thương kích hoạt ở hai lượt khác nhau tiêu tổng cộng 40 Khiên. Lượng hao phụ thuộc số lần kích hoạt. Giữ 2 trống ban đầu và hồi chiêu gốc của Kim Lôi Thần Khí trong bản thử này.
 - **[Lôi Thú Di Cổ](MO-TA-TRANG-BI.md)** — Bản 0.101.0 thay Chưởng Tâm Lôi bằng Thú Hồn Thức Tỉnh. Khi đủ 6 trống, chọn một Con Mồi và hóa thú ngay trong lượt. Không giáng sét ngay lúc biến hình. Mỗi trống đáng lẽ nhận được đổi thành tiêu 1 trống, gây 150% sát thương cơ bản cho Con Mồi. Giữ quyền chọn mục tiêu của đòn thường. Chỉ sét của thú khóa đích. Không tự kích hoạt Thương, tích trống hay Ấn từ tia này. Mỗi tia lan của Ấn Lôi do đồng đội dùng cũng tiêu một trống để giật Con Mồi ngay. Tia đầu lượt tính vào Mãnh Sư và Tiềm Long. Khi đánh thường hoặc sét Giáp, Thương hạ Con Mồi, trống từ đòn đó được tích ở dạng người.
   - Khóa Lôi Kiếp trong dạng thú. Hết trống hoặc Con Mồi gục thì hoàn hình. Giữ trống dư, không chuyển mục tiêu. Tránh tiêu trống khi chim đang bay. Qua trận giữ số trống, xóa mục tiêu. Chân thân dùng `loithu.webp`, không có trống trên lưng.
-  - Chủ ý cho phép tổng sát thương cao hơn dạng thường. Trên thang hiện tại mỗi tia gây 11 vào địch trung tính, tối đa 66 qua sáu lần, chưa tính đòn đánh kèm. Chưởng 6 trống gây 41 ngay. Lôi Kiếp gây 12 mỗi địch sau làm tròn từng đợt. Chờ xem lại khi chuyển sang ×10.
+  - Chủ ý cho phép tổng sát thương cao hơn dạng thường. Trên thang hiện tại mỗi tia gây 11 vào địch trung tính, tối đa 66 qua sáu lần, chưa tính đòn đánh kèm. Chưởng 6 trống gây 42 ngay. Lôi Kiếp gây 14 mỗi địch.
   - Ô thử riêng ở Cài đặt cho Lục Thiểm đi trước với 6 trống, cả hai tướng đeo sẵn đồ riêng. Trận này không ghi vào run. Chi phí Thương khi có Lôi Hoàn làm tròn lên từng lần theo 25% Giáp ban đầu. Giáp vàng chịu đòn trước các Khiên khác. Nếu không có địch chọn được, có thể dùng Giáp riêng.
 - **Lôi Hổ Phù** — Tạm gác phương án triệu hồi thay Lôi Kiếp. Đủ 6 trống thì dùng một lượt gọi hổ, giữ 6 trống làm nguồn duy trì. Mỗi hành động tấn công chủ động của đồng đội khác có thể gọi hổ đánh theo một lần, tiêu 1 trống. Dùng chung trống với Chưởng Tâm Lôi. Hổ tan khi cạn trống. Đòn hổ không tự tích trống và không gọi thêm đòn đánh theo. Cần thử tương tác với Kim Lôi Thương để tránh vòng lặp.
 
@@ -467,14 +494,14 @@ Gợi ý hình ảnh cho Thần Khí (神器) là sét vàng kết thành giáp 
 **Ngày 19/12 · bản thử 0.101.0**
 
 - Đủ 6 trống, nút Lôi Kiếp sáng trong lượt của Lục Thiểm. Người chơi tự chọn thời điểm dùng. Đủ trống vẫn có thể đánh thường hoặc chọn hành động khác. Dùng Lôi Kiếp tiêu 6 trống và hết lượt.
-- Sáu nhịp sát thương riêng. Mỗi nhịp đánh đồng thời toàn bộ địch còn sống có thể trúng đòn, mỗi địch chịu 30% sát thương cơ bản. Hệ số cố định kể cả khi chỉ còn một địch. Tính Khiên, máu và phản ứng theo từng nhịp.
-- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Chưởng tiêu toàn bộ trống hiện có, tối thiểu 1, gây 90% mỗi trống trong một đòn. Không hồi chiêu. Lôi Kiếp cấp một Ấn Lôi. Đầu mỗi lượt, khi đánh thường, Giáp phản sét, Thương dẫn sét và mỗi tia lan của Ấn Lôi kể cả do đồng đội dùng, Lục Thiểm nhận một trống. Bị Thôn Thiên nuốt thì Giáp và Thương kết thúc.
+- Sáu nhịp sát thương riêng. Mỗi nhịp đánh đồng thời toàn bộ địch còn sống có thể trúng đòn, mỗi địch chịu tổng cộng 2 × Công qua sáu nhịp. Hệ số cố định kể cả khi chỉ còn một địch. Tính Khiên, máu và phản ứng theo từng nhịp.
+- Lôi Kiếp dùng cho diện rộng, Chưởng Tâm Lôi dùng trống để dồn sát thương vào một đích. Chưởng tiêu toàn bộ trống hiện có, tối thiểu 1, gây sát thương bằng Công nhân số trống trong một đòn. Không hồi chiêu. Lôi Kiếp cấp một Ấn Lôi. Đầu mỗi lượt, khi đánh thường, Giáp phản sét, Thương dẫn sét và mỗi tia lan của Ấn Lôi kể cả do đồng đội dùng, Lục Thiểm nhận một trống. Bị Thôn Thiên nuốt thì Giáp và Thương kết thúc.
 
 **Đề xuất hình ảnh và âm thanh, chờ duyệt**
 
 Một tia sét lớn phân nhánh đến từng địch. Sáu dấu trống trên nút lần lượt tắt theo sáu nhịp sét. Giữ đường dẫn trong suốt chiêu, nhấn tiếng sấm và độ sáng ở nhịp cuối. Mỗi địch có một số sát thương cộng dồn, tách phần Khiên hấp thụ. Giữ tổng khoảng hai giây trong khi lượt sau tiếp tục.
 
-**Mốc kiểm tra trên thang ×10** — Với 45 điểm sát thương gốc theo ngân sách trước quy đổi, thưởng Linh tộc 20% và làm tròn xuống từng nhịp, địch trung tính mất 23 máu mỗi nhịp, 138 máu nếu trúng đủ sáu nhịp. Ba địch mất tổng 414, bốn địch 552 nếu đều đủ máu và không có Khiên.
+Ở 7 Công, Lôi Kiếp gây 2 + 3 + 2 + 2 + 3 + 2 cho mỗi địch trung tính. Trúng ba địch gây tổng 42, bằng Chưởng đầy trống.
 
 **Các hướng trước đây đã gác lại**
 
@@ -495,7 +522,7 @@ Trong lượt của tướng đeo, chạm nút Đồ dưới bình thuốc. Nút
 
 Tạm gác Đồng Quy Ấn vì tác động quá rộng và lợi ích chủ yếu nằm ở việc dồn sát thương. Tạm gác Đoạt Hồn Linh vì phải theo dõi liên kết và chờ năm lượt. Dành ý tưởng trận pháp dùng máu của cả hai phe cho [boss tương lai](BAI-DO.md#huyết-sát-kỳ).
 
-[Sinh Tử Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md) là vật phẩm tiêu hao. Có thư thì ngay trước trận được chọn cử một tướng ra đấu hoặc giữ thư. Địch chọn kín trước theo ước lượng số đòn và thời gian hạ từng thành viên đối phương. Xác nhận mới trừ một thư, đánh lại hoặc tải lại giữ cặp cũ. Tốc cao đi trước, hòa Tốc ưu tiên người chơi. Tướng ngoài cuộc tạm dừng. Khi một đấu sĩ gục, khôi phục đội, giữ máu, hồi chiêu và hiệu ứng còn lại. Người thắng và đồng đội còn sống nhận Sĩ khí +10% Công đến hết trận. Nếu cùng gục thì không có Sĩ khí. Đội hết người vẫn thua. Có thể đấu cả hai boss. Mức thưởng và xử lý hòa Tốc đang thử.
+[Sinh Tử Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md) là vật phẩm tiêu hao. Có thư thì ngay trước trận được chọn cử một tướng ra đấu hoặc giữ thư. Địch chọn kín trước theo ước lượng số đòn và thời gian hạ từng thành viên đối phương. Xác nhận mới trừ một thư, đánh lại hoặc tải lại giữ cặp cũ. Tốc cao đi trước, hòa Tốc ưu tiên người chơi. Tướng ngoài cuộc tạm dừng. Khi một đấu sĩ gục, khôi phục đội, giữ máu, hồi chiêu và hiệu ứng còn lại. Người thắng và đồng đội còn sống nhận Sĩ khí +1 Công đến hết trận. Nếu cùng gục thì không có Sĩ khí. Đội hết người vẫn thua. Có thể đấu cả hai boss. Mức thưởng và xử lý hòa Tốc đang thử.
 
 ### Tiên Phong Lệnh (先鋒令) · thiết kế ngày 19/12
 
@@ -521,14 +548,14 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 - **Mãnh Sư Hộ Uyển** chạm nổi thấp sát thân đồng. Cuối lượt gây trên 12 sát thương thực vào máu và Khiên địch, nhận 6 Khiên gốc cộng dồn, áp thưởng tộc như các Khiên khác (Huyết Luyện nhận 7) và Khiêu khích tới đầu lượt tiếp. Loại trụ và sát thương dư. Tàng hình được ưu tiên.
 - **Nguyệt Hoa Bảo Giám** chia đòn đơn chủ động cho mọi địch hợp lệ. Ấn và Sơ Hở chỉ áp lên đích chính. Xét kết liễu riêng từng địch. Toái Cốt được chia ở mọi mức Chiến Ý. Tia nảy, phản đòn, Lôi Kiếp và trụ giữ cơ chế riêng.
 - **Tiềm Long Giới Chỉ** hạ địch trong lượt mình thì lập tức có một lượt thêm, tối đa một lần mỗi lượt. Không kích hoạt từ phản ứng ngoài lượt. Tất cả nhẫn lấy Tốc thấp nhất của đơn vị sống không đeo nhẫn trên cả hai phe trừ 0,5. Bỏ qua hiệu ứng đổi Tốc khác.
-- **Huyết Khế** còn tối đa nửa máu thì +30% sát thương cơ bản, +2 Tốc trừ khi đeo nhẫn. Giữ nguyên thời điểm lượt đang chờ.
+- **Huyết Khế** còn tối đa nửa máu thì +2 Công, +2 Tốc trừ khi đeo nhẫn. Giữ nguyên thời điểm lượt đang chờ.
 - **Đồng Sinh Giáp** chỉ chia từ người đeo sang người được chọn. Mỗi bên nhận nửa đòn. Một người gục khiến người kia mất nửa trần máu của chính mình.
 - **Hoán Cốt Đan** không chiếm ô, nhặt tối đa một viên mỗi run. Có thể cất và dùng sau trên bản đồ. Đổi điểm vĩnh viễn trong run sau xác nhận. Trước thưởng tộc mỗi máu giá 1, sát thương giá 7, Tốc giá 5. Giữ sàn gốc 10 máu, 2 sát thương và 2 Tốc. Đổi theo bội 10 điểm nếu có Tốc hoặc 7 điểm giữa sát thương và máu.
 
 **Thông số và cách xử lý đang thử, chờ đánh giá**
 
 - Mỗi trận thắng trước tầng cuối nhận một món. Nếu chưa nhặt đan, xác suất là 8%. Còn lại chia đều cho chín trang bị chung, Chiến Thư và trang bị riêng chưa sở hữu của tướng còn sống. Đủ đội có 15 món có thể rơi. Mỗi tướng giữ tối đa một bản của từng trang bị. Thư cất trong túi chung, không chiếm ô đeo.
-- Gương giảm 20% trước khi chia, từng đích làm tròn theo luật sát thương hiện hành. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Lượt thêm của Tiềm Long không thể sinh lượt thêm khác.
+- Bảo Giám chỉ giảm 20% khi chia cho ít nhất hai địch hợp lệ. Một đích nhận trọn đòn. Đoạt Mệnh dừng nếu đích chính gục, nếu còn sống thì tính lại số địch cho nhát sau. Lượt thêm của Tiềm Long không thể sinh lượt thêm khác.
 - Giáp cho người đeo chịu phần lẻ của đòn, người gánh trừ Khiên trước và tích Chiến Ý Thủ. Phần chuyển không kích hoạt chia tiếp hay phản đòn. Chốt các đích của đòn diện rộng trước khi chuyển. Đứt liên kết trừ thẳng máu, làm tròn lên, một lần cho mỗi cặp kể cả nối ngược. Không chuyển sát thương Thiêu Đốt. Nếu cả đội cùng gục với địch thì tính thua.
 
 ### Vật phẩm chiến đấu (17/12, bản thử 0.96)
@@ -556,12 +583,12 @@ Theo [bản thảo của Claude ngày 18/12](https://github.com/kunka871/sliding
 - Nội tại **Không Kích** kích hoạt ở lượt 1, 5, 9… của boss. Bay vào sương đen, không thể bị chọn làm mục tiêu, chuẩn bị bổ xuống quét toàn đội. Thử 20 sát thương mỗi tướng. Toàn đội bắt đầu với 20 Khiên.
 - Vật chắn có số lượng hữu hạn. Giải đúng cần được thưởng ngoài việc chắn đòn. Va vào trụ đá làm boss Choáng 1 lượt.
 - **Phong Nhận** bắn lưỡi dao gió vào một mục tiêu, gây 150% sát thương cơ bản và Chậm, hồi 3 lượt.
-- **Long Quyển Phong** tạo lốc xoáy đánh toàn đội 3 lần, mỗi lần 20% sát thương cơ bản, hồi 6 lượt.
+- **Long Quyển Phong** tạo lốc xoáy đánh toàn đội 3 lần, tổng cộng 60% Công, hồi 6 lượt.
 - Thử 405 HP, 10 sát thương, 5 Tốc. Bay trước khi đội hành động, đáp xuống ở lượt kế tiếp của boss. Ưu tiên Phong Nhận khi có đích, rồi Long Quyển Phong, rồi đánh thường. Nếu không có đòn hợp lệ thì chờ.
 
 ### Bản chơi được và hướng thiết kế
 
-- Luân Hồi Đạo là tên tạm. Bản thử 0.103.0 (62) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
+- Path of Infinity là tên tạm. Bản thử v1.0.0 (63) có Địa Hỏa Long ở nhánh tầng 5 và Ma Vũ Điểu ở tầng 10. Ở menu chính, mở Cài đặt rồi chọn Đấu thử Ma Vũ Điểu để thử riêng với đội đầy máu. Trận Thôn Thiên đã lưu từ 0.94 vẫn dùng đội hình cũ. Chưa thêm tinh anh thứ ba.
 
 ### Quy ước thử nghiệm 0.94 · 17/12/2026
 

@@ -1,4 +1,4 @@
-# Luân Hồi Đạo · Năm ý tưởng vật phẩm để bàn lần lượt
+# Path of Infinity · Năm ý tưởng vật phẩm để bàn lần lượt
 
 Bản nháp 19/12/2026. Món 1 đã chốt loại vật phẩm, cách chọn đấu sĩ và điều kiện thắng. Tên và phần thưởng vẫn đang bàn. Bản 0.103.0 đã đưa món đầu vào chơi thử theo [DESIGN](DESIGN.md#vật-phẩm-khiêu-chiến--01030). Bốn ý tưởng còn lại chưa triển khai.
 
@@ -19,7 +19,7 @@ Một phong thư khiêu chiến buộc vào mũi tên, bắn sang trận tuyến
 - Trừ một phong thư khi cuộc đấu bắt đầu. Hủy trước khi xác nhận chọn đấu sĩ thì vẫn giữ thư.
 - AI khóa lựa chọn trước khi mở màn chọn của người chơi. Có thể so cơ hội thắng trung bình của từng ứng viên trước mọi đấu sĩ hợp lệ bên người chơi.
 - Hai đấu sĩ mang theo máu, khiên, hồi chiêu và hiệu ứng hiện tại. Các đơn vị còn lại tạm dừng và không can thiệp. Người thắng trở về với trạng thái còn lại.
-- **Sĩ khí** — Toàn bộ đơn vị còn sống của phe thắng, kể cả đấu sĩ, tăng 10% sát thương cơ bản đến hết trận hiện tại. Áp dụng cho cả hai phe theo cùng một luật. Không cộng dồn, không mang sang trận sau. Tính trước bước làm tròn cuối.
+- **Sĩ khí** — Toàn bộ đơn vị còn sống của phe thắng, kể cả đấu sĩ, tăng 1 Công đến hết trận hiện tại. Áp dụng cho cả hai phe theo cùng một luật. Không cộng dồn, không mang sang trận sau. Tính trước bước làm tròn cuối.
 - Khi boss đứng một mình, hạ được nó là thắng trận ngay nên Sĩ khí không còn dịp phát huy. Nếu boss thắng và đội người chơi vẫn còn người, chính boss sẽ hưởng Sĩ khí trong phần còn lại của trận.
 - Còn cần bàn cách xử lý Tốc bằng nhau, cả hai cùng gục, trận đấu kéo dài và việc dùng thư có tốn lượt hay không.
 

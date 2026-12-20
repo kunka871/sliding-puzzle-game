@@ -42,6 +42,10 @@ const sizes=[[826,402],[568,320],[480,320],[667,375],[915,412],[1024,768],[1280,
       await p.waitForSelector('#home .hb button');
       assert.equal(await p.locator('#rotateNotice').isVisible(),false);
       await check('#home .hb button');
+      assert.equal(await p.title(),'Path of Infinity');
+      assert.equal(await p.locator('#home .t1').innerText(),'Path of Infinity');
+      assert.equal(await p.locator('#home .ver').innerText(),await p.evaluate(()=>'v'+VER));
+      assert.ok(await p.locator('#home .t1').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Tiêu đề tràn ở '+width+'×'+height);
       await p.evaluate(()=>{leaveHome();newRun()});
       await check('#map .ok,#mgear,#bag,#carry');
       await p.evaluate(()=>{

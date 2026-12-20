@@ -42,7 +42,7 @@ Chọn một đồng đội gánh chịu 50% sát thương nhận vào. Khi mộ
 
 > *“Kẻ ký tên đã quên mình từng cầu xin điều gì. Thứ bên kia khế ước thì chưa.”*
 
-Khi máu còn không quá 50%, tăng 2 Tốc và 30% sát thương cơ bản.
+Khi máu còn không quá 50%, tăng 2 Tốc và 2 Công.
 
 ## Sinh Mệnh Đăng (生命燈)
 

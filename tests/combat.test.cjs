@@ -61,16 +61,14 @@ test('Ngân sách gốc trước các hệ số và 4 tổ hợp trận thườn
     ({ cost:DMG_COST, heroes:TEAM, mobs:FOES, elites:ELITES, groups:Array.from({length:100},()=>lineup()) })
   `, ctx);
   assert.equal(stats.cost,7);
-  for (const u of [...stats.heroes,...stats.mobs]) {
-    const bonus = u.tribe==='Yêu' ? 1.2 : 1;
-    const budget = (u.hp + u.dmg * stats.cost)/bonus + 5*u.spd;
-    assert.ok(Math.abs(budget-100)<1e-8,u.id);
-  }
-  // Giữ chính xác tổng điểm riêng của từng tinh anh trước khi chuyển Công sang Máu.
-  for(const [i,u] of stats.elites.entries()){
-    const bonus=u.tribe==='Yêu'?1.2:1;
-    const total=(u.hp+u.dmg*stats.cost)/bonus+5*u.spd;
-    assert.ok(Math.abs(total-[112.5,90][i])<1e-8,u.id);
+  // Kiểm trên sổ điểm gốc. Công trong trận đã tính thưởng tộc và làm tròn.
+  const units=[...stats.heroes,...stats.mobs,...stats.elites];
+  for (const [i,u] of units.entries()) {
+    const [hp,power,speed]=u.allocation;
+    assert.equal(hp+power+speed,[100,100,100,100,100,100,100,112.5,90][i],u.id);
+    assert.equal(speed,u.spd*5);
+    assert.equal(u.hp,hp*(u.tribe==='Yêu'?1.2:1));
+    assert.equal(u.dmg,Math.floor(power*(u.tribe==='Nhân'||u.tribe==='Quỷ'?1:1.2)/stats.cost));
   }
   const sets = new Set();
   for (const group of stats.groups) {

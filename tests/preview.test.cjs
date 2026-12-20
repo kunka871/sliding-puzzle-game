@@ -42,13 +42,13 @@ test('Ấn trước hoặc sau chiêu · đổi đích, bỏ Ấn và huỷ khô
   pick('atk');await tapUnit(a.uid);await arm(0);await tapUnit(a.uid);
   assert.equal(S.turn,1);assert.equal(a.hp,boosted);assert.equal(S.marks.A.length,0);
 `));
-test('Chưởng Tâm Lôi · 90% mỗi trống, chỉ một địch, đổi đích không tiêu trống',()=>run(`
+test('Chưởng Tâm Lôi · một Công mỗi trống, chỉ một địch, đổi đích không tiêu trống',()=>run(`
   turn(lt);lt.drum=6;
   pick('pl');await tapUnit(a.uid);await tapUnit(c.uid);await tapUnit(a.uid);
   assert.equal(lt.drum,6);assert.equal(forecast.after.units[2].drum,0);
   const expected=forecast.after;await tapUnit(a.uid);
   assert.deepEqual(S.units.map(x=>x.hp),expected.units.map(x=>x.hp));
-  assert.equal(a.hp,54-41);assert.equal(c.hp,24);assert.equal(lt.drum,0);
+  assert.equal(a.hp,54-42);assert.equal(c.hp,24);assert.equal(lt.drum,0);
 `));
 test('Kim Lôi Thương · Đoạt Mệnh chém hai lần chỉ thêm một tia, lượt kế có thể kích lại',()=>run(`
   turn(lt);pick('ag');await tapUnit(a.uid);await tapUnit(a.uid);
@@ -81,10 +81,10 @@ test('Lôi Giáp giữ Ấn, dự báo đúng khiên của Quỷ tộc',()=>run(
 test('Chưởng Tâm Lôi phá Giáp sinh mệnh, dự báo cả Địa Chấn',()=>run(`
   turn(lt);lt.drum=2;Object.assign(a,mk(ELITES[0],'E'));pick('pl');await tapUnit(a.uid);
   assert.equal(lt.hp,25);const expected=forecast.after;await tapUnit(a.uid);
-  assert.equal(a.sh,0);assert.equal(lt.hp,23);assert.equal(lt.hp,expected.units[2].hp);
+  assert.equal(a.sh,0);assert.equal(lt.hp,22);assert.equal(lt.hp,expected.units[2].hp);
 `));
 test('Chỉ hiện 4 trạng thái, phần còn lại mở trong bảng thông tin',()=>run(`
-  turn(va);Object.assign(a,{rage:1,expo:1,sh:3,veil:true,rot:1,prey:va});render();
+  turn(va);Object.assign(a,{thi:2,rage:1,expo:1,sh:3,veil:true,rot:1,prey:va});render();
   assert.match($('h_'+a.uid).innerHTML,/[+]2</);info(a.uid);
   assert.equal(($('inspect').innerHTML.match(/class="effect"/g)||[]).length,6);
   closeInfo();assert.ok($('inspect').hidden);
@@ -121,7 +121,7 @@ test('Toái Cốt · dưới 15 chỉ đấm một địch, tính cả nửa đi
   for(const cy of [0,1,7.5,14,14.5]){
     hl.cy=cy;
     const {after}=await predict(S,'tc',a,-1);
-    assert.equal(after.units[3].hp,54-Math.floor(30/7+2*cy));
+    assert.equal(after.units[3].hp,54-(4+2*cy));
     assert.equal(after.units[4].hp,18);assert.equal(after.units[0].cy,0);
     assert.equal(hl.cy,cy);
   }
@@ -170,10 +170,10 @@ test('Toái Cốt · Bảo Giám chia đòn đơn ở cả 14 và 15 Chiến Ý'
   for(const cy of [14,15]){
     hl.cy=cy;
     const after=(await predict(S,'tc',c,-1)).after;
-    const damage=Math.floor((hl.dmg+2*cy)*1.5*.8/5);
-    assert.deepEqual(after.units.slice(3).map(x=>x.hp),Array(5).fill(100-damage));
+    // 48 × 80% → 38, 51 × 80% → 41. Đích c được ưu tiên nhận phần dư.
+    assert.deepEqual(after.units.slice(3).map(x=>x.hp),cy===14?[92,93,92,92,93]:[92,92,91,92,92]);
   }
-  await heroAct('tc',[c]);assert.deepEqual(foes().map(x=>x.hp),Array(5).fill(92));
+  await heroAct('tc',[c]);assert.deepEqual(foes().map(x=>x.hp),[92,92,91,92,92]);
 `));
 test('Toái Cốt · một Ấn lên đích chính, Lôi không tích ngược Chiến Ý',()=>run(`
   turn(hl);hl.cy=15;for(const f of foes())f.hp=f.max=100;
@@ -267,7 +267,7 @@ test('Quấy Rối dự báo đúng khi có Nhanh, xử lý hòa theo dòng lư�
 `));
 test('Điều Tiết · Trảo đưa Vô Ảnh vào ngưỡng Cuồng Triều, bỏ qua người đã trong ngưỡng',()=>run(`
   FIGHT='drake';newGame();const f=foes()[0],wolf=heroes()[1];
-  assert.deepEqual([f.hp,f.dmg,f.spd],[221,7,6]);
+  assert.deepEqual([f.hp,f.dmg,f.spd],[221,8,6]);
   assert.equal(plan(f).t,wolf);assert.match(intent(f),/Trảo 12 → Vô Ảnh/);
   await enemyTurn(f);await endTurn(f);
   assert.equal(wolf.hp,6);assert.equal(wolf.burn,2);
@@ -293,7 +293,7 @@ test('Điều Tiết · đòn thường tính đúng 8 sát thương, xét Khiê
 `));
 test('Địa Long kháng nguyên tố, kích nổ giữ nguyên số tầng',()=>run(`
   FIGHT='drake';newGame();const f=foes()[0],team=heroes();
-  assert.equal(f.hp+f.dmg*7+f.spd*5,300);
+  assert.equal(f.allocation.reduce((a,b)=>a+b),300);
   assert.equal(elemental(f,'Hoả'),0);assert.equal(elemental(f,'Thuỷ'),1);
   assert.equal(elemental(f,'Lôi'),.5);assert.equal(elemental(f,null),1);
   team[1].stealth=true;assert.equal(plan(f).k,'claw');assert.equal(plan(f).t,team[2]);
@@ -479,7 +479,7 @@ for(const smoke of [false,true])test('Địa Hỏa Long · giữ cả đội s�
   assert.equal(plan(boss).t,SET.smoke?mage:wolf);
   await enemy();await play(wolf,'atk');await play(tank,'tc');
   assert.equal(S.over,'win');
-  assert.deepEqual(heroes().map(h=>h.hp),SET.smoke?[19,9,1]:[13,2,5]);
+  assert.deepEqual(heroes().map(h=>h.hp),SET.smoke?[19,9,1]:[14,2,5]);
   runEnd(true);assert.equal(RUN.potions,SET.smoke?1:0);
   CUR={floor:5,kind:'linh'};newGame();assert.equal(S.smokeUsed,SET.smoke);assert.ok(!S.smoke);
 `));
@@ -527,7 +527,7 @@ test('Chiến Ý · vẫn thấy điểm lẻ khi nhiều hiệu ứng, Toái C�
   assert.equal(hl.sh,2);assert.equal(hl.cy,2);assert.match(hud(),/Chiến Ý 2\\/15/);
 `));
 
-test('Lôi Kiếp · chủ động, sáu đợt 30% mọi địch, tốn một lượt, không tự tích',()=>run(`
+test('Lôi Kiếp · chủ động, sáu đợt tổng 2 × Công mỗi địch, tốn một lượt, không tự tích',()=>run(`
   for(const n of [5,3,2,1]){
     S.units=[hl,va,lt,...[a,b,c,d,e].slice(0,n)];S.marks.A=[];
     for(const f of foes()){f.hp=f.max=100;f.elc={}}
@@ -535,7 +535,7 @@ test('Lôi Kiếp · chủ động, sáu đợt 30% mọi địch, tốn một l
     await pick('lk');const predicted=forecast.after;
     assert.equal(lt.drum,6);assert.equal(S.turn,before);assert.equal(a.hp,100);
     await pick('lk');assert.equal(S.turn,before+1);
-    assert.ok(foes().every(x=>x.hp===88&&!x.elc['Lôi']));
+    assert.ok(foes().every(x=>x.hp===86&&!x.elc['Lôi']));
     assert.deepEqual(S.units.map(x=>x.hp),predicted.units.map(x=>x.hp));
     assert.equal(lt.drum,0);assert.deepEqual(S.marks.A,['Lôi']);
   }
@@ -545,25 +545,25 @@ test('Lôi Kiếp · dừng ở mục tiêu gục, giữ hệ số và chỉ kí
   b.hp=c.hp=2;turn(lt);await heroAct('ag',[a]);
   lt.drum=5;turn(lt);await heroAct('lk',[a]);
   assert.ok(b.dead&&c.dead);assert.equal(a.sh,0);
-  assert.equal(a.hp,100-(12+3-7));assert.equal(lt.drum,1);
+  assert.equal(a.hp,100-(14+4-7));assert.equal(lt.drum,1);
 `));
 test('Lôi Kiếp · không tự kích sau phản sét, giữ kháng Lôi của Địa Hỏa Long',()=>run(`
   FIGHT='drake';newGame();const boss=foes()[0],tank=heroes()[0],mage=heroes()[2];
   mage.drum=5;tank.stance=true;tank.sh=1;tank.aeg=mage;
   await enemyTurn(boss);
-  assert.equal(boss.hp,boss.max-1);assert.equal(mage.drum,6);
+  assert.equal(boss.hp,boss.max-2);assert.equal(mage.drum,6);
   await endTurn(boss);turn(mage);await heroAct('lk',[boss]);
-  assert.equal(boss.hp,boss.max-7);assert.equal(mage.drum,0);assert.deepEqual(S.marks.A,['Lôi']);
+  assert.equal(boss.hp,boss.max-9);assert.equal(mage.drum,0);assert.deepEqual(S.marks.A,['Lôi']);
 `));
-test('Lôi Kiếp · Địa Chấn phản đúng một lần khi tia thứ tư phá Giáp sinh mệnh',()=>run(`
+test('Lôi Kiếp · Địa Chấn phản đúng một lần khi tia thứ ba phá Giáp sinh mệnh',()=>run(`
   Object.assign(a,mk(ELITES[0],'E'),{uid:'u3'});
   S.units=[hl,va,lt,a];turn(lt);await heroAct('ag',[hl]);lt.drum=5;turn(lt);
   const {after}=await predict(S,'lk',a,-1);
   assert.equal(a.sh,7);assert.equal(va.hp,18);
   await heroAct('lk',[a]);
-  assert.equal(a.hp,64-(12-7)-3);assert.equal(a.sh,0);
+  assert.equal(a.hp,64-(14-7)-4);assert.equal(a.sh,0);
   assert.equal(lt.drum,1);
-  assert.equal(va.hp,16);assert.equal(lt.hp,23);assert.equal(hl.sh,7);
+  assert.equal(va.hp,15);assert.equal(lt.hp,22);assert.equal(hl.sh,6);
   assert.equal(hl.cy||0,0); // Ở thế Công, Khiên đỡ đòn không tích điểm.
   assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
 `));
@@ -575,7 +575,7 @@ test('Địa Chấn · cả đội trúng cùng lúc dù Lôi Giáp của ngư�
   assert.equal(a.sh,7);assert.equal(va.hp,18);
   await heroAct('atk',[a]);
   assert.ok(a.dead);assert.equal(hl.sh,0);assert.equal(lt.drum,1);
-  assert.deepEqual(heroes().map(u=>u.hp),[39,16,23]);
+  assert.deepEqual(heroes().map(u=>u.hp),[38,15,22]);
   assert.deepEqual(S.units.map(u=>u.hp),after.units.map(u=>u.hp));
 `));
 test('Phong Nhận của Phong Linh · một đợt xuyên ẩn thân, không ngắt khi bị phản chết',()=>run(`
@@ -712,7 +712,7 @@ test('Hai nhẫn · dùng chung mốc, không bị Huyết Khế đẩy Tốc ha
 test('Huyết Khế · qua ngưỡng nửa máu, thay Tốc nhưng giữ lịch và phục hồi sát thương gốc',()=>run(`
   lt.gear=[PACT];const initial=lt.t,base=lt.dmg;
   lt.hp=12;refreshGear(S);assert.equal(lt.t,initial);assert.equal(lt.spd,8);
-  assert.equal(lt.dmg,base*1.3);turn(lt);
+  assert.equal(lt.dmg,base+2);turn(lt);
   await heroAct('potion',[lt]);assert.equal(lt.spd,6);assert.equal(lt.dmg,base);assert.equal(lt.t,100/6);
 `));
 test('Đồng Sinh · hai chiều không lặp, phần chuyển ăn Khiên và tích Chiến Ý, đứt một lần',()=>run(`
@@ -736,7 +736,7 @@ test('Run · mất đồ khi gục, không mất đồ trong túi, viên đan đ
 
 test('Đồng Sinh · diện rộng khóa đích gánh trước nhát đầu, không phụ thuộc thứ tự đội',()=>run(`
   hl.gear=[BOND];hl.bond=va.id;va.gear=[BOND];va.bond=hl.id;
-  va.hp=2;d.dmg=5;d.ch=d.sk.charge;d.t=0;
+  va.hp=2;d.dmg=6;d.ch=d.sk.charge;d.t=0;
   const trial=copyBattle(S);
   trial.units.reverse();
   for(const state of [S,trial]){
@@ -784,7 +784,7 @@ test('Lôi Hoàn · chọn địch trước, phản sét dẫn Thương, không 
   await tapUnit(hl.uid);assert.ok(forecast);assert.equal(hl.sh,10);
   await tapUnit(hl.uid);assert.equal(hl.goldLeft,9);assert.equal(lt.drum,3);
   await enemyTurn(b);assert.equal(lt.drum,5);
-  assert.equal(b.hp,12);assert.equal(hl.goldLeft,3);assert.equal(hl.sh,13);
+  assert.equal(b.hp,10);assert.equal(hl.goldLeft,3);assert.equal(hl.sh,13);
   await endTurn(b);turn(va);await heroAct('atk',[b]);
   assert.equal(hl.sh,10);assert.ok(!b.spearBy&&!hl.aeg);assert.equal(lt.drum,6);
 `));
@@ -893,8 +893,8 @@ test('Quái thường và tinh anh · giảm 10% Công một lần, giữ tăng 
       newGame();
       const [hound,wind]=foes();
       const mult=.9*(1+.05*floor);
-      assert.ok(Math.abs(hound.dmg-25/7*1.2*mult)<1e-8);
-      assert.ok(Math.abs(wind.dmg-25/7*mult)<1e-8);
+      assert.equal(hound.dmg,Math.floor(25/7*1.2*mult));
+      assert.equal(wind.dmg,Math.floor(25/7*1.2*mult));
       assert.equal(wind.max,Math.round(52.5*(1+.05*floor)));
       wind.ch=wind.sk.charge;
       const n=Math.floor(25/7*mult*1.2);
@@ -903,7 +903,7 @@ test('Quái thường và tinh anh · giảm 10% Công một lần, giữ tăng 
       for(const h of heroes())assert.equal(h.max-h.hp,n);
     }
   }
-  for(const [kind,floor,power] of [['drake',4,7],['cuoi',9,10]]){
+  for(const [kind,floor,power] of [['drake',4,8],['cuoi',9,10]]){
     CUR={kind,floor};newGame();assert.equal(foes()[0].dmg,power);
   }
 `));
@@ -1031,7 +1031,7 @@ test('Chiến Thư · chọn kín, đúng một thư, đánh lại giữ nguyên
   const fighter=heroes()[0],enemy=foes()[0],old=S.duel.all[0];
   enemy.hp=1;turn(fighter);await heroAct('atk',[enemy]);
   assert.ok(!S.duel);assert.equal(S.over,null);assert.equal(heroes().length,3);
-  assert.equal(old.t,when);assert.equal(old.dmg,HL.dmg*1.1);assert.ok(enemy.dead);
+  assert.equal(old.t,when);assert.equal(old.dmg,HL.dmg+1);assert.ok(enemy.dead);
   assert.ok(heroes().every(x=>x.morale));assert.ok(foes().every(x=>!x.morale));
 `));
 test('Chiến Thư · kẻ nhanh đi trước, phe địch thắng nhận Sĩ khí và đấu sĩ gục thật',()=>run(`
@@ -1046,4 +1046,78 @@ test('Chiến Thư · boss đơn ứng chiến, hạ Ma Vũ Điểu kết thúc 
   assert.equal(bird.id,'mavu');assert.ok(startDuel(S,{hero:wolf.uid,foe:bird.uid}));
   assert.equal(nextActor(),wolf);bird.hp=1;turn(wolf);
   await heroAct('atk',[bird]);assert.equal(S.over,'win');assert.equal(heroes().length,3);
+`));
+
+test('v1 · Công cộng sau thưởng tộc, mọi mốc trống và chuỗi sát thương đều bảo toàn tổng',()=>run(`
+  assert.deepEqual(heroes().map(h=>h.dmg),[4,7,7]);
+  assert.equal(totalDamage(lt,a,{pct:200,add:3}),17);
+  assert.equal(totalDamage(lt,a,{pct:100,add:-3}),4);
+  assert.deepEqual([0,1,2,3,4,5].map(i=>hitShare(14,6,i)),[2,3,2,2,3,2]);
+  for(let power=2;power<=20;power++){
+    lt.dmg=power;
+    const total=totalDamage(lt,a,MOVES.lk);
+    assert.equal(total,2*power);
+    for(let stacks=1;stacks<=6;stacks++){
+      const hit=totalDamage(lt,a,MOVES.pl,null,{stacks});
+      assert.equal(hit,power*stacks);
+      if(stacks===6)assert.equal(hit,total*3);
+    }
+    for(const n of [2,3,6]){
+      const list=Array.from({length:n},(_,i)=>hitShare(total,n,i));
+      assert.equal(list.reduce((a,b)=>a+b),total);
+      assert.ok(Math.max(...list)-Math.min(...list)<=1);
+    }
+  }
+`));
+test('v1 · Huyết Khế cộng đúng 2 Công một lần, dự báo Lôi Kiếp khớp khi đổi máu',()=>run(`
+  lt.gear=[PACT];lt.hp=10;lt.drum=5;
+  for(const x of foes())x.hp=x.max=100;
+  refreshGear(S);refreshGear(S);turn(lt);
+  assert.equal(lt.dmg,9);assert.match(unitSkills(lt).find(x=>x.n==='Lôi Kiếp').d,/18 mỗi địch/);
+  const preview=(await predict(S,'lk',a,-1)).after;
+  await heroAct('lk',[a]);
+  assert.deepEqual(S.units.map(u=>u.hp),preview.units.map(u=>u.hp));
+  assert.ok(foes().every(f=>f.hp===82));
+`));
+test('v1 · Bảo Giám giữ đòn gốc khi chỉ còn một đích chọn được',()=>run(`
+  for(const f of [b,c,d,e])f.dead=true;
+  b.dead=false;b.air=true;
+  hl.gear=[MIRROR];turn(hl);
+  const expected=await predict(S,'atk',a,-1);
+  await heroAct('atk',[a]);
+  assert.equal(a.hp,48);assert.equal(b.hp,18);
+  assert.equal(expected.after.units[3].hp,48);
+`));
+test('v1 · Bảo Giám chia phần dư cho đích chọn, điểm 0 không phá Vụ Ảnh',()=>run(`
+  S.units=[hl,va,lt,a,b,c];hl.gear=[MIRROR];turn(hl);
+  await heroAct('atk',[c]);
+  assert.deepEqual(foes().map(x=>x.hp),[52,17,22]);
+  hl.dmg=1;b.veil=true;turn(hl);await heroAct('atk',[c]);
+  assert.deepEqual(foes().map(x=>x.hp),[51,17,21]);assert.ok(b.veil);
+`));
+test('v1 · bản lưu có Hoán Cốt giữ nguyên 100 điểm, Công và máu khớp khi vào trận',()=>run(`
+  RUN={hp:{},dead:[],v:'0.103.0'};CUR={kind:'linh',floor:1};
+  const party=inventory(RUN).party;
+  assert.deepEqual(party.map(p=>p.points),[[40,30,30],[15,45,40],[25,45,30]]);
+  party[2].points=[18,52,30];RUN=JSON.parse(JSON.stringify(RUN));
+  for(let i=0;i<2;i++){
+    newGame();const mage=heroes()[2];
+    assert.deepEqual([mage.max,mage.dmg,mage.spd],[18,8,6]);
+    assert.deepEqual(inventory(RUN).party[2].points,[18,52,30]);
+  }
+`));
+test('v1 · Thị Huyết tăng đúng 2 Công sau mỗi lượt, ý định bằng sát thương thật',()=>run(`
+  const wolf=mk(ELITES[1],'E');S.units=[hl,va,lt,wolf];hl.stance=true;
+  for(let i=0;i<3;i++){
+    const old=hl.hp;
+    assert.equal(attackPower(wolf,plan(wolf),S),3+2*i);
+    await enemyTurn(wolf);await endTurn(wolf);
+    assert.equal(old-hl.hp,3+2*i);
+  }
+`));
+test('v1 · Ấn Mộc chỉ hút máu thực mất, Ấn Thổ cộng thưởng Quỷ rồi mới làm tròn',()=>run(`
+  hl.hp=10;hl.cy=15;a.hp=1;turn(hl);S.marks.A=['Mộc'];armed=0;
+  await heroAct('tc',[a]);assert.equal(hl.hp,11);
+  turn(hl);hl.dmg=3;S.marks.A=['Thổ'];armed=0;
+  await heroAct('atk',[c]);assert.equal(hl.sh,3);
 `));
