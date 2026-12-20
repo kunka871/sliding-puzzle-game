@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="500" viewBox="-300 -250 600 500">
+<defs>
+<radialGradient id="fog"><stop stop-color="#05030c"/><stop offset=".72" stop-color="#292835"/><stop offset="1" stop-color="#626477" stop-opacity="0"/></radialGradient>
+<linearGradient id="fur" x2=".3" y2="1"><stop stop-color="#676179"/><stop offset=".38" stop-color="#252230"/><stop offset="1" stop-color="#090812"/></linearGradient>
+<linearGradient id="gold" x2=".7" y2="1"><stop stop-color="#f7d7a3"/><stop offset=".45" stop-color="#ac8056"/><stop offset="1" stop-color="#422638"/></linearGradient>
+<radialGradient id="mouth"><stop stop-color="#010105"/><stop offset=".65" stop-color="#06030b"/><stop offset="1" stop-color="#692841"/></radialGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+<g id="side" stroke="#14101c" stroke-width="3" stroke-linejoin="round">
+<path fill="url(#fur)" d="M-4-166 Q-90-191-214-154 L-171-140 Q-234-139-277-62 L-222-90 Q-302 24-260 79 L-245 33 Q-245 139-274 187 Q-195 155-199 78 L-123 154 -34 105Z"/>
+<path fill="url(#gold)" d="M-80-94 Q-221-135-181-230 Q-164-171-127-170 L-123-210 Q-109-163-40-149Z"/>
+<path fill="url(#fur)" d="M-144 42 Q-254 81-202 173 Q-246 173-231 215 L-124 215 -103 156 -68 31Z"/>
+<path fill="url(#gold)" d="M-208 189L-234 223L-199 212L-180 189L-186 226L-158 212L-141 185L-141 224L-122 205"/>
+<path fill="url(#fur)" d="M3-151 Q-72-197-170-94 L-137-92 -204-27 -154-43 -192 47 -132 26 -159 116 -48 157 3 133Z"/>
+<path fill="url(#gold)" d="M-136-100 L-110-57 -53-28 -15-35 -47-65Z"/>
+<path fill="#ff485c" filter="url(#glow)" d="M-110-61 Q-68-59-34-23 Q-98-18-110-61Z"/>
+<path fill="#ffdb9a" stroke="#fb4539" d="M-105-55 Q-68-47-39-26 Q-85-22-105-55Z"/>
+</g>
+<g id="jaw" fill="url(#gold)" stroke="#200f18" stroke-width="2"><path d="M-104 43 Q-96 105-52 117 Q-77 76-65 21Z"/><path d="M-72 20L-51 60 -36 19 -22 40 -8 12Z"/><path d="M-89 162L-69 122 -63 176 -42 150 -36 186 -14 157 -8 191Z"/></g>
+</defs>
+<ellipse rx="300" ry="241" fill="url(#fog)"/><use xlink:href="#side"/><use xlink:href="#side" transform="scale(-1 1)"/>
+<ellipse cy="99" rx="120" ry="108" fill="url(#mouth)" stroke="#0b0710" stroke-width="10"/>
+<use xlink:href="#jaw"/><use xlink:href="#jaw" transform="scale(-1 1)"/>
+<path d="M0-167L30-112 0-49 -30-112Z" fill="url(#gold)"/><path d="M0-148L14-110 0-77 -14-110Z" fill="#4a1628"/>
+<path d="M-42-12Q0-36 42-12L0 21Z" fill="url(#fur)" stroke="#130913" stroke-width="5"/>
+<path d="M-19 5Q-121-38-161 73T-280 65 M19 5Q121-38 161 73T280 65" stroke="url(#gold)" stroke-width="5" fill="none"/>
+</svg>
