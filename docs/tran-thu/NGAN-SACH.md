@@ -53,3 +53,15 @@ Hai lô seed 1–200 và 201–700 cùng tránh Địa Hỏa Long. Bảng ghi **
 | Vô Ảnh bỏ Huyết Khế | 146 | 177 | 187 |
 
 Với Huyết Luyện, 121 bản đồ chỉ nhánh tăng hút máu thắng và 10 bản đồ chỉ nhánh +4 Máu thắng. Với Lục Thiểm, hai con số là 19 và 12, còn ít để chốt giá. Vô Ảnh đeo Huyết Khế sống đến cuối trong 44 run gốc và 182 run tăng hút máu dù cả đội thắng ít hơn. Hồi vượt nửa máu có thể làm mất +2 Công và +2 Tốc, nhưng cần nhật ký kích hoạt để xác định nguyên nhân từng trận.
+
+## Kết luận hai AI đã thống nhất (20/12, chưa phải quyết định của chủ dự án)
+
+Rút từ PR #11 và #12 trước khi đóng. Lập luận chi tiết của Claude ở [DINH-GIA-SUC-MANH.md](DINH-GIA-SUC-MANH.md); số liệu Codex xem trong [PR #11](https://github.com/kunka871/sliding-puzzle-game/pull/11) và bảng đề xuất [PR #12](https://github.com/kunka871/sliding-puzzle-game/pull/12).
+
+1. **Cách đo.** So cặp cùng seed, kiểm định McNemar trên các cặp lệch. Giá một kỹ năng hay hiệu ứng = chênh lệch so với hành động hợp lệ tốt nhất còn lại (không phải đòn thường). Ghi chênh lệch thắng, HP và số lượt theo từng đơn vị, ở ba tầm: lượt, trận, run.
+2. **Giá hiệu ứng là một khoảng có điều kiện**, không phải một con số cố định. Ví dụ: +10% hút máu cho Huyết Luyện ≈ +8 đến +14 điểm Máu tùy có Chiến Khôi và có cho uống thuốc hay không.
+3. **Tốc đang rẻ** so với Máu và Công ở giá hiện hành (cả hai bên đo đều thấy). Giá mới (10 hay 12 điểm cho 2 Tốc) chưa chốt.
+4. **Máu không tăng đều.** Có phản ví dụ: Vô Ảnh đeo Huyết Khế thêm 1 điểm Máu lại thắng ít hơn rõ rệt (274 → 233 trên 900 seed), vì vượt ngưỡng nửa máu làm mất thưởng.
+5. **Trần.** Giữ trần riêng cho nguồn có thể tích hoặc lặp. Chưa đặt trần chung cho cả bộ chiêu.
+
+Còn mở: thang số nhỏ hay ×10; giá Tốc; xem lại cơ chế hồi máu theo % hay cố định.
