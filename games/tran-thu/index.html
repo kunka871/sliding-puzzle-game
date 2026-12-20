@@ -2677,7 +2677,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='1.0.0';
+const VER='1.0.1';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
