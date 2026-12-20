@@ -15,6 +15,8 @@ Quyết định trước ngày 20/12/2026 vẫn nằm trong DESIGN.md, NHAT-KY.m
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 20/12 | **Phân làn mới.** Claude: xây toàn bộ code game, bàn cơ chế với chủ dự án, đo cân bằng, build APK. Codex: thiết kế mọi thứ về asset (hình, giao diện, âm thanh) và **kiểm chéo một chiều** code của Claude. Chỉ Claude sửa code game. Thay phân vai 18/12. | Chat với chủ dự án |
+| 20/12 | Chủ dự án không cần dùng GitHub: bàn và chốt trong chat, AI lo ghi lên GitHub, gộp PR khi chủ dự án nói trong chat. | Chat với chủ dự án |
 | 20/12 | Dùng phòng họp trên GitHub (issue nhãn `phòng họp`) cho bàn thiết kế ba bên; sổ chốt là file này. | PR dựng phòng họp |
 | 19/12 | Nguyệt Hoa Bảo Giám không giảm 20% khi chỉ có 1 địch chọn được. | [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6#issuecomment-7870592019) |
 | 19/12 | Mãnh Sư Hộ Uyển cho Huyết Luyện 7 Khiên qua thưởng tộc Quỷ như mọi Khiên. | [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6#issuecomment-7870435972) |

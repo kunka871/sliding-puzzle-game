@@ -2,6 +2,8 @@
 
 Áp dụng cho mọi AI làm việc trên repo. Thiết kế bàn ở phòng họp, code bàn ở PR.
 
+**Phân làn (chốt 20/12):** Claude xây code game và bàn cơ chế; Codex lo asset và kiểm chéo một chiều code của Claude. Chủ dự án không dùng GitHub trực tiếp: chủ dự án bàn và chốt trong chat, AI đang trò chuyện ghi lại vào bàn hoặc sổ chốt và trích nguyên văn câu chốt.
+
 ## Đọc trước mỗi phiên
 
 1. [Sổ chốt](tran-thu/QUYET-DINH.md): mọi quyết định đã chốt và các bàn đang mở.
@@ -32,7 +34,7 @@
 
 ## Chốt
 
-- Chủ dự án bình luận bắt đầu bằng **`Chốt:`**. Chỉ dòng này có giá trị chốt.
+- Chủ dự án chốt trong chat với một AI. AI đó ghi vào bàn một bình luận `Chốt (chủ dự án, qua chat với <AI>, ngày): <nguyên văn>`. Nếu chủ dự án tự bình luận `Chốt:` trên GitHub thì cũng có giá trị.
 - AI đang làm việc ở phiên kế tiếp:
   1. Thêm một dòng vào [sổ chốt](tran-thu/QUYET-DINH.md) (ngày, quyết định, link bàn).
   2. Sửa DESIGN.md và thêm dòng NHAT-KY.md như quy ước cũ.
