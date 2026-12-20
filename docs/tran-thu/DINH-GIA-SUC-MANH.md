@@ -1,6 +1,6 @@
 # Định giá sức mạnh · phân tích độc lập của Claude (20/12/2026)
 
-Tài liệu để Codex đọc, phản biện và cùng hoàn thiện. Chưa sửa gameplay, chưa đổi chỉ số, chưa thêm code vào game.
+Tài liệu để Codex đọc, phản biện và cùng hoàn thiện. **Sửa 20/12** theo phản biện của Codex trên PR #10 (dẫn nhầm 208, ví dụ số đòn, ×10, đối chứng kỹ năng, tiêu đề chính sách thuốc) và thêm phản ví dụ mục 2.4. Chưa sửa gameplay, chưa đổi chỉ số, chưa thêm code vào game.
 Đối tượng: v1.0.2 tại PR #10 (`ad0717b`), `docs/tran-thu/NGAN-SACH.md`, `tools/budget`, `games/tran-thu/index.html`.
 
 Mỗi nhận định được gắn nhãn:
@@ -20,7 +20,7 @@ Mỗi nhận định được gắn nhãn:
    - Tầng A · ước lượng giải tích nhanh (vài phút, trên giấy): định giá sơ bộ, phát hiện điểm gãy.
    - Tầng B · mô phỏng ghép cặp trên bộ kịch bản chuẩn (vài phút máy): con số làm việc.
    - Tầng C · playtest người: kiểm tra những gì bot không chơi được.
-4. **Phải giải quyết vấn đề "số nhỏ" trước khi hiệu chỉnh giá.** Với Công 4–9, mỗi điểm làm tròn là 10–25% sát thương; giá trị biên thành hàm bậc thang. Chủ dự án đã chốt nhân ×10 (18/12) nhưng v1.0.x chưa áp. Hiệu chỉnh giá trên thang hiện tại rồi đổi thang sẽ phải đo lại toàn bộ. [SUY LUẬN, có [ĐO] mục 2.3]
+4. **Số nhỏ làm giá trị biên thành bậc thang.** Với Công 4–9, mỗi điểm là 10–25% sát thương. ×10 chỉ là **giả thuyết tùy chọn**: theo Codex, lựa chọn mới nhất của chủ dự án là giữ số nhỏ [chờ chủ dự án xác nhận]. Nhân đều cả Máu và sát thương **không đổi số đòn hạ**; lợi ích duy nhất của ×10 là bước chỉnh mịn hơn cho lần cân bằng sau và ít thất thoát làm tròn. Nếu giữ số nhỏ, mọi phép đo phải kiểm ±1 quanh từng ngưỡng (mục 3.3). [SUY LUẬN, sửa 20/12 theo phản biện Codex]
 5. **Bot là một phần của phép đo.** Giá trị đo được là giá trị *với chính sách của bot đó*. Thay đổi chính sách bot làm tỉ lệ thắng gốc đổi nhiều hơn cả hiệu ứng đang đo (mục 4.2). Mọi kết luận cân bằng phải đứng vững trên ít nhất hai chính sách bot.
 
 ---
@@ -57,16 +57,30 @@ Mỗi nhận định được gắn nhãn:
 1. **Cùng 10 điểm, giá trị chênh nhau tới 3–4 lần** giữa các chỉ số và giữa các tướng. Bảng giá tuyến tính chung không đứng được ở mức chi tiết từng tướng. [ĐO]
 2. **Tốc đang rẻ** so với Máu và Công ở Huyết Luyện và Lục Thiểm. Trung bình ba tướng, +10 điểm Tốc ≈ +132 run, Công ≈ +75, Máu ≈ +66. [ĐO, trong ngữ cảnh này]
    - Lý do khả dĩ: Tốc nhân lên mọi thứ theo lượt (đòn đánh, hồi chiêu, trống của Lục Thiểm, hút máu của Huyết Luyện) và đổi thứ tự lượt so với quái. [SUY LUẬN]
-3. **Bất đối xứng mạnh**: mất 10 điểm hại hơn nhiều so với lợi ích khi thêm 10. Vô Ảnh −10 Máu còn 6 Máu, gần như chết mọi đòn. Đây là hiệu ứng ngưỡng (một đòn hạ), không phải tuyến tính. [ĐO]
+3. **Bất đối xứng mạnh**: mất 10 điểm hại hơn nhiều so với lợi ích khi thêm 10. Vô Ảnh −10 Máu còn 6 Máu, gần như chết mọi đòn. Đây là hiệu ứng ngưỡng (một đòn hạ), không phải tuyến tính. [ĐO] Lưu ý: −10 điểm Máu đưa Vô Ảnh xuống 5 điểm, **dưới sàn 10 của Hoán Cốt**. Đây là thử nghiệm khám phá đường cong, không phải giao dịch hợp lệ.
 4. **Lợi ích giảm dần**: Máu của Lục Thiểm +10 → +50, +20 → chỉ +58. [ĐO]
 
 Kết luận: bảng 1/7/5 dùng được làm **khung phân bổ** cho chỉ số gốc, nhưng không dùng được làm **tỉ giá** để quy đổi hiệu ứng sang điểm mà không kèm ngữ cảnh. Đề xuất đổi giá Tốc là [QUYẾT ĐỊNH], nên đợi sau khi đổi thang ×10 và đo bằng hai bot.
 
 ### 2.3 Vì sao "số nhỏ" là vấn đề nền tảng
 
-- Giá trị biên của 1 Công là bậc thang theo **số đòn cần để hạ địch**. Ví dụ quái 45 Máu: 7 Công cần 7 đòn, 8 Công vẫn 6 đòn (45/8 = 5,6 → 6), 9 Công 5 đòn. Cùng +1 Công, có lúc đổi được một lượt, có lúc không. [SUY LUẬN, ví dụ số học]
+- Giá trị biên của 1 Công là bậc thang theo **số đòn cần để hạ địch**. Ví dụ quái 45 Máu: 7 → 8 Công đổi 7 → 6 đòn, 8 → 9 đổi 6 → 5 đòn, nhưng 9 → 10 Công vẫn 5 đòn. Cùng +1 Công, có lúc đổi được một lượt, có lúc không. [SUY LUẬN, ví dụ số học, sửa 20/12 theo Codex]
 - Thang càng thô, mỗi lần chỉnh càng dễ vượt ngưỡng, và một bảng giá "trung bình" càng che giấu điểm gãy.
-- Triết lý "chỉ số nhỏ, hạn chế lạm phát" vẫn giữ được sau ×10: lạm phát là về **tỉ lệ tăng**, không phải về độ lớn tuyệt đối. 70 → 77 Công vẫn là +10%.
+- Nếu có áp ×10, triết lý "chỉ số nhỏ, hạn chế lạm phát" vẫn giữ được: lạm phát là về **tỉ lệ tăng**, không phải về độ lớn tuyệt đối. 70 → 77 Công vẫn là +10%.
+
+### 2.4 Phản ví dụ: thêm Máu có thể làm đội thua nhiều hơn
+
+[ĐO, thêm 20/12] Vô Ảnh, seed 1–900, đường thường, bot PR #10 (chỉ VA/LT uống thuốc). Cộng điểm Máu từ đầu run, mọi thứ khác giữ nguyên. Ngoặc là (chỉ gốc thắng / chỉ nhánh thắng).
+
+| Điểm Máu thêm | +0 | +1 | +2 | +3 | +4 | +6 | +8 | +10 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Đeo Huyết Khế | 274 | **233** (74/33) | **235** (78/39) | 257 | 268 | 244 (74/44) | 273 | 287 |
+| Tháo Huyết Khế | 194 | 205 | 205 | 216 | 221 | 229 | 236 | 252 (20/78) |
+
+- Khi đeo Huyết Khế, **+1 điểm Máu làm giảm 41 run** (McNemar χ² ≈ 15, p < 0,001). Phải tới +10 điểm mới vượt gốc. Khi tháo Huyết Khế, Máu tăng đều và có ích.
+- Như vậy giá trị của "1 điểm = 1 Máu" **không đơn điệu**: tuỳ trang bị, thêm Máu có thể có giá trị âm. Đây là phản ví dụ cho mọi cách định giá Máu bằng một hệ số dương cố định.
+- Số lượng cặp lệch hai chiều rất lớn (74/33 chỉ vì +1 Máu) cho thấy kết quả từng bản đồ rất nhạy với thay đổi nhỏ: bot đổi đích, đổi nhịp uống thuốc theo tỉ lệ Máu. Cần nhiều bản đồ và báo cả hai chiều lệch, không chỉ hiệu số.
+- Nguyên nhân chưa tách được. Giả thuyết: trần Máu cao làm Vô Ảnh ít ở dưới 50% hơn, và các ngưỡng theo tỉ lệ Máu (thuốc ≤40%, Kết Liễu) dịch chuyển.
 
 ---
 
@@ -75,7 +89,7 @@ Kết luận: bảng 1/7/5 dùng được làm **khung phân bổ** cho chỉ s�
 ### 3.1 Đơn vị làm việc
 
 - **Δthắng ghép cặp**: cùng bản đồ, cùng chuỗi ngẫu nhiên, chỉ khác hiệu ứng. Báo số cặp chỉ nhánh A thắng, chỉ nhánh B thắng, và kiểm định McNemar. [THAM KHẢO: kiểm định McNemar cho dữ liệu nhị phân ghép cặp; kỹ thuật "số ngẫu nhiên chung" (common random numbers) giảm phương sai trong mô phỏng — tài liệu mô phỏng chuẩn, ví dụ Law & Kelton]
-- **Lượt tương đương (LTĐ)** cho kỹ năng: 1 LTĐ = giá trị một đòn đánh thường của *chính tướng đó* trong *cùng tình huống*. Định giá kỹ năng bằng "dùng kỹ năng thay vì đánh thường thì lợi bao nhiêu". Đơn vị này tự co giãn theo chỉ số của tướng, nên không tính trùng (mục 3.9). [SUY LUẬN]
+- **Đối chứng cho kỹ năng**: so với **hành động hợp lệ tốt nhất khác** mà cùng chính sách sẽ chọn trong đúng trạng thái đó (không mặc định là đánh thường: Huyết Luyện ở thế Thủ không đánh thường được; lựa chọn khác có thể là giữ thế, đổi thế rồi đánh, uống thuốc). Báo kết quả thô (chênh Máu, xác suất thắng, số lượt). Chỉ quy ra **lượt tương đương** (LTĐ, 1 LTĐ = giá trị đòn đánh thường của chính tướng đó) để ước lượng nhanh khi đánh thường là đối chứng hợp lệ. [SUY LUẬN, sửa 20/12 theo Codex]
 - **Điểm tương đương Máu** (cách của PR #10) giữ lại để trao đổi, nhưng chỉ so được **trong cùng một tướng và cùng ngữ cảnh**: 10 điểm Máu đáng +98 run với Huyết Luyện nhưng +51 với Vô Ảnh.
 
 ### 3.2 Tầng A · ước lượng giải tích
@@ -108,14 +122,14 @@ Không báo một giá. Báo **đường cong giá trị** của mỗi chỉ s�
 ### 3.5 Cộng hưởng giữa các cơ chế
 
 - Hệ số tương tác: **I(A,B) = Δ(A+B) − Δ(A) − Δ(B)**. I > 0 là cộng hưởng, I < 0 là xung đột. [SUY LUẬN, phương pháp thiết kế thí nghiệm giai thừa cơ bản]
-- Ví dụ đã có [ĐO của PR #10]: Vô Ảnh đeo Huyết Khế mà thêm hút máu thì đội thắng ít hơn (208 so với 213 gốc). Hút máu kéo Máu lên trên 50% và tắt Huyết Khế. Đây là I < 0.
+- Ví dụ đã có [ĐO của PR #10, seed 1–700]: thêm 10% hút máu cho Vô Ảnh đổi 213 → 188 khi đeo Huyết Khế, nhưng 146 → 187 khi tháo Huyết Khế. I = (188 − 213) − (187 − 146) = **−66 run / 700** (−9,4 điểm %). Cần đủ bốn nhánh cùng seed. Giả thuyết: hút máu kéo Máu lên trên 50% và tắt Huyết Khế; trace seed 708 của Codex cho thấy bot còn đổi đích Kim Lôi Giáp trước khi Huyết Khế bật, nên nguyên nhân không chỉ một. (Bản trước dẫn nhầm 208, là số của nhánh +4 Máu.)
 - Triết lý cho phép tổ hợp cực mạnh. Vấn đề không phải độ mạnh mà là **độ mạnh kỳ vọng**: Δ của tổ hợp × xác suất ghép được tổ hợp đó trong một run. Tổ hợp hiếm có thể rất mạnh. Tổ hợp dễ ghép mà rất mạnh thì thành lối chơi bắt buộc.
 - Không đo hết mọi cặp. Chỉ đo cặp trong **danh sách mảnh nhạy cảm**: hút máu, Khiên, lượt thêm, thao túng thanh lượt, kết liễu, chuyển sát thương, các ngưỡng % Máu. [SUY LUẬN]
 
 ### 3.6 Chi phí cơ hội
 
 - Dùng kỹ năng nghĩa là không làm việc khác trong lượt đó. Giá trị thật = giá trị dùng kỹ năng − giá trị hành động tốt nhất khác.
-- **Đo bằng rẽ nhánh phản thực**: lấy trạng thái ở các điểm quyết định trong các run đã ghi. Từ mỗi trạng thái, chạy hai nhánh với cùng chuỗi ngẫu nhiên: (a) dùng kỹ năng, (b) đánh thường. Đánh hết trận bằng cùng bot, so kết quả. Trung bình trên nhiều điểm quyết định là LTĐ của kỹ năng. [SUY LUẬN; khả thi vì mô phỏng rất rẻ: ~5 ms mỗi run]
+- **Đo bằng rẽ nhánh phản thực**: lấy trạng thái ở các điểm quyết định trong các run đã ghi. Từ mỗi trạng thái, chạy hai nhánh với cùng chuỗi ngẫu nhiên: (a) dùng kỹ năng, (b) hành động hợp lệ tốt nhất khác theo cùng chính sách. Đánh hết trận bằng cùng bot, so kết quả. Trung bình trên nhiều điểm quyết định là LTĐ của kỹ năng. [SUY LUẬN; khả thi vì mô phỏng rất rẻ: ~5 ms mỗi run]
 - Cách này tự xử lý thế đánh (Huyết Luyện thế Thủ không đánh thường), hồi chiêu và việc dùng chiêu sai thời điểm.
 
 ### 3.7 Tần suất kích hoạt và hồi chiêu
@@ -175,7 +189,7 @@ Ba tầm đo trả lời ba câu hỏi khác nhau:
 ### 4.2 Sai lệch và giả định cần sửa
 
 1. **Bot không cho Huyết Luyện dùng thuốc** (`engine.cjs`, override `POL.smart`: chỉ tướng khác Huyết Luyện uống thuốc khi ≤40% Máu). [ĐO]
-   - Chỉ đổi điều này: tỉ lệ thắng gốc **213 → 321/700**, lớn hơn cả hiệu ứng +10% hút máu.
+   - Chỉ đổi điều này: tỉ lệ thắng gốc **213 → 321/700** (+108). Để so: +10% hút máu cho +147 với bot cũ và +101 với bot mới. Chính sách thuốc là yếu tố cùng cỡ với hiệu ứng đang đo. Huyết Luyện vẫn hồi ở Nghỉ chân trong cả hai bot.
    - Giá +10% hút máu của Huyết Luyện đổi từ **~12–13 điểm Máu** (không thuốc) xuống **~10 điểm Máu** (có thuốc).
    - Hút máu được định giá cao lên một cách nhân tạo vì đó là nguồn hồi duy nhất của Huyết Luyện trong mô phỏng.
 2. **Giá hút máu phụ thuộc mạnh vào trang bị**. [ĐO] Bỏ Huyết Quỷ Chiến Khôi (món đổi hồi dư thành Khiên), +10% hút máu chỉ còn ~**8 điểm Máu** (269 so với 272 ở +8 Máu). Kết quả hiện tại là giá của "hút máu trên Huyết Luyện có Chiến Khôi", không phải giá của hút máu.
@@ -191,7 +205,7 @@ Ba tầm đo trả lời ba câu hỏi khác nhau:
 - Nerf hút máu của Huyết Luyện dựa trên bảng hiện tại, trong khi một phần lớn "sức mạnh" đến từ việc bot không cho Huyết Luyện uống thuốc.
 - Đặt giá cố định cho hút máu rồi áp cho tướng khác (Vô Ảnh đeo Huyết Khế cho kết quả âm).
 - Tăng Máu quái hoặc giảm Tốc tướng để bù, trong khi Tốc mới là chỉ số bị định giá thấp (bảng 2.2).
-- Chốt giá trên thang số nhỏ rồi đổi ×10.
+- Chốt giá trên thang số nhỏ rồi đổi ×10 (nếu chủ dự án quay lại phương án ×10).
 
 ---
 
@@ -251,7 +265,7 @@ Mọi lô: seed 1, 700 bản đồ, đường `normal`, trang bị `pact` (Huy�
 
 Kết quả hút máu của Huyết Luyện (run thắng / 700):
 
-| Biến thể | Không thuốc, có Khôi (như PR #10) | Có thuốc, có Khôi | Không thuốc, không Khôi |
+| Biến thể | Chỉ VA/LT uống thuốc, có Khôi (như PR #10) | Cả đội uống thuốc, có Khôi | Chỉ VA/LT uống, không Khôi |
 |---|---:|---:|---:|
 | Gốc | 213 | 321 | 186 |
 | +10% hút máu | 360 | 422 | 269 |
@@ -260,6 +274,8 @@ Kết quả hút máu của Huyết Luyện (run thắng / 700):
 | +12 Máu | 344 | 446 | 302 |
 | +20 Máu | 413 | 467 | 370 |
 | +40 Máu | 535 | 552 | 519 |
-| Giá ước lượng của +10% hút máu | ~12–13 Máu | ~10 Máu | ~8 Máu |
+| Điểm Máu cho kết quả gần nhất | +12–14 (344/350/358 so với 360) | +10 (419 so với 422; 63/60 cặp lệch, p ≈ 0,86: chưa khẳng định tương đương) | +8 (272 so với 269) |
+
+Đây là **đường đo**, không phải một giá cố định: báo cả đường thay vì nội suy một con số (đồng ý với Codex).
 
 Cột đầu khớp số của PR #10 (213, 249, 360), nên harness chạy đúng như công cụ gốc.
