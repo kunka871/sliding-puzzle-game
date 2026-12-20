@@ -1,20 +1,21 @@
 # Sổ chốt · Path of Infinity
 
-Mỗi dòng là một quyết định chủ dự án đã chốt, mới nhất ở trên. Chi tiết nằm ở link nguồn và trong DESIGN.md. Luật dùng: [PHONG-HOP.md](../PHONG-HOP.md).
+Mỗi dòng là một quyết định chủ dự án đã chốt, mới nhất ở trên. Chi tiết nằm ở link nguồn và trong [thiết kế hiện hành](DESIGN.md). Luật dùng: [PHONG-HOP.md](../PHONG-HOP.md).
 
-Quyết định trước ngày 20/12/2026 vẫn nằm trong DESIGN.md, NHAT-KY.md và các PR cũ. Sổ này chỉ ghi lại những mục gần đây làm điểm bắt đầu.
+Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chốt]), NHAT-KY.md và các PR cũ. Sổ này chỉ ghi lại những mục gần đây làm điểm bắt đầu.
 
 ## Đang mở (chưa chốt)
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
-| Thang số: giữ số nhỏ hay nhân ×10 | Đang bàn, **chưa chốt** (chủ dự án xác nhận 20/12) | PR #10, #11, #12 |
+| Thang số: giữ số nhỏ hay nhân ×10 | Đang bàn, **chưa chốt** (chủ dự án xác nhận 20/12) | [Kết luận đo](do-luong/NGAN-SACH.md), PR #10, #11, #12 |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
 ## Đã chốt
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 20/12 | Sắp xếp lại tài liệu: DESIGN.md làm tổng quan, chi tiết chia theo chủ đề trong `thiet-ke/`, bản cũ vào `luu-tru/`, nháp vào `nhap/`. | Chat với chủ dự án, [mục lục](README.md) |
 | 20/12 | Bàn cơ chế: mặc định Claude bàn với chủ dự án; **khi gặp tình huống khó hoặc cần thêm ý kiến, Codex cùng tham gia** (qua bàn phòng họp). Chủ dự án vẫn là người chốt. | Chat với chủ dự án |
 | 20/12 | **Phân làn mới.** Claude: xây toàn bộ code game, bàn cơ chế với chủ dự án, đo cân bằng, build APK. Codex: thiết kế mọi thứ về asset (hình, giao diện, âm thanh) và **kiểm chéo một chiều** code của Claude. Chỉ Claude sửa code game. Thay phân vai 18/12. | Chat với chủ dự án |
 | 20/12 | Chủ dự án không cần dùng GitHub: bàn và chốt trong chat, AI lo ghi lên GitHub, gộp PR khi chủ dự án nói trong chat. | Chat với chủ dự án |
@@ -23,4 +24,4 @@ Quyết định trước ngày 20/12/2026 vẫn nằm trong DESIGN.md, NHAT-KY.m
 | 19/12 | Mãnh Sư Hộ Uyển cho Huyết Luyện 7 Khiên qua thưởng tộc Quỷ như mọi Khiên. | [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6#issuecomment-7870435972) |
 | 19/12 | Ấn Lôi do đồng đội dùng vẫn cho Lục Thiểm trống (thành tia Lôi Thú khi hóa thú). | [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6#issuecomment-7870385770) |
 | 19/12 | Tiềm Long Giới Chỉ chỉ cho 1 lượt thêm, không nối lượt. | [PR #6](https://github.com/kunka871/sliding-puzzle-game/pull/6#issuecomment-7869490491) |
-| 18/12 | Bộ trang bị chung (Huyết Cổ, Mãnh Sư Hộ Uyển, Nguyệt Hoa Bảo Giám, Tiềm Long Giới Chỉ, Huyết Khế, Đồng Sinh Giáp), Hoán Cốt Đan và luật ô đồ. | Nhánh `claude/thiet-ke-vat-pham`, `docs/tran-thu/THIET-KE-VAT-PHAM.md` |
+| 18/12 | Bộ trang bị chung (Huyết Cổ, Mãnh Sư Hộ Uyển, Nguyệt Hoa Bảo Giám, Tiềm Long Giới Chỉ, Huyết Khế, Đồng Sinh Giáp), Hoán Cốt Đan và luật ô đồ. | [Vật phẩm](thiet-ke/VAT-PHAM.md), bản gốc [lưu trữ](luu-tru/THIET-KE-VAT-PHAM-18-12.md) |

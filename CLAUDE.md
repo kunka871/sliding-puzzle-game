@@ -12,18 +12,23 @@
 Bộ game mobile nhỏ viết bằng HTML5 + JS, đóng gói APK Android qua WebView (không dùng Gradle).
 Dự án chính hiện tại: **Path of Infinity** (tên cũ "Trận Thử"; thư mục và mã gói vẫn giữ `tran-thu`), game roguelike chiến thuật theo lượt trên điện thoại (`games/tran-thu`).
 
-## Source of truth
+## Tài liệu
+
+Mục lục đầy đủ: [`docs/tran-thu/README.md`](docs/tran-thu/README.md). Tóm tắt:
 
 | Nội dung | File | Ghi chú |
 |---|---|---|
-| Thiết kế hiện hành | `docs/tran-thu/DESIGN.md` | **Nguồn chuẩn duy nhất.** Mâu thuẫn với chỗ khác thì file này đúng |
+| Thiết kế hiện hành | `docs/tran-thu/DESIGN.md` + `docs/tran-thu/thiet-ke/` | **Nguồn chuẩn duy nhất.** Mâu thuẫn với chỗ khác thì đây đúng. Nhãn [Chốt] / [Thử] / [Mở] |
+| Sổ chốt | `docs/tran-thu/QUYET-DINH.md` | Một dòng mỗi quyết định của chủ dự án, cùng các câu hỏi đang mở |
 | Nhật ký quyết định + phiên bản | `docs/tran-thu/NHAT-KY.md` | Ghi theo ngày, mới nhất ở trên |
 | Kế hoạch tổng, giai đoạn hiện tại | `docs/tran-thu/KE-HOACH.md` | Đọc để biết đang làm gì tiếp |
 | Bãi đỗ ý tưởng | `docs/tran-thu/BAI-DO.md` | Ý tưởng hay nhưng chưa làm; chỉ mở lại khi chủ dự án đồng ý |
-| GDD trình bày (Claude Doc) | link trong DESIGN.md | Bản đọc cho người; **có phần cũ đã lỗi thời**, luôn đối chiếu DESIGN.md |
-| Bản chơi thử | `games/tran-thu/index.html` | Có thể đi sau thiết kế; xem phiên bản trong NHAT-KY.md |
+| Bản nháp chờ duyệt | `docs/tran-thu/nhap/` | Chốt xong thì chuyển vào `thiet-ke/` |
+| Đo cân bằng | `docs/tran-thu/do-luong/`, `tools/budget/` | Phương pháp và số liệu bot |
+| Lưu trữ | `docs/tran-thu/luu-tru/` | Thiết kế cũ, không còn hiệu lực |
+| Bản chơi thử | `games/tran-thu/index.html` | Phiên bản xem trong NHAT-KY.md |
 
-Mỗi khi chốt một quyết định: ghi vào `DESIGN.md` (sửa phần liên quan) **và** thêm một dòng vào `NHAT-KY.md`.
+Mỗi khi chốt một quyết định: sửa file thiết kế liên quan, thêm một dòng vào `NHAT-KY.md` **và** `QUYET-DINH.md`. Phần thiết kế bị thay thì chuyển sang `luu-tru/THIET-KE-CU.md`, không để lẫn bản cũ với bản mới.
 
 ## Cách làm việc với chủ dự án
 

@@ -1,6 +1,6 @@
 # Path of Infinity · Năm ý tưởng vật phẩm để bàn lần lượt
 
-Bản nháp 19/12/2026. Món 1 đã chốt loại vật phẩm, cách chọn đấu sĩ và điều kiện thắng. Tên và phần thưởng vẫn đang bàn. Bản 0.103.0 đã đưa món đầu vào chơi thử theo [DESIGN](DESIGN.md#vật-phẩm-khiêu-chiến--01030). Bốn ý tưởng còn lại chưa triển khai.
+Bản nháp 19/12/2026. Món 1 đã chốt loại vật phẩm, cách chọn đấu sĩ và điều kiện thắng. Tên và phần thưởng vẫn đang bàn. Bản 0.103.0 đã đưa món đầu vào chơi thử theo [DESIGN](../thiet-ke/VAT-PHAM.md#sinh-tử-chiến-thư-chốt-luật-1912-thưởng-thử-01030). Bốn ý tưởng còn lại chưa triển khai.
 
 ## 1. Sinh Tử Chiến Thư · tên tạm
 
@@ -37,7 +37,7 @@ Người dùng giữ chuông trước. Khi người giữ gây sát thương tr�
 
 > *“Hai quân cùng dựng một ngọn cờ, đến cuối cùng chỉ một bên được mang về.”*
 
-**[Huyết Sát Kỳ · ý tưởng cho boss tương lai](BAI-DO.md#huyết-sát-kỳ)** — Cắm cờ giữa chiến trường. Mỗi khi một đơn vị bất kỳ mất máu, máu của đơn vị đó vẽ thêm một phần trận pháp dưới chân cờ.
+**[Huyết Sát Kỳ · ý tưởng cho boss tương lai](../BAI-DO.md#huyết-sát-kỳ)** — Cắm cờ giữa chiến trường. Mỗi khi một đơn vị bất kỳ mất máu, máu của đơn vị đó vẽ thêm một phần trận pháp dưới chân cờ.
 
 **Bản nháp Tụ Huyết khi còn là vật phẩm** — Cứ một máu thực mất thì cờ tích một điểm, tối đa 12. Khiên hấp thụ hết đòn thì cờ không nhận gì. Hiện số máu tích được trên cờ. Ngay khi cờ có máu, bất kỳ đơn vị nào của cả hai phe cũng có thể dùng lượt của mình để nhổ cờ và tự hồi bằng số điểm đã tích, tối đa đến đầy máu. Trận pháp tan ngay khi có người nhổ cờ. Cần cân nhắc chi phí cắm cờ và cách AI quyết định giành cờ.
 

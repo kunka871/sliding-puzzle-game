@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const root=process.argv[2]||path.resolve(__dirname,'../../..');
+const root=process.argv[2]||path.resolve(__dirname,'../../../..');
 const url='https://game.test';
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium'});
@@ -12,7 +12,7 @@ const url='https://game.test';
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
     await p.route(url+'/**',r=>r.fulfill({path:root.endsWith('.html')?root:path.join(root,new URL(r.request().url()).pathname)}));
-    await p.goto(url+(process.argv[2]?'/index.html':'/docs/tran-thu/vat-pham/index.html'));
+    await p.goto(url+(process.argv[2]?'/index.html':'/docs/tran-thu/luu-tru/vat-pham-mau/index.html'));
     await p.evaluate(()=>document.fonts.ready);
     const byAction=k=>p.locator('[data-do="'+k+'"]');
     async function tap(...steps){for(const step of steps)await byAction(step).tap()}

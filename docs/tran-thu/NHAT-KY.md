@@ -1,55 +1,59 @@
 # Nhật ký · Path of Infinity
 
-Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + sửa `DESIGN.md`.
+Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử mới: một dòng ở đây, và sửa file thiết kế liên quan ([DESIGN.md](DESIGN.md) hoặc [thiet-ke/](thiet-ke/)). Quyết định của chủ dự án từ 20/12 ghi thêm ở [sổ chốt](QUYET-DINH.md).
 
 ## Quyết định thiết kế
 
 ### 2026-12-20
+- **Dọn tài liệu** · Tách DESIGN.md thành tổng quan và sáu file chủ đề trong `thiet-ke/`, gắn nhãn [Chốt] / [Thử] / [Mở]. Phần lỗi thời chuyển vào `luu-tru/` (kèm bản chụp DESIGN.md cũ), bản nháp chờ duyệt vào `nhap/`, đo cân bằng vào `do-luong/`. Thêm [README](README.md) làm mục lục. Bãi đỗ gộp thành một bảng.
+- **Trang bị 18/12** · Ghi đầy đủ ba loại vật phẩm, luật ô đồ, sáu trang bị chung, Hoán Cốt Đan và các chỉnh sửa 19/12 vào [Vật phẩm](thiet-ke/VAT-PHAM.md).
+- **Gộp code** · main lên v1.0.2 kèm công cụ đo `tools/budget` (PR #9, #10). Đóng PR #1–#8, #11, #12.
+- **Phân làn mới** · Claude xây code game, bàn cơ chế, đo cân bằng, build APK. Codex lo asset và kiểm chéo một chiều code của Claude; cùng bàn cơ chế khi gặp tình huống khó hoặc cần thêm ý kiến. Chủ dự án chốt trong chat. Xem [sổ chốt](QUYET-DINH.md).
 - **v1.0.2 (65)** · Bỏ tăng Công theo tầng, chỉ tăng máu quái thường và tinh anh từ 0% tới 30% ở tầng 9. Giữ hai boss, trang bị, kỹ năng và nguồn hồi phục như v1.0.1.
 - **v1.0.1 (64)** · Chọn một trong hai món sau trận. Thử giảm 75% trọng số món đã sở hữu, cho cả hai món vừa hiện nghỉ một lần thưởng. Giữ xác suất 8% cho đan trên cả cặp đủ điều kiện. Chưa đổi Lôi Kiếp.
 - **Path of Infinity v1.0.0 (63)** · Tên và mốc phiên bản tạm cho bản duyệt, nối tiếp Luân Hồi Đạo 0.103.0. Giữ thư mục, mã gói và khóa lưu.
-- **Thử chuẩn hóa** · [Công nguyên, công thức chung và bảng so sánh](DESIGN.md#quy-tắc-thử-v100). Thử Sĩ khí +1 Công, Huyết Khế +2 Công, Thị Huyết +2 Công mỗi lượt. Giữ Kim Lôi Giáp và Ấn Kim để đánh giá riêng.
+- **Thử chuẩn hóa** · [Công nguyên, công thức chung và bảng so sánh](thiet-ke/CHIEN-DAU.md#2-công-thức-sát-thương-và-làm-tròn-v100-thử). Thử Sĩ khí +1 Công, Huyết Khế +2 Công, Thị Huyết +2 Công mỗi lượt. Giữ Kim Lôi Giáp và Ấn Kim để đánh giá riêng.
 - **Bảo Giám** · Đã áp dụng quyết định chỉ giảm 20% khi có ít nhất hai đích hợp lệ. Mỗi đợt chia giữ đủ tổng sát thương đã làm tròn trước Khiên.
 
 ### 2026-12-19
 - **0.103.0 · Giữ ngân sách** — Chuyển 10% điểm Công đã giảm của bốn quái thường và hai tinh anh sang Máu trước thưởng tộc và tăng tầng. Giữ nguyên boss.
-- **0.103.0 · 15 vật phẩm** — Thêm Sa Lậu, Đăng, Lệnh và Sinh Tử Chiến Thư vào vòng rơi. Các thông số thử và quyết đấu xem [DESIGN](DESIGN.md#trang-bị-kích-hoạt-và-sinh-mệnh-đăng--01030). Giữ Mãnh Sư 7 Khiên cho Huyết Luyện, 6 cho tướng khác.
+- **0.103.0 · 15 vật phẩm** — Thêm Sa Lậu, Đăng, Lệnh và Sinh Tử Chiến Thư vào vòng rơi. Các thông số thử và quyết đấu xem [DESIGN](thiet-ke/VAT-PHAM.md#7-trang-bị-kích-hoạt-thử-01030). Giữ Mãnh Sư 7 Khiên cho Huyết Luyện, 6 cho tướng khác.
 - **Review Claude · PR #6** — Sửa thời điểm giải cứu và tính trang bị ở tia đầu lượt, trống khi hạ mồi, sát thương kết liễu, Giáp và Thương khi bị nuốt. Tiềm Long chỉ thêm một lượt. Tia lan của Ấn Lôi do đồng đội dùng vẫn cấp trống hoặc kích Lôi Thú.
 - **0.102.1 · Huyết Luyện** — Hút máu cơ bản 25%, sau thưởng Quỷ là 30%. Toái Cốt chỉ đánh một địch ở mọi mức Chiến Ý. Giữ luật Bảo Giám, Ấn Lôi và Chiến Khôi.
 - **0.102.1 · Quái thường và tinh anh** — Thử giảm 10% sát thương gốc, giữ máu, tốc, tăng trưởng theo tầng và thông số boss. Giữ nguyên Lôi Kiếp, Lôi Thú và cách rơi 11 món để đánh giá riêng.
-- **[0.102.0 · Dưỡng thương](DESIGN.md#dưỡng-thương)** — Đổi quân số lấy hồi phục. Một tướng nghỉ trọn trận, khi đội thắng trở lại với 70% máu tối đa sau trang bị, làm tròn gần nhất và giữ tài nguyên cá nhân. Không hồi sinh tướng đã gục.
+- **[0.102.0 · Dưỡng thương](thiet-ke/CHIEN-DAU.md#8-dưỡng-thương-thử-01020)** — Đổi quân số lấy hồi phục. Một tướng nghỉ trọn trận, khi đội thắng trở lại với 70% máu tối đa sau trang bị, làm tròn gần nhất và giữ tài nguyên cá nhân. Không hồi sinh tướng đã gục.
 - **0.101.1 · Huyết Quỷ Chiến Khôi** — Giới hạn Khiên từ hồi dư ở 100% máu tối đa hiện tại trong trận và qua trận. Hoán Cốt giảm còn 12 máu thì giữ tối đa 12 Khiên từ mũ. Vô Ảnh và Lục Thiểm giữ nguyên chỉ số.
 - **0.101.0 · Lôi Thú** — Lôi Kiếp chủ động và Chưởng Tâm Lôi cùng dùng trống. Thử Kim Lôi Thần Khí hai dạng, Âm Dương Lôi Hoàn, Lôi Thú Di Cổ, Huyết Quỷ Chiến Khôi và Huyết Quỷ Cổ Thư. Có trận thử trong Cài đặt. Chân thân bỏ sáu trống trên lưng, bộ đếm vẫn hiện trên giao diện.
-- **[Âm Dương Lôi Hoàn](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Đổi độ bền Khiên lấy tốc độ tích trống. Tạm tính mỗi lần Thương kích hoạt hao 25% Khiên ban đầu, hai lần hao một nửa.
-- **[Kim Lôi Thần Khí](DESIGN.md#kim-lôi-thần-khí)** — Chốt giới hạn riêng cho Giáp và Thương, mỗi hiệu ứng kích hoạt tối đa một lần mỗi lượt, kể cả đòn nhiều nhát và phản ứng dây chuyền.
-- **[Lôi Thú Di Cổ](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Gác hướng đấu sĩ, thử hướng cường hóa đòn đánh thường thành nhiều tia sét khi đủ 6 trống. Số tia, hệ số và cách tiêu trống còn đang bàn.
-- **[Lôi Thú Di Cổ](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Đổi hướng chân thân Lục Thiểm sang đấu sĩ nhiều máu, đánh diện rộng. Đang bàn cách giữ trống để phòng thủ và xả trống để tấn công.
+- **[Âm Dương Lôi Hoàn](thiet-ke/VAT-PHAM.md#lục-thiểm)** — Đổi độ bền Khiên lấy tốc độ tích trống. Tạm tính mỗi lần Thương kích hoạt hao 25% Khiên ban đầu, hai lần hao một nửa.
+- **[Kim Lôi Thần Khí](thiet-ke/NHAN-VAT.md)** — Chốt giới hạn riêng cho Giáp và Thương, mỗi hiệu ứng kích hoạt tối đa một lần mỗi lượt, kể cả đòn nhiều nhát và phản ứng dây chuyền.
+- **[Lôi Thú Di Cổ](thiet-ke/VAT-PHAM.md#lục-thiểm)** — Gác hướng đấu sĩ, thử hướng cường hóa đòn đánh thường thành nhiều tia sét khi đủ 6 trống. Số tia, hệ số và cách tiêu trống còn đang bàn.
+- **[Lôi Thú Di Cổ](thiet-ke/VAT-PHAM.md#lục-thiểm)** — Đổi hướng chân thân Lục Thiểm sang đấu sĩ nhiều máu, đánh diện rộng. Đang bàn cách giữ trống để phòng thủ và xả trống để tấn công.
 - **[Custom](BAI-DO.md)** — Ghi ý tưởng thử các tổ hợp hiếm trong chế độ tùy chỉnh sau này, tách kết quả khỏi tiến trình chính.
-- **[Trang bị riêng Lục Thiểm](DESIGN.md#trang-bị-riêng-của-lục-thiểm)** — Giữ ý tưởng Âm Dương Lôi Hoàn để cân chỉnh. Đang tìm món thứ hai đổi hẳn cách chơi.
-- **[Kim Lôi Thần Khí](DESIGN.md#kim-lôi-thần-khí)** — Chốt tên chiêu 1 của Lục Thiểm. Chọn đồng minh dùng Kim Lôi Giáp, chọn địch dùng Kim Lôi Thương. Đánh thường giữ mức 1 trống.
-- **[Lôi Kiếp chủ động](DESIGN.md#lôi-kiếp-chủ-động)** — Nút riêng khi đủ 6 trống, dùng mất lượt. Sáu nhịp đánh toàn bộ địch, mỗi nhịp 30% sát thương cơ bản trên mỗi địch. Đang chọn hình ảnh sét.
+- **[Trang bị riêng Lục Thiểm](thiet-ke/VAT-PHAM.md#lục-thiểm)** — Giữ ý tưởng Âm Dương Lôi Hoàn để cân chỉnh. Đang tìm món thứ hai đổi hẳn cách chơi.
+- **[Kim Lôi Thần Khí](thiet-ke/NHAN-VAT.md)** — Chốt tên chiêu 1 của Lục Thiểm. Chọn đồng minh dùng Kim Lôi Giáp, chọn địch dùng Kim Lôi Thương. Đánh thường giữ mức 1 trống.
+- **[Lôi Kiếp chủ động](thiet-ke/NHAN-VAT.md)** — Nút riêng khi đủ 6 trống, dùng mất lượt. Sáu nhịp đánh toàn bộ địch, mỗi nhịp 30% sát thương cơ bản trên mỗi địch. Đang chọn hình ảnh sét.
 - **Lục Thiểm** — Bàn hướng dùng mục tiêu chính gần nhất để điều khiển Lôi Kiếp ngay trong bộ kỹ năng gốc. Đề xuất chia lại sát thương và thêm hiệu ứng cho Chưởng Tâm Lôi khi đánh tiếp cùng đích. Chưa chốt.
 - **Lục Thiểm** — Ghi nhận khó đọc sát thương Lôi Kiếp và khó điều hướng. Đang bàn hiển thị số cộng dồn từng mục tiêu và trang bị Dẫn Lôi Châm, chưa thay đổi gameplay.
-- **[Huyết Quỷ Cổ Thư](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Chốt tên bí kíp riêng của Huyết Luyện. Chọn [lời dẫn](MO-TA-TRANG-BI.md) về niềm tin của Quỷ tộc thời thượng cổ rằng muốn sống lâu hơn phải đoạt lấy sinh mệnh của kẻ khác.
-- **[Trang bị riêng Huyết Luyện](DESIGN.md#trang-bị-riêng-của-huyết-luyện)** — Ghi nháp Chiến Khôi chuyển hồi dư thành giáp giữ qua trận và bí kíp bỏ thế Thủ để tăng hút máu, mở đòn 200% sau đánh thường. Chờ duyệt luật chi tiết và thử cân bằng.
-- **[Đồng Quy Ấn](VAT-PHAM-KHIEU-CHIEN.md)** — Gác bản cũ. Đề xuất bảo vệ một đồng đội khi địch tung đòn kết liễu, chưa chốt.
+- **[Huyết Quỷ Cổ Thư](thiet-ke/VAT-PHAM.md#huyết-luyện)** — Chốt tên bí kíp riêng của Huyết Luyện. Chọn [lời dẫn](nhap/MO-TA-TRANG-BI.md) về niềm tin của Quỷ tộc thời thượng cổ rằng muốn sống lâu hơn phải đoạt lấy sinh mệnh của kẻ khác.
+- **[Trang bị riêng Huyết Luyện](thiet-ke/VAT-PHAM.md#huyết-luyện)** — Ghi nháp Chiến Khôi chuyển hồi dư thành giáp giữ qua trận và bí kíp bỏ thế Thủ để tăng hút máu, mở đòn 200% sau đánh thường. Chờ duyệt luật chi tiết và thử cân bằng.
+- **[Đồng Quy Ấn](nhap/VAT-PHAM-KHIEU-CHIEN.md)** — Gác bản cũ. Đề xuất bảo vệ một đồng đội khi địch tung đòn kết liễu, chưa chốt.
 - **[Huyết Sát Kỳ](BAI-DO.md#huyết-sát-kỳ)** — Trận pháp máu quá mạnh cho vật phẩm. Lưu bốn hướng cho boss về sau, chưa chốt hiệu ứng.
-- **[Phá Quân Kỳ](VAT-PHAM-KHIEU-CHIEN.md)** — Bàn hướng trận pháp hình thành mỗi khi có người mất máu. Giữ các phương án cũ để so sánh.
-- **[Vật phẩm khiêu chiến](VAT-PHAM-KHIEU-CHIEN.md)** — Gác Đoạt Hồn Linh vì liên kết rườm rà và thời gian chờ dài. Chuyển sang Phá Quân Kỳ.
-- **[Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md)** — Cho phép khiêu chiến cả miniboss và boss cuối Act, kể cả khi boss đứng một mình.
-- **[Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md)** — Chốt vật phẩm tiêu hao. Mỗi cuộc quyết đấu dùng hết một phong thư, dù thắng hay thua. Có thư khác thì được cử lại cùng đấu sĩ.
-- **Thư khiêu chiến** — Mỗi bên chọn kín một đấu sĩ. AI xét cơ hội thắng mà không biết người chơi chọn ai. Tốc cao ra đòn trước, người thua chết. Phe thắng có thưởng, đang cân nhắc [Sĩ khí](VAT-PHAM-KHIEU-CHIEN.md).
-- **Vật phẩm khiêu chiến** — Lưu [năm ý tưởng](VAT-PHAM-KHIEU-CHIEN.md). Bàn món đầu theo hướng thư khiêu chiến buộc vào mũi tên, điều kiện thắng dễ hiểu.
+- **[Phá Quân Kỳ](nhap/VAT-PHAM-KHIEU-CHIEN.md)** — Bàn hướng trận pháp hình thành mỗi khi có người mất máu. Giữ các phương án cũ để so sánh.
+- **[Vật phẩm khiêu chiến](nhap/VAT-PHAM-KHIEU-CHIEN.md)** — Gác Đoạt Hồn Linh vì liên kết rườm rà và thời gian chờ dài. Chuyển sang Phá Quân Kỳ.
+- **[Chiến Thư](nhap/VAT-PHAM-KHIEU-CHIEN.md)** — Cho phép khiêu chiến cả miniboss và boss cuối Act, kể cả khi boss đứng một mình.
+- **[Chiến Thư](nhap/VAT-PHAM-KHIEU-CHIEN.md)** — Chốt vật phẩm tiêu hao. Mỗi cuộc quyết đấu dùng hết một phong thư, dù thắng hay thua. Có thư khác thì được cử lại cùng đấu sĩ.
+- **Thư khiêu chiến** — Mỗi bên chọn kín một đấu sĩ. AI xét cơ hội thắng mà không biết người chơi chọn ai. Tốc cao ra đòn trước, người thua chết. Phe thắng có thưởng, đang cân nhắc [Sĩ khí](nhap/VAT-PHAM-KHIEU-CHIEN.md).
+- **Vật phẩm khiêu chiến** — Lưu [năm ý tưởng](nhap/VAT-PHAM-KHIEU-CHIEN.md). Bàn món đầu theo hướng thư khiêu chiến buộc vào mũi tên, điều kiện thắng dễ hiểu.
 - **Tiên Phong Lệnh** — Tạm chốt hồi 2, 4, 6, 8… lượt theo số lần dùng trong trận. Sang trận mới đặt lại số lần dùng, giữ thời gian hồi còn lại. Hình tượng lệnh bài cổ xưa có hoa văn chạm khắc. Cân bằng sau.
 - **Tiên Phong Lệnh** — Đổi tên Nhượng Tiên Phù, dùng hình lệnh bài. Người nhường được tính là Bỏ lượt. Đưa lượt đang chờ của người nhận lên đầu, xóa mốc cũ và giữ thứ tự mới. Lượt kế tính theo Tốc từ thời điểm hành động mới.
 - **Nhượng Tiên Phù** — Phương án A ban đầu, đã được thay thế bằng quy tắc Tiên Phong Lệnh ở trên. Tốn hành động của người nhường, đồng đội hành động ngay và giữ lượt gốc. Cho phép nhiều người nhường cùng một chủ lực. Các chi tiết còn lại chờ duyệt.
-- **Sinh Mệnh Đăng** — Đổi tên Hoãn Tử Đăng. Đèn đốt sinh mệnh của người đeo. Lưu [mô tả nháp](MO-TA-TRANG-BI.md) để duyệt cùng đợt.
+- **Sinh Mệnh Đăng** — Đổi tên Hoãn Tử Đăng. Đèn đốt sinh mệnh của người đeo. Lưu [mô tả nháp](nhap/MO-TA-TRANG-BI.md) để duyệt cùng đợt.
 - **Quy Nhất Châu** — Tạm cất vào [Bãi đỗ](BAI-DO.md) đến khi có thêm tướng. Giữ cả ba hướng thiết kế để duyệt sau.
-- **Mô tả trang bị** — Đặt lời dẫn thần bí trước tác dụng, bỏ tên riêng của thao tác kích hoạt. Lưu [năm bản nháp](MO-TA-TRANG-BI.md) để duyệt lại cùng đợt.
+- **Mô tả trang bị** — Đặt lời dẫn thần bí trước tác dụng, bỏ tên riêng của thao tác kích hoạt. Lưu [năm bản nháp](nhap/MO-TA-TRANG-BI.md) để duyệt lại cùng đợt.
 
 ### 2026-12-18
 - **0.100.0 · Hành trang trong run** — Ghép sáu trang bị và Hoán Cốt Đan vào thưởng trận, bản đồ, Nghỉ chân, lưu run, chiến đấu và dự báo. Dùng thang số hiện tại. Xem thông số thử trong DESIGN.
-- **Hành trang · bản mẫu riêng** — Các nhẫn lấy chung mốc từ đơn vị sống chậm nhất không đeo nhẫn. Mặt sư tử chạm nổi thấp sát thân hộ uyển. [Đánh giá và hướng dẫn](vat-pham/README.md).
+- **Hành trang · bản mẫu riêng** — Các nhẫn lấy chung mốc từ đơn vị sống chậm nhất không đeo nhẫn. Mặt sư tử chạm nổi thấp sát thân hộ uyển. [Đánh giá và hướng dẫn](luu-tru/vat-pham-mau/README.md).
 - **0.99.9 · Khóa ngang** — Giữ sensorLandscape cho APK. Bỏ bố cục dọc trên web, chỉ hiện lời nhắc xoay ngang khi màn hình dọc. Kiểm tra xoay giữa lúc xem trước đòn đánh.
 - **0.99.8 · Giao diện** — Làm rõ lượt, chiêu chọn, hồi chiêu và dự báo máu. Dùng biểu tượng nét cho Vô Ảnh. Chỉnh bản đồ, cụm Đội hình, trang chủ và cài đặt. Giữ nguyên cơ chế và vật phẩm.
 - **0.99.7 · Giao diện chiến đấu** — Thay tên hành vi trên đầu quái bằng biểu tượng chạm được. Bảng chi tiết tách hành vi, hiệu ứng và kỹ năng, đọc được cả dự báo. Điều chỉnh sân và nút theo tỷ lệ màn hình, thêm bố cục dọc trên web. Giữ nguyên luật chiến đấu.
@@ -278,29 +282,31 @@ Mới nhất ở trên. Mỗi quyết định chốt: một dòng ở đây + s�
 
 ## Phiên bản bản chơi thử
 
+Bảng này dừng ở 0.77. Từ 0.78 trở đi, mỗi bản ghi ở phần Quyết định thiết kế theo ngày (in đậm số bản).
+
 | Bản | Ngày | Nội dung |
 |---|---|---|
-| 0.41 | 12/12 | Ấn nhận ngẫu nhiên 0–2 mỗi trận. **Vẫn dùng luật vị trí cũ, chưa theo DESIGN.md** |
-| 0.5 | 13/12 | **Viết lại theo luật mới (DESIGN.md).** Sân thử Blight: Blight một mình đấu Sói Xám, Lợn Lòi, Tinh Linh Gió. Timeline lượt theo Tốc (8 lượt, khoảng cách thật), ý định quái, Thối rữa, tàng hình dính đòn diện rộng, Linh miễn Thối rữa và +20% nguyên tố. Ảnh Blight tách nền. Số liệu quái tạm; bot: chỉ đánh thường thì thua, đánh tối ưu thắng còn 8/30 máu. Bản 0.41 (luật cũ) còn trong lịch sử git |
-| 0.51 | 13/12 | Sân đấu 2.5D: nền trời đêm, mặt đất phối cảnh, nhân vật đứng trên đất có bóng đổ, xa nhỏ gần to. Blight lao tới chém từng mục tiêu (vệt chém tím), Lốc xoáy có hiệu ứng gió, rung màn hình khi trúng đòn. Quái dính Thối rữa có quầng tím loang dưới chân. Quái vẫn là emoji |
-| 0.6 | 13/12 | Màn hình xoay ngang, mình trái quái phải, bỏ khung thẻ; thanh máu nổi trên đầu, nút chiêu tròn. Ảnh Blight "sống": thở, đung đưa, mũ áo lay; ra đòn nén người rồi bật tới; trúng đòn nháy sáng, giật lùi. Quái (emoji) cũng thở/bay lơ lửng. Bộ build APK thêm tuỳ chọn ORIENT |
-| 0.61 | 13/12 | Cân lại kích thước: Blight nhỏ lại (54% chiều cao màn hình), quái to lên (25–27%) |
-| 0.62 | 14/12 | Thay Lợn Lòi bằng Mê Vụ Lữ Khách (ảnh thật, 24/3.6/3.6, mỗi lượt thứ 3 chém 200%). Linh không còn miễn Thối rữa, chỉ +5%/tầng |
-| 0.63 | 14/12 | Trận thử toàn lính chương 1: Giáp Trùng + 2 Quỷ Nha + Lữ Khách (bỏ Sói, Lốc xoáy). Cài Khiên (chặn sát thương trước máu, cộng dồn). Bot: đánh thường 0/300; bot có chiến thuật thắng 300/300, còn trung bình 6/30 máu |
-| 0.64 | 14/12 | Thay ảnh Quỷ Nha bản mới (mỏ quạ thẳng hơn, khói sương) |
-| 0.65 | 14/12 | Thu nhỏ mọi nhân vật còn một nửa (Blight 27% chiều cao màn hình), sắp lại đội hình giữa sân |
-| 0.66 | 14/12 | Bố cục sân 5 ô, 2 hàng ngang mỗi bên (chỉ hiển thị) |
-| 0.67 | 14/12 | Thêm Mê Vụ Phong Linh (ảnh tạm). Trận thử: mỗi lính 1 con (Giáp Trùng, Lữ Khách, Phong Linh hàng trước; Quỷ Nha hàng sau). Bot: đánh thường 0/300; có chiến thuật 300/300, còn trung bình 8/30 máu. 5 con thì bot có chiến thuật thua 300/300 |
-| 0.68 | 14/12 | Ảnh thật cho Mê Vụ Phong Linh / Mistbound Razor |
-| 0.69 | 14/12 | Nền trận đổi sang rừng sương (vẽ bằng code, tạm thời): tông xám xanh rêu dịu mắt, sương trôi chậm |
-| 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
-| 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
-| 0.72 | 14/12 | Thêm tinh anh 1 Thạch Tâm (khiên hồi 7 mỗi lượt, Địa chấn khi vỡ khiên, bị khoá bởi 3 tầng Thối rữa). Đội hình ngẫu nhiên: 50% trận 4 lính, 50% trận tinh anh (tạm để Thạch Tâm đứng riêng vì Blight đánh một mình). Bot: trận tinh anh thắng 400/400, còn ~17/30 máu |
 | 0.77 | 14/12 | Giao diện màn chiến đấu làm lại lượt 1: font Be Vietnam Pro + Cormorant SC (đóng gói sẵn, chạy offline); thanh thứ tự lượt có khung, chân dung viền xanh/đỏ; thanh máu có số, vệt trắng tụt chậm khi mất máu, vạch khiên xanh (khiên Lôi vàng); trạng thái thành nhãn nhỏ; ý định quái là nhãn đỏ có sát thương dự kiến và mục tiêu; bảng trên đầu tự né nhau; thẻ "Lượt của …" có chân dung kèm nhật ký; nút chiêu viền vàng; số sát thương to, viền đen, nảy ra; viền tối quanh màn hình; nút ⚙ (tiếp tục, đánh lại, thử nhận Ấn) thay nút 🧪. Huyết Luyện 40/6/6 |
 | 0.76 | 14/12 | Đủ đội 3 tướng: thêm Huyết Luyện Quỷ (tên tạm, Quỷ tộc). Nút Vào/Ra thế Bất Hoại (miễn phí 1 lần mỗi lượt): đổi ảnh hạ tấn, quầng đỏ, quái chuyển mục tiêu sang nó, bị đánh thì "Phản!" lao lên đánh trả 50%; Toái Cốt 200% ngoài thế; hút máu 20%. Quỷ tộc: hồi máu và khiên nhận vào +20%. Trận lính 5 con, tinh anh + 3 lính. Bot khôn mất ~11% (lính), ~33% (Thạch Tâm), ~15% (Misthound) |
 | 0.75 | 14/12 | Thêm tinh anh 2 Mê Vụ Liệp Khuyển (Misthound): Thị Huyết (mỗi lượt +50% sát thương, quầng đỏ lớn dần, 🩸×n), Vụ Ảnh (đòn đầu chỉ 1 sát thương, sương dưới chân, loé bóng mờ khi gạt). Trận tinh anh chọn ngẫu nhiên Thạch Tâm hoặc Misthound. Sét Lục Thiểm làm lại: đánh thường = gõ trống + cầu sét bay; Chưởng Tâm Lôi = tụ sét lòng bàn tay rồi tia sét to nhiều luồng, nổ sáng, rung mạnh; Lôi Kiếp = cột sét từ trời, tia lửa văng. Đổi chữ Thú → Yêu; Quỷ Nha tạm "Chưa xếp" tộc |
 | 0.74 | 14/12 | Đội 2 tướng: thêm Lôi Chỉ Lục Thiểm (ảnh tạm bản 1). Đủ bộ chiêu: Lôi Kiếp (thanh 6 trống, đủ thì 6 tia sét + đội nhận Ấn Lôi), Lôi Thần Thủ Hộ (khiên phản sét, chạm đồng minh để chọn), Chưởng Tâm Lôi (150% + nảy 25%). Hiệu ứng sét: tia zigzag phát sáng có nhánh, chớp màn hình khi Lôi Kiếp, tia lửa khi trúng, bong bóng khiên. Quái nhắm tướng ít máu nhất (hiện →biểu tượng trong ý định). Trận tinh anh ghép thêm 1 lính |
 | 0.73 | 14/12 | Thêm hệ nguyên tố và Ấn hệ: đếm đòn cùng hệ trên đầu mỗi con (vd 🌪️2/3), đủ 3 thì phe gây đòn nhận Ấn; người chơi bấm nút Ấn để gắn vào đòn sắp đánh; hết lượt còn 2 Ấn thì hiện bảng chọn giữ 1; quái dùng Ấn ngay đòn kế tiếp, hiện "Địch giữ" góc phải. Phong Linh hệ Phong, Thạch Tâm hệ Thổ. Nút thử 🧪 cho Blight nhận 1 Ấn ngẫu nhiên (Blight vật lý nên tự không tạo được) |
+| 0.72 | 14/12 | Thêm tinh anh 1 Thạch Tâm (khiên hồi 7 mỗi lượt, Địa chấn khi vỡ khiên, bị khoá bởi 3 tầng Thối rữa). Đội hình ngẫu nhiên: 50% trận 4 lính, 50% trận tinh anh (tạm để Thạch Tâm đứng riêng vì Blight đánh một mình). Bot: trận tinh anh thắng 400/400, còn ~17/30 máu |
+| 0.71 | 14/12 | Sửa tận gốc lỗi "kẹt hình": hiệu ứng vết chém có lúc tính ra bán kính âm làm vòng vẽ màn hình chết (hình đứng im, trận vẫn chạy). Chặn giá trị âm; vòng vẽ tự chạy tiếp dù một khung lỗi; hoạt ảnh lao tới/lùi về tính theo đồng hồ |
+| 0.70 | 14/12 | Sửa lỗi quái bị kẹt ở vị trí lao tới (hai hoạt ảnh giành nhau): hoạt ảnh mới huỷ hoạt ảnh cũ cùng thuộc tính, cuối lượt kéo mọi con về chỗ, đầu lượt quái đặt lại tư thế |
+| 0.69 | 14/12 | Nền trận đổi sang rừng sương (vẽ bằng code, tạm thời): tông xám xanh rêu dịu mắt, sương trôi chậm |
+| 0.68 | 14/12 | Ảnh thật cho Mê Vụ Phong Linh / Mistbound Razor |
+| 0.67 | 14/12 | Thêm Mê Vụ Phong Linh (ảnh tạm). Trận thử: mỗi lính 1 con (Giáp Trùng, Lữ Khách, Phong Linh hàng trước; Quỷ Nha hàng sau). Bot: đánh thường 0/300; có chiến thuật 300/300, còn trung bình 8/30 máu. 5 con thì bot có chiến thuật thua 300/300 |
+| 0.66 | 14/12 | Bố cục sân 5 ô, 2 hàng ngang mỗi bên (chỉ hiển thị) |
+| 0.65 | 14/12 | Thu nhỏ mọi nhân vật còn một nửa (Blight 27% chiều cao màn hình), sắp lại đội hình giữa sân |
+| 0.64 | 14/12 | Thay ảnh Quỷ Nha bản mới (mỏ quạ thẳng hơn, khói sương) |
+| 0.63 | 14/12 | Trận thử toàn lính chương 1: Giáp Trùng + 2 Quỷ Nha + Lữ Khách (bỏ Sói, Lốc xoáy). Cài Khiên (chặn sát thương trước máu, cộng dồn). Bot: đánh thường 0/300; bot có chiến thuật thắng 300/300, còn trung bình 6/30 máu |
+| 0.62 | 14/12 | Thay Lợn Lòi bằng Mê Vụ Lữ Khách (ảnh thật, 24/3.6/3.6, mỗi lượt thứ 3 chém 200%). Linh không còn miễn Thối rữa, chỉ +5%/tầng |
+| 0.61 | 13/12 | Cân lại kích thước: Blight nhỏ lại (54% chiều cao màn hình), quái to lên (25–27%) |
+| 0.6 | 13/12 | Màn hình xoay ngang, mình trái quái phải, bỏ khung thẻ; thanh máu nổi trên đầu, nút chiêu tròn. Ảnh Blight "sống": thở, đung đưa, mũ áo lay; ra đòn nén người rồi bật tới; trúng đòn nháy sáng, giật lùi. Quái (emoji) cũng thở/bay lơ lửng. Bộ build APK thêm tuỳ chọn ORIENT |
+| 0.51 | 13/12 | Sân đấu 2.5D: nền trời đêm, mặt đất phối cảnh, nhân vật đứng trên đất có bóng đổ, xa nhỏ gần to. Blight lao tới chém từng mục tiêu (vệt chém tím), Lốc xoáy có hiệu ứng gió, rung màn hình khi trúng đòn. Quái dính Thối rữa có quầng tím loang dưới chân. Quái vẫn là emoji |
+| 0.5 | 13/12 | **Viết lại theo luật mới (DESIGN.md).** Sân thử Blight: Blight một mình đấu Sói Xám, Lợn Lòi, Tinh Linh Gió. Timeline lượt theo Tốc (8 lượt, khoảng cách thật), ý định quái, Thối rữa, tàng hình dính đòn diện rộng, Linh miễn Thối rữa và +20% nguyên tố. Ảnh Blight tách nền. Số liệu quái tạm; bot: chỉ đánh thường thì thua, đánh tối ưu thắng còn 8/30 máu. Bản 0.41 (luật cũ) còn trong lịch sử git |
+| 0.41 | 12/12 | Ấn nhận ngẫu nhiên 0–2 mỗi trận. **Vẫn dùng luật vị trí cũ, chưa theo DESIGN.md** |
 | 0.4 | 12/12 | 5 quân, 5 địch, 2 trùm, 5 Ấn, màn chọn trận, bot chạy mọi kiểu trận |
 | 0.3 | 07/12 | Base 3 đấu 3, lượt theo Tốc, tầm đánh 1/2/3, hộp cát và bot |
 | 0.2 | 07/12 | Góc nhìn nghiêng, hiệu ứng |

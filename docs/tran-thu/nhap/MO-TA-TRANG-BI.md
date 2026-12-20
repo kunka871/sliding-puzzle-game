@@ -1,6 +1,6 @@
 # Mô tả trang bị · Bản nháp chờ duyệt
 
-Lưu ngày 19/12/2026 để duyệt lại cùng đợt biên tập vật phẩm. Các chi tiết trong lời dẫn vẫn là gợi ý cho cốt truyện. Khi duyệt phần tác dụng, đối chiếu với [thiết kế hiện hành](DESIGN.md).
+Lưu ngày 19/12/2026 để duyệt lại cùng đợt biên tập vật phẩm. Các chi tiết trong lời dẫn vẫn là gợi ý cho cốt truyện. Khi duyệt phần tác dụng, đối chiếu với [thiết kế hiện hành](../DESIGN.md).
 
 Từ bản 0.103.0, Sa Lậu, Sinh Mệnh Đăng và Tiên Phong Lệnh có thể rơi cùng với [Sinh Tử Chiến Thư](VAT-PHAM-KHIEU-CHIEN.md). Các thông số dưới đây đang được thử.
 
@@ -80,7 +80,7 @@ Mỗi điểm hồi dư tạo 1 Khiên. Khiên từ Chiến Khôi có thể tíc
 
 Từ bỏ thế Thủ, gấp đôi hút máu cơ bản của Huyết Chiến. Chiêu đổi thế trở thành một đòn tấn công gây 200% sát thương cơ bản, chỉ mở sau khi đánh thường.
 
-[Quy tắc đề xuất để thử và các tương tác cần kiểm tra](DESIGN.md#trang-bị-riêng-của-huyết-luyện).
+[Quy tắc đề xuất để thử và các tương tác cần kiểm tra](../thiet-ke/VAT-PHAM.md#huyết-luyện).
 
 ## Trang bị riêng của Lục Thiểm · bản thử 0.101.0
 

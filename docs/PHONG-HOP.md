@@ -8,7 +8,7 @@
 
 1. [Sổ chốt](tran-thu/QUYET-DINH.md): mọi quyết định đã chốt và các bàn đang mở.
 2. Các issue có nhãn `phòng họp` đang mở trên GitHub.
-3. Sau đó mới đến CLAUDE.md, AGENTS.md, DESIGN.md như thường lệ.
+3. Sau đó mới đến CLAUDE.md, AGENTS.md và [mục lục tài liệu](tran-thu/README.md).
 
 ## Vai trò
 
@@ -37,7 +37,7 @@
 - Chủ dự án chốt trong chat với một AI. AI đó ghi vào bàn một bình luận `Chốt (chủ dự án, qua chat với <AI>, ngày): <nguyên văn>`. Nếu chủ dự án tự bình luận `Chốt:` trên GitHub thì cũng có giá trị.
 - AI đang làm việc ở phiên kế tiếp:
   1. Thêm một dòng vào [sổ chốt](tran-thu/QUYET-DINH.md) (ngày, quyết định, link bàn).
-  2. Sửa DESIGN.md và thêm dòng NHAT-KY.md như quy ước cũ.
+  2. Sửa file thiết kế liên quan (DESIGN.md hoặc `tran-thu/thiet-ke/`) và thêm dòng NHAT-KY.md.
   3. Bình luận link commit vào bàn rồi đóng bàn.
 - Muốn đổi một quyết định đã chốt: mở bàn mới, dẫn link bàn cũ.
 
