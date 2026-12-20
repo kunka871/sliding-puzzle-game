@@ -10,12 +10,12 @@
 
 ## Review chéo
 
-1. Codex viết thì Claude review và ngược lại. Khi được giao review, đọc diff so với base và kiểm tra độc lập trên đúng commit HEAD của PR. Không tự sửa nhánh tác giả khi review.
+1. Review một chiều (chốt 20/12): Claude viết code game, Codex review. Claude không review asset của Codex. Khi được giao review, đọc diff so với base và kiểm tra độc lập trên đúng commit HEAD của PR. Không tự sửa nhánh tác giả khi review.
 2. Ghi kết luận trên PR theo mẫu bên dưới. Với lỗi chặn gộp, nêu file/dòng, cách tái hiện, kết quả mong đợi và thực tế. Phân biệt lỗi với góp ý tùy chọn. Nếu thiếu điều kiện kiểm tra quan trọng, ghi rõ phần còn thiếu.
 3. Tác giả sửa trên nhánh cũ và trả lời từng điểm. Có commit mới thì review lại phần thay đổi và cập nhật SHA. Khi main thay đổi có ảnh hưởng, đồng bộ và chạy lại test.
-4. Chỉ gộp khi AI còn lại đã duyệt đúng HEAD và chủ dự án đồng ý. Nếu hai AI dùng chung tài khoản, dùng bình luận ký tên để ghi nhận review. Bình luận này không thay thế phê duyệt bắt buộc của GitHub. Quy trình này cần mở phiên AI còn lại để review.
+4. PR sửa code game chỉ gộp khi Codex đã duyệt đúng HEAD và chủ dự án đồng ý. PR chỉ sửa tài liệu gộp khi chủ dự án đồng ý. Nếu hai AI dùng chung tài khoản, dùng bình luận ký tên để ghi nhận review. Bình luận này không thay thế phê duyệt bắt buộc của GitHub. Quy trình này cần mở phiên AI còn lại để review.
 
-> Người review · Claude hoặc Codex
+> Người review · Codex
 > Commit · SHA
 > Kết luận · Đạt / Cần sửa / Chưa đủ dữ liệu
 > Đã kiểm tra · lệnh, kết quả và giới hạn
