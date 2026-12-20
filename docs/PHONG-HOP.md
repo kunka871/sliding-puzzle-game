@@ -2,7 +2,7 @@
 
 Áp dụng cho mọi AI làm việc trên repo. Thiết kế bàn ở phòng họp, code bàn ở PR.
 
-**Phân làn (chốt 20/12):** Claude xây code game và bàn cơ chế; Codex lo asset và kiểm chéo một chiều code của Claude. Chủ dự án không dùng GitHub trực tiếp: chủ dự án bàn và chốt trong chat, AI đang trò chuyện ghi lại vào bàn hoặc sổ chốt và trích nguyên văn câu chốt.
+**Phân làn (chốt 20/12):** Claude xây code game và bàn cơ chế; khi gặp tình huống khó hoặc cần thêm ý kiến, Codex cùng tham gia bàn cơ chế (mở bàn phòng họp). Codex lo asset và kiểm chéo một chiều code của Claude. Chủ dự án không dùng GitHub trực tiếp: chủ dự án bàn và chốt trong chat, AI đang trò chuyện ghi lại vào bàn hoặc sổ chốt và trích nguyên văn câu chốt.
 
 ## Đọc trước mỗi phiên
 
