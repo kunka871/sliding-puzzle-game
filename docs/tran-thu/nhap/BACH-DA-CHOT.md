@@ -15,11 +15,18 @@ Bản nháp ghi từng điểm chủ dự án chốt khi bàn chi tiết thiết
 
 ## Còn bàn (theo thứ tự)
 
-1. Boss có bị Thao Túng không, đòn nào.
-2. Thao Túng so với Khiêu khích; ai bị quái Trả Đũa, Báo Thù nhớ.
-3. Đồng Sinh Giáp khi người đeo cũng có tơ.
-4. Tên "Huyết Ti" (trùng chữ Huyết với Huyết Luyện).
+Gộp danh sách của Claude với mục "Cần bàn" trong thiết kế của Codex.
+
+1. Thao Túng lên boss, tinh anh, miniboss; quái có bị bắt tự đánh mình không, nhất là khi chỉ còn một địch.
+2. Đích mới chết hoặc không còn hợp lệ trước lượt quái thì đòn bị Thao Túng xử lý thế nào.
+3. Thao Túng so với Khiêu khích; ai bị quái Trả Đũa, Báo Thù nhớ.
+4. Bạch Dạ chết thì tơ và lệnh Thao Túng đang chờ còn hiệu lực không.
+5. Thiên Hạ Đồng Mệnh khi hai đầu đều là đồng minh; khi có hơn ba địch thì ai chọn hai địch thêm.
+6. Gắn tơ lại lên người đang mang tơ có đổi thứ tự hai sợi không; đòn tạo sợi thứ hai có kích liên kết ngay không.
+7. Sát thương truyền với Khiên bên nhận, Chiến Ý (Chốt 2 đã loại các hiệu ứng khi trúng đòn).
+8. Đồng Sinh Giáp khi người đeo cũng có tơ.
+9. Tên "Huyết Ti" (trùng chữ Huyết với Huyết Luyện).
 
 ## Ghi chú kèm
 
-- Quái lệch luật chẵn lẻ đã đổi Tốc ở v1.2.1 (nhánh `claude/bo-chieu-v1.2`): Quỷ Nha 7, Lữ Khách 5, Thạch Tâm 3. Địa Hỏa Long Tốc 6 còn chờ chốt.
+- Quái lệch luật chẵn lẻ đã đổi Tốc ở v1.2.1 (nhánh `claude/bo-chieu-v1.2`): Quỷ Nha 7, Lữ Khách 5, Thạch Tâm 3, điểm chênh bù vào Máu. Địa Hỏa Long Tốc 6 còn chờ chốt.
