@@ -7,6 +7,7 @@ Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xon
 | 1 | Vô Ảnh: tàng hình có lựa chọn | Chờ làm | 21/12 |
 | 2 | Lục Thiểm: Khu Lôi Quyết, trống theo hành động | Chờ làm | 21/12 |
 | 3 | Huyết Luyện: khiêu khích có chọn lọc, hai thế đảo nhau | Chờ làm | 21/12 |
+| 4 | Giữ nút chiêu để xem mô tả đầy đủ | Chờ làm | 21/12 |
 
 ### 1. Vô Ảnh: tàng hình có lựa chọn
 
@@ -62,3 +63,10 @@ Mục tiêu: bỏ nút "Giữ thế" không làm gì; ×1,5 của thế Công c�
 - Sửa mô tả nội tại Huyết Chiến cho khớp (hút máu theo thế và theo chiêu).
 - Xem lại Mãnh Sư Hộ Uyển: sau thay đổi là nguồn khiêu khích toàn bộ duy nhất.
 - Đo sau khi cài: game có thể khó hơn vì hai tướng máu giấy lộ nhiều hơn; chỉnh sức quái nếu cần. Đếm tỉ lệ bot chọn từng ô trong bảng trên theo loại trận.
+
+### 4. Giữ nút chiêu để xem mô tả đầy đủ
+
+- Giữ một nút chiêu khoảng 0,4 giây thì hiện mô tả đầy đủ của chiêu đó; thả tay thì đóng. Chạm nhanh vẫn là chọn chiêu như cũ.
+- Dùng được cả với chiêu đang hồi hoặc chưa đủ điều kiện (nút đang mờ).
+- Mô tả kèm số thực tế lúc đó (ví dụ sát thương Toái Cốt với Chiến Ý hiện tại, số trống), dùng lại phần tính số của bảng thông tin tướng.
+- Kiểu dáng tạm theo bảng thông tin tướng hiện có; Codex có thể thiết kế lại sau.
