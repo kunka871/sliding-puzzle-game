@@ -661,7 +661,7 @@ const GLOSS={
   'Chậm':'Lượt kế bị lùi thêm nửa lượt.',
   'Nhanh':'Lượt kế đến sớm gấp đôi.',
   'Choáng':'Mất lượt kế tiếp.',
-  'Huyết Ti':'Tơ của Bạch Dạ. Khi đủ hai đầu: một đầu mất máu (sau Khiên) thì đầu kia nhận 30% lượng đó, là sát thương nếu là địch, là hồi máu nếu là đồng minh. Không truyền tiếp, không kích hiệu ứng khi trúng đòn.',
+  'Huyết Ti':'Tơ của Bạch Dạ. Khi đủ hai đầu: một đầu mất máu (sau Khiên) thì đầu kia nhận 30% lượng đó, là sát thương nếu là địch, là hồi máu nếu là đồng minh. Không truyền tiếp, không kích hiệu ứng khi trúng đòn. Tơ không tự hết hạn: chỉ mất khi Bạch Dạ nối người thứ ba (sợi cũ nhất mất), khi bị Thao Túng dùng, khi người mang tơ gục hoặc Bạch Dạ gục.',
   'Miễn khống chế':'Boss sắp tung chiêu mạnh: không bị Thao Túng, Khiêu khích, Choáng hay Chậm cho tới khi tung xong.',
   'Hắc Vụ':'Đầu mỗi lượt của Thôn Thiên: cả đội mất 10% máu tối đa mỗi tầng, đến hết trận.',
   'Nợ':'Sát thương được hoãn lại, trừ thẳng vào máu ở cuối lượt kế của người mang, Khiên không đỡ. Còn nợ thì theo sang trận sau.'
@@ -697,7 +697,7 @@ const taunting=(h,u)=>!!h&&(!!h.lion||!!u&&u.tauntBy===h);
 // Vô Ảnh chỉ giữ tàng hình một lần liền và khi còn đồng đội đứng ngoài.
 const canHoldVeil=(h,state=S)=>h?.id==='voanh'&&h.stealth&&!h.veilHeld&&state.units.some(x=>x.side==='A'&&x!==h&&alive(x));
 // ===== Bạch Dạ · Huyết Ti (v1.3.0, [Thử]) =====
-const THREAD_TURNS=2, THREAD_PCT=30;
+const THREAD_PCT=30; // Tơ không tự hết hạn (chốt 21/12): chỉ mất khi bị sợi thứ ba đẩy, bị Thao Túng dùng, một đầu gục hoặc Bạch Dạ gục
 // Miễn khống chế: boss sắp tung chiêu 2 thì miễn mọi khống chế (Thao Túng, Khiêu khích, Choáng, Chậm).
 // Tính thẳng từ trạng thái, không qua targetOf, để Khiêu khích hỏi lại được mà không lặp vô hạn.
 function uncontrollable(u,state=S){
@@ -1247,7 +1247,7 @@ function silk(u,lost){
 }
 function tieThread(w,t){
   w.threads=(w.threads||[]).filter(x=>x.uid!==t.uid);
-  w.threads.push({uid:t.uid,left:THREAD_TURNS,set:S.turn});
+  w.threads.push({uid:t.uid});
   if(w.threads.length>2)w.threads.shift();
   if(!FAST){TIE_AT[t.uid]=NOW();float(t,'Huyết Ti','#ff6b81')}
 }
@@ -1823,7 +1823,6 @@ async function endTurn(u){
     if(x.spark&&(x.dead||x.spark.dead))x.spark=null;
   }
   if(u.puppet&&u.side==='E')delete u.puppet;
-  if(u.threads)u.threads=u.dead?[]:u.threads.filter(x=>x.set===S.turn||--x.left>0);
   for(const w of S.units)if(w.threads?.length||w.web){
     if(w.dead){w.threads=[];delete w.web;continue}
     w.threads=w.threads.filter(x=>S.units.some(v=>v.uid===x.uid&&!v.dead));
@@ -2481,7 +2480,7 @@ function effects(u,compact=false){
   if(u.stance)add(compact?'Thủ':'◈','Thế Thủ',GLOSS['Thế Thủ']);
   else if(!compact&&u.id==='huyetluyen')add('◆','Thế Công',GLOSS['Thế Công']);
   if(S&&threadOn(u)){const w=weaver(),th=w.threads.find(x=>x.uid===u.uid),old=w.threads.length===2&&w.threads[0]===th;
-    add('⟡','Huyết Ti',GLOSS['Huyết Ti']+' Còn '+th.left+' lượt của Bạch Dạ.'+(old?' Sợi cũ: Bạch Dạ nối người thứ ba thì sợi này mất.':''),th.left,'#ff6b81')}
+    add('⟡','Huyết Ti',GLOSS['Huyết Ti']+(old?' Sợi cũ: Bạch Dạ nối người thứ ba thì sợi này mất.':' Sợi mới.'),old?'cũ':'','#ff6b81')}
   if(S&&weaver()?.web?.some(([a,b])=>a===u.uid||b===u.uid))
     add('⟡','Đồng Mệnh','Liên kết thêm của Thiên Hạ Đồng Mệnh, mất vào đầu lượt kế của Bạch Dạ. '+GLOSS['Huyết Ti'],'','#ff9aa8');
   if(u.puppet)add('🪡','Bị Thao Túng','Hành động kế tiếp nhắm '+(S.units.find(v=>v.uid===u.puppet)?who(S.units.find(v=>v.uid===u.puppet)):'đích đã chọn')+'.','','#ff6b81');
@@ -3084,7 +3083,7 @@ function unitSkills(u){
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
     voanh:{n:'Tập Kích',d:'Hạ gục địch: Ẩn thân, lượt kế Chí mạng.\nKhi đang Ẩn thân:\n• Bỏ lượt: giữ Ẩn thân và Chí mạng thêm một lượt (không hai lần liền, cần còn đồng đội).\n• Đánh thường trúng: Sát Cơ và Đoạt Mệnh hồi nhanh 1 lượt.\nHết trận khi đang Ẩn thân thì giữ sang trận sau.'},
-    bachda:{n:'Se Duyên',art:skillArt('bachda','atk'),d:'Đánh thường lên địch gây 100% Công, lên đồng minh (kể cả chính mình) hồi máu 100% Công. Sau đó gắn Huyết Ti lên người đó, sống 2 lượt của Bạch Dạ. Tối đa hai đầu tơ; nối người thứ ba thì sợi cũ nhất mất. Nối lại người đang có tơ thì làm mới sợi đó.'},
+    bachda:{n:'Se Duyên',art:skillArt('bachda','atk'),d:'Đánh thường lên địch gây 100% Công, lên đồng minh (kể cả chính mình) hồi máu 100% Công. Sau đó gắn Huyết Ti lên người đó. Tơ không tự hết hạn. Tối đa hai đầu tơ; nối người thứ ba thì sợi cũ nhất mất. Nối lại người đang có tơ thì sợi đó thành sợi mới.'},
     lucthiem:{n:'Lôi Trống',art:'icons/lucthiem_atk.png',d:'Nhận 1 Trống sau mỗi hành động (bỏ lượt thì không). Thêm 1 Trống khi đánh thường, và mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương, Dấu Lôi hoặc Ấn Lôi (kể cả đồng đội dùng Ấn).'},
   };
   if(u.id==='huyetluyen'){

@@ -72,12 +72,15 @@ test('Huyết Ti · truyền 30% máu thật mất, Khiên đỡ hết thì khô
   assert.equal(a.hp,ha-70);assert.equal(b.hp,hb-21);
 `));
 
-test('Tơ sống 2 lượt của Bạch Dạ; Bạch Dạ gục thì mất hết tơ',()=>run(`
+test('Tơ không tự hết hạn; đánh lại đầu đang nối không mất đầu kia; sợi thứ ba đẩy sợi cũ; Bạch Dạ gục thì mất hết tơ',()=>run(`
   turn(bd);await heroAct('atk',[a]);
-  assert.equal(bd.threads[0].left,2);
-  turn(bd);await heroAct('wait',[]);assert.equal(bd.threads[0].left,1);
-  turn(bd);await heroAct('wait',[]);assert.deepEqual(ids(),[]);
-  turn(bd);await heroAct('atk',[a]);
+  turn(bd);await heroAct('atk',[b]);
+  for(let i=0;i<4;i++){turn(bd);await heroAct('wait',[])}
+  assert.deepEqual(ids(),[a.uid,b.uid]);
+  turn(bd);await heroAct('atk',[b]);turn(bd);await heroAct('atk',[b]);
+  assert.deepEqual(ids(),[a.uid,b.uid]);
+  turn(bd);await heroAct('atk',[a]);assert.deepEqual(ids(),[b.uid,a.uid]);
+  turn(bd);await heroAct('atk',[c]);assert.deepEqual(ids(),[a.uid,c.uid]);
   bd.hp=0;bd.dead=true;await endTurn(c);
   assert.deepEqual(ids(),[]);assert.equal(weaver(),undefined);
 `));
