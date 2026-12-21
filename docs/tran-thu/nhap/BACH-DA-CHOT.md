@@ -12,12 +12,14 @@ Bản nháp ghi từng điểm chủ dự án chốt khi bàn chi tiết thiết
 | 4 | Luật chẵn lẻ Tốc | **Giữ**: phe mình Tốc chẵn, địch lẻ, đổi Tốc theo bước 2. | "Tôi phản đối, giữ luật chẵn lẻ" |
 | 5 | Hồi chiêu | **Thao Túng 4 lượt, Thiên Hạ Đồng Mệnh 4 lượt.** | "skill 1 hồi 4 turn, skill 2 hồi cũng 4 turn" |
 | 6 | Thời hạn tơ | **Tơ từ nội tại Se Duyên: 2 lượt. Liên kết mở rộng từ Thiên Hạ Đồng Mệnh: 1 lượt.** **Đếm theo lượt của Bạch Dạ** (tơ có hai đầu nên không áp quy ước "lượt của người nhận"); liên kết 1 lượt nghĩa là sống tới lượt kế tiếp của Bạch Dạ. | "thời gian tác dụng của sợi tơ nội tại là 2 turn, của chiêu 2 là 1 turn" · "Đếm theo lượt BD" |
+| 7 | Thao Túng không bắt quái tự đánh chính nó | Đích mới phải khác kẻ bị Thao Túng. | "ko thể bắt quái tự đánh chính nó, như vậy là mất dạy :))" |
+| 8 | Boss chống Thao Túng | Boss **được** có cách chống, nhưng phải hợp lý để người chơi không thấy bất công. Cách chống cụ thể còn bàn. | "boss có thể có cách chống thao túng, nhưng cần làm sao cho hợp lý để người chơi ko cảm thấy bất công" |
 
 ## Còn bàn (theo thứ tự)
 
 Gộp danh sách của Claude với mục "Cần bàn" trong thiết kế của Codex.
 
-1. Thao Túng lên boss, tinh anh, miniboss; quái có bị bắt tự đánh mình không, nhất là khi chỉ còn một địch.
+1. Cách boss (và có thể miniboss, tinh anh) chống Thao Túng sao cho công bằng: người chơi phải thấy trước, không mất lượt oan.
 2. Đích mới chết hoặc không còn hợp lệ trước lượt quái thì đòn bị Thao Túng xử lý thế nào.
 3. Thao Túng so với Khiêu khích; ai bị quái Trả Đũa, Báo Thù nhớ.
 4. Bạch Dạ chết thì tơ và lệnh Thao Túng đang chờ còn hiệu lực không.
@@ -29,4 +31,4 @@ Gộp danh sách của Claude với mục "Cần bàn" trong thiết kế của 
 
 ## Ghi chú kèm
 
-- Quái lệch luật chẵn lẻ đã đổi Tốc ở v1.2.1 (nhánh `claude/bo-chieu-v1.2`): Quỷ Nha 7, Lữ Khách 5, Thạch Tâm 3, điểm chênh bù vào Máu. Địa Hỏa Long Tốc 6 còn chờ chốt.
+- Quái lệch luật chẵn lẻ đã đổi Tốc ở v1.2.1 (nhánh `claude/bo-chieu-v1.2`): Quỷ Nha 7, Lữ Khách 5, Thạch Tâm 3, điểm chênh bù vào Máu. Địa Hỏa Long Tốc 6 → 5 ở v1.2.2.
