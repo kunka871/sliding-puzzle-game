@@ -30,3 +30,20 @@ Chủ dự án không ưng cả ba. Nguyên văn: "Các hướng bạn nói tôi
 | 6 | Chặn tại nguồn | Choáng, giảm Công, Chậm lên địch | Làm đòn yếu đi trước khi tới | Chặn con mạnh nhất hay con sắp đánh | Một phần (đồ, Ấn) |
 | 7 | Máu đồng đội | — | Chấp nhận để đồng đội ăn đòn | Ai được bỏ, ai phải giữ | Cả đội |
 | 8 | Tài nguyên của run | Thuốc, đồ, máu mang qua trận | Dùng trong trận hay để dành | Tiêu bây giờ hay để cho boss | Cả đội |
+
+## Hướng của chủ dự án: bị đánh là có lời, không có khiêu khích (đang bàn)
+
+Nguyên văn: "Sẽ ra sao nếu 1 con tank chỉ cần địch đánh trúng là có lời rồi, nhưng bản thân nó ko có khiêu khích mà phải tự tìm cách để hút dmg?"
+
+Cách hút đòn dựa vào tính cách quái (luật chọn đích đã hiện trên đầu quái):
+
+| Tính cách | Quái nhắm ai | Tank làm gì để bị nhắm |
+|---|---|---|
+| Trả Đũa | Kẻ vừa đánh nó | Đánh con đó |
+| Báo Thù | Kẻ vừa đánh đồng đội nó | Đánh một con khác cùng phe |
+| Kết Liễu | Tướng có % máu thấp nhất | Tự hạ % máu của mình (đổi máu lấy thứ khác) |
+| Quấy Rối | Tướng sắp hành động sau nó | Chỉnh nhịp lượt của mình (Tốc, chờ lượt) |
+| Truy Sát (boss) | Tướng có Công gốc cao nhất | Tạm nâng Công hiển thị |
+| Điều Tiết (rồng) | Tướng sắp gục bởi Cuồng Triều | Để mình vào ngưỡng gục |
+
+Chưa chốt: "lời" là gì và tính theo số đòn hay lượng sát thương.
