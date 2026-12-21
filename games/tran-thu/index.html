@@ -2640,6 +2640,7 @@ function timeline(){
 function skillArt(id,k){
   if(k==='qp')return 'gear/cothu.webp';
   if(id==='bachda'){const src='icons/bachda_'+(k==='atk'?'sd':k)+'.png';return HAVE[src]?src:''}
+  if(k==='atk')return 'icons/atk.png'; // Đánh thường: một biểu tượng chung cho mọi tướng (Bạch Dạ có Se Duyên riêng, đã duyệt)
   return (id==='lucthiem'||id==='huyetluyen')?'icons/'+id+'_'+k+'.png':'';
 }
 async function offerPass(kind='wait'){
@@ -3084,7 +3085,7 @@ function unitSkills(u){
   const passive={
     voanh:{n:'Tập Kích',d:'Hạ gục địch: Ẩn thân, lượt kế Chí mạng.\nKhi đang Ẩn thân:\n• Bỏ lượt: giữ Ẩn thân và Chí mạng thêm một lượt (không hai lần liền, cần còn đồng đội).\n• Đánh thường trúng: Sát Cơ và Đoạt Mệnh hồi nhanh 1 lượt.\nHết trận khi đang Ẩn thân thì giữ sang trận sau.'},
     bachda:{n:'Se Duyên',art:skillArt('bachda','atk'),d:'Đánh thường lên địch gây 100% Công, lên đồng minh (kể cả chính mình) hồi máu 100% Công. Sau đó gắn Huyết Ti lên người đó, sống 2 lượt của Bạch Dạ. Tối đa hai đầu tơ; nối người thứ ba thì sợi cũ nhất mất. Nối lại người đang có tơ thì làm mới sợi đó.'},
-    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Nhận 1 Trống sau mỗi hành động (bỏ lượt thì không). Thêm 1 Trống khi đánh thường, và mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương, Dấu Lôi hoặc Ấn Lôi (kể cả đồng đội dùng Ấn).'},
+    lucthiem:{n:'Lôi Trống',art:'icons/lucthiem_atk.png',d:'Nhận 1 Trống sau mỗi hành động (bỏ lượt thì không). Thêm 1 Trống khi đánh thường, và mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương, Dấu Lôi hoặc Ấn Lôi (kể cả đồng đội dùng Ấn).'},
   };
   if(u.id==='huyetluyen'){
     const pct=u.ls*100;
@@ -3169,7 +3170,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='1.3.0';
+const VER='1.3.1';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
