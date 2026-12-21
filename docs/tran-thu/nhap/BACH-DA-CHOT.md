@@ -11,16 +11,15 @@ Bản nháp ghi từng điểm chủ dự án chốt khi bàn chi tiết thiết
 | 3 | Chỉ số gốc | **Máu 25 điểm → 250 · Công 35 điểm → 50 · Tốc 40 điểm → 8** (đủ 100 điểm, Nhân tộc không thưởng). [Thử]: đo bot khi code xong, xem lại khi chốt giá Tốc. Lần đầu chốt Tốc 9 (270 / 40 / 9), rồi đổi về Tốc 8 để giữ luật chẵn lẻ; điểm Tốc dôi ra đổi sang Công. Muốn 50 Công cần 35 điểm, nên lấy thêm 2 điểm Máu (270 → 250); để nguyên Máu thì 5 điểm dôi không đủ lên bậc Công nào. | "Tôi muốn tốc 9, còn lại công 40 cũng dc" → "giữ luật chẵn lẻ, vậy thì cho nó tốc 8, đổi điểm về công" |
 | 4 | Luật chẵn lẻ Tốc | **Giữ**: phe mình Tốc chẵn, địch lẻ, đổi Tốc theo bước 2. | "Tôi phản đối, giữ luật chẵn lẻ" |
 | 5 | Hồi chiêu | **Thao Túng 4 lượt, Thiên Hạ Đồng Mệnh 4 lượt.** | "skill 1 hồi 4 turn, skill 2 hồi cũng 4 turn" |
-| 6 | Thời hạn tơ | **Tơ từ nội tại Se Duyên: 2 lượt. Liên kết mở rộng từ Thiên Hạ Đồng Mệnh: 1 lượt.** Còn chốt: đếm theo lượt của ai. | "thời gian tác dụng của sợi tơ nội tại là 2 turn, của chiêu 2 là 1 turn" |
+| 6 | Thời hạn tơ | **Tơ từ nội tại Se Duyên: 2 lượt. Liên kết mở rộng từ Thiên Hạ Đồng Mệnh: 1 lượt.** **Đếm theo lượt của Bạch Dạ** (tơ có hai đầu nên không áp quy ước "lượt của người nhận"); liên kết 1 lượt nghĩa là sống tới lượt kế tiếp của Bạch Dạ. | "thời gian tác dụng của sợi tơ nội tại là 2 turn, của chiêu 2 là 1 turn" · "Đếm theo lượt BD" |
 
 ## Còn bàn (theo thứ tự)
 
-1. Thời hạn tơ đếm theo lượt của ai (Bạch Dạ, hay đầu tơ).
-2. Boss có bị Thao Túng không, đòn nào.
-3. Thao Túng so với Khiêu khích; ai bị quái Trả Đũa, Báo Thù nhớ.
-4. Đồng Sinh Giáp khi người đeo cũng có tơ.
-5. Tên "Huyết Ti" (trùng chữ Huyết với Huyết Luyện).
+1. Boss có bị Thao Túng không, đòn nào.
+2. Thao Túng so với Khiêu khích; ai bị quái Trả Đũa, Báo Thù nhớ.
+3. Đồng Sinh Giáp khi người đeo cũng có tơ.
+4. Tên "Huyết Ti" (trùng chữ Huyết với Huyết Luyện).
 
 ## Ghi chú kèm
 
-- **Quái đang lệch luật chẵn lẻ trong code:** Mê Vụ Quỷ Nha Tốc 8, Mê Vụ Lữ Khách Tốc 4, Thạch Tâm Tốc 2.5. Sửa khi chủ dự án chơi thử xong và cho ý kiến về chỉ số quái (đang giữ nguyên chỉ số quái theo quyết định 21/12).
+- Quái lệch luật chẵn lẻ đã đổi Tốc ở v1.2.1 (nhánh `claude/bo-chieu-v1.2`): Quỷ Nha 7, Lữ Khách 5, Thạch Tâm 3. Địa Hỏa Long Tốc 6 còn chờ chốt.
