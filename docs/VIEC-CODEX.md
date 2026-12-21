@@ -12,7 +12,21 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 |---|---|---|---|
 | 1 | Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo | Gom | 21/12 |
 | 3 | Kiểm chéo v1.1.0 (thang ×10) theo [báo cáo](tran-thu/bao-cao/V1.1.0.md) | **Giao** | 21/12 |
-| 2 | Lục Thiểm: biểu tượng Khu Lôi Quyết, dấu lan, Giáp lan | Gom | 21/12 |
+| 2 | Lục Thiểm: biểu tượng Khu Lôi Quyết (**Giao**), dấu lan và Giáp lan (Gom) | **Giao** một phần | 21/12 |
+| 4 | Biểu tượng Đánh thường dùng chung cho mọi tướng | **Giao** | 21/12 |
+| 5 | Huyết Luyện: hai biểu tượng cho nút đổi thế | **Giao** | 21/12 |
+| 6 | Bảng mô tả khi giữ nút chiêu | Gom | 21/12 |
+
+## Luật chung cho thanh chiêu (chốt 21/12)
+
+Áp dụng cho mọi biểu tượng chiêu từ nay, cả tướng mới về sau.
+
+1. **Nút chiêu chỉ có hình, không có chữ bên dưới.** Trên nút chỉ có biểu tượng và số lượt hồi (nếu đang hồi). Tên chiêu hiện ở dòng hướng dẫn phía trên khi người chơi chạm chọn chiêu. Mô tả đầy đủ hiện khi giữ nút khoảng 0,4 giây. Vì vậy **biểu tượng phải tự nói chiêu làm gì**, người chơi không đọc được tên.
+2. **Đánh thường dùng một biểu tượng chung cho mọi tướng** (mục 4). Nhìn là biết "đánh một địch". Khác biệt riêng của từng tướng nằm trong mô tả khi giữ nút, không nằm trong hình.
+3. **Mỗi chiêu riêng của tướng có biểu tượng riêng**, khác hẳn biểu tượng Đánh thường và các chiêu khác của chính tướng đó.
+4. **Kỹ thuật:** PNG nền trong suốt, 160 × 160 px, hình tròn đặt giữa (như các file trong `games/tran-thu/icons/`). Phải đọc được khi thu nhỏ còn 44 px, kích thước nút nhỏ nhất trên màn 568 × 320. Giữ phong cách các biểu tượng hiện có: vẽ tay kiểu tranh, nền tối, ánh sáng theo hệ (Lôi màu vàng, Huyết màu đỏ).
+5. **Vô Ảnh** giữ nguyên biểu tượng hiện tại (quyết định của chủ dự án).
+6. Mọi chữ mô tả trong game do Claude viết lại theo chuẩn: rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì về game.
 
 ### 1. Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo
 
@@ -24,6 +38,38 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 
 ### 2. Lục Thiểm: biểu tượng Khu Lôi Quyết, dấu lan, Giáp lan
 
+**Biểu tượng Khu Lôi Quyết · Giao** (chốt 21/12)
+
+- **Thay file** `games/tran-thu/icons/lucthiem_pl.png` (hình bàn tay xòe phóng sét, của chiêu cũ Chưởng Tâm Lôi).
+- **Ý nghĩa chiêu:** "Quyết" là pháp quyết, tay kết ấn để ra lệnh. Lục Thiểm không đẩy sét ra mà **điều khiển sét đi đúng chỗ**: đánh mạnh một địch, hoặc lan dấu sét sang các địch khác, hoặc lan Giáp sét cho cả đội.
+- **Hình:** một bàn tay kết ấn **kiếm chỉ**: ngón trỏ và ngón giữa duỗi thẳng sát nhau, ngón cái giữ hai ngón còn lại gập vào lòng bàn tay. Một **tia sét vàng chạy dọc theo hai ngón đang duỗi**, từ gốc ngón ra tới đầu ngón, rồi phóng thẳng ra khỏi đầu ngón theo một hướng rõ ràng (không tỏa tứ phía).
+- **Phải khác:** biểu tượng Lôi Kiếp (sét từ trời đánh xuống), Kim Lôi Thần Khí (hình người khổng lồ bằng sét) và hình cũ (bàn tay xòe).
+- **Màu và phong cách:** sét vàng trên nền tối như các biểu tượng Lục Thiểm khác.
+
+**Dấu lan và Giáp lan · Gom** (chưa bàn hình cụ thể, chưa làm):
+
 - **Bối cảnh:** Chưởng Tâm Lôi đổi tên **Khu Lôi Quyết**: đánh con mang Thương thì mọi địch khác nhận dấu dùng một lần; dùng lên đồng đội mang Giáp thì Giáp lan cả đội ([sổ việc của Claude](VIEC-CLAUDE.md), mục 2).
 - **Cần:** biểu tượng chiêu mới thay hình bàn tay chưởng, mang ý "dẫn sét"; biểu tượng dấu dùng một lần trên đầu quái, phân biệt với Thương gốc; hiệu ứng lúc dấu lan và lúc Giáp lan.
 - **Ràng buộc:** 568×320; không che thanh máu và biểu tượng mục tiêu của quái (mục 1).
+
+### 4. Biểu tượng Đánh thường dùng chung cho mọi tướng · Giao
+
+- **Thay:** `icons/lucthiem_atk.png` (dùi gõ trống), `icons/huyetluyen_atk.png` (nắm đấm quấn băng) và biểu tượng vẽ bằng nét của Vô Ảnh. Sau khi có hình mới, cả ba tướng và mọi tướng về sau dùng chung một file.
+- **Ý nghĩa:** hành động cơ bản nhất, đánh một địch, không tốn gì, tướng nào cũng có. Người chưa chơi bao giờ nhìn vào phải hiểu ngay là "tấn công".
+- **Yêu cầu:** trung tính, không gắn với tộc, hệ hay vũ khí riêng của tướng nào (không trống, không băng quấn tay, không dao găm). Không dùng màu vàng của Lôi hay đỏ của Huyết để khỏi lẫn với chiêu riêng.
+- **Giao lại:** hai phương án để chủ dự án chọn, mỗi phương án kèm ảnh thu nhỏ 44 px đặt cạnh các biểu tượng hiện có.
+
+### 5. Huyết Luyện: hai biểu tượng cho nút đổi thế · Giao
+
+- **Nút này làm gì:** Huyết Luyện có hai thế. Nút "Huyết Quỷ Quyền Thức" đổi qua lại giữa hai thế, không mất lượt, mỗi lượt một lần.
+  - **Thế Thủ:** đánh thường kéo con bị đánh phải đánh Huyết Luyện (khiêu khích), hứng đòn để tích Chiến Ý.
+  - **Thế Công:** mọi đòn mạnh thêm 50%, đánh thường hút máu.
+- **Hiện tại:** một hình duy nhất (hai cánh tay quấn băng bắt chéo, `icons/huyetluyen_bh.png`). Hình này chỉ gợi "thủ thế", không cho biết đây là nút đổi qua lại và bấm vào sẽ sang thế nào.
+- **Cần:** **hai file**, nút hiện **hình của thế sắp chuyển sang**. Game tự đổi hình theo trạng thái.
+  - `huyetluyen_bh_thu.png` · **Sang thế Thủ:** hai cánh tay quấn băng bắt chéo che trước ngực; sau lưng là hào quang đỏ thẫm hình chiếc khiên; khí thế đang gầm thét, gợi ý thách thức kẻ địch lao vào mình.
+  - `huyetluyen_bh_cong.png` · **Sang thế Công:** một nắm đấm quấn băng lao thẳng về phía trước, máu bắn theo, có vệt tốc độ; gợi ý ra đòn mạnh và hút máu.
+- **Phải khác:** biểu tượng Toái Cốt (nắm đấm làm vỡ xương) và Đánh thường chung (mục 4). Hai hình phải phân biệt được với nhau khi chỉ còn 44 px.
+
+### 6. Bảng mô tả khi giữ nút chiêu · Gom
+
+- Đã có trong game (v1.2.0, chưa phát hành): giữ nút chiêu khoảng 0,4 giây thì hiện bảng mô tả ở bên trái, thả tay thì đóng. Kiểu dáng tạm mượn bảng thông tin tướng. Chưa bàn thiết kế lại.
