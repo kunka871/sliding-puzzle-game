@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **v1.1.0 (66) · Thang ×10 trong code** · Máu, Công, Khiên, sát thương và số cộng thẳng nhân 10; Tốc, %, lượt, trống giữ nguyên. Chiến Ý trần 150. Run cũ tự chuyển thang. Bot: đội đeo đồ thắng nhiều hơn (98 → 118 / 300) vì hồi máu không còn mất phần lẻ; để chỉnh khi chuẩn hóa chỉ số. [Chi tiết](nhap/NHAN-10.md#kết-quả-trong-code-v110).
 - **Thang số ×10** · Chốt nhân ×10 Máu, Công, Khiên, sát thương để giữ các cơ chế theo %; Tốc giữ nguyên. Trước đó cùng ngày đã cân nhắc giữ số nhỏ nguyên rồi bỏ, vì cộng thẳng làm gãy việc chiêu tăng theo Công. [Phương án](nhap/NHAN-10.md).
 
 ### 2026-12-20

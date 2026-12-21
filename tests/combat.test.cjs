@@ -58,17 +58,18 @@ test('Ngân sách gốc trước các hệ số và 4 tổ hợp trận thườn
     Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     ${script.slice(0, draw)}
     FIGHT='linh';
-    ({ cost:DMG_COST, heroes:TEAM, mobs:FOES, elites:ELITES, groups:Array.from({length:100},()=>lineup()) })
+    ({ cost:DMG_COST, scale:SCALE, heroes:TEAM, mobs:FOES, elites:ELITES, groups:Array.from({length:100},()=>lineup()) })
   `, ctx);
   assert.equal(stats.cost,7);
+  assert.equal(stats.scale,10);
   // Kiểm trên sổ điểm gốc. Công trong trận đã tính thưởng tộc và làm tròn.
   const units=[...stats.heroes,...stats.mobs,...stats.elites];
   for (const [i,u] of units.entries()) {
     const [hp,power,speed]=u.allocation;
     assert.equal(hp+power+speed,[100,100,100,100,100,100,100,112.5,90][i],u.id);
     assert.equal(speed,u.spd*5);
-    assert.equal(u.hp,hp*(u.tribe==='Yêu'?1.2:1));
-    assert.equal(u.dmg,Math.floor(power*(u.tribe==='Nhân'||u.tribe==='Quỷ'?1:1.2)/stats.cost));
+    assert.equal(u.hp,Math.round(hp*(u.tribe==='Yêu'?1.2:1)*stats.scale));
+    assert.equal(u.dmg,Math.floor(power*(u.tribe==='Nhân'||u.tribe==='Quỷ'?1:1.2)/stats.cost)*stats.scale);
   }
   const sets = new Set();
   for (const group of stats.groups) {
