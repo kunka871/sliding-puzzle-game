@@ -48,3 +48,7 @@ Nhận xét của Claude:
 - Vòng khắc: Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim. Lôi và Phong xếp vào Mộc theo Bát Quái (Chấn, Tốn).
 - Tương sinh để sau. Có thể làm theo nghĩa "nuôi": đánh địch bằng hệ sinh ra nó thì nó được lợi.
 - Đổi quyết định 14/12 "không gán hệ cho nhân vật". Hệ quái nên hiện trước trên bản đồ, để chọn đội và đường đi có nghĩa (gắn với thiết kế run 30 trận).
+
+Chủ dự án bác đường giữa: "Nhưng ko có map nào chỉ có quái của 1 hệ, hơn nữa cũng chỉ khác tăng dmg ở chỗ là hiệu ứng, ko có giá trị lựa chọn".
+
+Claude đồng ý. Kết luận: hệ cố định trên tướng và quái chỉ tạo lựa chọn lúc chọn đội, không tạo lựa chọn trong trận. Hệ muốn có lựa chọn trong trận thì phải là trạng thái thay đổi được (ví dụ nhiễm hệ), mà hướng đó chủ dự án đã không ưng. Đề xuất: bỏ hệ như một cơ chế chung, chỉ giữ làm màu sắc, hình ảnh. Nội tại riêng của quái (như Địa Hỏa Long không nhận sát thương từ chiêu lửa) viết thẳng vào quái đó.
