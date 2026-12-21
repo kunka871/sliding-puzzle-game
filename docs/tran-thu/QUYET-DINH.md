@@ -11,9 +11,10 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 | Giá Tốc; Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
-| Thước đo giá trị bộ chiêu mỗi tướng (đo được, không cân theo cảm tính) | Đã đo lần đầu, [kết quả](do-luong/BO-CHIEU.md): HL > LT > VA. Chưa chọn hướng cân | Chat 21/12 |
+| Thước đo giá trị bộ chiêu mỗi tướng (đo được, không cân theo cảm tính) | Đã đo lần đầu, [kết quả](do-luong/BO-CHIEU.md): HL > LT > VA. Bộ chiêu mới v1.2.0 cần đo lại sau khi chốt sức quái | Chat 21/12 |
 | Số lượt tồn tại của từng loại Khiên | Chờ thước đo bộ chiêu | Chat 21/12 |
-| Hiệu ứng đang đếm theo lượt người dùng chiêu (Kim Lôi Giáp, Sơ Hở…) | Rà lại theo quy ước lượt | Chat 21/12 |
+| Hiệu ứng đang đếm theo lượt người dùng chiêu (Kim Lôi Giáp, Sơ Hở…) | v1.2.0: Giáp, Thương đã đếm theo lượt người mang. Sơ Hở vẫn đếm theo lượt Vô Ảnh (đếm theo lượt quái thì hết trước khi VA kịp đánh); chờ chủ dự án xác nhận | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#lệch-so-với-sổ-việc) |
+| Sức quái sau bộ chiêu mới | Bot: 26/60 (v1.1.0) → 12/60 (v1.2.0); quái ×0,9 → 32/60. Đề xuất giảm sức quái khoảng ×0,9–0,95, giữ cơ chế HL | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#đo-bằng-bot) |
 
 ## Đã chốt
 

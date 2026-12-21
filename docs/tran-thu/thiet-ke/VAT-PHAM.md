@@ -136,13 +136,9 @@ Trong lượt của tướng đeo, chạm nút **Đồ** dưới bình thuốc (
 - Mỗi lần Thương kích hoạt hao 25% lượng Khiên ban đầu của Giáp (làm tròn lên từng lần). Giáp vỡ thì cả hai hiệu ứng kết thúc. Địch mang Thương gục thì đồng minh giữ phần Khiên còn lại. Giáp vàng chịu đòn trước các Khiên khác.
 - Ví dụ: 80 Khiên ban đầu, hai lần Thương ở hai lượt khác nhau tiêu 40.
 
-**Lôi Thú Di Cổ** — Thay Chưởng Tâm Lôi bằng **Thú Hồn Thức Tỉnh**.
-- Đủ 6 trống: chọn một **Con Mồi** và hóa thú ngay trong lượt (không giáng sét lúc biến hình). Mỗi trống đáng lẽ nhận được đổi thành tiêu 1 trống, gây 150% Công vào Con Mồi. Giữ quyền chọn mục tiêu của đòn thường; chỉ sét của thú khóa đích. Tia này không tự kích Thương, tích trống hay Ấn.
-- Mỗi tia lan của Ấn Lôi do đồng đội dùng cũng tiêu một trống để giật Con Mồi ngay. Tia đầu lượt tính vào Mãnh Sư và Tiềm Long. Khi đánh thường hoặc sét Giáp, Thương hạ Con Mồi, trống từ đòn đó được tích ở dạng người.
-- Khóa Lôi Kiếp trong dạng thú. Hết trống hoặc Con Mồi gục thì hoàn hình; giữ trống dư, không chuyển mục tiêu. Tránh tiêu trống khi chim đang bay. Qua trận giữ số trống, xóa mục tiêu. Chân thân dùng `loithu.webp`.
-- Chủ ý cho tổng sát thương cao hơn dạng thường: mỗi tia 11 vào địch trung tính, tối đa 66 qua sáu lần, chưa tính đòn đánh kèm.
+**Lôi Thú Di Cổ** — Đã xóa ở v1.2.0 (chốt 21/12). Mô tả cũ ở [lưu trữ](../luu-tru/THIET-KE-CU.md).
 
-Cài đặt có ô **Thử trang bị riêng**: Lục Thiểm đi trước với 6 trống, cả hai tướng đeo sẵn đồ riêng; trận không ghi vào run.
+Cài đặt có ô **Thử trang bị riêng**: Lục Thiểm đi trước với 6 trống, Huyết Luyện đeo Chiến Khôi và Cổ Thư, Lục Thiểm đeo Âm Dương Lôi Hoàn; trận không ghi vào run.
 
 [Mở] Đồ đặc biệt của Vô Ảnh. Các hướng tạm gác (Lôi Hổ Phù, Dẫn Lôi Châm, Quy Nhất Châu) ở [lưu trữ](../luu-tru/THIET-KE-CU.md#vật-phẩm--các-hướng-đã-gác) và [Bãi đỗ](../BAI-DO.md).
 

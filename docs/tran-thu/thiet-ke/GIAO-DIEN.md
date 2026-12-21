@@ -29,9 +29,12 @@ Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]*
 
 - Biểu tượng tròn, vẽ tay cùng chất tranh nhân vật; mỗi tướng một màu chủ đạo (Lục Thiểm vàng sét, Huyết Luyện đỏ máu). Trong cùng một tướng, các biểu tượng khác nhau về hình dáng chính (nhìn bóng đen vẫn phân biệt). Gen kèm ảnh nhân vật để không lạc tông.
 - **Đánh thường dùng chung một biểu tượng:** cây kiếm nhỏ, màu trung tính (thép, chuôi vàng).
-- **Lục Thiểm:** Lôi Kiếp = 6 tia sét to xé mây giông đổ dồn xuống một điểm, nhìn từ dưới lên. Chiêu khiên (nay là Kim Lôi Thần Khí) = pháp tướng sét: bóng người nhỏ giữa bộ giáp thiên tướng khổng lồ bằng tia sét vàng; tránh nét Susanoo. Chưởng Tâm Lôi = phóng chưởng nhìn chéo ba phần tư, bàn tay nhỏ da xanh trắng, luồng sét vàng xoáy bung ra phía trước.
+- **Lục Thiểm:** Lôi Kiếp = 6 tia sét to xé mây giông đổ dồn xuống một điểm, nhìn từ dưới lên. Chiêu khiên (nay là Kim Lôi Thần Khí) = pháp tướng sét: bóng người nhỏ giữa bộ giáp thiên tướng khổng lồ bằng tia sét vàng; tránh nét Susanoo. Khu Lôi Quyết (thay Chưởng Tâm Lôi) = tay kết ấn kiếm chỉ, sét chạy dọc hai ngón rồi phóng ra một hướng (chốt 21/12, Codex vẽ).
 - **Huyết Luyện:** Toái Cốt = nắm đấm lao thẳng vào người xem, đốt tay đỏ rực như sắt nung, vòng sóng chấn động, xương vỡ bắn. (Biểu tượng Chiến Huyết, Bất Hoại thuộc bộ chiêu cũ, xem [lưu trữ](../luu-tru/THIET-KE-CU.md).)
 - Vô Ảnh dùng biểu tượng nét (0.99.8).
+- **Thanh chiêu chỉ có hình** [Chốt 21/12, cài v1.2.0]: nút không còn chữ, chỉ hình và số lượt hồi. Chạm chọn chiêu thì tên hiện ở đầu dòng hướng dẫn ("Khu Lôi Quyết · Chọn địch…"). Ô Ấn vẫn giữ chữ. Chi tiết hình mới (Khu Lôi Quyết kiếm chỉ, Đánh thường chung, hai nút đổi thế) ở [sổ việc Codex](../../VIEC-CODEX.md).
+- **Giữ nút chiêu ~0,4 giây** [Chốt 21/12, cài v1.2.0]: bảng mô tả đầy đủ kèm số thực tế, dùng được cả nút mờ. Thả tay bảng vẫn mở để đọc và cuộn; chạm ra ngoài hoặc nút × thì đóng, cú chạm đó không chọn chiêu. Mô tả dài xuống dòng theo từng ý.
+- **Chuẩn viết mô tả** [Chốt 21/12]: rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì. Mỗi mô tả nói: làm gì, lên ai, tốn gì, kéo dài bao lâu và đếm theo lượt của ai, tương tác đặc biệt. Không viết tắt, giải thích thuật ngữ ngay trong câu.
 
 ## 5. Âm thanh [Thử 0.99]
 

@@ -18,7 +18,8 @@
 | Lục Thiểm | ~85 | ~77 |
 | Huyết Luyện | ~80 | trên 100 (bù 100 Công vẫn chỉ thắng 17/150 so với 71/150) |
 
-- Hai bot cùng thứ tự: **HL > LT > VA**. VA thấp là thật, không do bot.
+- Bot viết tay xếp LT ≈ HL (85 và 80, trong sai số), bot tự tìm nước đi xếp HL rõ trên LT. Cả hai đều xếp VA thấp nhất; VA thấp là thật, không do bot. (Sửa 21/12 theo review của Codex.)
+- **Lưu ý (review Codex, PR #19):** bot tự tìm nước đi bản này cho HL đánh thường ở thế Thủ (bản v1.1.0 không cho) và không cho LT đặt Thương lên địch khi không đeo đồ. Cột bot tự tìm nước đi vì vậy thiên lệch cho HL. Đã sửa bot ở v1.2.0; số của bộ chiêu mới xem [báo cáo v1.2.0](../bao-cao/V1.2.0.md#đo-bằng-bot).
 - Giá trị lớn nhất của HL là **giữ đồng đội sống** (Khiêu khích, đổi thế). Bù chỉ số cho chính HL không thay được phần này.
 - **Khoảng cách trình độ:** cùng đội không đồ, quái gốc, bot viết tay thắng 4/20, bot tự tìm nước đi thắng 16/20. Quyết định của người chơi tạo khác biệt rất lớn. Các mốc cân bằng cũ (khoảng 25% thắng khi không đồ) đo bằng bot viết tay.
 - Bot tự tìm nước đi kết thúc trận nhanh hơn: trận lính tầng 1 khoảng 4 lượt mỗi tướng chậm; LT đủ 6 trống ở 50% số trận lính vì bot hay xả trống sớm.
