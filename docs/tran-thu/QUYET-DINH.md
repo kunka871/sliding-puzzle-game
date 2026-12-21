@@ -8,13 +8,15 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
-| Nhân ×10: chốt các mục còn lại | Đang chốt | [Phương án](nhap/NHAN-10.md) |
+| Giá Tốc; Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
 ## Đã chốt
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | ×10 · Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 giữ nguyên, xem lại khi cân Tốc. | Chat với chủ dự án |
+| 21/12 | ×10 · Chiến Ý giữ tỉ lệ 1 điểm mỗi điểm sát thương, trần 15 → 150, Toái Cốt vẫn +2 mỗi điểm. | Chat với chủ dự án |
 | 21/12 | **Nhân ×10 chỉ số** để giữ nguyên các cơ chế tính theo % (chiêu tăng theo Công khi có đồ). Thay quyết định "giữ số nhỏ nguyên" cùng ngày. ×10 thuần, không đổi cân bằng; Tốc giữ nguyên. | Chat với chủ dự án, [phương án](nhap/NHAN-10.md) |
 | 20/12 | Sắp xếp lại tài liệu: DESIGN.md làm tổng quan, chi tiết chia theo chủ đề trong `thiet-ke/`, bản cũ vào `luu-tru/`, nháp vào `nhap/`. | Chat với chủ dự án, [mục lục](README.md) |
 | 20/12 | Bàn cơ chế: mặc định Claude bàn với chủ dự án; **khi gặp tình huống khó hoặc cần thêm ý kiến, Codex cùng tham gia** (qua bàn phòng họp). Chủ dự án vẫn là người chốt. | Chat với chủ dự án |
