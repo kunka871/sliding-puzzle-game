@@ -2,6 +2,8 @@
 
 Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]** · **[Thử]** · **[Mở]**. Chỉ số hiện hành của từng tướng nằm ở [Cân bằng](CAN-BANG.md#3-chỉ-số-hiện-hành). Bộ chiêu cũ đã thay (Hắc Hổ Blight, Lục Thiểm 14/12, Huyết Luyện 14/12) nằm ở [lưu trữ](../luu-tru/THIET-KE-CU.md).
 
+**Tướng thứ tư đang chờ triển khai** · [Bạch Dạ](BACH-DA.md) thuộc Nhân tộc, dùng Huyết Ti để Se Duyên, Thao Túng và thi triển Thiên Hạ Đồng Mệnh.
+
 ## 1. Khung nhân vật [Chốt]
 
 - **Nhân vật = Tộc + Giống.** Không có lớp chức nghiệp. Thân phận là thứ đạt được giữa run.
