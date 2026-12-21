@@ -15,6 +15,8 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Tốc mốc 5** cho mọi đơn vị, cả quái: chỉ tính điểm phần Tốc chênh so với 5. Trước mắt điểm dư đẩy sang Máu hoặc Công. Giá mỗi Tốc chênh chưa chốt. Nguyên văn: "Tôi đồng ý tốc 5 là mốc mặc định, trước mắt chỉ số dư thừa đẩy sang máu hoặc công". | Chat với chủ dự án |
+| 21/12 | Việc giao Codex ghi vào [sổ việc](../VIEC-CODEX.md); gom đủ rồi chủ dự án bảo Codex làm theo. | Chat với chủ dự án |
 | 21/12 | ×10 · Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 giữ nguyên, xem lại khi cân Tốc. | Chat với chủ dự án |
 | 21/12 | ×10 · Chiến Ý giữ tỉ lệ 1 điểm mỗi điểm sát thương, trần 15 → 150, Toái Cốt vẫn +2 mỗi điểm. | Chat với chủ dự án |
 | 21/12 | **Nhân ×10 chỉ số** để giữ nguyên các cơ chế tính theo % (chiêu tăng theo Công khi có đồ). Thay quyết định "giữ số nhỏ nguyên" cùng ngày. ×10 thuần, không đổi cân bằng; Tốc giữ nguyên. | Chat với chủ dự án, [phương án](nhap/NHAN-10.md) |
