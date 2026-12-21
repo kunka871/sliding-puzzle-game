@@ -408,15 +408,15 @@ function scaledEnemy(f,floor){
 }
 const FOES=[
  {id:'giaptrung',aim:'avenge',name:'Mê Vụ Giáp Trùng',img:'shellbug.png',cp:'14% 78%/330%',...mobStats('Yêu',60,25,3),slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ 2 lượt một lần, thay vì tấn công: tạo Khiên 20% máu tối đa cho chính nó và đồng đội ít máu nhất.'}},
- {id:'quynha',aim:'wounded',name:'Mê Vụ Quỷ Nha',img:'duskwing.png',cp:'12% 66%/380%',...mobStats('Yêu',35,25,8),slot:3,lift:.08,h:.12,sk:null},
- {id:'lukhach',aim:'retaliate',name:'Mê Vụ Lữ Khách',img:'wanderer.png',ax:.3,...mobStats('Nhân',45,35,4),slot:1,h:.20,sk:{n:'Đòn nặng',every:3,d:'Lượt 3, 6, 9… của nó: chém một tướng 200% Công.'}},
+ {id:'quynha',aim:'wounded',name:'Mê Vụ Quỷ Nha',img:'duskwing.png',cp:'12% 66%/380%',...mobStats('Yêu',40,25,7),slot:3,lift:.08,h:.12,sk:null},
+ {id:'lukhach',aim:'retaliate',name:'Mê Vụ Lữ Khách',img:'wanderer.png',ax:.3,...mobStats('Nhân',40,35,5),slot:1,h:.20,sk:{n:'Đòn nặng',every:3,d:'Lượt 3, 6, 9… của nó: chém một tướng 200% Công.'}},
  {id:'phonglinh',aim:'next',name:'Mê Vụ Phong Linh',el:'Phong',img:'razor.png',cp:'50% 22%/230%',...mobStats('Linh',50,25,5),slot:2,h:.19,sk:{n:'Phong Nhận',charge:4,d:'Mỗi lần phe nó bị đánh trúng: +1 đốm gió. Đủ 4 đốm: lượt kế đánh cả đội 100% Công, trúng cả tướng đang Ẩn thân.'}},
 ];
 // Hệ nguyên tố và Ấn hệ (DESIGN.md mục 4)
 const ELI={'Kim':'🔩','Mộc':'🌿','Thuỷ':'💧','Hoả':'🔥','Thổ':'🪨','Phong':'🌪️','Lôi':'⚡'};
 const MARKD={'Hoả':'đòn gây thêm 50% sát thương','Lôi':'sét lan 25% sát thương của đòn sang mọi địch khác','Mộc':'người ra đòn hồi máu bằng 25% sát thương gây ra','Thuỷ':'mục tiêu bị Chậm: lượt kế lùi thêm nửa lượt','Kim':'mục tiêu có Khiên thì đòn xuyên Khiên; không có Khiên thì mục tiêu Lộ Sơ Hở (nhận thêm 25% sát thương) đến hết lượt kế của nó','Thổ':'người ra đòn nhận Khiên bằng 50% sát thương gây ra','Phong':'người ra đòn được Nhanh: lượt kế đến sớm gấp đôi'};
 const ELITES=[
- {id:'thachtam',aim:'retaliate',name:'Thạch Tâm',el:'Thổ',img:'stoneheart.png',cp:'50% 40%/240%',...mobStats('Linh',60,40,2.5),slot:1,h:.31,gs:70,pas:{n:'Giáp sinh mệnh',d:'Đầu mỗi lượt của nó: nhận Khiên. Tổng Khiên từ nguồn này tối đa 70.'},sk:{n:'Địa chấn',kind:'Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay.',quake:true,d:'Khi Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay lập tức.'}},
+ {id:'thachtam',aim:'retaliate',name:'Thạch Tâm',el:'Thổ',img:'stoneheart.png',cp:'50% 40%/240%',...mobStats('Linh',57.5,40,3),slot:1,h:.31,gs:70,pas:{n:'Giáp sinh mệnh',d:'Đầu mỗi lượt của nó: nhận Khiên. Tổng Khiên từ nguồn này tối đa 70.'},sk:{n:'Địa chấn',kind:'Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay.',quake:true,d:'Khi Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay lập tức.'}},
  {id:'misthound',aim:'wounded',name:'Mê Vụ Liệp Khuyển',img:'misthound.png',cp:'14% 30%/300%',...mobStats('Yêu',40,25,5),slot:1,h:.25,thi:20,vua:true,pas:{n:'Thị Huyết',d:'Sau mỗi lượt của nó: +20 Công, cộng dồn đến hết trận.'},pas2:{n:'Vụ Ảnh',d:'Đầu mỗi lượt của nó dựng bóng sương: đòn đầu tiên trúng nó sau đó gây tối đa 10 sát thương.'},sk:null},
 ];
 let ELITE_PICK=null; // thử: ép tinh anh theo id
@@ -2853,7 +2853,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='1.2.0';
+const VER='1.2.1';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;

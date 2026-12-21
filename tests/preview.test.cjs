@@ -193,7 +193,7 @@ test('Toái Cốt · chỉ Thạch Tâm trúng đòn trước khi Địa Chấn 
   turn(hl);hl.hp=10;hl.cy=150;hl.stance=true;
   Object.assign(a,mk(ELITES[0],'E'));a.uid='u3';
   await heroAct('tc',[a]);assert.ok(hl.dead);assert.equal(hl.hp,0);
-  assert.equal(a.hp,370);assert.deepEqual([b.hp,c.hp,d.hp,e.hp],[180,240,200,540]);
+  assert.equal(a.hp,345);assert.deepEqual([b.hp,c.hp,d.hp,e.hp],[180,240,200,540]);
 `));
 test('Kết Liễu theo tỷ lệ, Quấy Rối theo thời điểm sau lượt địch',()=>run(`
   assert.equal(Object.keys(AIM).length,4);
@@ -579,7 +579,7 @@ test('Lôi Kiếp · Địa Chấn phản đúng một lần khi tia thứ ba ph
   const {after}=await predict(S,'lk',a,-1);
   assert.equal(a.sh,70);assert.equal(va.hp,180);
   await heroAct('lk',[a]);
-  assert.equal(a.hp,640-(140-70)-35);assert.equal(a.sh,0);
+  assert.equal(a.hp,615-(140-70)-35);assert.equal(a.sh,0);
   assert.equal(lt.drum,2);
   assert.equal(va.hp,153);assert.equal(lt.hp,223);assert.equal(hl.sh,69);
   assert.equal(hl.cy||0,0); // Ở thế Công, Khiên đỡ đòn không tích điểm.
@@ -933,9 +933,9 @@ test('Dưỡng thương · không hồi sinh, không bỏ trống đội và kh�
 
 test('Tầng 1–9 · chỉ tăng máu tới 30%, giữ Công và Tốc của cả sáu loại quái',()=>run(`
   for(const [base,hp,power] of [
-    [FOES[0],[750,863,975],30], [FOES[1],[450,518,585],30],
-    [FOES[2],[485,558,631],40], [FOES[3],[525,604,683],30],
-    [ELITES[0],[640,736,832],60], [ELITES[1],[510,587,663],30]
+    [FOES[0],[750,863,975],30], [FOES[1],[510,587,663],30],
+    [FOES[2],[435,500,566],40], [FOES[3],[525,604,683],30],
+    [ELITES[0],[615,707,800],60], [ELITES[1],[510,587,663],30]
   ]){
     assert.deepEqual([0,4,8].map(f=>scaledEnemy(base,f).hp),hp,base.id);
     for(let i=0;i<=8;i++){
