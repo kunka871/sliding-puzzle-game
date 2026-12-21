@@ -62,6 +62,7 @@ Mục tiêu: bỏ nút "Giữ thế" không làm gì; ×1,5 của thế Công c�
 - Bỏ nút "Giữ thế". Đổi thế vẫn miễn phí, mỗi lượt một lần.
 - Sửa mô tả nội tại Huyết Chiến cho khớp (hút máu theo thế và theo chiêu).
 - Xem lại Mãnh Sư Hộ Uyển: sau thay đổi là nguồn khiêu khích toàn bộ duy nhất.
+- Chiến Khôi giữ nguyên; khi đo ghi thêm lượng Khiên Chiến Khôi mang qua mỗi trận. Hút máu ở thế Công khi đầy máu vẫn tạo Khiên, nên cần xem có tích dày dần qua run không.
 - Đo sau khi cài: game có thể khó hơn vì hai tướng máu giấy lộ nhiều hơn; chỉnh sức quái nếu cần. Đếm tỉ lệ bot chọn từng ô trong bảng trên theo loại trận.
 
 ### 4. Giữ nút chiêu để xem mô tả đầy đủ

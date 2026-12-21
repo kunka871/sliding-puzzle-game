@@ -13,13 +13,13 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Thước đo giá trị bộ chiêu mỗi tướng (đo được, không cân theo cảm tính) | Đã đo lần đầu, [kết quả](do-luong/BO-CHIEU.md): HL > LT > VA. Chưa chọn hướng cân | Chat 21/12 |
 | Số lượt tồn tại của từng loại Khiên | Chờ thước đo bộ chiêu | Chat 21/12 |
-| Cân lại Huyết Quỷ Chiến Khôi | Chờ thước đo bộ chiêu | Chat 21/12 |
 | Hiệu ứng đang đếm theo lượt người dùng chiêu (Kim Lôi Giáp, Sơ Hở…) | Rà lại theo quy ước lượt | Chat 21/12 |
 
 ## Đã chốt
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Huyết Quỷ Chiến Khôi giữ nguyên.** Gói Huyết Luyện mới làm HL hết cách chồng Khiên liên tục. Theo dõi lượng Khiên mang qua trận khi đo sau khi cài. Nguyên văn: "Về chiến khôi thì ko phải lo, tôi nghĩ con HL ko spam dc khiên nữa đâu". | Chat với chủ dự án |
 | 21/12 | **Giữ nút chiêu để xem mô tả đầy đủ**, để người chơi không quên luật. Nguyên văn: "Khi bấm giữ 1 skill nào thì phải hiện đầy đủ mô tả của skill đó để đọc, như vậy mới ko quên". | Chat với chủ dự án, [sổ việc](../VIEC-CLAUDE.md) |
 | 21/12 | **Huyết Luyện:** thế Thủ không còn khiêu khích toàn bộ; đánh thường ở thế Thủ (100%) khiêu khích con bị đánh đến hết lượt kế của nó, nhận đòn ở thế Thủ tích Chiến Ý. Thế Công: đánh thường +50%, hút máu, tích Chiến Ý. Toái Cốt hút máu ở thế Thủ, +50% sát thương ở thế Công (đảo với đánh thường, có chủ ý). Bỏ nút Giữ thế. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md). Nguyên văn: "Thế thủ ko khiêu khích nữa, đòn đánh thường ở thế Thủ khiêu khích mục tiêu dc chọn, ở thế thủ khi nhận dmg (kể cả vào khiên) cũng sẽ tăng chiến ý. Thế Công thì đòn đánh thường gây thêm dmg (50%) và có hút máu, có tích chiên ý. Toái cốt hút máu ở thế thủ, dc tăng 50% dmg ở thế công". | Chat với chủ dự án |
 | 21/12 | Tên chiêu thay Chưởng Tâm Lôi là **Khu Lôi Quyết** (thay tên tạm Dẫn Lôi Quyết, vì đánh thẳng một con thì không "dẫn"). Nguyên văn: "Khu Lôi Quyết". | Chat với chủ dự án |
