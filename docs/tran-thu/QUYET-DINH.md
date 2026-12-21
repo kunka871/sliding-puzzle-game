@@ -8,6 +8,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
+| Ấn nguyên tố làm lại: dung tích bình, mức bùa lợi, quái có bình không, lưu bình qua trận, hiện 7 bình; "kết hợp hết" nghĩa là gì | **Làm sau**, chủ dự án dặn đừng quên | [Nháp](nhap/AN-NGUYEN-TO.md) |
 | Giá Tốc; Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
@@ -19,6 +20,8 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Ấn nguyên tố (làm sau):** giữ Ấn, bỏ cách tích "3 đòn cùng hệ trên một mục tiêu", thay bằng bình sát thương theo từng hệ, đầy bình thì nhận bùa lợi gắn vào đòn. Không gán hệ cho chiêu của tướng; hệ đến từ vật phẩm. Có vật phẩm chuyển sát thương thường thành nguyên tố. Quái có kháng vật lý hoặc nguyên tố khoảng 25%. Nguyên văn: "thay vì 3 đòn 1 hệ thì đổi lại thành sát thương 1 hệ đủ fill 1 bình nguyên tố" · "Ko cần gán, chúng ta sẽ để item lo việc đó" · "cho kết hợp hết đi, sẽ có 1 item cho phép chuyển đổi sát thương thành sát thương nguyên tố… ví dụ 25%. Cái này để làm sau, đừng quên nhé". | [Nháp](nhap/AN-NGUYEN-TO.md) |
+| 21/12 | **Hình Bạch Dạ:** áo trắng, tông đêm, tơ đỏ tươi là điểm nhấn duy nhất; gốc sợi chỉ đỏ Nguyệt Lão (bản tà). Tơ luồn ra từ nhẫn trên ngón tay, không dùng thanh điều khiển hay con rối. Biểu tượng Se Duyên (chỉ đỏ thắt nút), Thao Túng (tay đeo nhẫn, tơ kéo hình nhân), Thiên Hạ Đồng Mệnh (sen máu). Giao Codex mục 8. Nguyên văn: "Thao túng thì nên là sợi chỉ nối từ bàn tay luôn. Có thể là tay đeo nhẫn và sợi chỉ từ đó mà luồn ra, còn lại tôi đồng ý". | Chat với chủ dự án |
 | 21/12 | **Chữ mô tả trong game:** rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì về game. Nguyên văn: "các miêu tả skill cần rõ ràng, đầy đủ, trung tính, phải mặc định người đọc ko có thông tin gì, ko phải viết cho mình tôi đọc". | Chat với chủ dự án |
 | 21/12 | **Thanh chiêu chỉ có hình:** nút chiêu bỏ chữ bên dưới; tên hiện ở dòng hướng dẫn khi chọn, mô tả hiện khi giữ nút. Đánh thường dùng một biểu tượng chung cho mọi tướng; chiêu riêng có biểu tượng riêng tự nói chiêu làm gì. Vô Ảnh giữ biểu tượng hiện tại. Nguyên văn: "tôi nghĩ icon đánh thường cần giống nhau cho mọi tướng, nhìn icon là biết làm gì, còn skill 1 và 2 của tướng cần có icon và có cách hiển thị khác" · "A Là cách chuyên nghiệp nhất". | Chat với chủ dự án, [sổ việc Codex](../VIEC-CODEX.md) |
 | 21/12 | **Biểu tượng Khu Lôi Quyết:** tay kết ấn kiếm chỉ, tia sét chạy dọc hai ngón duỗi rồi phóng ra. **Nút đổi thế của Huyết Luyện:** hai biểu tượng, hiện hình của thế sắp chuyển sang. Nguyên văn: "Chọn tay kết ấn kiếm chỉ, nếu tia sét đi theo ngón tay thì đẹp" · "về icon của HL thì tôi đồng ý cách miêu tả của bạn, viết cho codex". | Chat với chủ dự án, [sổ việc Codex](../VIEC-CODEX.md) |

@@ -6,6 +6,19 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 - Trạng thái: **Gom** (đang ghi, chưa làm) · **Giao** (Codex làm được) · **Xong** (ghi link PR).
 - Chưa rõ ý thì hỏi qua [phòng họp](PHONG-HOP.md), không tự đoán luật chơi.
 
+## Không cản luồng việc của Claude (chốt 21/12)
+
+Claude và chủ dự án đang làm song song (code game, bàn thiết kế, đo bot). Khi làm việc trong sổ này:
+
+1. **Chỉ sửa file thuộc việc được giao.** Asset để ở file mới (ví dụ `games/tran-thu/icons/<tên>.png`), bản thiết kế giao diện để ở `docs/tran-thu/asset/`. Không ghi đè file asset game đang dùng, trừ khi mục việc ghi rõ.
+2. **Không sửa** `games/tran-thu/index.html`, `game.conf`, `tests/`, `tools/`. Claude cài asset vào game.
+3. **Không sửa** sổ chốt (`QUYET-DINH.md`), nhật ký (`NHAT-KY.md`), `VIEC-CLAUDE.md`, `thiet-ke/`, `nhap/`, `bao-cao/`. Các file này Claude ghi theo lời chủ dự án.
+4. **Mỗi việc một nhánh `codex/<việc>` từ `main`, một PR riêng.** Không đẩy commit, không mở PR sửa thay lên nhánh `claude/*`. Kiểm chéo thì chỉ bình luận trên PR.
+5. **Không tự đổi luật chơi hay con số.** Có ý khác về cơ chế thì ghi vào bình luận PR, gắn chữ "đề xuất", không gắn [Chốt].
+6. **Tướng mới (như Bạch Dạ, [PR #34](https://github.com/kunka871/sliding-puzzle-game/pull/34)):** Codex viết hướng chung. Chi tiết và số do Claude bàn với chủ dự án trong `nhap/`. Trong lúc đang bàn, không sửa thêm PR đó; bàn xong Claude gộp vào thiết kế.
+7. Ảnh AI chỉ đưa vào repo khi chủ dự án đã duyệt.
+8. Làm xong một mục thì báo link PR trong bình luận; Claude đổi trạng thái trong sổ này.
+
 ## Danh sách
 
 | # | Việc | Trạng thái | Ngày ghi |
@@ -17,6 +30,7 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 | 4 | Biểu tượng Đánh thường dùng chung cho mọi tướng | **Giao** | 21/12 |
 | 5 | Huyết Luyện: hai biểu tượng cho nút đổi thế | **Giao** | 21/12 |
 | 6 | Bảng mô tả khi giữ nút chiêu (bản tạm đã cài ở v1.2.0: thả tay vẫn mở, chạm ngoài đóng) | Gom | 21/12 |
+| 8 | Bạch Dạ: hình nhân vật, ba biểu tượng chiêu, mẫu hiệu ứng tơ | **Giao** | 21/12 |
 
 ## Luật chung cho thanh chiêu (chốt 21/12)
 
@@ -70,6 +84,31 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
   - `huyetluyen_bh_thu.png` · **Sang thế Thủ:** hai cánh tay quấn băng bắt chéo che trước ngực; sau lưng là hào quang đỏ thẫm hình chiếc khiên; khí thế đang gầm thét, gợi ý thách thức kẻ địch lao vào mình.
   - `huyetluyen_bh_cong.png` · **Sang thế Công:** một nắm đấm quấn băng lao thẳng về phía trước, máu bắn theo, có vệt tốc độ; gợi ý ra đòn mạnh và hút máu.
 - **Phải khác:** biểu tượng Toái Cốt (nắm đấm làm vỡ xương) và Đánh thường chung (mục 4). Hai hình phải phân biệt được với nhau khi chỉ còn 44 px.
+
+### 8. Bạch Dạ: hình nhân vật, ba biểu tượng chiêu, mẫu hiệu ứng tơ · Giao
+
+Bộ chiêu: thiết kế của Codex ở [PR #34](https://github.com/kunka871/sliding-puzzle-game/pull/34), các điểm đã chốt chi tiết ở [nháp của Claude](https://github.com/kunka871/sliding-puzzle-game/blob/claude/bach-da-chot/docs/tran-thu/nhap/BACH-DA-CHOT.md). Tên "Huyết Ti" có thể đổi, nên **không đặt chữ trong hình**.
+
+**Ý chung (chủ dự án duyệt 21/12)**
+- "Bạch" là áo trắng bạc, "Dạ" là đêm: tông chủ đạo trắng, đen, chàm đêm. **Tơ đỏ tươi phát sáng là điểm nhấn duy nhất.**
+- Gốc văn hóa: **sợi chỉ đỏ của Nguyệt Lão**, nhưng là một Nguyệt Lão tà: se duyên để điều khiển, không phải để kết đôi.
+- Phải khác Huyết Luyện khi thu nhỏ: HL đỏ sẫm, to con, cơ bắp; BD mảnh khảnh, áo trắng, chỉ có tơ là đỏ.
+- **Tơ luồn ra từ những chiếc nhẫn trên ngón tay**, không dùng thanh điều khiển rối, không vẽ con rối (người chơi dễ tưởng con rối là một đơn vị trên sân). Nguyên văn: "sợi chỉ nối từ bàn tay luôn. Có thể là tay đeo nhẫn và sợi chỉ từ đó mà luồn ra".
+
+**Cần giao**
+1. `games/tran-thu/bachda.png` · **Hình nhân vật:** nam, trang phục Trung Hoa cổ, vẻ ma mị. Một tay giơ lên, ngón xòe, đeo nhẫn; tơ đỏ từ các nhẫn chạy ra khỏi khung. Cùng kiểu với `voanh.png`, `rokusen.png`, `huyetluyen.png`: vẽ tay bán thực, toàn thân, nền trong suốt, cao 800 px.
+2. Ba biểu tượng theo [luật chung thanh chiêu](#luật-chung-cho-thanh-chiêu-chốt-2112) (PNG 160 × 160, đọc được ở 44 px; Đánh thường dùng biểu tượng chung ở mục 4):
+   - `icons/bachda_sd.png` · **Se Duyên (nội tại):** sợi chỉ đỏ thắt nút, nối hai đầu.
+   - `icons/bachda_tt.png` · **Thao Túng:** bàn tay đeo nhẫn, tơ đỏ luồn từ nhẫn ra kéo giật một hình nhân. Không có thanh điều khiển.
+   - `icons/bachda_thdm.png` · **Thiên Hạ Đồng Mệnh:** bàn tay xòe, tơ tỏa ra thành đóa sen máu.
+3. `docs/tran-thu/asset/bach-da-hieu-ung.md` kèm ảnh mẫu cùng thư mục · **Hiệu ứng trên sân** (Claude vẽ bằng canvas theo mẫu này, nên ghi rõ mã màu, độ dày, độ sáng, tốc độ):
+   - Tơ thường: đường đỏ mảnh, hơi lượn, nối hai đầu. Sợi cũ hơn (sẽ bị thay khi gắn sợi thứ ba) phải nhận ra được: mờ hơn hoặc đánh số.
+   - Truyền qua tơ: hạt sáng chạy dọc sợi theo đúng chiều truyền. Đỏ là sát thương, một màu khác (ví dụ xanh ngọc) là hồi máu.
+   - Liên kết của Thiên Hạ Đồng Mệnh (chỉ sống 1 lượt): khác tơ thường, ví dụ nét đứt hoặc mảnh hơn, để biết nó sắp tan.
+   - Động tác Thao Túng: giật dây. Thiên Hạ Đồng Mệnh: tơ tỏa như sen máu.
+   - Màn hình nhỏ nhất 568 × 320: tơ không che thanh máu và số hiển thị.
+
+**Cách giao:** ảnh AI chỉ vào repo khi chủ dự án đã duyệt. Đưa bản mẫu để chủ dự án chọn trước, kèm prompt viết bằng tiếng Việt. Một nhánh `codex/bach-da-asset`, một PR riêng, không sửa PR #34 trong lúc đang bàn chi tiết.
 
 ### 6. Bảng mô tả khi giữ nút chiêu · Gom
 
