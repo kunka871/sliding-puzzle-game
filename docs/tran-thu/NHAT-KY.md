@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **v1.3.0 (70) · Bạch Dạ** · Tướng thứ tư chơi được với hình tạm: Se Duyên (đánh hoặc hồi 100% Công, gắn Huyết Ti truyền 30%), Thao Túng, Thiên Hạ Đồng Mệnh. Chọn 3 trong 4 tướng khi bắt đầu run. Boss sắp tung chiêu 2 Miễn khống chế. Bot đội cũ giữ 6/60. [Báo cáo](bao-cao/V1.3.0.md).
 - **Ấn nguyên tố (làm sau)** · Giữ Ấn, tích bằng bình sát thương theo hệ; hệ đến từ vật phẩm; quái kháng vật lý hoặc nguyên tố ~25%. Ghi vào [sổ việc Claude](../VIEC-CLAUDE.md) mục 6. [Nháp](nhap/AN-NGUYEN-TO.md).
 - **Hình Bạch Dạ** · Chốt hướng hình (áo trắng, tơ đỏ luồn từ nhẫn, gốc chỉ đỏ Nguyệt Lão) và ba biểu tượng chiêu. Giao Codex mục 8 trong [sổ việc Codex](../VIEC-CODEX.md).
 - **v1.2.2 (69) · Địa Hỏa Long Tốc 5** · Theo luật chẵn lẻ; 5 điểm Tốc bù vào Máu (2210 → 2260).
