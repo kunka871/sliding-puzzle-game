@@ -47,3 +47,18 @@ Cách hút đòn dựa vào tính cách quái (luật chọn đích đã hiện 
 | Điều Tiết (rồng) | Tướng sắp gục bởi Cuồng Triều | Để mình vào ngưỡng gục |
 
 Chưa chốt: "lời" là gì và tính theo số đòn hay lượng sát thương.
+
+## Con gì thích ăn đòn (đang bàn)
+
+Chủ dự án hỏi: "Có con gì thích ăn đòn ko nhỉ? Ý là có cơ chế nào càng ăn đòn càng có lợi?"
+
+| Con vật (Yêu tộc) | Cơ chế tự nhiên | Lợi khi ăn đòn |
+|---|---|---|
+| Trai ngọc (Bạng) | Hạt sạn lọt vào thì bọc thành ngọc | Mỗi đòn là một hạt, qua một nhịp thành ngọc; ngọc tiêu nhiều cách |
+| Tê tê | Vảy sừng chồng lên nhau, cuộn tròn | Mỗi đòn dựng một vảy: giảm sát thương, hoặc bung vảy ra đánh |
+| Cóc vàng (Kim Thiềm) | Phồng mình, tiết nhựa độc | Mỗi đòn phồng to thêm, kẻ đánh dính độc |
+| Cá nóc | Bị dọa thì phồng gai | Càng ăn đòn càng to, gai phản lại |
+| Thằn lằn | Đứt đuôi để thoát | Ăn đủ đòn thì bỏ đuôi làm mồi, tự hồi |
+| Tắc kè hoa | Đổi màu theo môi trường | Ăn đòn hệ nào thì kháng hệ đó, đánh bằng hệ đó |
+
+Cơ chế chung: phản đòn; cộng dồn rồi tiêu; cứng dần theo hệ hoặc kẻ đánh; hồi máu theo số đòn; mỗi đòn tạo Khiên cho đồng đội; đánh dấu kẻ đánh cho đồng đội trả thù; học đòn vừa ăn rồi tung lại; tích đủ thì đổi dạng.
