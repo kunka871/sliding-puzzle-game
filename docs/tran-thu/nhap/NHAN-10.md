@@ -17,6 +17,6 @@ Chỉ số mọi tướng và quái · Thị Huyết +20 · Huyết Khế +20 C�
 
 | # | Mục | Vì sao cần chốt | Trạng thái |
 |---|---|---|---|
-| 1 | Chiến Ý: 1 điểm mỗi điểm sát thương, trần 15, Toái Cốt +2 mỗi điểm | Sát thương ×10 thì Chiến Ý tích nhanh gấp 10 | |
+| 1 | Chiến Ý: 1 điểm mỗi điểm sát thương, trần 15, Toái Cốt +2 mỗi điểm | Sát thương ×10 thì Chiến Ý tích nhanh gấp 10 | ✅ 21/12: giữ 1:1, **trần 150**, Toái Cốt +2 mỗi điểm (đủ Chiến Ý ra 340, thế Công 510) |
 | 2 | Hai chỗ Tốc lẻ: Thạch Tâm 2,5, Tiềm Long −0,5 | Tốc không nhân nên vẫn lẻ | |
 | 3 | Hiển thị số lớn trên thanh máu, số bay | Kiểm tra vừa khung trên điện thoại | |

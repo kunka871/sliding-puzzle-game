@@ -15,6 +15,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | ×10 · Chiến Ý giữ tỉ lệ 1 điểm mỗi điểm sát thương, trần 15 → 150, Toái Cốt vẫn +2 mỗi điểm. | Chat với chủ dự án |
 | 21/12 | **Nhân ×10 chỉ số** để giữ nguyên các cơ chế tính theo % (chiêu tăng theo Công khi có đồ). Thay quyết định "giữ số nhỏ nguyên" cùng ngày. ×10 thuần, không đổi cân bằng; Tốc giữ nguyên. | Chat với chủ dự án, [phương án](nhap/NHAN-10.md) |
 | 20/12 | Sắp xếp lại tài liệu: DESIGN.md làm tổng quan, chi tiết chia theo chủ đề trong `thiet-ke/`, bản cũ vào `luu-tru/`, nháp vào `nhap/`. | Chat với chủ dự án, [mục lục](README.md) |
 | 20/12 | Bàn cơ chế: mặc định Claude bàn với chủ dự án; **khi gặp tình huống khó hoặc cần thêm ý kiến, Codex cùng tham gia** (qua bàn phòng họp). Chủ dự án vẫn là người chốt. | Chat với chủ dự án |
