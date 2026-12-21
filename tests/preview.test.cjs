@@ -19,7 +19,7 @@ function run(body){
   }
   const ctx={document:{getElementById:el,body:el('body'),querySelectorAll:()=>[]},
     window:{addEventListener(){}},Image:class{},innerWidth:844,innerHeight:390,
-    performance,addEventListener(){},requestAnimationFrame(){},setTimeout(){},console,assert};
+    performance,addEventListener(){},requestAnimationFrame(){},setTimeout(){},clearTimeout(){},console,assert};
   return vm.runInNewContext(code+`
     FAST=true;FIGHT='linh';newGame();
     // Cố định 5 mục tiêu để kiểm cả trường hợp nhiều mục tiêu và các mốc máu.
@@ -1226,4 +1226,15 @@ test('×10 · run lưu trước bản ×10 được nhân máu, Khiên Chiến K
   assert.deepEqual(old.carry.team.huyetluyen,{cdk:{},cy:75,helmShield:120,debt:30});
   newRun();const fresh=JSON.parse(JSON.stringify(RUN));upscaleRun(fresh);
   assert.deepEqual(fresh.hp,RUN.hp);assert.equal(fresh.hp.huyetluyen,400);
+`));
+test('Giữ nút chiêu · mô tả đủ kèm số thực tế, cả chiêu đang hồi, thả tay đóng và chặn cú chạm',()=>run(`
+  turn(hl);hl.cy=50;hl.cdk.tc=2;
+  assert.ok(showSkillTip('tc'));const box=$('inspect');
+  assert.ok(!box.hidden);assert.match(box.innerHTML,/Toái Cốt/);assert.match(box.innerHTML,/Còn 2 lượt/);
+  assert.ok(box.innerHTML.includes(String(totalDamage(hl,null,MOVES.tc,null,{stacks:50}))));
+  holdOpen=true;holdEnd();assert.ok(box.hidden);assert.ok(holdSwallow>0);
+  assert.ok(showSkillTip('atk'));assert.match(box.innerHTML,/150%/);
+  hl.t=99;turn(lt);lt.drum=1;assert.ok(unavailable(lt,'pl'));
+  assert.ok(showSkillTip('pl'));assert.match(box.innerHTML,/Khu Lôi Quyết/);
+  assert.equal(skillTip('ks'),null);
 `));

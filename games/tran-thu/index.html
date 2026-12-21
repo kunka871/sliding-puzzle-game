@@ -53,6 +53,8 @@ html,body{width:100%;height:100%;background:#0b0910;color:#efe6d2;font-family:'B
 .sk .lb{font-size:10px;font-weight:800;color:#ffe2a6;background:#0b0910d9;border:1px solid #8a6a3288;border-radius:7px;padding:0 6px;white-space:nowrap;text-shadow:0 1px 1px #000}
 .sk .cdn{position:absolute;inset:0;border-radius:50%;background:#000c;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
 .sk:disabled .ic{filter:grayscale(.85) brightness(.6)}.sk:disabled .lb{opacity:.6}
+/* Nút mờ nhường sự kiện cho #acts để vẫn giữ xem mô tả được. */
+#acts .sk:disabled{pointer-events:none}#acts{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 .sk:not(:disabled):active .ic{transform:scale(.93)}
 .sk.on .ic{box-shadow:0 0 18px #ffd77a,inset 0 0 12px #000c}
 .sk.big .ic{width:72px;height:72px;font-size:31px}
@@ -282,6 +284,7 @@ body.onmap #map{display:block}
 #inspect{position:fixed;inset:0 auto 0 var(--gutter);margin:auto 0;width:min(45.5vw,100vh,480px);max-height:min(93vh,560px);height:fit-content;flex-direction:column;z-index:6;border-radius:13px;color:#f8eed7;padding:clamp(10px,2.8vh,20px);font:500 clamp(12px,min(1.62vw,3.45vh),16px)/1.5 'Be Vietnam Pro',sans-serif}
 #inspect:not([hidden]){display:flex}
 #inspect.right{left:auto;right:var(--gutter)}
+#inspect.tip{pointer-events:none} /* ngón tay vẫn ở trên nút, thả tay mới đóng */
 #inspect header,#inspect .ruleRow,#inspect .move,#inspect .effect,#inspect .legend{display:flex;align-items:center;gap:.8em}
 #inspect header{padding-bottom:.6em}
 #inspect header .mini{width:3.4em;height:3.4em;box-shadow:0 0 0 3px #0a121e}
@@ -2402,7 +2405,7 @@ function render(){
   const btn=(it)=>{const k=it.k,cd=k==='atk'?0:(ho&&ho.cdk[k])||0,off=unavailable(ho,k),lb=k==='bh'?(ho&&ho.stance?'Sang thế Công':'Sang thế Thủ'):k==='atk'?'Đánh thường':k==='ag'?'Thần Khí':SK[k].n;
     const art=skillArt(kid,k);
     const icon=art?'<img src="'+art+'" alt="">':glyph(k);
-    return '<button class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic">'+icon+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
+    return '<button data-k="'+k+'" class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' onclick="pick(\''+k+'\')"><div class="ic">'+icon+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div><div class="lb">'+lb+'</div></button>'};
   controls(my,kit,btn);
   pillarHUD(my);
 }
@@ -2639,6 +2642,59 @@ cv.addEventListener('click',e=>{
   }
   closeInfo();clearAim();render();
 });
+// Giữ nút chiêu khoảng 0,4 giây: hiện mô tả đầy đủ kèm số thực tế, thả tay thì đóng.
+// Dùng được cả với nút mờ (đang hồi hoặc chưa đủ điều kiện).
+const HOLD_MS=400;
+let holdTimer=0,holdOpen=false,holdSwallow=0;
+function basicText(h){
+  const n=totalDamage(h,null,MOVES.normal);
+  if(h.id==='huyetluyen')return h.stance?'Thế Thủ: gây '+n+' (100%) lên một địch và khiêu khích nó đến hết lượt kế của nó. Không hút máu, không tích Chiến Ý.':
+    'Thế Công: gây '+n+' (150%) lên một địch, hút máu và tích Chiến Ý theo sát thương xuyên Khiên.';
+  if(h.id==='lucthiem')return 'Gây '+n+' lên một địch. Trúng đòn +1 trống, cộng 1 trống của hành động. Đánh địch mang Kim Lôi Thương hoặc Dấu Lôi thì dẫn sét.';
+  if(h.id==='voanh')return 'Gây '+n+' lên một địch. Đang ẩn mà trúng đòn: giảm 1 lượt hồi Sát Cơ và Đoạt Mệnh, rồi hiện thân.';
+  return 'Gây '+n+' lên một địch.';
+}
+function skillTip(k){
+  const h=actor()||heroes().find(alive);
+  if(!h||!kitOf(h).some(it=>it.k===k))return null;
+  if(k==='atk')return {h,s:{n:'Đánh thường',art:skillArt(h.id,'atk'),cd:0,left:0,d:basicText(h)}};
+  const s=unitSkills(h).find(x=>x&&x.n===SK[k]?.n);
+  return s?{h,s}:null;
+}
+function showSkillTip(k){
+  const tip=skillTip(k);
+  if(!tip)return false;
+  const box=$('inspect');inspected=null;
+  box.hidden=false;box.className='unit tip'; // bên trái, không che hàng nút chiêu
+  box.innerHTML='<header><div><b>'+(tip.h.sn||tip.h.name)+'</b><small>Thả tay để đóng</small></div></header>'+skillDetail(tip.h,tip.s);
+  return true;
+}
+function skillAt(x,y){
+  for(const b of $('acts').querySelectorAll('button.sk[data-k]')){
+    const r=b.getBoundingClientRect();
+    if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return b.dataset.k;
+  }
+  return null;
+}
+function holdStart(e){
+  const k=skillAt(e.clientX,e.clientY);
+  clearTimeout(holdTimer);
+  if(!k||!S||S.over)return;
+  holdTimer=setTimeout(()=>{holdOpen=showSkillTip(k)},HOLD_MS);
+}
+function holdEnd(){
+  clearTimeout(holdTimer);
+  if(!holdOpen)return;
+  holdOpen=false;closeInfo();
+  holdSwallow=performance.now()+HOLD_MS; // chặn cú chạm vừa thả để không chọn chiêu
+}
+{
+  const acts=$('acts');
+  acts.addEventListener('pointerdown',holdStart);
+  for(const k of ['pointerup','pointercancel','pointerleave'])acts.addEventListener(k,holdEnd);
+  acts.addEventListener('contextmenu',e=>e.preventDefault());
+  acts.addEventListener('click',e=>{if(performance.now()<holdSwallow){e.stopPropagation();e.preventDefault();holdSwallow=0}},true);
+}
 function tapUnit(id){
   if(!S||S.over||busy)return;
   const u=S.units.find(x=>x.uid===id);

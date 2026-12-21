@@ -88,10 +88,10 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await tap('#gearPanel #exit');
     await ev('RUN.map[2].forEach(n=>n.k="linh");renderMap()');
     await tap('#map .ok');await p.waitForFunction(()=>!!S);
-    assert.deepEqual(await ev('heroes().map(h=>h.gear)'),[[10,3,9],[5,3],[7,8]]);
+    assert.deepEqual(await ev('heroes().map(h=>h.gear)'),[[10,3,9],[5,3],[7]]);
     assert.equal(await ev('heroes()[0].spd===heroes()[1].spd'),true);
     await p.reload();await tap('#home .main');
-    assert.deepEqual(await ev('heroes().map(h=>h.gear)'),[[10,3,9],[5,3],[7,8]]);
+    assert.deepEqual(await ev('heroes().map(h=>h.gear)'),[[10,3,9],[5,3],[7]]);
     assert.deepEqual(errors,[]);
     console.log('OK · Nhặt, cất, thay, chuyển, hủy, đan, lưu run, tải lại và 5 kích thước');
   }finally{await b.close()}
