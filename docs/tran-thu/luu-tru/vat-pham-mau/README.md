@@ -24,4 +24,4 @@ Mở `index.html` trong thư mục này với cấu trúc repo nguyên vẹn. T�
 2. Khi nghỉ chân, chạm món đang đeo để tháo, chuyển hoặc đổi liên kết. Chạm hình lớn của nhẫn để xem trạng thái thức tỉnh.
 3. Chọn đan khi nhặt để dùng ngay hoặc cất rồi dùng tại Nghỉ chân. Bấm Trong trận để xem khóa thao tác. Mũi tên góc trên bên phải đặt lại toàn bộ ví dụ.
 
-Kiểm tra tại gốc repo bằng `node docs/tran-thu/vat-pham/check.cjs` với Playwright và Chromium. Bản mẫu không ghi vào dữ liệu game. Chưa kiểm thử trên Android thật.
+Kiểm tra tại gốc repo bằng `node docs/tran-thu/luu-tru/vat-pham-mau/check.cjs` với Playwright và Chromium. Bản mẫu không ghi vào dữ liệu game. Chưa kiểm thử trên Android thật.

@@ -1,7 +1,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--gold:#ffe3a2;--line:#a486536b;--jade:#7be6c8;--red:#ffa391;--serif:'Cormorant SC',serif;--gap:clamp(6px,2vh,16px);color-scheme:dark;font:600 clamp(12px,min(1.75vw,3.55vh),22px)/1.46 'Be Vietnam Pro',sans-serif;color:#f6e9d5}
 body,h1,h2,p{margin:0}
-body{height:100dvh;background:linear-gradient(120deg,#080f19d9,#1119258c 50%,#060a11ea),url(../../../games/tran-thu/bg1.jpg) center/cover #0b101c;display:grid;place-items:center}
+body{height:100dvh;background:linear-gradient(120deg,#080f19d9,#1119258c 50%,#060a11ea),url(../../../../games/tran-thu/bg1.jpg) center/cover #0b101c;display:grid;place-items:center}
 button,select{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0;touch-action:manipulation}
 button:disabled{cursor:default;opacity:.5}
 button:focus-visible,select:focus-visible{outline:2px solid var(--jade);outline-offset:-2px}
@@ -25,9 +25,9 @@ main{min-height:0;display:grid;grid-template-columns:40% minmax(0,1fr);gap:var(-
 .hero.active:after{left:100%;bottom:50%}
 .who{height:100%;width:53%;text-align:left;gap:3%}
 .face{width:42%;height:100%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,#000 70%,transparent);border-radius:.55em 0 0 .55em}
-.p0{background:url(../../../games/tran-thu/huyetluyen.png) 53% 4%/cover}
-.p1{background:url(../../../games/tran-thu/voanh.png) 91% 43%/auto 164%}
-.p2{background:url(../../../games/tran-thu/rokusen.png) 49% 38%/auto 154%}
+.p0{background:url(../../../../games/tran-thu/huyetluyen.png) 53% 4%/cover}
+.p1{background:url(../../../../games/tran-thu/voanh.png) 91% 43%/auto 164%}
+.p2{background:url(../../../../games/tran-thu/rokusen.png) 49% 38%/auto 154%}
 .who strong{font-size:.96em;white-space:nowrap}
 .hp{display:block;font-size:.79em;margin-top:.4em;color:#b8ecda}
 .hp:after{display:block;content:"";margin-top:.24em;border-radius:2px;height:3px;background:linear-gradient(90deg,#54d5ad var(--hp),#303945 var(--hp))}
