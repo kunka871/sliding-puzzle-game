@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **Hình Bạch Dạ** · Chốt hướng hình (áo trắng, tơ đỏ luồn từ nhẫn, gốc chỉ đỏ Nguyệt Lão) và ba biểu tượng chiêu. Giao Codex mục 8 trong [sổ việc Codex](../VIEC-CODEX.md).
 - **Giao diện thanh chiêu** · Chốt nút chiêu chỉ có hình (tên hiện khi chọn, mô tả khi giữ nút), Đánh thường dùng một biểu tượng chung, chiêu riêng có biểu tượng tự nói chiêu làm gì. Chốt hình Khu Lôi Quyết (kiếm chỉ dẫn sét) và hai hình nút đổi thế Huyết Luyện. Chốt chuẩn viết mô tả: rõ ràng, đầy đủ, trung tính. Giao Codex mục 2 (biểu tượng), 4, 5 trong [sổ việc Codex](../VIEC-CODEX.md).
 - **Giao diện** · Giữ nút chiêu để xem mô tả đầy đủ. Chưa cài.
 - **Huyết Luyện** · Chốt khiêu khích có chọn lọc (đánh thường ở thế Thủ), hút máu và bùng nổ đảo nhau giữa hai thế, bỏ Giữ thế. Chưa cài.
