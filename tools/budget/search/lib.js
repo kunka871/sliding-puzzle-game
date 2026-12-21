@@ -44,7 +44,6 @@ SB.step=async function(st,heroPolicy){
   const u=nextActor(st);const eng=battleEngine(st,true,{after:st});
   if(u.side==='A'){
     prepareHero(u);
-    if(u.hunt){await eng.beginHunt(u);if(st.over||u.dead)return}
     if(st.units.some(f=>f.side==='E'&&SB.alive(f)&&f.air)){await eng.resolve('wait',[st.rock],-1);return}
     const c=await heroPolicy(st,u);await SB.act(st,u,c);
   }else{await eng.enemyTurn(u);await eng.endTurn(u)}

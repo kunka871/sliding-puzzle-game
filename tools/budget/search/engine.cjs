@@ -82,7 +82,6 @@ function experiment(){
     const pol=SB.look(globalThis.SBH);
     while(!S.over&&S.turn<300){const u=nextActor();
       if(u.side==='A'){startHeroTurn(u);
-        if(u.hunt){await battleEngine(S,FAST).beginHunt(u);if(S.over||u.dead)continue}
         if(foes().some(f=>f.air)){const move=S.solution?.shift();await heroAct(move?.k||'wait',[S.rock]);continue}
         const s0=seed;seed=(s0^0x5bd1e995)>>>0;
         const c=await pol(S,u);

@@ -32,7 +32,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     assert.deepEqual(await ev('RUN.inventory.lastOffer'),pair);
     assert.ok(!await p.locator('.loot').first().isVisible());
     // Hai mô tả dài trên màn ngang nhỏ, có cả thông báo dưỡng thương.
-    await ev('newRun();enterNode(0);inventory(RUN).offer=[BEAST,LAMP];winNow()');
+    await ev('newRun();enterNode(0);inventory(RUN).offer=[HALO,LAMP];winNow()');
     await p.waitForSelector('.loot');
     await ev("showLoot('Huyết Luyện 31/40 · Vô Ảnh 9/18','<p class=dose>Dưỡng thương · Lục Thiểm 3 → 18/25 máu</p>',17)");
     await tap('.loot');
@@ -75,8 +75,8 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       }).map(el=>el.dataset.do||el.id)),[],width+'×'+height);
     }
     await tap('#gearPanel #exit');
-    await ev('for(const k of [HALO,BEAST,HELM,BOOK])RUN.inventory.bag[k]=1;loadout()');
-    for(const [id,owner] of [[7,2],[8,2],[9,0],[10,0]]){
+    await ev('for(const k of [HALO,HELM,BOOK])RUN.inventory.bag[k]=1;loadout()');
+    for(const [id,owner] of [[7,2],[9,0],[10,0]]){
       await act('bag:'+id);
       assert.equal(await p.locator('[data-do="hero:'+owner+'"]').getAttribute('aria-pressed'),'true');
       await act('hero:1');assert.equal(await p.locator('[data-do="equip"]').count(),0);

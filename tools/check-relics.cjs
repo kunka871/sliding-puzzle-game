@@ -29,19 +29,17 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       }).map(el=>el.outerHTML.slice(0,120)));
       assert.deepEqual(clipped,[],width+'×'+height);
     }
-    await skill('thu');await tap('#h_u5 .bar');await tap('#h_u5 .bar');
-    assert.ok(await ev('actor().hunt===foes()[2]&&S.turn===0&&spr(actor())===IMG.loithu&&IMG.loithu.naturalWidth'));
     if(process.env.RELIC_SHOT)await p.screenshot({path:process.env.RELIC_SHOT});
     await skill('ag');await tap('#h_u0 .bar');await tap('#h_u4 .bar');
-    assert.ok(await ev('forecast.after.units[2].drum===4&&actor().drum===6'));
+    assert.ok(await ev('forecast.after.units[2].drum===6&&actor().drum===6&&forecast.after.units[4].hp<foes()[1].hp'));
     await tap('#h_u4 .bar');
     await p.waitForFunction(()=>S.turn>0&&!busy);
     assert.ok(await ev('heroes()[0].aeg===heroes()[2]&&foes()[1].spearBy===heroes()[2]'));
     await ev('practiceRelic();for(const x of foes()){x.hp=x.max=2000;x.sh=0;x.veil=false}render()');
     await skill('lk');await p.waitForFunction(()=>!!forecast);
     await skill('lk');await p.waitForFunction(()=>S.turn>0);
-    assert.ok(await ev('foes().every(f=>f.hp===1860)&&heroes()[2].drum===0'));
+    assert.ok(await ev('foes().every(f=>f.hp===1860)&&heroes()[2].drum===1'));
     assert.deepEqual(errors,[]);
-    console.log('OK · Bốn cỡ màn hình, hóa thú, Giáp và Thương, sáu đợt sét');
+    console.log('OK · Bốn cỡ màn hình, Giáp và Thương, sáu đợt sét');
   }finally{await browser.close()}
 })();

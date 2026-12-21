@@ -134,7 +134,6 @@ button:focus-visible{outline:2px solid var(--jade);outline-offset:2px}
   #modal .spoils .lootGrid .loot{font-size:11px}
 }
 .gearIcon.g7{background:url(gear/hoan.webp) center/cover}
-.gearIcon.g8{background:url(gear/dico.webp) center/cover}
 .gearIcon.g9{background:url(gear/khoi.webp) center/cover}
 .gearIcon.g10{background:url(gear/cothu.webp) center/cover}
 
