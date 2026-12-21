@@ -78,3 +78,21 @@ Ba nguồn hệ Claude đưa ra:
 3. **Ngũ hành luân chuyển (Claude nghiêng về):** mỗi tướng mang một hành hiện tại, mỗi lần hành động chuyển sang hành kế tiếp theo vòng tương sinh (Mộc → Hỏa → Thổ → Kim → Thủy → Mộc). Hành lượt này và lượt sau hiện trên đầu tướng. Ai cũng có đủ 5 hành, chỉ khác lúc nào, nên bài toán thành **canh thời điểm trên thanh lượt**: tướng nào tới lượt mang đúng hành khắc đòn quái sắp đánh. Tướng riêng (như tank) có thể nhảy hành hoặc giữ hành.
 
 Chủ dự án: "Ý tưởng này ko wow lắm". Claude dừng đề cơ chế mới, hỏi lại cảm giác đích trước: "wow" là kiểu nào (lật ngược sức mạnh của địch, phản ứng dây chuyền, hay tự khám phá ra combo).
+
+Chủ dự án: "Thử hết xem". Nguyên tắc chung cho cả ba: **hệ đến từ quái** (đòn quái, bản thân quái), nên không còn chuyện đội thiếu hệ, và trận lẫn nhiều hệ là có lợi.
+
+### Kiểu 1 · Lật ngược: Hút hành, trả đòn
+- Đòn quái mang hệ. Tướng đỡ được đòn hệ (bằng Khiên, né, hoặc tank hứng) thì **hút hành** của đòn đó.
+- Đòn kế của tướng mang hành vừa hút, kèm hiệu ứng của hành (Hỏa đốt, Thủy làm Chậm…). Ném vào quái bị hành đó khắc thì mạnh gấp bội.
+- Ví dụ: tank hứng Trảo Hỏa của rồng, hút Hỏa, ném vào quái Kim (Hỏa khắc Kim).
+- Lựa chọn: ai đỡ đòn nào để lấy hành gì, ném vào ai, ném ngay hay giữ.
+- Ăn khớp tướng 5: "ăn đòn có lời", lời chính là hành hút được.
+
+### Kiểu 2 · Dây chuyền: Ngũ hành băng hoại
+- Mỗi quái mang một hành. Quái chết thì **nổ hành của nó**, gây sát thương lớn lên các quái bị hành đó khắc. Quái bị nổ mà chết thì nổ tiếp.
+- Lựa chọn: thứ tự hạ quái, đánh yếu con nào trước để chuỗi chạy hết. Giao diện hiện mũi tên "giết con này thì nổ lên con kia".
+- Rủi ro: quái cũng có thể nổ lên nhau theo cách người chơi không muốn (ví dụ làm mất con đang bị Thao Túng).
+
+### Kiểu 3 · Khám phá: Hành của đội
+- Mỗi tướng và một số đồ mang hành. Đội có cặp tương sinh thì mở thêm hiệu ứng cho cặp đó (Mộc sinh Hỏa: chiêu của tướng Hỏa được thêm gì đó). Danh sách cặp đã mở ghi vào sổ.
+- Lựa chọn nằm ở chọn đội và chọn đồ, ít lựa chọn trong trận. Cần nhiều tướng mới thấy hay.
