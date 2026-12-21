@@ -11,7 +11,7 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 | # | Việc | Trạng thái | Ngày ghi |
 |---|---|---|---|
 | 1 | Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo | Gom | 21/12 |
-| 2 | Hiệu ứng dấu Thương lan và Lôi Kiếp kích nổ | Gom | 21/12 |
+| 2 | Lục Thiểm: biểu tượng Dẫn Lôi Quyết, dấu lan, Giáp lan | Gom | 21/12 |
 
 ### 1. Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo
 
@@ -20,8 +20,8 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 - **Ràng buộc:** màn hình ngang nhỏ nhất 568×320; không che thanh máu; đọc được trong một liếc mắt.
 - **Giao lại:** bản thiết kế cho cả hai trạng thái (bình thường và bị kéo), kèm ghi chú cho Claude cài.
 
-### 2. Hiệu ứng dấu Thương lan và Lôi Kiếp kích nổ
+### 2. Lục Thiểm: biểu tượng Dẫn Lôi Quyết, dấu lan, Giáp lan
 
-- **Bối cảnh:** Lục Thiểm sẽ có combo ba bước: đặt Thương lên một địch, Chưởng Tâm Lôi làm dấu lan sang mọi địch, Lôi Kiếp kích nổ dấu trên cả đám ([sổ việc của Claude](VIEC-CLAUDE.md), mục 2).
-- **Cần:** biểu tượng dấu trên đầu quái (đọc được khi 4 con cùng mang, kèm số lượt còn lại); hiệu ứng lúc dấu lan; hiệu ứng và âm thanh lúc nổ, phải "đã tay" vì đây là khoảnh khắc đỉnh của LT.
+- **Bối cảnh:** Chưởng Tâm Lôi đổi tên **Dẫn Lôi Quyết**: đánh con mang Thương thì mọi địch khác nhận dấu dùng một lần; dùng lên đồng đội mang Giáp thì Giáp lan cả đội ([sổ việc của Claude](VIEC-CLAUDE.md), mục 2).
+- **Cần:** biểu tượng chiêu mới thay hình bàn tay chưởng, mang ý "dẫn sét"; biểu tượng dấu dùng một lần trên đầu quái, phân biệt với Thương gốc; hiệu ứng lúc dấu lan và lúc Giáp lan.
 - **Ràng buộc:** 568×320; không che thanh máu và biểu tượng mục tiêu của quái (mục 1).
