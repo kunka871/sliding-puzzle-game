@@ -32,3 +32,19 @@ Nguyên văn: "Hiện tại ngũ hành không có tương sinh khắc mà hệ c
 1. Giữ hệ làm nhãn (cho kháng, miễn nhiễm như Địa Hỏa Long không nhận Hỏa) hay bỏ luôn hệ.
 2. Lục Thiểm thay phần Ấn Lôi bằng gì.
 3. Hiệu ứng nào đưa vào tướng nào (bảng trên).
+
+## Giữ hệ thì làm gì (đang bàn)
+
+Chủ dự án đưa hai hướng: "tương sinh khắc cho thêm dmg -> đơn giản nhưng ko ấn tượng, tương sinh khắc cho thêm hiệu ứng -> phức tạp nhưng mở ra cơ chế".
+
+Nhận xét của Claude:
+- Cả hai hướng cần **hai đầu đều có hệ**: hệ của đòn và hệ của mục tiêu. Hiện chỉ vài quái có hệ, tướng không mang hệ (quyết định 14/12), chỉ Lục Thiểm có chiêu hệ Lôi. Muốn sinh khắc có nghĩa thì phải gán hệ rộng cho quái, và tướng hoặc đội phải có nhiều hệ để chọn.
+- Thêm sát thương thuần: người chơi không đổi được hệ của chiêu, nên đây chỉ là trận này dễ, trận kia khó, không tạo lựa chọn trong trận. Lựa chọn chỉ nằm ở chọn đội hoặc đường đi.
+- Thêm hiệu ứng: mở cơ chế, nhưng 5 hệ × 5 hệ là 25 cặp phải nhớ.
+
+Đề xuất đường giữa:
+- Mỗi tướng mang một hệ, quái mang hệ.
+- Chỉ **tương khắc** kích hiệu ứng. Hiệu ứng **cố định theo hệ của người đánh**, lấy từ Ấn cũ (Thủy gây Chậm, Kim bỏ qua Khiên, Thổ nhận Khiên…). Người chơi chỉ nhớ 5 hiệu ứng và một vòng khắc.
+- Vòng khắc: Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy, Thủy khắc Hỏa, Hỏa khắc Kim. Lôi và Phong xếp vào Mộc theo Bát Quái (Chấn, Tốn).
+- Tương sinh để sau. Có thể làm theo nghĩa "nuôi": đánh địch bằng hệ sinh ra nó thì nó được lợi.
+- Đổi quyết định 14/12 "không gán hệ cho nhân vật". Hệ quái nên hiện trước trên bản đồ, để chọn đội và đường đi có nghĩa (gắn với thiết kế run 30 trận).
