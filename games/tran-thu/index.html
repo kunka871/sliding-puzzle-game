@@ -1206,9 +1206,10 @@ function settleBonds(){
       if(v.bond===h.id)v.bond=null;
       const survivor=h.dead?v:h;
       if(survivor.dead)continue;
-      const n=Math.ceil(survivor.max/2);
+      const n=Math.ceil(survivor.max/2),before=survivor.hp;
       survivor.hp=Math.max(SET.god&&(!FAST||trial)?1:0,survivor.hp-n);
       survivor.dead=!survivor.hp;
+      silk(survivor,before-survivor.hp);
       if(!FAST){float(survivor,'Đứt liên kết −'+n,'#ff817a');fxBondBreak(h.dead?h:v,survivor)}
     }
   }while(broken);
@@ -1461,7 +1462,7 @@ async function hit(src,tgt,move,aoe,o={}){
   if(o.drum)await drums(src);
   if(o.finish){
     for(const {target:x,d} of hits)if(d&&!x.dead&&x.side==='E'&&x.hp<x.max*.1){
-      credit(src,x,x.hp,0);o.finish.extra+=x.hp;x.hp=0;x.dead=true;
+      const cut=x.hp;credit(src,x,cut,0);o.finish.extra+=cut;x.hp=0;x.dead=true;silk(x,cut);
       if(trial){trial.execute=x.uid;(trial.executions??=[]).push(x.uid)}
       onKill(src);if(!FAST){float(x,'☠ Kết liễu!','#ff5a5a',true);fxExecute(x)}
     }
@@ -1820,10 +1821,11 @@ async function resolve(kind,targets,index){
 async function endTurn(u){
   if(u.commanded)delete u.commanded;
   if(u.due&&alive(u)){
-    const due=Math.min(u.due,u.debt);
+    const due=Math.min(u.due,u.debt),before=u.hp;
     u.debt-=due;
     u.hp=Math.max(SET.god&&(!FAST||trial)?1:0,u.hp-due);
     u.dead=!u.hp;
+    silk(u,before-u.hp); // Trả nợ là mất máu thật nên tơ vẫn truyền.
     if(!FAST){float(u,'Trả nợ −'+due,'#ff9977');fxDebt(u,true)}
   }
   delete u.due;

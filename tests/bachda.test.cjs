@@ -196,3 +196,20 @@ test('Gương: đòn chia chừa 1 Khiên, Huyết Ti lấy nốt thì không k�
   assert.ok(lost.every(x=>x>0),'Địa chấn phải đánh cả đội: '+lost);
   assert.ok(lost.every(x=>x<=Math.ceil(st.dmg*0.45*1.3)),'chỉ một lần: '+lost);
 `));
+
+test('Huyết Ti truyền cả khi mất máu ngoài đòn: trả Nợ, Kết liễu, Đứt Đồng Sinh',()=>run(`
+  // Trả nợ cuối lượt: Huyết Luyện mất 100 máu thật, địch đầu kia mất 30.
+  bd.threads=[{uid:hl.uid},{uid:a.uid}];
+  hl.debt=100;const h0=hl.hp;
+  turn(hl);await heroAct('wait',[]);
+  assert.equal(h0-hl.hp,100);assert.equal(a.hp,970);
+  // Kết liễu: phần máu bị xóa cũng truyền, Bạch Dạ hồi theo cả 150 máu địch mất (trước đây chỉ 26).
+  bd.threads=[{uid:b.uid},{uid:bd.uid}];b.hp=150;bd.hp=50;
+  turn(va);va.cdk.ks=0;await heroAct('ks',[b]);
+  assert.ok(b.dead);
+  assert.ok(bd.hp-50>=healingFor(bd,44),'Bạch Dạ hồi '+(bd.hp-50));
+  // Đứt Đồng Sinh: người còn lại mất nửa máu tối đa, đầu tơ bên kia nhận 30%.
+  bd.threads=[{uid:hl.uid},{uid:c.uid}];hl.hp=hl.max;va.bond=hl.id;hl.bond=va.id;va.hp=0;va.dead=true;
+  turn(hl);await heroAct('wait',[]);
+  assert.equal(c.hp,1000-Math.round(Math.ceil(hl.max/2)*.3));
+`));
