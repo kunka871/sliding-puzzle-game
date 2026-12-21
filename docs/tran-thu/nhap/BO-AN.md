@@ -96,3 +96,14 @@ Chủ dự án: "Thử hết xem". Nguyên tắc chung cho cả ba: **hệ đế
 ### Kiểu 3 · Khám phá: Hành của đội
 - Mỗi tướng và một số đồ mang hành. Đội có cặp tương sinh thì mở thêm hiệu ứng cho cặp đó (Mộc sinh Hỏa: chiêu của tướng Hỏa được thêm gì đó). Danh sách cặp đã mở ghi vào sổ.
 - Lựa chọn nằm ở chọn đội và chọn đồ, ít lựa chọn trong trận. Cần nhiều tướng mới thấy hay.
+
+## Hướng chủ dự án chọn bàn: giữ Ấn, đổi cách tích (đang bàn)
+
+Nguyên văn: "hay là giữ lại cơ chế cũ, nhưng thay đổi 1 chút, thay vì 3 đòn 1 hệ thì đổi lại thành sát thương 1 hệ đủ fill 1 bình nguyên tố thì cho bùa lợi của nguyên tố đó, áp dụng vào đòn đánh, như vậy ko thay đổi nhiều nhưng nó sẽ khó tích ấn hơn và phần thưởng sẽ giá trị hơn?" (không theo ba kiểu wow ở trên).
+
+- Mỗi hệ một bình của đội. Sát thương hệ đó gây ra đổ vào bình, đầy bình thì nhận một bùa lợi (Ấn) của hệ, gắn vào đòn đánh như cũ.
+
+Nhận xét của Claude:
+- Sửa được: bình hiện rõ mức đầy, hết cảnh đếm 3 đòn ngầm trên từng mục tiêu. Đòn mạnh đổ nhiều hơn đòn yếu.
+- Chưa sửa: chỉ Lục Thiểm gây sát thương có hệ (Lôi), nên thực tế chỉ bình Lôi đầy. Sáu bình kia không đầy, hệ vẫn vô dụng như trước.
+- Cần chốt thêm: dung tích bình; bùa lợi mạnh lên bao nhiêu khi khó tích hơn; quái có bình không; sát thương từ Ấn có đổ vào bình không (cũ: không, để Ấn không tự đẻ Ấn); lưu bình qua trận; hiện 7 bình trên màn hình nhỏ thế nào.
