@@ -608,7 +608,8 @@ test('Qua trận · hạ địch giữ Tập Kích, hồi chiêu, trống, Chi�
   assert.deepEqual(S.marks,{A:['Lôi'],E:[]});
   assert.ok(v.stealth&&v.empNext&&!v.preyOn);
   turn(v);assert.ok(v.emp);await heroAct('atk',[foes()[0]]);
-  assert.ok(!v.stealth&&!v.emp&&!v.empNext);assert.equal(v.cdk.ks,2);
+  // Đánh thường trúng khi đang ẩn giảm thêm 1 lượt hồi Đoạt Mệnh.
+  assert.ok(!v.stealth&&!v.emp&&!v.empNext);assert.equal(v.cdk.ks,1);
   assert.equal(foes()[0].max-foes()[0].hp,105);
   h.cy=0;l.drum=0;S.marks.A.pop();
   newGame();
@@ -640,8 +641,25 @@ test('Bỏ lượt · xem trước và hủy giữ nguyên, xác nhận trừ h�
   assert.equal(armed,0);assert.equal(picks[0],a);assert.ok(forecast);
   await offerPass();const confirm=$('confirmGame').onclick;await confirm();await confirm();
   assert.equal(S.turn,1);assert.equal(va.hp,171);assert.equal(va.cdk.sm,1);
-  assert.ok(!va.stealth&&!va.emp&&!va.burn);assert.equal(a.hp,540);
+  // Vô Ảnh bỏ lượt khi đang ẩn: giữ ẩn và chí mạng sang lượt kế.
+  assert.ok(va.stealth&&va.empNext&&va.veilHeld&&!va.emp&&!va.burn);assert.equal(a.hp,540);
   assert.equal(va.t,100/va.spd);assert.deepEqual(S.marks.A,['Thổ']);
+`));
+
+test('Vô Ảnh · bỏ lượt giữ ẩn một lần liền, đánh thường khi ẩn giảm hồi chiêu, không giữ khi còn một mình',()=>run(`
+  Object.assign(va,{stealth:true,empNext:true,stT:-1,cdk:{sm:3,ks:2}});
+  turn(va);assert.ok(va.emp);await heroAct('wait',[]);
+  assert.ok(va.stealth&&va.empNext&&va.veilHeld);assert.deepEqual(va.cdk,{sm:2,ks:1});
+  turn(va);assert.ok(va.emp&&!canHoldVeil(va));await heroAct('wait',[]);
+  assert.ok(!va.stealth&&!va.empNext&&!va.veilHeld);
+  Object.assign(va,{stealth:true,stT:-1,cdk:{sm:3,ks:3}});
+  turn(va);await heroAct('atk',[a]);assert.ok(a.hp<540&&!va.stealth);
+  assert.deepEqual(va.cdk,{sm:1,ks:1});
+  Object.assign(va,{stealth:false,emp:false,empNext:false,cdk:{sm:3}});
+  turn(va);await heroAct('atk',[a]);assert.equal(va.cdk.sm,2);
+  hl.dead=lt.dead=true;hl.hp=lt.hp=0;
+  Object.assign(va,{stealth:true,stT:-1});
+  turn(va);assert.ok(!canHoldVeil(va));await heroAct('wait',[]);assert.ok(!va.stealth);
 `));
 
 test('Thanh máu hiển thị dự báo đúng đích và trở lại bình thường khi hủy',()=>run(`

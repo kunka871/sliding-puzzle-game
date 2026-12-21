@@ -628,6 +628,8 @@ function unavailable(h,k){
   return k==='bh'&&(h.swap||hasGear(h,BOOK));
 }
 const taunting=h=>h?.stance||h?.lion;
+// Vô Ảnh chỉ giữ tàng hình một lần liền và khi còn đồng đội đứng ngoài.
+const canHoldVeil=(h,state=S)=>h?.id==='voanh'&&h.stealth&&!h.veilHeld&&state.units.some(x=>x.side==='A'&&x!==h&&alive(x));
 function inventory(run){
   const inv=run.inventory??={
     party:TEAM.map(b=>({name:b.sn,gear:[],points:[...b.allocation]})),
@@ -1493,7 +1495,8 @@ async function resolve(kind,targets,index){
     if(kind==='smoke')playSfx('wind');
     log(h.sn+' ra đòn…');render()
   }
-  const e=h.emp;
+  const e=h.emp,hid=h.id==='voanh'&&h.stealth;
+  if(kind!=='wait')h.veilHeld=false;
   if(paying){
     h.originalMax??=h.max;
     h.max-=lampCost(h);h.hp=Math.min(h.max,h.hp);
@@ -1517,11 +1520,17 @@ async function resolve(kind,targets,index){
     log(h.sn+' uống thuốc, hồi '+(h.hp-before)+' máu · Còn '+S.potions+' bình.');
     if(!FAST){render();await W(350)}
   }
-  if(kind==='wait')log(h.sn+(foes().some(f=>f.air)?' chờ Không Kích.':' bỏ lượt.'));
+  if(kind==='wait'){
+    // Vô Ảnh bỏ lượt khi đang ẩn: giữ ẩn và chí mạng sang lượt kế, tối đa một lần liền.
+    if(canHoldVeil(h)){h.veilHeld=true;h.stT=S.turn;if(e)h.empNext=true;log(h.sn+' nín thở giữ tàng hình.');if(!FAST)float(h,'Giữ tàng hình','#cfd8ff')}
+    else log(h.sn+(foes().some(f=>f.air)?' chờ Không Kích.':' bỏ lượt.'));
+  }
   if(kind==='hold'){log(h.sn+' giữ thế Thủ.');if(!FAST)await W(250)}
   if(kind==='atk'||kind==='qp'){
     const t=targets[0],d=await hit(h,t,kind==='qp'?MOVES.heavy:MOVES.normal,false,{direct:true,orb:!!h.kiep,drum:!!h.kiep});
-    log(h.sn+(kind==='qp'?' dùng Huyết Quyền lên ':' đánh thường ')+t.name+': '+d+(e?' (chí mạng)':'')+'.')}
+    log(h.sn+(kind==='qp'?' dùng Huyết Quyền lên ':' đánh thường ')+t.name+': '+d+(e?' (chí mạng)':'')+'.');
+    // Vô Ảnh đánh thường trúng khi đang ẩn: giảm 1 lượt hồi Sát Cơ và Đoạt Mệnh.
+    if(hid&&kind==='atk'&&d>0){for(const k of ['sm','ks'])if(h.cdk[k])h.cdk[k]--;if(!FAST)float(h,'Hồi chiêu −1','#cfd8ff')}}
   if(kind==='sm'){h.cdk.sm=SK.sm.cd+1;const t=targets[0];if(h.preyOn)h.preyOn.prey=null;t.prey=h;h.preyOn=t;h.preySet=S.turn;h.stealth=true;h.stT=S.turn;h.empNext=true;
     if(!FAST){float(t,'🎯 Sơ Hở','#ff9a7a');float(h,'Ẩn mình','#cfd8ff');await W(300)}log(h.sn+' dùng Sát Cơ: gây Sơ Hở cho '+t.name+', ẩn mình chờ thời.')}
   if(kind==='ks'){h.cdk.ks=SK.ks.cd+1;const t=targets[0];let tot=0,ex=false;if(!FAST){float(h,'Đoạt Mệnh!','#ff7a6b');await W(120)}
@@ -1588,6 +1597,7 @@ async function endTurn(u){
   else{u.n++;if(u.thi&&!u.dead){u.rage++;if(!FAST){float(u,'🩸 Thị Huyết ×'+u.rage,'#ff6b6b');u.an.fl={t0:NOW(),ms:350}}}if(u.sk&&u.sk.every){const e=u.sk.every;u.cd=(e-(u.n+1)%e)%e}}
   u.mark=null;if(u.expo>0)u.expo--;
   if(u.stealth&&u.stT!==S.turn)u.stealth=false;
+  if(!u.stealth)u.veilHeld=false;
   if(u.preyOn&&u.preySet!==S.turn){u.preyOn.prey=null;u.preyOn=null} // dấu mục tiêu hết sau lượt kế của Vô Ảnh // hết lượt mà chưa ra đòn: mất tàng hình (tàng hình mới có trong lượt này thì giữ)
   settleBonds();
   delete u.opening;
@@ -2135,7 +2145,7 @@ function effects(u,compact=false){
   if(u.bonusTurn)add('↻','Tiềm Long','Nhận ngay một lượt thêm.','','#79fbd8');
   if(u.pact)add('契','Huyết Khế','+20 Công.'+(hasGear(u,RING)?' Nhẫn khóa Tốc.':' +2 Tốc.'),'','#ff9888');
   if(u.stance)add(compact?'Thủ':'◈','Thế Thủ','Khiêu khích địch. Mỗi điểm sát thương nhận vào tích 1 Chiến Ý, kể cả phần Khiên đỡ. Giữ thế chỉ kết thúc lượt.');
-  if(u.stealth)add('◐','Ẩn Thân','Không thể bị chọn làm mục tiêu. Vẫn chịu đòn diện rộng. Hiện thân khi ra đòn hoặc hết lượt kế.','','#d9c4fa');
+  if(u.stealth)add('◐','Ẩn Thân','Không thể bị chọn làm mục tiêu. Vẫn chịu đòn diện rộng. Hiện thân khi ra đòn hoặc hết lượt kế.'+(u.id==='voanh'?(u.veilHeld?' Đã giữ một lần, lượt này phải ra tay.':' Bỏ lượt để giữ thêm một lượt, kèm chí mạng.'):''),'','#d9c4fa');
   if(u.empNext||u.emp)add('✶','Chí Mạng',(u.emp?'Lượt này':'Lượt kế')+', mọi nhát đánh gây 150% sát thương.');
   if(u.sh)add(u.aeg?'ϟ':'⬟',u.aeg?'Kim Lôi Giáp':'Khiên','Chặn '+u.sh+' sát thương.'+(u.aeg?' Phản sét 50% một lần mỗi lượt. Giáp còn '+u.goldLeft+' điểm.':''),u.sh,'#93dcff');
   if(!compact&&hasGear(u,HELM))add('⬟','Huyết Quỷ Chiến Khôi','Khiên từ hồi dư được giữ qua trận sau.',(u.helmShield||0)+'/'+u.max);
@@ -2293,7 +2303,7 @@ async function offerPass(kind='wait'){
   const current=()=>!busy&&S===state&&S.turn===turn&&actor()===h;
   if(!current())return;
   const order=after.over?'Kết thúc trận':preview(4,after).map(({u})=>u.sn||u.name.replace('Mê Vụ ','')).join(' → ');
-  const warning=[h.due?'Phải trả '+h.due+' máu nợ.':'',h.burn?'Thiêu Đốt vẫn gây sát thương.':'',h.emp?'Mất lượt chí mạng và ẩn thân.':'',
+  const warning=[h.due?'Phải trả '+h.due+' máu nợ.':'',h.burn?'Thiêu Đốt vẫn gây sát thương.':'',canHoldVeil(h)?'Giữ tàng hình'+(h.emp?' và chí mạng':'')+' sang lượt kế (một lần liền).':h.emp||h.stealth?'Mất lượt chí mạng và ẩn thân.':'',
     h.combo?'Mất cơ hội dùng Huyết Quyền.':''].filter(Boolean).join(' ');
   const action=kind==='hold'?'Giữ thế':'Bỏ lượt';
   askGame(h.sn+' · '+action+'?', 'Hồi chiêu và hiệu ứng cuối lượt vẫn được tính. Không tiêu Ấn.'+
@@ -2628,7 +2638,7 @@ function unitSkills(u){
   if(u.id==='mavu')return [u.pas,u.pas2,{...u.sk,left:u.cdk.blade},{...u.sk2,left:u.cdk.storm}];
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
-    voanh:{n:'Tập Kích',d:'Hạ gục địch để ẩn thân. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5). Tập Kích chưa dùng được giữ sang trận tiếp theo.'},
+    voanh:{n:'Tập Kích',d:'Hạ gục địch để ẩn thân. Mọi nhát đánh ở lượt kế đều chí mạng (×1,5). Tập Kích chưa dùng được giữ sang trận tiếp theo. Khi đang ẩn: bỏ lượt để giữ ẩn và chí mạng thêm một lượt (một lần liền, cần còn đồng đội); đánh thường trúng thì giảm 1 lượt hồi Sát Cơ và Đoạt Mệnh.'},
     lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Tích 1 trống đầu lượt, khi đánh thường, khi Giáp phản sét hoặc Thương dẫn sét. Mỗi tia lan của Ấn Lôi cũng cho 1 trống, kể cả khi đồng đội dùng. Tối đa 6 trống.'},
   };
   if(u.id==='huyetluyen'){
