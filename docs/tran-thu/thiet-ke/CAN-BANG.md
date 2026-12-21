@@ -21,21 +21,21 @@ Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]*
 
 ## 3. Chỉ số hiện hành
 
-Theo code v1.0.2. Máu quái chưa tính tăng trưởng tầng.
+Theo code v1.1.0 (thang ×10, [phương án](../nhap/NHAN-10.md)). Máu quái chưa tính tăng trưởng tầng. Quy đổi điểm sang Máu và Công vẫn làm tròn theo bậc cũ rồi mới nhân 10, nên chỉ số đúng bằng ×10 bản v1.0.2.
 
 | Đơn vị | Tộc | Điểm Máu / Công / Tốc | Máu | Công | Tốc |
 |---|---|---|---:|---:|---:|
-| Huyết Luyện | Quỷ | 40 / 30 / 30 | 40 | 4 | 6 |
-| Vô Ảnh | Yêu | 15 / 45 / 40 | 18 | 7 | 8 |
-| Lục Thiểm | Linh | 25 / 45 / 30 | 25 | 7 | 6 |
-| Mê Vụ Giáp Trùng | Yêu | 62,5 / 22,5 / 15 | 75 | 3 | 3 |
-| Mê Vụ Quỷ Nha | Yêu | 37,5 / 22,5 / 40 | 45 | 3 | 8 |
-| Mê Vụ Lữ Khách | Nhân | 48,5 / 31,5 / 20 | 48,5 | 4 | 4 |
-| Mê Vụ Phong Linh | Linh | 52,5 / 22,5 / 25 | 52,5 | 3 | 5 |
-| Thạch Tâm (tinh anh) | Linh | 64 / 36 / 12,5 | 64 | 6 | 2,5 |
-| Mê Vụ Liệp Khuyển (tinh anh) | Yêu | 42,5 / 22,5 / 25 | 51 | 3 | 5 |
-| Địa Hỏa Long (miniboss) | Linh | 221 / 49 / 30 | 221 | 8 | 6 |
-| Ma Vũ Điểu (boss) | Yêu | đặt tay | 405 | 10 | 5 |
+| Huyết Luyện | Quỷ | 40 / 30 / 30 | 400 | 40 | 6 |
+| Vô Ảnh | Yêu | 15 / 45 / 40 | 180 | 70 | 8 |
+| Lục Thiểm | Linh | 25 / 45 / 30 | 250 | 70 | 6 |
+| Mê Vụ Giáp Trùng | Yêu | 62,5 / 22,5 / 15 | 750 | 30 | 3 |
+| Mê Vụ Quỷ Nha | Yêu | 37,5 / 22,5 / 40 | 450 | 30 | 8 |
+| Mê Vụ Lữ Khách | Nhân | 48,5 / 31,5 / 20 | 485 | 40 | 4 |
+| Mê Vụ Phong Linh | Linh | 52,5 / 22,5 / 25 | 525 | 30 | 5 |
+| Thạch Tâm (tinh anh) | Linh | 64 / 36 / 12,5 | 640 | 60 | 2,5 |
+| Mê Vụ Liệp Khuyển (tinh anh) | Yêu | 42,5 / 22,5 / 25 | 510 | 30 | 5 |
+| Địa Hỏa Long (miniboss) | Linh | 221 / 49 / 30 | 2210 | 80 | 6 |
+| Ma Vũ Điểu (boss) | Yêu | đặt tay | 4050 | 100 | 5 |
 
 ## 4. Run thử 10 tầng [Thử v1.0.2]
 
@@ -43,4 +43,5 @@ Theo code v1.0.2. Máu quái chưa tính tăng trưởng tầng.
 - Từ v1.0.2, Công và Tốc của quái giữ nguyên qua các tầng. Hiệu ứng trong trận như Thị Huyết vẫn tác động bình thường. Địa Hỏa Long và Ma Vũ Điểu giữ nguyên toàn bộ chỉ số.
 - **Mục tiêu cân bằng:** đội có một món hợp lối chơi cho mỗi tướng vẫn cần chọn đích và quản lý tài nguyên tốt mới qua run.
 - Mốc bot (20/12, v1.0.2, 300 run mỗi cấu hình): đội không đồ thắng 29%, đội đeo Chiến Khôi + Huyết Khế + Âm Dương Lôi Hoàn thắng 46%.
+- So cặp v1.0.2 và v1.1.0 (21/12, cùng 300 bản đồ, seed 1, không thuốc riêng cho Huyết Luyện): không đồ 73 → 78 trận thắng, đội đeo đồ trên 98 → 118. Phần tăng chủ yếu do hồi máu (hút máu, thuốc, Ấn Mộc) không còn bị làm tròn xuống mất phần lẻ: giả lập lại cách làm tròn cũ cho hồi máu đưa đội đeo đồ về 95. Chỉnh khi chuẩn hóa chỉ số.
 - Đo riêng số hành động của mỗi phe. Mục tiêu khoảng chục lượt ra quyết định của người chơi mỗi trận.

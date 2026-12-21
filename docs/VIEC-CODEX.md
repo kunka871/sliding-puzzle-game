@@ -11,6 +11,7 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 | # | Việc | Trạng thái | Ngày ghi |
 |---|---|---|---|
 | 1 | Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo | Gom | 21/12 |
+| 3 | Kiểm chéo v1.1.0 (thang ×10) theo [báo cáo](tran-thu/bao-cao/V1.1.0.md) | **Giao** | 21/12 |
 | 2 | Lục Thiểm: biểu tượng Khu Lôi Quyết, dấu lan, Giáp lan | Gom | 21/12 |
 
 ### 1. Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo

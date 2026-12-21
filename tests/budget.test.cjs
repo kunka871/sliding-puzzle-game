@@ -9,7 +9,7 @@ test('So cùng bản đồ, cùng trạng thái đầu run và không đổi RNG
   const result=await run(cfg,(done,total)=>progress.push([done,total]));
   assert.equal(Math.random,random);
   assert.deepEqual(progress.at(-1),[20,20]);
-  assert.deepEqual(result.rows.map(r=>[r.hp,r.ls]),[[40,35],[40,25],[41,25],[42,25]]);
+  assert.deepEqual(result.rows.map(r=>[r.hp,r.ls]),[[400,35],[400,25],[410,25],[420,25]]);
   assert.ok(result.rows[0].heal>0);
   assert.ok(result.rows[0].shield>0);
   const other=await run({...cfg,hero:'lucthiem',bonus:20});
@@ -24,11 +24,11 @@ test('Điểm Máu chịu thưởng tộc, Huyết Cổ và giới hạn hồi t
   const run=createRunner();
   const cfg={hero:'voanh',build:'gu',max:5,n:4,drake:true};
   const {rows}=await run(cfg);
-  assert.deepEqual(rows.map(r=>r.hp),[12,12,13,14,15,15,16]);
+  assert.deepEqual(rows.map(r=>r.hp),[120,120,130,140,150,150,160]);
   assert.equal(rows[0].ls,60);
   assert.equal(rows[1].ls,50);
   const bare=await run({...cfg,build:'bare'});
-  assert.equal(bare.rows.at(-1).hp,24);
+  assert.equal(bare.rows.at(-1).hp,240);
   assert.equal(bare.rows[1].heal,0);
   for(const r of [...rows,...bare.rows])assert.equal(r.shield,0);
 });

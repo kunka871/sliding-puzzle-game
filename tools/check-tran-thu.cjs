@@ -88,13 +88,13 @@ async function check(browser,width,height){
     assert.ok(await evaluate('spr(foes()[0])===IMG.mavu_the&&spr({...foes()[0],air:false})===IMG.mavu'));
     await checkBounds('#menu,#passTurn,#aimHelp,#potion');
     await tap('#potion');await btn('Đóng');
-    await evaluate('actor().hp=5;render()');
+    await evaluate('actor().hp=50;render()');
     await tap('#potion');await btn('Hủy');
     assert.equal(await evaluate('S.potions'),2);
     await tap('#potion');await btn('Uống · 1 lượt');
     await p.waitForFunction(()=>!busy&&!!actor());
     assert.equal(await evaluate('S.potions'),1);
-    assert.equal(await evaluate('heroes().find(h=>h.id==="voanh").hp'),13);
+    assert.equal(await evaluate('heroes().find(h=>h.id==="voanh").hp'),122);
     await checkBounds('#smoke');
     await tap('#smoke');await btn('Hủy');assert.ok(await evaluate('!S.smokeUsed'));
     await tap('#smoke');await btn('Ném · 1 lượt');

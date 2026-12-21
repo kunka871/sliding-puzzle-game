@@ -37,10 +37,10 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await tap('#h_u4 .bar');
     await p.waitForFunction(()=>S.turn>0&&!busy);
     assert.ok(await ev('heroes()[0].aeg===heroes()[2]&&foes()[1].spearBy===heroes()[2]'));
-    await ev('practiceRelic();for(const x of foes()){x.hp=x.max=200;x.sh=0;x.veil=false}render()');
+    await ev('practiceRelic();for(const x of foes()){x.hp=x.max=2000;x.sh=0;x.veil=false}render()');
     await skill('lk');await p.waitForFunction(()=>!!forecast);
     await skill('lk');await p.waitForFunction(()=>S.turn>0);
-    assert.ok(await ev('foes().every(f=>f.hp===186)&&heroes()[2].drum===0'));
+    assert.ok(await ev('foes().every(f=>f.hp===1860)&&heroes()[2].drum===0'));
     assert.deepEqual(errors,[]);
     console.log('OK · Bốn cỡ màn hình, hóa thú, Giáp và Thương, sáu đợt sét');
   }finally{await browser.close()}

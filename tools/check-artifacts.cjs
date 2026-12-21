@@ -17,7 +17,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await p.goto('https://game.test/index.html');
     await ev(`leaveHome();newRun();RUN.map[0][0].k='nghi';enterNode(0);closeM();
       for(const i of [SAND,LAMP,ORDER,LETTER])inventory(RUN).bag[i]=1;
-      RUN.carry={marks:[],team:{voanh:{cdk:{ks:3},debt:5}}};loadout()`);
+      RUN.carry={marks:[],team:{voanh:{cdk:{ks:3},debt:50}}};loadout()`);
     await act('hero:1');
     await act('bag:14');assert.equal(await p.locator('[data-do="equip"]').count(),0);
     await snapshot('inventory');
@@ -44,12 +44,12 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await tap('#relics');await snapshot('duel');
     await tap('[data-sand="ks"]');await tap('#confirmGame');
     assert.deepEqual(await ev('[actor().cdk.ks,actor().cdk.sand,actor().sandDebt.ks,S.turn]'),[0,3,2,0]);
-    await ev('foes()[0].sh=0;foes()[0].hp=1;SET.speed=3;render()');
+    await ev('foes()[0].sh=0;foes()[0].hp=10;SET.speed=3;render()');
     await tap('#acts button[onclick*="atk"]');await tap('#h_'+await ev('foes()[0].uid')+' .bar');await tap('#h_'+await ev('foes()[0].uid')+' .bar');
     await snapshot('beforeWin');await p.waitForFunction(()=>!S.duel);
     assert.equal(await ev('heroes().length'),3);
     await ev(`closeM();leaveHome();newRun();inventory(RUN).party[1].gear=[SAND,LAMP,ORDER];
-      RUN.carry={marks:[],team:{voanh:{cdk:{ks:3},debt:5}}};SET.smoke=true;enterNode(0)`);
+      RUN.carry={marks:[],team:{voanh:{cdk:{ks:3},debt:50}}};SET.smoke=true;enterNode(0)`);
     await p.waitForSelector('#relics');
     for(const [width,height] of [[480,320],[826,402],[1920,540]]){
       await p.setViewportSize({width,height});await ev('resize();render()');
@@ -57,7 +57,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       await p.locator('#mbox button').last().tap();
     }
     await tap('#relics');await tap('[data-order="u0"]');await tap('#burnNow');
-    assert.deepEqual(await ev('[actor().id,heroes()[1].debt,heroes()[1].max,heroes()[1].cdk.order]'),['huyetluyen',0,16,2]);
+    assert.deepEqual(await ev('[actor().id,heroes()[1].debt,heroes()[1].max,heroes()[1].cdk.order]'),['huyetluyen',0,162,2]);
     assert.deepEqual(errors,[]);
     console.log('OK · 4 vật phẩm, đổi lượt, xóa nợ, hủy và tải lại quyết đấu, 4 kích thước');
   }finally{await browser.close()}

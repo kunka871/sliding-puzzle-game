@@ -24,7 +24,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       assert.deepEqual(bad,[],sel+' '+p.viewportSize().width);
     };
     await tap('#home .main');
-    await ev(`RUN.hp={huyetluyen:12,voanh:3,lucthiem:6};
+    await ev(`RUN.hp={huyetluyen:120,voanh:30,lucthiem:60};
       RUN.carry={marks:['Lôi'],team:{voanh:{cdk:{ks:3,sm:2},ambush:true}}};saveRun();renderMap()`);
     await tap('#carry');
     await tap('[data-rest="lucthiem"]');await tap('[data-rest="voanh"]');
@@ -49,19 +49,19 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       if(step==='reload'){await p.reload();await tap('#home .main')}
       await p.waitForFunction(()=>!!S&&!!actor()&&!busy);
       assert.deepEqual(await ev('heroes().map(h=>h.id)'),['huyetluyen','lucthiem']);
-      assert.equal(await ev('RUN.hp.voanh'),3);
+      assert.equal(await ev('RUN.hp.voanh'),30);
     }
     await tap('#menu');await btn('Thử nghiệm');await btn('Thắng ngay');
     await p.waitForSelector('.loot');
-    assert.ok((await p.locator('#mbox').innerText()).includes('3 → 13/18'));
+    assert.ok((await p.locator('#mbox').innerText()).includes('30 → 126/180'));
     await tap('.loot');await tap('#keepLoot');
-    assert.equal(await ev('RUN.hp.voanh'),13);
+    assert.equal(await ev('RUN.hp.voanh'),126);
     assert.equal(await ev('RUN.carry.team.voanh.cdk.ks'),3);
     await ev('RUN.map[1].forEach(n=>n.k="linh");renderMap()');
     await tap('#map .ok');
     await p.waitForFunction(()=>!!S);
     assert.deepEqual(await ev('heroes().map(h=>h.id)'),['huyetluyen','voanh','lucthiem']);
-    assert.equal(await ev('heroes()[1].hp'),13);
+    assert.equal(await ev('heroes()[1].hp'),126);
     assert.deepEqual(errors,[]);
     console.log('OK · Dưỡng thương, đổi, hủy, đánh lại, tải lại, trở về đội và 5 cỡ màn hình');
   }finally{await browser.close()}
