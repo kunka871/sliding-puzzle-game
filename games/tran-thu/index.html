@@ -284,7 +284,6 @@ body.onmap #map{display:block}
 #inspect{position:fixed;inset:0 auto 0 var(--gutter);margin:auto 0;width:min(45.5vw,100vh,480px);max-height:min(93vh,560px);height:fit-content;flex-direction:column;z-index:6;border-radius:13px;color:#f8eed7;padding:clamp(10px,2.8vh,20px);font:500 clamp(12px,min(1.62vw,3.45vh),16px)/1.5 'Be Vietnam Pro',sans-serif}
 #inspect:not([hidden]){display:flex}
 #inspect.right{left:auto;right:var(--gutter)}
-#inspect.tip{pointer-events:none} /* ngón tay vẫn ở trên nút, thả tay mới đóng */
 #inspect header,#inspect .ruleRow,#inspect .move,#inspect .effect,#inspect .legend{display:flex;align-items:center;gap:.8em}
 #inspect header{padding-bottom:.6em}
 #inspect header .mini{width:3.4em;height:3.4em;box-shadow:0 0 0 3px #0a121e}
@@ -574,13 +573,13 @@ const BACK=.88; // hàng sau nhỏ hơn chút cho có chiều sâu
 const SK={
  sm:{n:'Sát Cơ',cd:3,d:'Chọn một địch. Chiêu này không gây sát thương. Địch đó bị Sơ Hở: nhận thêm 50% sát thương từ đòn của Vô Ảnh. Vô Ảnh ẩn thân ngay, và ở lượt kế của mình mọi nhát đánh đều chí mạng (gây 150% sát thương). Sơ Hở và ẩn thân kéo dài đến hết lượt kế của Vô Ảnh.'},
  ks:{n:'Đoạt Mệnh',cd:3,d:'Chém một địch 2 nhát, tổng cộng 250% Công. Sau mỗi nhát, nếu địch còn dưới 10% máu tối đa thì bị kết liễu ngay. Khi chọn mục tiêu, dấu ☠ trên địch báo trước đòn này sẽ kết liễu nó.'},
- ag:{n:'Kim Lôi Thần Khí',cd:2,d:'Lục Thiểm nhận 2 trống. Chọn một tướng phe ta hoặc một địch. Tướng phe ta nhận Kim Lôi Giáp: một lớp Khiên bằng 20% máu tối đa của người đó; khi người đeo bị địch đánh trúng, Giáp phóng một tia sét 50% Công của Lục Thiểm vào kẻ đánh, và quái coi tia sét này là đòn của người đeo. Địch bị đánh 100% Công rồi mang Kim Lôi Thương: mỗi khi phe ta đánh trúng địch đó, Thương giật thêm một tia sét 50% Công của Lục Thiểm. Mỗi tia sét của Giáp hoặc Thương cho Lục Thiểm 1 trống, và mỗi món chỉ phóng sét tối đa 1 lần trong một lượt hành động. Giáp mất khi vỡ hoặc hết 2 lượt của người đeo; Thương mất sau 2 lượt của địch mang nó. Dùng lại chiêu này thì Giáp và Thương cũ biến mất.'},
+ ag:{n:'Kim Lôi Thần Khí',cd:2,d:'Lục Thiểm nhận 2 trống. Chọn một tướng phe ta hoặc một địch.\n• Tướng phe ta nhận Kim Lôi Giáp: một lớp Khiên bằng 20% máu tối đa của người đó; khi người đeo bị địch đánh trúng, Giáp phóng một tia sét 50% Công của Lục Thiểm vào kẻ đánh, và quái coi tia sét này là đòn của người đeo.\n• Địch bị đánh 100% Công rồi mang Kim Lôi Thương: mỗi khi phe ta đánh trúng địch đó, Thương giật thêm một tia sét 50% Công của Lục Thiểm.\nMỗi tia sét của Giáp hoặc Thương cho Lục Thiểm 1 trống, và mỗi món chỉ phóng sét tối đa 1 lần trong một lượt hành động.\nGiáp mất khi vỡ hoặc hết 2 lượt của người đeo; Thương mất sau 2 lượt của địch mang nó. Dùng lại chiêu này thì Giáp và Thương cũ biến mất.'},
  lk:{n:'Lôi Kiếp',cd:0,d:'Cần đủ 6 trống và tiêu hết. Giáng 6 đợt sét lên mọi địch trên sân (trừ địch đang bay), tổng cộng mỗi địch chịu 200% Công. Sau đó phe ta nhận 1 Ấn Lôi. Sét Lôi Kiếp vẫn kích Kim Lôi Thương nhưng không kích Dấu Lôi.'},
  thu:{n:'Thú Hồn Thức Tỉnh',cd:0,d:'Đủ 6 trống, chọn Con Mồi và hóa thú ngay, không mất lượt. Mỗi trống sắp nhận đổi thành tiêu 1 trống và giáng sét 150% lên Con Mồi. Hết trống hoặc Con Mồi gục thì hoàn hình. Khi hóa thú không dùng Lôi Kiếp.'},
  qp:{n:'Huyết Quyền',cd:0,d:'Chỉ dùng được ở lượt ngay sau một lượt Huyết Luyện đánh thường. Đánh một địch 200% Công; nhờ luôn ở thế Công nên sát thương tăng thêm 50%, hút máu và tích Chiến Ý như đánh thường.'},
- bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi giữa thế Công và thế Thủ. Không mất lượt, tối đa 1 lần mỗi lượt. Thế Công: mọi đòn gây thêm 50% sát thương; đánh thường hút máu và tích Chiến Ý bằng phần sát thương xuyên qua Khiên địch; Toái Cốt không hút máu. Thế Thủ: đòn gây sát thương bình thường; đánh thường khiêu khích địch bị đánh (đến hết lượt kế của nó, địch đó buộc phải nhắm Huyết Luyện) và không hút máu; Toái Cốt hút máu; mỗi điểm sát thương Huyết Luyện nhận vào, kể cả phần Khiên đỡ, tích 1 Chiến Ý. Chiến Ý tối đa '+CY_MAX+' điểm. Toái Cốt không tích Chiến Ý.'},
+ bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi giữa thế Công và thế Thủ. Không mất lượt, tối đa 1 lần mỗi lượt.\n• Thế Công: mọi đòn gây thêm 50% sát thương; đánh thường hút máu và tích Chiến Ý bằng phần sát thương xuyên qua Khiên địch; Toái Cốt không hút máu.\n• Thế Thủ: đòn gây sát thương bình thường; đánh thường khiêu khích địch bị đánh (đến hết lượt kế của nó, địch đó buộc phải nhắm Huyết Luyện) và không hút máu; Toái Cốt hút máu; mỗi điểm sát thương Huyết Luyện nhận vào, kể cả phần Khiên đỡ, tích 1 Chiến Ý.\nChiến Ý tối đa '+CY_MAX+' điểm. Toái Cốt không tích Chiến Ý.'},
  tc:{n:'Toái Cốt',cd:3,d:'Tiêu hết Chiến Ý để đánh một địch: 100% Công, cộng thêm 2 sát thương cho mỗi điểm Chiến Ý. Ở thế Công, tổng sát thương tăng thêm 50% nhưng không hút máu. Ở thế Thủ, sát thương giữ nguyên và có hút máu. Đòn này không tích Chiến Ý.'},
- pl:{n:'Khu Lôi Quyết',cd:0,d:'Cần và tiêu 3 trống. Có hai cách dùng. Đánh một địch: gây 300% Công; nếu địch đó đang mang Kim Lôi Thương của Lục Thiểm, mọi địch khác trên sân (trừ địch đang bay) nhận Dấu Lôi. Dấu Lôi: lần đầu phe ta đánh trúng địch mang dấu, một tia sét 50% Công của Lục Thiểm giật vào nó và Lục Thiểm nhận 1 trống, rồi dấu mất; sét Lôi Kiếp không kích dấu. Chọn một tướng phe ta đang mang Kim Lôi Giáp của Lục Thiểm: mọi tướng phe ta còn sống nhận Kim Lôi Giáp (Khiên bằng 20% máu tối đa của từng người, phóng sét như Giáp thường, mất khi vỡ hoặc hết 2 lượt của từng người đeo); Giáp đang có được làm mới.'},
+ pl:{n:'Khu Lôi Quyết',cd:0,d:'Cần và tiêu 3 trống. Có hai cách dùng.\n• Đánh một địch: gây 300% Công; nếu địch đó đang mang Kim Lôi Thương của Lục Thiểm, mọi địch khác trên sân (trừ địch đang bay) nhận Dấu Lôi.\n• Chọn một tướng phe ta đang mang Kim Lôi Giáp của Lục Thiểm: mọi tướng phe ta còn sống nhận Kim Lôi Giáp (Khiên bằng 20% máu tối đa của từng người, phóng sét như Giáp thường, mất khi vỡ hoặc hết 2 lượt của từng người đeo); Giáp đang có được làm mới.\nDấu Lôi: lần đầu phe ta đánh trúng địch mang dấu, một tia sét 50% Công của Lục Thiểm giật vào nó và Lục Thiểm nhận 1 trống, rồi dấu mất; sét Lôi Kiếp không kích dấu.'},
 };
 // Bộ nút của từng tướng; tg: E = chạm 1 quái, E3 = chạm 3 lần, A = chạm 1 đồng minh, none = dùng ngay
 const KIT={voanh:[{k:'sm',ic:'🎯',tg:'E'},{k:'ks',ic:'☠️',tg:'E'},{k:'atk',ic:'🗡️',tg:'E',big:1}],
@@ -2644,10 +2643,10 @@ cv.addEventListener('click',e=>{
   }
   closeInfo();clearAim();render();
 });
-// Giữ nút chiêu khoảng 0,4 giây: hiện mô tả đầy đủ kèm số thực tế, thả tay thì đóng.
+// Giữ nút chiêu khoảng 0,4 giây: hiện mô tả đầy đủ kèm số thực tế. Thả tay bảng vẫn mở để đọc và cuộn; chạm ra ngoài thì đóng.
 // Dùng được cả với nút mờ (đang hồi hoặc chưa đủ điều kiện).
 const HOLD_MS=400;
-let holdTimer=0,holdOpen=false,holdSwallow=0;
+let holdTimer=0,holdOpen=false,tipOpen=false,holdSwallow=0;
 // Thanh chiêu chỉ có hình: tên chiêu hiện ở dòng gợi ý khi chọn, và trong bảng giữ nút.
 const skillName=k=>k==='atk'?'Đánh thường':SK[k]?.n||'';
 function basicText(h){
@@ -2670,7 +2669,7 @@ function showSkillTip(k){
   if(!tip)return false;
   const box=$('inspect');inspected=null;
   box.hidden=false;box.className='unit tip'; // bên trái, không che hàng nút chiêu
-  box.innerHTML='<header><div><b>'+(tip.h.sn||tip.h.name)+'</b><small>Thả tay để đóng</small></div></header>'+skillDetail(tip.h,tip.s);
+  box.innerHTML='<header><div><b>'+(tip.h.sn||tip.h.name)+'</b><small>Chạm ra ngoài để đóng</small></div>'+inspectClose+'</header><section tabindex="0" aria-label="Mô tả chiêu">'+skillDetail(tip.h,tip.s)+'</section>';
   return true;
 }
 function skillAt(x,y){
@@ -2689,15 +2688,23 @@ function holdStart(e){
 function holdEnd(){
   clearTimeout(holdTimer);
   if(!holdOpen)return;
-  holdOpen=false;closeInfo();
+  holdOpen=false;tipOpen=true;
   holdSwallow=performance.now()+HOLD_MS; // chặn cú chạm vừa thả để không chọn chiêu
+}
+// Bảng đang mở: chạm ngoài bảng (hoặc nút ×) chỉ đóng bảng, không làm gì khác.
+function tipDismiss(e){
+  if(!tipOpen)return;
+  if($('inspect').contains(e.target)&&!e.target.closest('.dismiss'))return;
+  closeInfo();holdSwallow=performance.now()+HOLD_MS;e.stopPropagation();
 }
 {
   const acts=$('acts');
   acts.addEventListener('pointerdown',holdStart);
-  for(const k of ['pointerup','pointercancel','pointerleave'])acts.addEventListener(k,holdEnd);
+  acts.addEventListener('pointerleave',holdEnd);
+  for(const k of ['pointerup','pointercancel'])addEventListener(k,holdEnd);
+  addEventListener('pointerdown',tipDismiss,true);
   acts.addEventListener('contextmenu',e=>e.preventDefault());
-  acts.addEventListener('click',e=>{if(performance.now()<holdSwallow){e.stopPropagation();e.preventDefault();holdSwallow=0}},true);
+  addEventListener('click',e=>{if(performance.now()<holdSwallow){e.stopPropagation();e.preventDefault();holdSwallow=0}},true);
 }
 function tapUnit(id){
   if(!S||S.over||busy)return;
@@ -2718,13 +2725,13 @@ function tapUnit(id){
 addEventListener('keydown',e=>{
   if(VW>VH&&e.key==='Escape'&&!$('inspect').hidden)closeInfo();
 });
-function closeInfo(){inspected=null;$('inspect').hidden=true}
+function closeInfo(){inspected=null;tipOpen=false;$('inspect').hidden=true}
 function unitSkills(u){
   if(u.id==='mavu')return [u.pas,u.pas2,{...u.sk,left:u.cdk.blade},{...u.sk2,left:u.cdk.storm}];
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
-    voanh:{n:'Tập Kích',d:'Khi Vô Ảnh hạ gục một địch: ẩn thân, và ở lượt kế của mình mọi nhát đánh đều chí mạng (gây 150% sát thương). Ẩn thân: địch không thể chọn Vô Ảnh làm mục tiêu cho đòn đơn, nhưng đòn đánh cả đội vẫn trúng; Vô Ảnh hiện thân khi ra đòn tấn công hoặc khi hết lượt kế. Khi đang ẩn, Vô Ảnh có thêm hai lựa chọn: bỏ lượt để giữ ẩn thân và chí mạng thêm một lượt (không được giữ hai lần liền, và cần còn ít nhất một đồng đội sống); hoặc đánh thường trúng địch để giảm 1 lượt hồi của Sát Cơ và Đoạt Mệnh. Trận kết thúc khi Vô Ảnh đang ẩn thì ẩn thân và chí mạng được mang sang đầu trận sau.'},
-    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Lục Thiểm tích trống để dùng Khu Lôi Quyết (3 trống) và Lôi Kiếp (6 trống), giữ tối đa 6 trống. Sau mỗi hành động nhận 1 trống, kể cả hành động vừa tiêu trống; bỏ lượt thì không nhận. Nhận thêm trống khi: đánh thường (1), dùng Kim Lôi Thần Khí (2), mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương hoặc Dấu Lôi (1), mỗi tia sét lan từ Ấn Lôi kể cả khi đồng đội dùng Ấn đó (1).'},
+    voanh:{n:'Tập Kích',d:'Khi Vô Ảnh hạ gục một địch: ẩn thân, và ở lượt kế của mình mọi nhát đánh đều chí mạng (gây 150% sát thương). Ẩn thân: địch không thể chọn Vô Ảnh làm mục tiêu cho đòn đơn, nhưng đòn đánh cả đội vẫn trúng; Vô Ảnh hiện thân khi ra đòn tấn công hoặc khi hết lượt kế.\nKhi đang ẩn, Vô Ảnh có thêm hai lựa chọn:\n• Bỏ lượt để giữ ẩn thân và chí mạng thêm một lượt (không được giữ hai lần liền, và cần còn ít nhất một đồng đội sống).\n• Đánh thường trúng địch để giảm 1 lượt hồi của Sát Cơ và Đoạt Mệnh.\nTrận kết thúc khi Vô Ảnh đang ẩn thì ẩn thân và chí mạng được mang sang đầu trận sau.'},
+    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Lục Thiểm tích trống để dùng Khu Lôi Quyết (3 trống) và Lôi Kiếp (6 trống), giữ tối đa 6 trống. Sau mỗi hành động nhận 1 trống, kể cả hành động vừa tiêu trống; bỏ lượt thì không nhận. Nhận thêm trống khi:\n• Đánh thường: 1 trống.\n• Dùng Kim Lôi Thần Khí: 2 trống.\n• Mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương hoặc Dấu Lôi: 1 trống.\n• Mỗi tia sét lan từ Ấn Lôi, kể cả khi đồng đội dùng Ấn đó: 1 trống.'},
   };
   if(u.id==='huyetluyen'){
     const pct=u.ls*100;
@@ -2771,7 +2778,7 @@ function skillDetail(u,s){
   const passive=s===u.pas||s===u.pas2||(u.side==='A'&&s.left===undefined&&s.cd===undefined);
   const timing=passive?'Nội tại':s.kind==='phản ứng'?'Phản ứng':s.left?'Còn '+s.left+' lượt':s.cd?'Sẵn sàng · Hồi '+s.cd+' lượt':s.every?'Mỗi '+s.every+' lượt':'';
   return '<div class="ruleRow">'+(s.art?'<img src="'+s.art+'" alt="">':'<i class="crest">'+glyph(passive?'lotus':'linh')+'</i>')+
-    '<div><b>'+s.n+'</b>'+(timing?'<small>'+timing+'</small>':'')+'<p>'+s.d+'</p></div></div>';
+    '<div><b>'+s.n+'</b>'+(timing?'<small>'+timing+'</small>':'')+'<p>'+s.d.replace(/\n/g,'<br>')+'</p></div></div>';
 }
 function info(id,page){
   if(!S||S.over||busy)return;

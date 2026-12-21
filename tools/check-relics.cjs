@@ -27,6 +27,12 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     assert.ok(await ev('!$("inspect").hidden&&/Kim Lôi Thần Khí/.test($("inspect").innerHTML)&&/Còn 2 lượt/.test($("inspect").innerHTML)'));
     if(process.env.HOLD_SHOT)await p.screenshot({path:process.env.HOLD_SHOT});
     await p.mouse.up();
+    // Thả tay: bảng vẫn mở để đọc và cuộn, chưa chọn chiêu.
+    assert.ok(await ev('!$("inspect").hidden&&!mode'));
+    assert.ok(await ev('(s=>s.scrollHeight>=s.clientHeight)($("inspect").querySelector("section"))'));
+    // Chạm ra ngoài: chỉ đóng bảng, cú chạm không chọn chiêu nào.
+    await p.waitForTimeout(450);
+    await tap('#acts button[data-k="atk"]');
     assert.ok(await ev('$("inspect").hidden&&!mode'));
     await ev('actor().cdk.ag=0;render()');
     for(const [width,height] of [[480,320],[568,320],[1920,540],[826,402]]){
@@ -50,6 +56,6 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await skill('lk');await p.waitForFunction(()=>S.turn>0);
     assert.ok(await ev('foes().every(f=>f.hp===1860)&&heroes()[2].drum===1'));
     assert.deepEqual(errors,[]);
-    console.log('OK · Giữ xem chiêu, bốn cỡ màn hình, Giáp và Thương, sáu đợt sét');
+    console.log('OK · Giữ xem chiêu (thả tay vẫn mở, chạm ngoài đóng), bốn cỡ màn hình, Giáp và Thương, sáu đợt sét');
   }finally{await browser.close()}
 })();
