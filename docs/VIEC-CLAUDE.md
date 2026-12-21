@@ -5,7 +5,7 @@ Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xon
 | # | Việc | Trạng thái | Chốt ngày |
 |---|---|---|---|
 | 1 | Vô Ảnh: tàng hình có lựa chọn | Chờ làm | 21/12 |
-| 2 | Lục Thiểm: Dẫn Lôi Quyết, trống theo hành động | Chờ làm | 21/12 |
+| 2 | Lục Thiểm: Khu Lôi Quyết, trống theo hành động | Chờ làm | 21/12 |
 
 ### 1. Vô Ảnh: tàng hình có lựa chọn
 
@@ -17,13 +17,13 @@ Mục tiêu: mỗi lượt đang hồi chiêu, VA có từ hai lựa chọn tr�
 - Sơ Hở đếm theo lượt của **quái bị Sơ Hở** (quy ước lượt 21/12).
 - Sau khi cài: đo lại bằng `tools/budget/search`, mục tiêu giá trị bộ chiêu VA gần LT (~75 điểm). Lệch thì chỉnh mức giảm hồi chiêu, không đổi cơ chế.
 
-### 2. Lục Thiểm: Dẫn Lôi Quyết, trống theo hành động
+### 2. Lục Thiểm: Khu Lôi Quyết, trống theo hành động
 
 Bản chốt cuối ngày 21/12, thay bản "dựng, lan, nổ" cùng ngày. Mục tiêu: LT khắc chế đám đông, hai nửa công và thủ cân xứng, mỗi nước là nước đúng ở một tình huống hợp lý.
 
 1. **Lôi Kiếp** giữ nguyên (6 trống, 2 × Công lên mỗi địch, nhận 1 Ấn Lôi). Không kích nổ dấu.
 2. **Kim Lôi Thần Khí** giữ như cũ (Giáp hoặc Thương, +2 trống, hồi 2 lượt). Thêm: **dùng lên địch gây 100% sát thương cơ bản** rồi đặt Thương; đòn này không kích Thương vừa đặt.
-3. **Chưởng Tâm Lôi đổi tên thành Dẫn Lôi Quyết**, tiêu **cố định 3 trống**:
+3. **Chưởng Tâm Lôi đổi tên thành Khu Lôi Quyết**, tiêu **cố định 3 trống**:
    - Đánh địch không mang Thương: một đòn đơn, Công × 3.
    - Đánh địch mang Thương: đòn như trên, và mọi địch khác nhận **dấu dùng một lần** (kích sét 1 lần khi trúng đòn phe mình rồi mất).
    - Dùng lên đồng đội mang Giáp: cả đội nhận Giáp bằng **20% máu tối đa của chính người nhận**, tồn tại 2 lượt người đeo, phản sét như Giáp gốc.
@@ -41,7 +41,7 @@ Bản chốt cuối ngày 21/12, thay bản "dựng, lan, nổ" cùng ngày. M�
 | Thần Khí · Giáp | Đồng đội sắp bị dồn đánh, có quái Trả Đũa hoặc Báo Thù |
 | Thần Khí · Thương | Mở trận, cần sát thương và dựng Thương |
 | Đánh thường | Tích trống, tự kích Thương |
-| Dẫn Lôi Quyết đánh thẳng | Một con nguy hiểm phải hạ ngay, boss, kết thúc |
-| Dẫn Lôi Quyết lan dấu | Từ 3 địch, đồng đội sắp ra nhiều đòn |
-| Dẫn Lôi Quyết lan Giáp | Cả đội sắp chịu đòn diện rộng hoặc bị dồn |
+| Khu Lôi Quyết đánh thẳng | Một con nguy hiểm phải hạ ngay, boss, kết thúc |
+| Khu Lôi Quyết lan dấu | Từ 3 địch, đồng đội sắp ra nhiều đòn |
+| Khu Lôi Quyết lan Giáp | Cả đội sắp chịu đòn diện rộng hoặc bị dồn |
 | Lôi Kiếp | Địch còn đông, đủ 6 trống |

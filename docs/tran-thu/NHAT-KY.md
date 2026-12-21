@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
-- **Lục Thiểm bản cuối** · Dẫn Lôi Quyết (thay Chưởng Tâm Lôi, 3 trống, lan dấu hoặc lan Giáp), Thần Khí lên địch gây 100%, trống +1 mỗi hành động, Lôi Kiếp giữ nguyên. Thay bản "dựng, lan, nổ" cùng ngày. Chưa cài.
+- **Lục Thiểm bản cuối** · Khu Lôi Quyết (thay Chưởng Tâm Lôi, 3 trống, lan dấu hoặc lan Giáp), Thần Khí lên địch gây 100%, trống +1 mỗi hành động, Lôi Kiếp giữ nguyên. Thay bản "dựng, lan, nổ" cùng ngày. Chưa cài.
 - **Lục Thiểm** · Chốt hướng khắc chế đám đông: dựng Thương, Chưởng Tâm Lôi lan dấu, Lôi Kiếp kích nổ; sét phản từ Giáp tính cho người đeo; xóa Lôi Thú. Chốt nguyên tắc mỗi lựa chọn có sức nặng chiến thuật. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md).
 - **Vô Ảnh** · Chốt hướng nâng bằng cơ chế: tàng hình có lựa chọn (bỏ lượt giữ tàng hình, đánh thường khi tàng hình giảm hồi chiêu). Chưa cài. Mở [sổ việc của Claude](../VIEC-CLAUDE.md).
 - **Đo bộ chiêu** · Thêm bot tự tìm nước đi (`tools/budget/search`). Giá trị bộ chiêu quy ra điểm: VA ~30–35, LT ~77, HL trên 100; giá trị HL chủ yếu là giữ đồng đội sống. Chốt nguyên tắc đo theo cống hiến cho cả run. [Kết quả](do-luong/BO-CHIEU.md).
