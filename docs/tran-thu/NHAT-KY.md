@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **Giao diện** · Giữ nút chiêu để xem mô tả đầy đủ. Chưa cài.
 - **Huyết Luyện** · Chốt khiêu khích có chọn lọc (đánh thường ở thế Thủ), hút máu và bùng nổ đảo nhau giữa hai thế, bỏ Giữ thế. Chưa cài.
 - **Lục Thiểm bản cuối** · Khu Lôi Quyết (thay Chưởng Tâm Lôi, 3 trống, lan dấu hoặc lan Giáp), Thần Khí lên địch gây 100%, trống +1 mỗi hành động, Lôi Kiếp giữ nguyên. Thay bản "dựng, lan, nổ" cùng ngày. Chưa cài.
 - **Lục Thiểm** · Chốt hướng khắc chế đám đông: dựng Thương, Chưởng Tâm Lôi lan dấu, Lôi Kiếp kích nổ; sét phản từ Giáp tính cho người đeo; xóa Lôi Thú. Chốt nguyên tắc mỗi lựa chọn có sức nặng chiến thuật. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md).
