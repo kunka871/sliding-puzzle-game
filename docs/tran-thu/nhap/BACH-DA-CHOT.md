@@ -41,3 +41,11 @@ Hướng Claude đề xuất lại: một luật chung cho **mọi khống chế
 1. **Khống chế boss có giá (phản chế):** boss không miễn, nhưng mỗi boss có một phản ứng riêng khi bị khống chế, hiện trước trong bảng thông tin boss. Ví dụ Địa Hỏa Long bị Thao Túng thì đốt tơ, Bạch Dạ dính Thiêu Đốt; Ma Vũ Điểu bị Choáng thì lượt sau bay lên. Người chơi tự cân: khống chế có đáng cái giá không.
 2. **Ý Chí (chống khóa liên tục):** boss có thanh Ý Chí. Mỗi lần bị khống chế, lần sau yếu đi hoặc ngắn đi; hồi dần theo lượt boss. Tránh cảnh cả đội khóa boss suốt trận.
 3. **Cửa sổ khống chế:** boss chỉ bị khống chế trọn vẹn trong lúc bị hạ thế (ví dụ sau khi trụ đá đổ). Gắn khống chế với các câu đố có sẵn.
+
+Chủ dự án chọn hướng riêng: "Khi sắp tung 1 số chiêu cố định boss sẽ gồng, trong khoảng gồng đó nó sẽ miễn 1 số loại khống chế".
+
+Claude làm rõ để chốt:
+- Gồng hiện trên ý định của boss, từ lúc boss chọn chiêu tới lúc tung, kèm danh sách khống chế bị miễn (ví dụ "Gồng · miễn Thao Túng, Choáng").
+- Miễn gì là tùy từng chiêu, ghi sẵn trong bảng thông tin boss. Nút khống chế bị miễn mờ đi kèm lý do.
+- Lựa chọn của người chơi: khống chế trước khi boss vào gồng, dùng loại khống chế không bị miễn, hoặc chuẩn bị đỡ chiêu.
+- Đề xuất thêm: **phá gồng**. Gây đủ sát thương trong lúc gồng thì chiêu yếu đi (giống ngưỡng trụ đá).
