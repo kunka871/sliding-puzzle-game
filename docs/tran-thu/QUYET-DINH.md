@@ -8,6 +8,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
+| Ấn nguyên tố làm lại: dung tích bình, mức bùa lợi, quái có bình không, lưu bình qua trận, hiện 7 bình; "kết hợp hết" nghĩa là gì | **Làm sau**, chủ dự án dặn đừng quên | [Nháp](nhap/AN-NGUYEN-TO.md) |
 | Giá Tốc; Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md), [Cân bằng](thiet-ke/CAN-BANG.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
@@ -20,6 +21,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Ấn nguyên tố (làm sau):** giữ Ấn, bỏ cách tích "3 đòn cùng hệ trên một mục tiêu", thay bằng bình sát thương theo từng hệ, đầy bình thì nhận bùa lợi gắn vào đòn. Không gán hệ cho chiêu của tướng; hệ đến từ vật phẩm. Có vật phẩm chuyển sát thương thường thành nguyên tố. Quái có kháng vật lý hoặc nguyên tố khoảng 25%. Nguyên văn: "thay vì 3 đòn 1 hệ thì đổi lại thành sát thương 1 hệ đủ fill 1 bình nguyên tố" · "Ko cần gán, chúng ta sẽ để item lo việc đó" · "cho kết hợp hết đi, sẽ có 1 item cho phép chuyển đổi sát thương thành sát thương nguyên tố… ví dụ 25%. Cái này để làm sau, đừng quên nhé". | [Nháp](nhap/AN-NGUYEN-TO.md) |
 | 21/12 | **Hình Bạch Dạ:** áo trắng, tông đêm, tơ đỏ tươi là điểm nhấn duy nhất; gốc sợi chỉ đỏ Nguyệt Lão (bản tà). Tơ luồn ra từ nhẫn trên ngón tay, không dùng thanh điều khiển hay con rối. Biểu tượng Se Duyên (chỉ đỏ thắt nút), Thao Túng (tay đeo nhẫn, tơ kéo hình nhân), Thiên Hạ Đồng Mệnh (sen máu). Giao Codex mục 8. Nguyên văn: "Thao túng thì nên là sợi chỉ nối từ bàn tay luôn. Có thể là tay đeo nhẫn và sợi chỉ từ đó mà luồn ra, còn lại tôi đồng ý". | Chat với chủ dự án |
 | 21/12 | **Địa Hỏa Long Tốc 6 → 5** theo luật chẵn lẻ, 5 điểm Tốc bù vào Máu (2210 → 2260). Cài ở v1.2.2. Nguyên văn: "Đồng ý địa hoả long xuống tốc 5". | Chat với chủ dự án |
 | 21/12 | **Giữ luật chẵn lẻ Tốc** (phe mình chẵn, địch lẻ). Quái lệch luật đổi tạm: **Quỷ Nha 8 → 7, Lữ Khách 4 → 5, Thạch Tâm 2,5 → 3**; điểm Tốc chênh bù vào Máu (510 / 435 / 615 máu), Công giữ nguyên. Cài ở v1.2.1. Nguyên văn: "giữ luật chẵn lẻ" · "Quỷ nha xuống 7, lữ khách lên 5, Thạch lên 3, tạm thời là như thế" · "Nhớ bù stat cho chúng nó nhé". | Chat với chủ dự án |
