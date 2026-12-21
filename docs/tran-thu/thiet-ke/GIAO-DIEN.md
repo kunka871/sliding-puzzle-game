@@ -34,7 +34,8 @@ Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]*
 - Vô Ảnh dùng biểu tượng nét (0.99.8).
 - **Thanh chiêu chỉ có hình** [Chốt 21/12, cài v1.2.0]: nút không còn chữ, chỉ hình và số lượt hồi. Chạm chọn chiêu thì tên hiện ở đầu dòng hướng dẫn ("Khu Lôi Quyết · Chọn địch…"). Ô Ấn vẫn giữ chữ. Chi tiết hình mới (Khu Lôi Quyết kiếm chỉ, Đánh thường chung, hai nút đổi thế) ở [sổ việc Codex](../../VIEC-CODEX.md).
 - **Giữ nút chiêu ~0,4 giây** [Chốt 21/12, cài v1.2.0]: bảng mô tả đầy đủ kèm số thực tế, dùng được cả nút mờ. Thả tay bảng vẫn mở để đọc và cuộn; chạm ra ngoài hoặc nút × thì đóng, cú chạm đó không chọn chiêu. Mô tả dài xuống dòng theo từng ý.
-- **Chuẩn viết mô tả** [Chốt 21/12]: rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì. Mỗi mô tả nói: làm gì, lên ai, tốn gì, kéo dài bao lâu và đếm theo lượt của ai, tương tác đặc biệt. Không viết tắt, giải thích thuật ngữ ngay trong câu.
+- **Chuẩn viết mô tả** [Chốt 21/12]: rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì. Mỗi mô tả nói: làm gì, lên ai, tốn gì, kéo dài bao lâu và đếm theo lượt của ai, tương tác đặc biệt. Không viết tắt.
+- **Mô tả hai lớp** [Chốt 21/12, cài v1.2.0]: dòng chính ngắn (mục tiêu dưới 30 chữ), nói chiêu làm gì kèm số thực tế. Thuật ngữ viết hoa đúng tên trong bảng thuật ngữ (`GLOSS` trong code) thì tự in đậm, định nghĩa hiện một lần bên dưới. Mỗi thuật ngữ chỉ định nghĩa ở một chỗ; bảng hiệu ứng dùng lại cùng dòng định nghĩa. Thuật ngữ mới (kể cả của tướng mới) thêm vào bảng thuật ngữ, không giải thích lại trong từng chiêu.
 
 ## 5. Âm thanh [Thử 0.99]
 

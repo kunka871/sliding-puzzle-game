@@ -309,6 +309,11 @@ body.onmap #map{display:block}
 #inspect .ruleRow b,#inspect .effect b{font-size:1.08em}
 #inspect .ruleRow small{color:#97dfcc}
 #inspect p{color:#e5ebf4;margin-top:.22em}
+#inspect .gloss{margin:.55em 0 0;padding-top:.45em;border-top:1px dashed #bda26759;font-size:.9em;line-height:1.4;color:#c3cede}
+#inspect .gloss dt{display:inline;font-weight:700;color:#ffe3a3}
+#inspect .gloss dt::after{content:' · ';color:#8f9bb0}
+#inspect .gloss dd{display:inline;margin:0}
+#inspect .gloss dd::after{content:'';display:block;margin-bottom:.35em}
 #inspect .hint,#inspect .legend{color:#b9d5e8;padding:.6em 0;flex-wrap:wrap}
 #inspect .legend{gap:.4em;color:#ffdf9a}
 #inspect.guide header{border-bottom:1px solid #bda26755}
@@ -402,17 +407,17 @@ function scaledEnemy(f,floor){
   return {...f,hp:Math.round(f.hp*(100+bonus)/100)};
 }
 const FOES=[
- {id:'giaptrung',aim:'avenge',name:'Mê Vụ Giáp Trùng',img:'shellbug.png',cp:'14% 78%/330%',...mobStats('Yêu',60,25,3),slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ 2 lượt của nó thì có 1 lượt dùng chiêu này thay cho tấn công: tạo Khiên cho chính nó và cho đồng đội đang ít máu nhất, mỗi người bằng 20% máu tối đa của chính người nhận.'}},
+ {id:'giaptrung',aim:'avenge',name:'Mê Vụ Giáp Trùng',img:'shellbug.png',cp:'14% 78%/330%',...mobStats('Yêu',60,25,3),slot:0,h:.135,sk:{n:'Vỏ sương',every:2,d:'Cứ 2 lượt một lần, thay vì tấn công: tạo Khiên 20% máu tối đa cho chính nó và đồng đội ít máu nhất.'}},
  {id:'quynha',aim:'wounded',name:'Mê Vụ Quỷ Nha',img:'duskwing.png',cp:'12% 66%/380%',...mobStats('Yêu',35,25,8),slot:3,lift:.08,h:.12,sk:null},
- {id:'lukhach',aim:'retaliate',name:'Mê Vụ Lữ Khách',img:'wanderer.png',ax:.3,...mobStats('Nhân',45,35,4),slot:1,h:.20,sk:{n:'Đòn nặng',every:3,d:'Ở lượt thứ 3, 6, 9… của nó: chém một tướng 200% Công thay cho đòn thường.'}},
- {id:'phonglinh',aim:'next',name:'Mê Vụ Phong Linh',el:'Phong',img:'razor.png',cp:'50% 22%/230%',...mobStats('Linh',50,25,5),slot:2,h:.19,sk:{n:'Phong Nhận',charge:4,d:'Mỗi khi một quái cùng phe bị đánh trúng (kể cả chính nó), nó tích 1 đốm gió. Đủ 4 đốm: lượt kế của nó tung lưỡi gió đánh cả đội 100% Công, trúng cả tướng đang ẩn thân, rồi xóa hết đốm.'}},
+ {id:'lukhach',aim:'retaliate',name:'Mê Vụ Lữ Khách',img:'wanderer.png',ax:.3,...mobStats('Nhân',45,35,4),slot:1,h:.20,sk:{n:'Đòn nặng',every:3,d:'Lượt 3, 6, 9… của nó: chém một tướng 200% Công.'}},
+ {id:'phonglinh',aim:'next',name:'Mê Vụ Phong Linh',el:'Phong',img:'razor.png',cp:'50% 22%/230%',...mobStats('Linh',50,25,5),slot:2,h:.19,sk:{n:'Phong Nhận',charge:4,d:'Mỗi lần phe nó bị đánh trúng: +1 đốm gió. Đủ 4 đốm: lượt kế đánh cả đội 100% Công, trúng cả tướng đang Ẩn thân.'}},
 ];
 // Hệ nguyên tố và Ấn hệ (DESIGN.md mục 4)
 const ELI={'Kim':'🔩','Mộc':'🌿','Thuỷ':'💧','Hoả':'🔥','Thổ':'🪨','Phong':'🌪️','Lôi':'⚡'};
 const MARKD={'Hoả':'đòn gây thêm 50% sát thương','Lôi':'sét lan 25% sát thương của đòn sang mọi địch khác','Mộc':'người ra đòn hồi máu bằng 25% sát thương gây ra','Thuỷ':'mục tiêu bị Chậm: lượt kế lùi thêm nửa lượt','Kim':'mục tiêu có Khiên thì đòn xuyên Khiên; không có Khiên thì mục tiêu Lộ Sơ Hở (nhận thêm 25% sát thương) đến hết lượt kế của nó','Thổ':'người ra đòn nhận Khiên bằng 50% sát thương gây ra','Phong':'người ra đòn được Nhanh: lượt kế đến sớm gấp đôi'};
 const ELITES=[
- {id:'thachtam',aim:'retaliate',name:'Thạch Tâm',el:'Thổ',img:'stoneheart.png',cp:'50% 40%/240%',...mobStats('Linh',60,40,2.5),slot:1,h:.31,gs:70,pas:{n:'Giáp sinh mệnh',d:'Đầu mỗi lượt của nó: nhận Khiên. Tổng Khiên từ nội tại này không vượt quá 70.'},sk:{n:'Địa chấn',kind:'phản ứng',quake:true,d:'Khi Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay lập tức.'}},
- {id:'misthound',aim:'wounded',name:'Mê Vụ Liệp Khuyển',img:'misthound.png',cp:'14% 30%/300%',...mobStats('Yêu',40,25,5),slot:1,h:.25,thi:20,vua:true,pas:{n:'Thị Huyết',d:'Sau mỗi lượt của nó: +20 Công, cộng dồn không giới hạn đến hết trận.'},pas2:{n:'Vụ Ảnh',d:'Đầu mỗi lượt của nó dựng một bóng sương. Đòn đầu tiên trúng nó sau đó chỉ gây tối đa 10 sát thương, rồi bóng sương tan.'},sk:null},
+ {id:'thachtam',aim:'retaliate',name:'Thạch Tâm',el:'Thổ',img:'stoneheart.png',cp:'50% 40%/240%',...mobStats('Linh',60,40,2.5),slot:1,h:.31,gs:70,pas:{n:'Giáp sinh mệnh',d:'Đầu mỗi lượt của nó: nhận Khiên. Tổng Khiên từ nguồn này tối đa 70.'},sk:{n:'Địa chấn',kind:'Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay.',quake:true,d:'Khi Khiên của nó bị đánh vỡ: đánh cả đội 45% Công ngay lập tức.'}},
+ {id:'misthound',aim:'wounded',name:'Mê Vụ Liệp Khuyển',img:'misthound.png',cp:'14% 30%/300%',...mobStats('Yêu',40,25,5),slot:1,h:.25,thi:20,vua:true,pas:{n:'Thị Huyết',d:'Sau mỗi lượt của nó: +20 Công, cộng dồn đến hết trận.'},pas2:{n:'Vụ Ảnh',d:'Đầu mỗi lượt của nó dựng bóng sương: đòn đầu tiên trúng nó sau đó gây tối đa 10 sát thương.'},sk:null},
 ];
 let ELITE_PICK=null; // thử: ép tinh anh theo id
 // Đội hình ngẫu nhiên trong ngân sách (FIGHT ép loại trận khi thử: 'linh' | 'tinhanh')
@@ -436,19 +441,19 @@ function rollAim(id,r=Math.random()){
 }
 const DRAKE={id:'drake',name:'Địa Hỏa Long',img:'drake.png',cp:'16% 17%/260%',el:'Hoả',aim:'balance',
   ...baseStats('Linh',221,49,6),slot:1,h:.43,
-  pas:{n:'Hỏa Long Cương Giáp',art:'icons/scales.png',d:'Không nhận sát thương hệ Hỏa. Nhận đủ sát thương không hệ và hệ Thủy. Các hệ còn lại chỉ gây 50% sát thương lên nó.'},
-  sk:{n:'Địa Nham Trảo',art:'icons/claw.png',d:'Đánh một tướng 150% Công và gắn 2 tầng Thiêu Đốt. Thiêu Đốt: cuối mỗi lượt của tướng bị đốt, tướng mất 5% máu tối đa rồi giảm 1 tầng.'},
-  sk2:{n:'Địa Hỏa Cuồng Triều',art:'icons/deluge.png',d:'Đánh cả đội 75% Công. Thiêu Đốt trên mỗi tướng nổ thêm 5% máu tối đa của tướng đó cho mỗi tầng, số tầng giữ nguyên. Lượt sau nó đánh thường.'}};
+  pas:{n:'Hỏa Long Cương Giáp',art:'icons/scales.png',d:'Không nhận sát thương Hỏa. Nhận đủ sát thương không hệ và Thủy; các hệ khác chỉ gây 50%.'},
+  sk:{n:'Địa Nham Trảo',art:'icons/claw.png',d:'Đánh một tướng 150% Công, gắn 2 tầng Thiêu Đốt.'},
+  sk2:{n:'Địa Hỏa Cuồng Triều',art:'icons/deluge.png',d:'Đánh cả đội 75% Công và kích nổ Thiêu Đốt trên mọi tướng. Lượt sau đánh thường.'}};
 const DEVOURER={id:'devourer',name:'Thôn Thiên',img:'devourer.svg',cp:'50% 32%/170%',tribe:'Dị thú',aim:'hunt',
   hp:4150,dmg:100,spd:3,slot:1,h:.44,
-  pas:{n:'Thôn Thiên Phệ Địa',d:'Ở lượt 2, 6, 10… của nó: nuốt một tướng (tướng đó rời sân) và tạo Khiên bằng 20% máu tối đa của nó. Phá vỡ Khiên này trước lượt thứ 3 tiếp theo của nó để cứu tướng ra; khi đó nó mất máu bằng 150% lượng Khiên ban đầu. Không kịp thì tướng bị tiêu hóa.'},
-  pas2:{n:'Hắc Vụ',d:'Mỗi lần tiêu hóa xong một tướng, nó nhận 1 tầng Hắc Vụ. Từ đó, đầu mỗi lượt của nó, cả đội mất 10% máu tối đa cho mỗi tầng, đến hết trận.'}};
+  pas:{n:'Thôn Thiên Phệ Địa',d:'Lượt 2, 6, 10… của nó: nuốt một tướng, tạo Khiên 20% máu tối đa của nó. Phá vỡ Khiên trước lượt thứ 3 tiếp theo của nó thì cứu được tướng, nó mất máu bằng 150% Khiên ban đầu. Không kịp thì tướng bị tiêu hóa.'},
+  pas2:{n:'Hắc Vụ',d:'Mỗi lần tiêu hóa xong một tướng: +1 tầng Hắc Vụ.'}};
 const BIRD={id:'mavu',name:'Ma Vũ Điểu',img:'mavu.webp',img2:'mavu-air.webp',cp:'4% 55%/510%',tribe:'Yêu',el:'Phong',aim:'wounded',
   hp:4050,dmg:100,spd:5,slot:1,h:.418,dive:200,pillars:2,
-  pas:{n:'Không Kích',d:'Ở lượt 1, 5, 9… của nó: bay vào sương, không thể bị chọn làm mục tiêu. Lượt kế của nó bổ xuống, gây 200 sát thương lên mỗi tướng. Đầu trận cả đội được một lớp Khiên đủ đỡ cú bổ đầu tiên.'},
-  pas2:{n:'Trụ đá',d:'Từ lần bay thứ hai, sân có một trụ đá kèm khoảng sát thương yêu cầu. Trong lúc nó bay, đánh trụ sao cho tổng sát thương nằm trong khoảng đó thì trụ chặn cú bổ và nó bị Choáng 1 lượt. Vượt quá khoảng thì trụ vỡ, không chặn được. Mọi đòn trong một chuỗi đều được cộng. Có thể bỏ lượt để giữ chiêu.'},
-  sk:{n:'Phong Nhận',cd:3,d:'Đánh một tướng 150% Công và làm tướng đó Chậm: lượt kế của tướng bị lùi thêm nửa lượt.'},
-  sk2:{n:'Long Quyển Phong',cd:6,d:'Đánh cả đội 3 đợt gió, tổng cộng 60% Công lên mỗi tướng.'}};
+  pas:{n:'Không Kích',d:'Lượt 1, 5, 9… của nó: bay vào sương, không thể bị chọn. Lượt kế bổ xuống, 200 sát thương mỗi tướng. Đầu trận cả đội có Khiên đủ đỡ cú bổ đầu.'},
+  pas2:{n:'Trụ đá',d:'Từ lần bay thứ hai có trụ đá. Lúc nó bay, đánh trụ sao cho tổng sát thương nằm trong khoảng yêu cầu: trụ chặn cú bổ, nó bị Choáng 1 lượt. Vượt khoảng thì trụ vỡ. Có thể bỏ lượt để chờ.'},
+  sk:{n:'Phong Nhận',cd:3,d:'Đánh một tướng 150% Công và làm Chậm.'},
+  sk2:{n:'Long Quyển Phong',cd:6,d:'Đánh cả đội 3 đợt gió, tổng 60% Công mỗi tướng.'}};
 function buildEncounter(){
   const pool=[...FOES,...ELITES,DRAKE,DEVOURER,BIRD];
   if(CUR?.roster)return CUR.roster.map(x=>({...pool.find(f=>f.id===x.id),...x}));
@@ -571,15 +576,15 @@ function lineup(){
 const SLOTS={E:[[.56,.74],[.70,.74],[.84,.74],[.63,.58],[.77,.58]],A:[[.44,.74],[.30,.74],[.16,.74],[.37,.58],[.23,.58]]};
 const BACK=.88; // hàng sau nhỏ hơn chút cho có chiều sâu
 const SK={
- sm:{n:'Sát Cơ',cd:3,d:'Chọn một địch. Chiêu này không gây sát thương. Địch đó bị Sơ Hở: nhận thêm 50% sát thương từ đòn của Vô Ảnh. Vô Ảnh ẩn thân ngay, và ở lượt kế của mình mọi nhát đánh đều chí mạng (gây 150% sát thương). Sơ Hở và ẩn thân kéo dài đến hết lượt kế của Vô Ảnh.'},
- ks:{n:'Đoạt Mệnh',cd:3,d:'Chém một địch 2 nhát, tổng cộng 250% Công. Sau mỗi nhát, nếu địch còn dưới 10% máu tối đa thì bị kết liễu ngay. Khi chọn mục tiêu, dấu ☠ trên địch báo trước đòn này sẽ kết liễu nó.'},
- ag:{n:'Kim Lôi Thần Khí',cd:2,d:'Lục Thiểm nhận 2 trống. Chọn một tướng phe ta hoặc một địch.\n• Tướng phe ta nhận Kim Lôi Giáp: một lớp Khiên bằng 20% máu tối đa của người đó; khi người đeo bị địch đánh trúng, Giáp phóng một tia sét 50% Công của Lục Thiểm vào kẻ đánh, và quái coi tia sét này là đòn của người đeo.\n• Địch bị đánh 100% Công rồi mang Kim Lôi Thương: mỗi khi phe ta đánh trúng địch đó, Thương giật thêm một tia sét 50% Công của Lục Thiểm.\nMỗi tia sét của Giáp hoặc Thương cho Lục Thiểm 1 trống, và mỗi món chỉ phóng sét tối đa 1 lần trong một lượt hành động.\nGiáp mất khi vỡ hoặc hết 2 lượt của người đeo; Thương mất sau 2 lượt của địch mang nó. Dùng lại chiêu này thì Giáp và Thương cũ biến mất.'},
- lk:{n:'Lôi Kiếp',cd:0,d:'Cần đủ 6 trống và tiêu hết. Giáng 6 đợt sét lên mọi địch trên sân (trừ địch đang bay), tổng cộng mỗi địch chịu 200% Công. Sau đó phe ta nhận 1 Ấn Lôi. Sét Lôi Kiếp vẫn kích Kim Lôi Thương nhưng không kích Dấu Lôi.'},
+ sm:{n:'Sát Cơ',cd:3,d:'Gắn Sơ Hở lên một địch, không gây sát thương. Vô Ảnh vào Ẩn thân, lượt kế Chí mạng.'},
+ ks:{n:'Đoạt Mệnh',cd:3,d:'Chém một địch 2 nhát, tổng 250% Công{ks}. Sau mỗi nhát, địch còn dưới 10% máu tối đa bị kết liễu ngay (☠ báo trước khi chọn mục tiêu).'},
+ ag:{n:'Kim Lôi Thần Khí',cd:2,d:'+2 Trống.\n• Lên đồng đội: gắn Kim Lôi Giáp.\n• Lên địch: đánh 100% Công{atk} rồi gắn Kim Lôi Thương.\nDùng lại thì Giáp và Thương cũ mất.'},
+ lk:{n:'Lôi Kiếp',cd:0,d:'Cần 6 Trống, tiêu hết. 6 đợt sét lên mọi địch không bay, tổng 200% Công{lk} mỗi địch. Phe ta nhận 1 Ấn Lôi.'},
  thu:{n:'Thú Hồn Thức Tỉnh',cd:0,d:'Đủ 6 trống, chọn Con Mồi và hóa thú ngay, không mất lượt. Mỗi trống sắp nhận đổi thành tiêu 1 trống và giáng sét 150% lên Con Mồi. Hết trống hoặc Con Mồi gục thì hoàn hình. Khi hóa thú không dùng Lôi Kiếp.'},
- qp:{n:'Huyết Quyền',cd:0,d:'Chỉ dùng được ở lượt ngay sau một lượt Huyết Luyện đánh thường. Đánh một địch 200% Công; nhờ luôn ở thế Công nên sát thương tăng thêm 50%, hút máu và tích Chiến Ý như đánh thường.'},
- bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi giữa thế Công và thế Thủ. Không mất lượt, tối đa 1 lần mỗi lượt.\n• Thế Công: mọi đòn gây thêm 50% sát thương; đánh thường hút máu và tích Chiến Ý bằng phần sát thương xuyên qua Khiên địch; Toái Cốt không hút máu.\n• Thế Thủ: đòn gây sát thương bình thường; đánh thường khiêu khích địch bị đánh (đến hết lượt kế của nó, địch đó buộc phải nhắm Huyết Luyện) và không hút máu; Toái Cốt hút máu; mỗi điểm sát thương Huyết Luyện nhận vào, kể cả phần Khiên đỡ, tích 1 Chiến Ý.\nChiến Ý tối đa '+CY_MAX+' điểm. Toái Cốt không tích Chiến Ý.'},
- tc:{n:'Toái Cốt',cd:3,d:'Tiêu hết Chiến Ý để đánh một địch: 100% Công, cộng thêm 2 sát thương cho mỗi điểm Chiến Ý. Ở thế Công, tổng sát thương tăng thêm 50% nhưng không hút máu. Ở thế Thủ, sát thương giữ nguyên và có hút máu. Đòn này không tích Chiến Ý.'},
- pl:{n:'Khu Lôi Quyết',cd:0,d:'Cần và tiêu 3 trống. Có hai cách dùng.\n• Đánh một địch: gây 300% Công; nếu địch đó đang mang Kim Lôi Thương của Lục Thiểm, mọi địch khác trên sân (trừ địch đang bay) nhận Dấu Lôi.\n• Chọn một tướng phe ta đang mang Kim Lôi Giáp của Lục Thiểm: mọi tướng phe ta còn sống nhận Kim Lôi Giáp (Khiên bằng 20% máu tối đa của từng người, phóng sét như Giáp thường, mất khi vỡ hoặc hết 2 lượt của từng người đeo); Giáp đang có được làm mới.\nDấu Lôi: lần đầu phe ta đánh trúng địch mang dấu, một tia sét 50% Công của Lục Thiểm giật vào nó và Lục Thiểm nhận 1 trống, rồi dấu mất; sét Lôi Kiếp không kích dấu.'},
+ qp:{n:'Huyết Quyền',cd:0,d:'Chỉ dùng ngay sau một lượt đánh thường. Đánh một địch 200% Công{qp}, tính như đánh thường ở Thế Công.'},
+ bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi giữa Thế Công và Thế Thủ. Không mất lượt, 1 lần mỗi lượt.'},
+ tc:{n:'Toái Cốt',cd:3,d:'Tiêu hết Chiến Ý, đánh một địch 100% Công + 2 mỗi điểm Chiến Ý{tc}.\n• Thế Công: +50% sát thương, không Hút máu.\n• Thế Thủ: có Hút máu.'},
+ pl:{n:'Khu Lôi Quyết',cd:0,d:'Tiêu 3 Trống.\n• Lên địch: đánh 300% Công{pl}. Địch mang Kim Lôi Thương thì mọi địch khác nhận Dấu Lôi.\n• Lên đồng đội mang Kim Lôi Giáp: cả đội nhận Kim Lôi Giáp mới.'},
 };
 // Bộ nút của từng tướng; tg: E = chạm 1 quái, E3 = chạm 3 lần, A = chạm 1 đồng minh, none = dùng ngay
 const KIT={voanh:[{k:'sm',ic:'🎯',tg:'E'},{k:'ks',ic:'☠️',tg:'E'},{k:'atk',ic:'🗡️',tg:'E',big:1}],
@@ -597,22 +602,56 @@ const GU=0,LION=1,MIRROR=2,RING=3,PACT=4,BOND=5,PILL=6,HALO=7,BEAST=8,HELM=9,BOO
 const OWNER={[HALO]:'lucthiem',[HELM]:'huyetluyen',[BOOK]:'huyetluyen'};
 const GEAR=['Huyết Cổ','Mãnh Sư Hộ Uyển','Nguyệt Hoa Bảo Giám','Tiềm Long Giới Chỉ','Huyết Khế','Đồng Sinh Giáp','Hoán Cốt Đan','Âm Dương Lôi Hoàn','Lôi Thú Di Cổ','Huyết Quỷ Chiến Khôi','Huyết Quỷ Cổ Thư','Nghịch Lưu Sa Lậu','Sinh Mệnh Đăng','Tiên Phong Lệnh','Sinh Tử Chiến Thư'];
 const GEAR_DESC=[
-  'Người đeo hút máu: hồi máu bằng 50% lượng máu địch mất do đòn của mình. Đổi lại, máu tối đa giảm 30%.',
-  'Nếu trong một lượt của mình người đeo gây trên 120 sát thương: nhận 60 Khiên và khiêu khích (mọi địch buộc phải nhắm người đeo) đến đầu lượt kế của người đeo.',
-  'Đòn đơn chủ động của người đeo được chia cho mọi địch trên sân (trừ địch đang bay). Khi chia cho từ 2 địch trở lên, tổng sát thương còn 80%.',
-  'Hạ gục địch trong lượt của mình thì được thêm một lượt ngay; lượt thêm không sinh thêm lượt nữa. Đổi lại, Tốc của người đeo luôn thấp hơn 0,5 so với đơn vị chậm nhất trên sân không đeo nhẫn, và không bị Chậm hay được Nhanh.',
-  'Khi máu còn từ một nửa trở xuống: +20 Công và +2 Tốc. Tốc mới chỉ áp dụng từ lần xếp lượt kế tiếp.',
-  'Nối người đeo với một đồng đội: đồng đội gánh một nửa sát thương mỗi đòn người đeo nhận. Khi một trong hai người gục, người còn lại mất máu bằng nửa máu tối đa của mình.',
-  'Dùng ngoài trận để chuyển điểm chỉ số của một tướng sang chỉ số khác.',
-  'Kim Lôi Thần Khí chọn cùng lúc một tướng phe ta và một địch. Mỗi lần Thương giật sét, Giáp trên tướng phe ta đó mất 25% lượng ban đầu, làm tròn lên. Giáp đó vỡ thì Thương cũng mất.',
+  'Hút máu thêm 50%. Máu tối đa giảm 30%.',
+  'Gây trên 120 sát thương trong một lượt của mình: nhận 60 Khiên và Khiêu khích mọi địch đến đầu lượt kế.',
+  'Đòn đơn của người đeo chia đều cho mọi địch trên sân. Chia cho từ 2 địch trở lên thì tổng còn 80%.',
+  'Hạ gục địch trong lượt của mình: thêm một lượt ngay (không nối tiếp). Đổi lại Tốc luôn thấp hơn đơn vị chậm nhất 0,5, không bị Chậm hay được Nhanh.',
+  'Máu còn từ một nửa trở xuống: +20 Công, +2 Tốc.',
+  'Nối với một đồng đội: người đó gánh nửa mỗi đòn người đeo nhận. Một người gục thì người kia mất nửa máu tối đa.',
+  'Dùng ngoài trận để chuyển điểm chỉ số của một tướng.',
+  'Kim Lôi Thần Khí chọn cùng lúc một đồng đội và một địch. Mỗi lần Kim Lôi Thương giật sét, Kim Lôi Giáp đó mất 25% lượng ban đầu; Giáp vỡ thì Thương cũng mất.',
   'Đã gỡ khỏi game.',
-  'Lượng hồi máu vượt quá máu tối đa biến thành Khiên, mỗi điểm hồi dư thành 1 Khiên, tối đa bằng máu tối đa. Khiên này được giữ sang trận sau.',
-  'Huyết Luyện luôn ở thế Công và không đổi thế được; hút máu gấp đôi. Ở lượt ngay sau một lượt đánh thường, được dùng Huyết Quyền: đánh một địch 200% Công.',
-  'Không mất lượt: xóa ngay thời gian hồi của một kỹ năng. Sa Lậu phải hồi bằng đúng số lượt vừa xóa. Kỹ năng đó trả thêm một nửa số lượt ấy (làm tròn lên) ở lần hồi chiêu kế.',
-  'Một nửa sát thương lọt qua Khiên được hoãn thành Nợ, trừ vào máu ở cuối lượt kế của người đeo. Có thể bỏ lượt để đốt đèn: xóa hết Nợ, đổi lại máu tối đa giảm 10% máu tối đa gốc đến hết trận.',
-  'Bỏ lượt để một đồng đội hành động ngay. Hồi 2 lượt của người đeo; mỗi lần dùng thêm trong cùng trận, thời gian hồi tăng thêm 2 lượt.',
-  'Vật phẩm dùng một lần, trước trận. Mỗi bên chọn kín một đấu sĩ để đấu tay đôi trước khi vào trận. Tốc cao hơn đi trước, bằng Tốc thì phe ta đi trước. Đấu sĩ thua sẽ gục. Cả phe thắng được +10 Công đến hết trận.'
+  'Hồi máu vượt máu tối đa thành Khiên, tối đa bằng máu tối đa. Khiên này giữ sang trận sau.',
+  'Luôn ở Thế Công, Hút máu gấp đôi. Ngay sau lượt đánh thường được dùng Huyết Quyền (200% Công).',
+  'Không mất lượt: hồi ngay một kỹ năng. Sa Lậu hồi bằng số lượt vừa xóa; kỹ năng đó chịu thêm nửa số lượt ấy ở lần hồi kế.',
+  'Một nửa sát thương sau Khiên thành Nợ. Bỏ lượt để đốt đèn: xóa hết Nợ, máu tối đa giảm 10% đến hết trận.',
+  'Bỏ lượt để một đồng đội hành động ngay. Hồi 2 lượt; mỗi lần dùng thêm trong trận hồi lâu thêm 2 lượt.',
+  'Dùng một lần trước trận: mỗi bên chọn kín một đấu sĩ đấu tay đôi. Tốc cao đi trước. Thua thì gục; phe thắng +10 Công đến hết trận.'
 ];
+// Bảng thuật ngữ: mỗi thuật ngữ định nghĩa một lần. Mô tả chiêu, đồ, quái viết hoa đúng tên thuật ngữ
+// thì bảng giữ nút và bảng thông tin tự in đậm và kèm định nghĩa bên dưới. Bảng hiệu ứng dùng lại các dòng này.
+const GLOSS={
+  'Đòn đơn':'Đòn nhắm đúng một địch do người chơi chọn: đánh thường, Toái Cốt, Đoạt Mệnh, Khu Lôi Quyết lên địch.',
+  'Ẩn thân':'Địch không thể chọn làm mục tiêu cho đòn đơn; đòn đánh cả đội vẫn trúng. Mất khi ra đòn tấn công hoặc hết lượt kế của mình.',
+  'Chí mạng':'Mọi nhát đánh trong lượt đó gây 150% sát thương.',
+  'Sơ Hở':'Nhận thêm 50% sát thương từ Vô Ảnh, đến hết lượt kế của Vô Ảnh.',
+  'Lộ Sơ Hở':'Nhận thêm 25% sát thương từ mọi nguồn, đến hết lượt kế của chính nó.',
+  'Khiêu khích':'Địch bị khiêu khích phải nhắm người khiêu khích. Đòn đánh cả đội và Nuốt của Thôn Thiên không bị ảnh hưởng.',
+  'Thế Công':'Mọi đòn +50% sát thương. Đánh thường Hút máu và tích Chiến Ý. Toái Cốt không Hút máu.',
+  'Thế Thủ':'Sát thương bình thường. Đánh thường Khiêu khích, không Hút máu. Toái Cốt Hút máu. Chịu đòn thì tích Chiến Ý.',
+  'Chiến Ý':'Thế Công tích bằng sát thương đánh thường xuyên qua Khiên địch; Thế Thủ tích bằng sát thương nhận vào, kể cả phần Khiên đỡ. Tối đa '+CY_MAX+'. Toái Cốt tiêu hết, mỗi điểm +2 sát thương.',
+  'Hút máu':'Hồi máu theo % lượng máu địch thực sự mất do đòn của mình.',
+  'Trống':'Tài nguyên của Lục Thiểm, tối đa 6. Khu Lôi Quyết cần 3, Lôi Kiếp cần 6. Cách nhận: xem nội tại Lôi Trống.',
+  'Kim Lôi Giáp':'Khiên bằng 20% máu tối đa của người đeo. Bị địch đánh trúng: phóng sét 50% Công của Lục Thiểm vào kẻ đánh, 1 lần mỗi lượt, +1 Trống; quái tính sét này là đòn của người đeo. Mất khi vỡ hoặc sau 2 lượt của người đeo.',
+  'Kim Lôi Thương':'Mỗi khi phe ta đánh trúng địch mang Thương, kể cả Lôi Kiếp: giật thêm sét 50% Công của Lục Thiểm, 1 lần mỗi lượt, +1 Trống. Mất sau 2 lượt của địch mang nó.',
+  'Dấu Lôi':'Lần đầu phe ta đánh trúng: giật sét 50% Công của Lục Thiểm, +1 Trống, rồi mất. Sét Lôi Kiếp không kích.',
+  'Ấn Lôi':'Gắn vào một đòn đơn: sét lan 25% sát thương sang mọi địch khác.',
+  'Ấn':'Đánh trúng một địch 3 đòn cùng hệ thì phe tấn công nhận Ấn hệ đó. Chọn Ấn trước khi ra đòn đơn để thêm hiệu ứng. Hết lượt chỉ giữ 1 Ấn.',
+  'Khiên':'Chặn sát thương trước khi mất máu.',
+  'Thiêu Đốt':'Cuối mỗi lượt của người bị đốt: mất 5% máu tối đa, giảm 1 tầng. Bị kích nổ: mất 5% máu tối đa mỗi tầng, giữ nguyên tầng.',
+  'Chậm':'Lượt kế bị lùi thêm nửa lượt.',
+  'Nhanh':'Lượt kế đến sớm gấp đôi.',
+  'Choáng':'Mất lượt kế tiếp.',
+  'Hắc Vụ':'Đầu mỗi lượt của Thôn Thiên: cả đội mất 10% máu tối đa mỗi tầng, đến hết trận.',
+  'Nợ':'Sát thương được hoãn lại, trừ thẳng vào máu ở cuối lượt kế của người mang, Khiên không đỡ. Còn nợ thì theo sang trận sau.'
+};
+// Phân biệt hoa thường để "chậm nhất" không bị nhận là Chậm. Không khớp giữa một từ.
+const GLOSS_RE=new RegExp('(?<!\\p{L})('+Object.keys(GLOSS).sort((a,b)=>b.length-a.length).join('|')+')(?!\\p{L})','gu');
+function explain(text,skip=[]){
+  const found=[];
+  const html=text.replace(GLOSS_RE,m=>{if(!found.includes(m)&&!skip.includes(m))found.push(m);return '<b class="kw">'+m+'</b>'}).replace(/\n/g,'<br>');
+  return '<p>'+html+'</p>'+(found.length?'<dl class="gloss">'+found.map(k=>'<dt>'+k+'</dt><dd>'+GLOSS[k]+'</dd>').join('')+'</dl>':'');
+}
 const hasGear=(h,key)=>!!h?.gear?.includes(key);
 function pairedCast(h,state=S){
   return hasGear(h,HALO)&&state.units.some(x=>x.side==='E'&&alive(x)&&!x.air);
@@ -2158,35 +2197,35 @@ function resolveBar(u,future){
 function effects(u,compact=false){
   const rows=[];
   const add=(icon,name,desc,num='',color='#edd29a')=>rows.push({icon,name,desc,num,color});
-  if(u.debt)add('◈','Nợ sinh mệnh','Sát thương được Sinh Mệnh Đăng hoãn lại. Trừ thẳng vào máu ở cuối lượt kế của người mang Nợ, Khiên không đỡ. Nợ chưa trả theo sang trận sau. Bỏ lượt để đốt đèn thì xóa hết Nợ.',u.debt,'#ff9c68');
-  if(!compact)for(const [k,n] of Object.entries(u.sandDebt||{}))add('◷','Nghịch Lưu Sa Lậu',SK[k].n+' sẽ hồi thêm '+n+' lượt ở lần dùng tới, để trả cho Nghịch Lưu Sa Lậu.');
-  if(u.commanded)add('旗','Tiên Phong Lệnh','Được đồng đội nhường lượt: hành động ngay bây giờ.');
-  if(u.morale)add('✧','Sĩ khí','Phe này thắng quyết đấu Sinh Tử Chiến Thư: +10 Công đến hết trận.','+10');
-  if(u.stunned)add('✧','Choáng','Mất lượt kế tiếp của mình.',1);
-  if(u.burn)add('♨','Thiêu Đốt','Cuối mỗi lượt của mình mất '+fireAmount(u,1)+' máu rồi giảm 1 tầng. Khi bị kích nổ, mất thêm '+fireAmount(u,u.burn)+' máu (theo số tầng hiện có), số tầng giữ nguyên.',u.burn,'#ff8040');
-  if(u.fog)add('☁','Hắc Vụ','Đầu mỗi lượt của nó, cả đội mất '+10*u.fog+'% máu tối đa (10% mỗi tầng), đến hết trận.',u.fog);
-  if(u.prey&&!u.prey.dead)add('✧','Sơ Hở','Nhận thêm 50% sát thương từ đòn của Vô Ảnh. Hết khi Vô Ảnh kết thúc lượt kế của mình.','','#ff9888');
-  if(u.expo)add('✣','Lộ Sơ Hở','Nhận thêm 25% sát thương từ mọi nguồn. Hết sau '+u.expo+' lượt của chính nó.',u.expo,'#ff9888');
-  if(u.bond&&!S.duel)add('∞','Đồng Sinh Giáp','Đồng đội '+TEAM.find(v=>v.id===u.bond)?.sn+' gánh một nửa mỗi đòn người này nhận. Một trong hai gục thì người kia mất nửa máu tối đa.','','#ff8596');
-  if(u.lion)add('獅','Mãnh Sư','Đang khiêu khích: mọi địch buộc phải nhắm người này, đến đầu lượt kế của người này.','','#ffd57d');
-  if(u.bonusTurn)add('↻','Tiềm Long','Vừa hạ gục địch nhờ Tiềm Long Giới Chỉ: được thêm một lượt ngay.','','#79fbd8');
-  if(u.pact)add('契','Huyết Khế','Máu còn từ một nửa trở xuống: +20 Công'+(hasGear(u,RING)?'. Tốc do Tiềm Long Giới Chỉ quyết định.':' và +2 Tốc.'),'','#ff9888');
-  if(u.stance)add(compact?'Thủ':'◈','Thế Thủ','Đòn gây sát thương bình thường. Đánh thường khiêu khích địch bị đánh và không hút máu. Toái Cốt hút máu. Mỗi điểm sát thương nhận vào, kể cả phần Khiên đỡ, tích 1 Chiến Ý.');
-  else if(!compact&&u.id==='huyetluyen')add('◆','Thế Công','Mọi đòn gây thêm 50% sát thương. Đánh thường hút máu và tích Chiến Ý bằng phần sát thương xuyên qua Khiên địch. Toái Cốt không hút máu.');
-  if(u.tauntBy&&alive(u.tauntBy))add('怒','Bị khiêu khích','Buộc phải nhắm '+u.tauntBy.sn+', đến hết lượt kế của chính nó.','','#ff9a7a');
-  if(u.stealth)add('◐','Ẩn Thân','Địch không thể chọn làm mục tiêu cho đòn đơn; đòn đánh cả đội vẫn trúng. Hiện thân khi ra đòn tấn công hoặc khi hết lượt kế của mình.'+(u.id==='voanh'?(u.veilHeld?' Vừa giữ ẩn một lần, lượt này bỏ lượt sẽ không giữ được nữa.':' Bỏ lượt để giữ ẩn thân và chí mạng thêm một lượt.'):''),'','#d9c4fa');
-  if(u.empNext||u.emp)add('✶','Chí Mạng',(u.emp?'Lượt này':'Lượt kế của mình')+', mọi nhát đánh gây 150% sát thương.');
-  if(u.sh)add(u.aeg?'ϟ':'⬟',u.aeg?'Kim Lôi Giáp':'Khiên','Chặn '+u.sh+' sát thương trước khi mất máu.'+(u.aeg?' Khi bị địch đánh trúng, Giáp phóng sét 50% Công của Lục Thiểm vào kẻ đánh, tối đa 1 lần mỗi lượt hành động. Phần Giáp còn '+u.goldLeft+' điểm, mất sau '+u.goldT+' lượt của người đeo.':''),u.sh,'#93dcff');
-  if(!compact&&hasGear(u,HELM))add('⬟','Huyết Quỷ Chiến Khôi','Khiên từ lượng hồi máu dư được giữ sang trận sau.',(u.helmShield||0)+'/'+u.max);
-  if(u.veil)add('≋','Vụ Ảnh','Đòn tiếp theo trúng nó chỉ gây tối đa 10 sát thương.','','#b1dfed');
-  if(u.thi&&u.rage)add('♦','Thị Huyết','Công đang tăng '+(u.rage*u.thi)+'. Sau mỗi lượt của nó tăng thêm '+u.thi+'.',u.rage,'#ff9586');
+  if(u.debt)add('◈','Nợ',GLOSS['Nợ']+' Đeo Sinh Mệnh Đăng thì bỏ lượt đốt đèn để xóa.',u.debt,'#ff9c68');
+  if(!compact)for(const [k,n] of Object.entries(u.sandDebt||{}))add('◷','Nghịch Lưu Sa Lậu',SK[k].n+' hồi thêm '+n+' lượt ở lần dùng tới.');
+  if(u.commanded)add('旗','Tiên Phong Lệnh','Được đồng đội nhường lượt: hành động ngay.');
+  if(u.morale)add('✧','Sĩ khí','Thắng quyết đấu: +10 Công đến hết trận.','+10');
+  if(u.stunned)add('✧','Choáng',GLOSS['Choáng'],1);
+  if(u.burn)add('♨','Thiêu Đốt',GLOSS['Thiêu Đốt']+' Nổ lúc này: '+fireAmount(u,u.burn)+' máu.',u.burn,'#ff8040');
+  if(u.fog)add('☁','Hắc Vụ',GLOSS['Hắc Vụ']+' Hiện mất '+10*u.fog+'% mỗi lần.',u.fog);
+  if(u.prey&&!u.prey.dead)add('✧','Sơ Hở',GLOSS['Sơ Hở'],'','#ff9888');
+  if(u.expo)add('✣','Lộ Sơ Hở',GLOSS['Lộ Sơ Hở'],u.expo,'#ff9888');
+  if(u.bond&&!S.duel)add('∞','Đồng Sinh Giáp',TEAM.find(v=>v.id===u.bond)?.sn+' gánh nửa mỗi đòn người này nhận. Một người gục thì người kia mất nửa máu tối đa.','','#ff8596');
+  if(u.lion)add('獅','Mãnh Sư','Đang Khiêu khích mọi địch, đến đầu lượt kế của mình. '+GLOSS['Khiêu khích'],'','#ffd57d');
+  if(u.bonusTurn)add('↻','Tiềm Long','Vừa hạ gục địch: thêm một lượt ngay.','','#79fbd8');
+  if(u.pact)add('契','Huyết Khế','Máu còn từ một nửa trở xuống: +20 Công'+(hasGear(u,RING)?'. Tốc do Tiềm Long Giới Chỉ quyết định.':', +2 Tốc.'),'','#ff9888');
+  if(u.stance)add(compact?'Thủ':'◈','Thế Thủ',GLOSS['Thế Thủ']);
+  else if(!compact&&u.id==='huyetluyen')add('◆','Thế Công',GLOSS['Thế Công']);
+  if(u.tauntBy&&alive(u.tauntBy))add('怒','Bị khiêu khích','Phải nhắm '+u.tauntBy.sn+' đến hết lượt kế của chính nó.','','#ff9a7a');
+  if(u.stealth)add('◐','Ẩn thân',GLOSS['Ẩn thân']+(u.id==='voanh'?(u.veilHeld?' Vừa giữ một lần, lượt này bỏ lượt sẽ không giữ được nữa.':' Bỏ lượt để giữ thêm một lượt, kèm Chí mạng.'):''),'','#d9c4fa');
+  if(u.empNext||u.emp)add('✶','Chí mạng',(u.emp?'Lượt này':'Lượt kế')+': mọi nhát đánh gây 150% sát thương.');
+  if(u.sh)add(u.aeg?'ϟ':'⬟',u.aeg?'Kim Lôi Giáp':'Khiên',u.aeg?GLOSS['Kim Lôi Giáp']+' Phần Giáp còn '+u.goldLeft+', '+u.goldT+' lượt.':'Chặn '+u.sh+' sát thương trước khi mất máu.',u.sh,'#93dcff');
+  if(!compact&&hasGear(u,HELM))add('⬟','Huyết Quỷ Chiến Khôi','Khiên từ hồi máu dư, giữ sang trận sau.',(u.helmShield||0)+'/'+u.max);
+  if(u.veil)add('≋','Vụ Ảnh','Đòn tiếp theo trúng nó gây tối đa 10 sát thương.','','#b1dfed');
+  if(u.thi&&u.rage)add('♦','Thị Huyết','Công +'+(u.rage*u.thi)+'. Sau mỗi lượt của nó thêm +'+u.thi+'.',u.rage,'#ff9586');
   if(u.rot)add('☣','Thối Rữa','Không thể hồi máu. Nhận thêm '+u.rot*(u.tribe==='Linh'?5:10)+'% sát thương.'+(u.rot>=3?' Chỉ có thể đánh thường.':''),u.rot);
-  if(!compact&&u.id==='huyetluyen')add('◆','Chiến Ý','Mỗi điểm cộng 2 sát thương cho Toái Cốt; Toái Cốt tiêu hết điểm. Tối đa '+CY_MAX+' điểm. Thế Công tích bằng sát thương đánh thường xuyên qua Khiên địch; thế Thủ tích bằng sát thương nhận vào.',formatCY(u.cy)+'/'+CY_MAX);
-  if(u.kiep)add('ϟ','Trống',u.drum+'/'+u.kiep+' trống. Khu Lôi Quyết cần '+PL_COST+' trống, Lôi Kiếp cần '+u.kiep+' trống.',u.drum);
-  if(u.spearBy)add('ϟ','Kim Lôi Thương','Mỗi khi phe ta đánh trúng, giật thêm một tia sét 50% Công của Lục Thiểm, tối đa 1 lần mỗi lượt hành động. Mất sau '+u.spearT+' lượt của chính nó. Khu Lôi Quyết đánh vào nó sẽ lan Dấu Lôi sang mọi địch khác.',u.spearT);
-  if(u.spark)add('ϟ','Dấu Lôi','Lần đầu phe ta đánh trúng, giật một tia sét 50% Công của Lục Thiểm rồi mất. Sét Lôi Kiếp không kích dấu.');
-  if(u.sk?.charge)add('≋','Đốm Gió',u.ch+'/4. Mỗi khi phe nó bị đánh trúng, tích 1 đốm. Đủ 4 đốm, lượt kế tung Phong Nhận đánh cả đội.',u.ch);
-  for(const [el,n] of Object.entries(u.elc))if(n)add(symbol[el],el,n+'/3 đòn hệ '+el+' đã trúng. Đủ 3 đòn, phe tấn công nhận một Ấn '+el+'.',n,tones[el]);
+  if(!compact&&u.id==='huyetluyen')add('◆','Chiến Ý',GLOSS['Chiến Ý'],formatCY(u.cy)+'/'+CY_MAX);
+  if(u.kiep)add('ϟ','Trống',GLOSS['Trống'],u.drum+'/'+u.kiep);
+  if(u.spearBy)add('ϟ','Kim Lôi Thương',GLOSS['Kim Lôi Thương']+' Còn '+u.spearT+' lượt. Khu Lôi Quyết đánh vào nó thì lan Dấu Lôi.',u.spearT);
+  if(u.spark)add('ϟ','Dấu Lôi',GLOSS['Dấu Lôi']);
+  if(u.sk?.charge)add('≋','Đốm Gió','Mỗi lần phe nó bị đánh trúng: +1 đốm. Đủ 4: lượt kế đánh cả đội.',u.ch+'/4');
+  for(const [el,n] of Object.entries(u.elc))if(n)add(symbol[el],el,n+'/3 đòn hệ '+el+' đã trúng. Đủ 3: phe tấn công nhận Ấn '+el+'.',n,tones[el]);
   return rows;
 }
 function attackPower(u,p,state){
@@ -2585,7 +2624,7 @@ function controls(my,kit,btn){
   const message=mode==='ag'&&!forecast?(pairedCast(h)?
     (picks.length?(picks[0].side==='A'?'Chọn thêm địch.':'Chọn thêm đồng minh.'):'Chọn một đồng minh và một địch.'):
     bird?'Chọn đồng minh để tạo Giáp.':'Chọn đồng minh tạo Giáp hoặc địch để đặt Thương.'):
-    mode==='pl'&&!forecast?'Chọn địch (địch mang Thương thì lan Dấu Lôi) hoặc đồng đội mang Giáp để lan Giáp.':
+    mode==='pl'&&!forecast?'Chọn địch, hoặc đồng đội mang Giáp để lan Giáp.':
     mode==='lk'?'Chạm lại Lôi Kiếp để đánh toàn bộ địch.':mode?(forecast?'Chạm lại mục tiêu để thi triển.':mode==='ag'?'Chọn đồng minh để xem trước.':'Chọn địch để xem trước.'):'';
   const rockTip=bird&&mode&&canUseMark(mode)?(forecast?'Chạm lại trụ để đánh.':'Chạm trụ để xem trước.'):bird&&!mode?(S.rock&&!pillarResult(S.rock)?'Chọn chiêu rồi chạm trụ. Ấn tùy chọn.':'Chờ lượt hoặc dùng chiêu hỗ trợ.'):'';
   const named=mode?skillName(mode):'';
@@ -2651,11 +2690,11 @@ let holdTimer=0,holdOpen=false,tipOpen=false,holdSwallow=0;
 const skillName=k=>k==='atk'?'Đánh thường':SK[k]?.n||'';
 function basicText(h){
   const n=totalDamage(h,null,MOVES.normal);
-  if(h.id==='huyetluyen')return h.stance?'Thế Thủ: gây '+n+' sát thương (100% Công) lên một địch và khiêu khích nó: đến hết lượt kế của nó, nó buộc phải nhắm Huyết Luyện. Không hút máu, không tích Chiến Ý.':
-    'Thế Công: gây '+n+' sát thương (150% Công) lên một địch, hút máu, và tích Chiến Ý bằng phần sát thương xuyên qua Khiên địch.';
-  if(h.id==='lucthiem')return 'Gây '+n+' sát thương (100% Công) lên một địch. Lục Thiểm nhận 2 trống: 1 trống của đòn đánh và 1 trống của hành động. Đánh trúng địch mang Kim Lôi Thương hoặc Dấu Lôi thì kích sét.';
-  if(h.id==='voanh')return 'Gây '+n+' sát thương (100% Công) lên một địch. Nếu đang ẩn thân mà gây sát thương: giảm 1 lượt hồi của Sát Cơ và Đoạt Mệnh, rồi hiện thân.';
-  return 'Gây '+n+' sát thương (100% Công) lên một địch.';
+  if(h.id==='huyetluyen')return h.stance?'Thế Thủ: đánh một địch '+n+' (100% Công) và Khiêu khích nó đến hết lượt kế của nó.':
+    'Thế Công: đánh một địch '+n+' (150% Công), Hút máu và tích Chiến Ý.';
+  if(h.id==='lucthiem')return 'Đánh một địch '+n+' (100% Công). +2 Trống: 1 của đòn đánh, 1 của hành động.';
+  if(h.id==='voanh')return 'Đánh một địch '+n+' (100% Công). Đang Ẩn thân mà trúng: Sát Cơ và Đoạt Mệnh hồi nhanh 1 lượt.';
+  return 'Đánh một địch '+n+' (100% Công).';
 }
 function skillTip(k){
   const h=actor()||heroes().find(alive);
@@ -2730,25 +2769,18 @@ function unitSkills(u){
   if(u.id==='mavu')return [u.pas,u.pas2,{...u.sk,left:u.cdk.blade},{...u.sk2,left:u.cdk.storm}];
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
-    voanh:{n:'Tập Kích',d:'Khi Vô Ảnh hạ gục một địch: ẩn thân, và ở lượt kế của mình mọi nhát đánh đều chí mạng (gây 150% sát thương). Ẩn thân: địch không thể chọn Vô Ảnh làm mục tiêu cho đòn đơn, nhưng đòn đánh cả đội vẫn trúng; Vô Ảnh hiện thân khi ra đòn tấn công hoặc khi hết lượt kế.\nKhi đang ẩn, Vô Ảnh có thêm hai lựa chọn:\n• Bỏ lượt để giữ ẩn thân và chí mạng thêm một lượt (không được giữ hai lần liền, và cần còn ít nhất một đồng đội sống).\n• Đánh thường trúng địch để giảm 1 lượt hồi của Sát Cơ và Đoạt Mệnh.\nTrận kết thúc khi Vô Ảnh đang ẩn thì ẩn thân và chí mạng được mang sang đầu trận sau.'},
-    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Lục Thiểm tích trống để dùng Khu Lôi Quyết (3 trống) và Lôi Kiếp (6 trống), giữ tối đa 6 trống. Sau mỗi hành động nhận 1 trống, kể cả hành động vừa tiêu trống; bỏ lượt thì không nhận. Nhận thêm trống khi:\n• Đánh thường: 1 trống.\n• Dùng Kim Lôi Thần Khí: 2 trống.\n• Mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương hoặc Dấu Lôi: 1 trống.\n• Mỗi tia sét lan từ Ấn Lôi, kể cả khi đồng đội dùng Ấn đó: 1 trống.'},
+    voanh:{n:'Tập Kích',d:'Hạ gục địch: Ẩn thân, lượt kế Chí mạng.\nKhi đang Ẩn thân:\n• Bỏ lượt: giữ Ẩn thân và Chí mạng thêm một lượt (không hai lần liền, cần còn đồng đội).\n• Đánh thường trúng: Sát Cơ và Đoạt Mệnh hồi nhanh 1 lượt.\nHết trận khi đang Ẩn thân thì giữ sang trận sau.'},
+    lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Nhận 1 Trống sau mỗi hành động (bỏ lượt thì không). Thêm 1 Trống khi đánh thường, và mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương, Dấu Lôi hoặc Ấn Lôi (kể cả đồng đội dùng Ấn).'},
   };
   if(u.id==='huyetluyen'){
     const pct=u.ls*100;
-    passive.huyetluyen={n:'Huyết Chiến',d:'Hút máu: hồi '+pct+'% lượng máu địch thực sự mất do đòn của Huyết Luyện; Quỷ tộc được thưởng thêm 20% lượng hồi, thành '+healingFor(u,pct)+'%. Thế Công hút máu bằng đánh thường, thế Thủ hút máu bằng Toái Cốt. '+(hasGear(u,BOOK)?'Luôn ở thế Công.':'Vào trận ở thế Công.')};
+    passive.huyetluyen={n:'Huyết Chiến',d:'Hút máu '+pct+'% ('+healingFor(u,pct)+'% nhờ Quỷ tộc). Thế Công hút bằng đánh thường, Thế Thủ hút bằng Toái Cốt. '+(hasGear(u,BOOK)?'Luôn ở Thế Công.':'Vào trận ở Thế Công.')};
   }
   const amount=(move,stacks=0)=>totalDamage(u,null,move,null,{stacks});
-  const values={
-    lk:()=>amount(MOVES.lk)+' mỗi địch trong '+MOVES.lk.hits+' đợt',
-    pl:()=>amount(MOVES.pl,PL_COST)+' khi đánh địch',
-    ks:()=>amount(MOVES.ks)+' trong '+MOVES.ks.hits+' nhát',
-    ag:()=>amount(MOVES.normal)+' khi đặt Thương, '+amount(MOVES.bolt)+' mỗi lần giật',
-    qp:()=>amount(MOVES.heavy)+' mỗi đòn',tc:()=>amount(MOVES.tc,u.cy||0)+' với Chiến Ý hiện tại'
-  };
-  return [passive[u.id],...kitOf(u).filter(it=>SK[it.k]).map(({k})=>{
-    const base=values[k]?.();
-    return {...SK[k],art:skillArt(u.id,k),left:u.cdk[k],d:(base?'Sát thương dự tính '+base+'. ':'')+SK[k].d};
-  })];
+  const values={lk:amount(MOVES.lk),pl:amount(MOVES.pl,PL_COST),ks:amount(MOVES.ks),atk:amount(MOVES.normal),
+    qp:amount(MOVES.heavy),tc:amount(MOVES.tc,u.cy||0)};
+  return [passive[u.id],...kitOf(u).filter(it=>SK[it.k]).map(({k})=>
+    ({...SK[k],art:skillArt(u.id,k),left:u.cdk[k],d:SK[k].d.replace(/\{(\w+)\}/g,(_,x)=>values[x]!=null?' ('+values[x]+')':'')}))];
 }
 function behaviorDetail(u,state){
   const {p,team,rule,forced,action,warning}=readEnemy(u,state);
@@ -2778,7 +2810,7 @@ function skillDetail(u,s){
   const passive=s===u.pas||s===u.pas2||(u.side==='A'&&s.left===undefined&&s.cd===undefined);
   const timing=passive?'Nội tại':s.kind==='phản ứng'?'Phản ứng':s.left?'Còn '+s.left+' lượt':s.cd?'Sẵn sàng · Hồi '+s.cd+' lượt':s.every?'Mỗi '+s.every+' lượt':'';
   return '<div class="ruleRow">'+(s.art?'<img src="'+s.art+'" alt="">':'<i class="crest">'+glyph(passive?'lotus':'linh')+'</i>')+
-    '<div><b>'+s.n+'</b>'+(timing?'<small>'+timing+'</small>':'')+'<p>'+s.d.replace(/\n/g,'<br>')+'</p></div></div>';
+    '<div><b>'+s.n+'</b>'+(timing?'<small>'+timing+'</small>':'')+explain(s.d,[s.n])+'</div></div>';
 }
 function info(id,page){
   if(!S||S.over||busy)return;
@@ -2792,7 +2824,7 @@ function info(id,page){
   tabs.push(['effects','Hiệu ứng',rows.map(e=>'<div class="effect"><i style="color:'+e.color+'">'+e.icon+'</i><div><b>'+e.name+'</b>'+
     (e.num!==''?' · '+e.num:'')+'<p>'+e.desc+'</p></div></div>').join('')||'<p class="hint">Không có hiệu ứng nào đang hoạt động.</p>']);
   if(skills.length)tabs.push(['skills','Kỹ năng',skills.map(s=>skillDetail(u,s)).join('')]);
-  if(u.gear?.length)tabs.push(['gear','Đồ',u.gear.map(i=>'<div class="ruleRow"><i class="gearIcon g'+(i===RING&&u.bonusTurn?'Awake':i)+'"></i><div><b>'+GEAR[i]+'</b><p>'+GEAR_DESC[i]+(i===BOND?' Người gánh · '+(TEAM.find(b=>b.id===u.bond)?.sn||'chưa nối'):'')+'</p></div></div>').join('')]);
+  if(u.gear?.length)tabs.push(['gear','Đồ',u.gear.map(i=>'<div class="ruleRow"><i class="gearIcon g'+(i===RING&&u.bonusTurn?'Awake':i)+'"></i><div><b>'+GEAR[i]+'</b>'+explain(GEAR_DESC[i]+(i===BOND?' Người gánh · '+(TEAM.find(b=>b.id===u.bond)?.sn||'chưa nối'):''))+'</div></div>').join('')]);
   const selected=page||tabs[0][0];
   box.hidden=false;box.className=enemy?'unit':'unit right';
   box.innerHTML='<header><i class="mini" style="'+face(u)+'"></i><div><b>'+u.name+'</b><small>'+u.tribe+' tộc'+

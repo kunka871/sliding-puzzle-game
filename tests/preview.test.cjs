@@ -1120,7 +1120,7 @@ test('v1 · Huyết Khế cộng đúng 20 Công một lần, dự báo Lôi Ki�
   lt.gear=[PACT];lt.hp=100;lt.drum=6;
   for(const x of foes())x.hp=x.max=1000;
   refreshGear(S);refreshGear(S);turn(lt);
-  assert.equal(lt.dmg,90);assert.match(unitSkills(lt).find(x=>x.n==='Lôi Kiếp').d,/180 mỗi địch/);
+  assert.equal(lt.dmg,90);assert.ok(unitSkills(lt).find(x=>x.n==='Lôi Kiếp').d.includes('(180) mỗi địch'));
   const preview=(await predict(S,'lk',a,-1)).after;
   await heroAct('lk',[a]);
   assert.deepEqual(S.units.map(u=>u.hp),preview.units.map(u=>u.hp));
@@ -1238,4 +1238,11 @@ test('Giữ nút chiêu · mô tả đủ kèm số thực tế, cả chiêu đa
   hl.t=99;turn(lt);lt.drum=1;assert.ok(unavailable(lt,'pl'));
   assert.ok(showSkillTip('pl'));assert.match(box.innerHTML,/Khu Lôi Quyết/);
   assert.equal(skillTip('ks'),null);
+  // Hai lớp: dòng chính ngắn, thuật ngữ in đậm và định nghĩa một lần bên dưới.
+  assert.ok(showSkillTip('ag'));const html=box.innerHTML;
+  assert.ok(html.includes('<dt>Kim Lôi Giáp</dt>')&&html.includes('<dt>Kim Lôi Thương</dt>'));
+  assert.equal(html.split('<dt>Trống</dt>').length,2);
+  const ring=explain(GEAR_DESC[RING]);
+  assert.ok(ring.includes('<b class="kw">Chậm</b>')&&!ring.includes('<b class="kw">chậm'));
+  for(const k of Object.keys(SK))assert.ok(SK[k].d.split(' ').length<=45,k+' quá dài');
 `));
