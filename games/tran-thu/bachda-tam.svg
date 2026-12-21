@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="800" viewBox="0 0 360 800">
+  <!-- Hình tạm của Bạch Dạ. Có games/tran-thu/bachda.png thì game tự dùng tranh thật. -->
+  <defs>
+    <linearGradient id="robe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4f1ea"/>
+      <stop offset=".6" stop-color="#d9d4cb"/>
+      <stop offset="1" stop-color="#a9a39a"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1a22"/>
+      <stop offset="1" stop-color="#0d0c12"/>
+    </linearGradient>
+  </defs>
+  <!-- tóc dài phía sau -->
+  <path d="M138 120 Q120 260 132 420 L228 420 Q240 260 222 120 Z" fill="url(#hair)"/>
+  <!-- áo choàng trắng -->
+  <path d="M180 170 Q120 190 112 260 L70 790 L290 790 L248 260 Q240 190 180 170 Z" fill="url(#robe)"/>
+  <path d="M180 178 L150 330 L180 790 L210 330 Z" fill="#c9c3b8" opacity=".55"/>
+  <!-- thắt lưng đỏ sẫm -->
+  <path d="M118 380 Q180 400 242 380 L244 404 Q180 424 116 404 Z" fill="#7a1020"/>
+  <!-- tay áo rộng -->
+  <path d="M116 250 Q62 330 54 430 Q80 446 104 432 Q118 360 140 300 Z" fill="url(#robe)"/>
+  <path d="M244 250 Q300 320 312 410 Q288 428 262 414 Q246 350 222 300 Z" fill="url(#robe)"/>
+  <!-- bàn tay đeo nhẫn -->
+  <ellipse cx="78" cy="440" rx="14" ry="18" fill="#efe2d4"/>
+  <ellipse cx="290" cy="420" rx="14" ry="18" fill="#efe2d4"/>
+  <circle cx="74" cy="452" r="5" fill="none" stroke="#c9a14a" stroke-width="3"/>
+  <circle cx="294" cy="432" r="5" fill="none" stroke="#c9a14a" stroke-width="3"/>
+  <!-- tơ đỏ luồn ra từ nhẫn -->
+  <path d="M74 456 Q40 560 92 640 Q130 700 60 780" fill="none" stroke="#d81d3a" stroke-width="3"/>
+  <path d="M294 436 Q340 520 300 600 Q270 660 330 760" fill="none" stroke="#d81d3a" stroke-width="3"/>
+  <!-- cổ, mặt -->
+  <rect x="168" y="150" width="24" height="30" fill="#e8dccd"/>
+  <ellipse cx="180" cy="118" rx="38" ry="46" fill="#efe2d4"/>
+  <!-- mái tóc phía trước -->
+  <path d="M140 116 Q146 62 180 66 Q214 62 220 116 Q206 86 180 88 Q154 86 140 116 Z" fill="url(#hair)"/>
+  <!-- mắt khép hờ, môi đỏ -->
+  <path d="M160 120 Q168 116 174 121 M186 121 Q192 116 200 120" stroke="#2a1a1f" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M174 142 Q180 146 186 142" stroke="#9b1b2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- nhãn hình tạm -->
+  <text x="180" y="560" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#8a1426" opacity=".55">HÌNH TẠM</text>
+</svg>

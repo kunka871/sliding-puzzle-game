@@ -1,3 +1,4 @@
+const fs=require('fs');
 // Chromium + Playwright. Kiểm tra vùng chạm tại nhiều tỷ lệ trên cùng một trận.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -12,7 +13,7 @@ const sizes=[[826,402],[568,320],[480,320],[667,375],[915,412],[1024,768],[1280,
     p.setDefaultNavigationTimeout(30000);
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
-    await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));
+    await p.route('https://game.test/**',r=>{const file=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(file)?r.fulfill({path:file}):r.fulfill({status:404,body:''})});
     await p.goto('https://game.test/index.html');
     await p.evaluate(async()=>{
       await document.fonts.ready;

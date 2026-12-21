@@ -1,3 +1,4 @@
+const fs=require('fs');
 // Kiểm tra bằng thao tác chạm và dữ liệu run lưu trong trình duyệt.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -10,7 +11,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     p.setDefaultTimeout(6000);p.setDefaultNavigationTimeout(30000);
     const errors=[];
     p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
-    await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));
+    await p.route('https://game.test/**',r=>{const file=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(file)?r.fulfill({path:file}):r.fulfill({status:404,body:''})});
     await p.goto('https://game.test/index.html');
     const tap=sel=>p.locator(sel).first().tap();
     const act=async(...steps)=>{for(const cmd of steps)await tap('[data-do="'+cmd+'"]')};

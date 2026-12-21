@@ -1,3 +1,4 @@
+const fs=require('fs');
 // Thao tác chạm trong trận thử. Chọn lượt Lục Thiểm để cô lập hai hướng dùng trống.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -10,7 +11,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     p.setDefaultTimeout(10000);p.setDefaultNavigationTimeout(30000);
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
-    await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));
+    await p.route('https://game.test/**',r=>{const file=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(file)?r.fulfill({path:file}):r.fulfill({status:404,body:''})});
     await p.goto('https://game.test/index.html');
     const tap=sel=>p.locator(sel).first().tap();
     const skill=k=>tap('#acts button[onclick*="'+k+'"]');

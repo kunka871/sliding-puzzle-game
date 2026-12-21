@@ -297,6 +297,9 @@ body.onmap #map{display:block}
 #inspect .stats span:first-child b{color:#91e8c5}
 #inspect nav{display:flex;margin:0 -.25em;background:#090f1a8c;border-bottom:1px solid #d3af6c5c}
 #inspect nav button{flex:1;border:none;border-radius:0;padding:0 2px;background:none;color:#b9c7db;font-size:1em}
+#modal .teamPick [aria-pressed=true]{border-color:#83edca;box-shadow:inset 0 0 0 1px #83edca;background:linear-gradient(135deg,#224848,#132d32)}
+#modal .teamPick [data-hero] span{display:flex;align-items:center;gap:8px}
+#modal .teamPick .mini{display:inline-block;width:34px;height:34px;border-radius:50%}
 #inspect nav [aria-pressed=true]{background:linear-gradient(transparent,#a887483b);box-shadow:inset 0 -2px #f2cb80;color:#ffde99}
 #inspect section{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a2875d transparent;padding-right:3px;touch-action:pan-y}
 #inspect .move{background:linear-gradient(100deg,#473125a8,#33262152);border-left:3px solid #edb36e;padding:.52em .76em;margin-top:.75em;border-radius:3px 7px 7px 3px}
@@ -393,7 +396,16 @@ function baseStats(tribe,hp,power,spd){
 const VA={id:'voanh',name:'Vô Ảnh',sn:'Vô Ảnh',av:'🐺',...baseStats('Yêu',15,45,8),img:'voanh.png',cp:'90% 42%/270%',slot:1,h:.29,ax:.55};
 const LT={id:'lucthiem',name:'Lục Thiểm',sn:'Lục Thiểm',av:'🥁',...baseStats('Linh',25,45,6),el:'Lôi',img:'rokusen.png',cp:'50% 38%/210%',slot:4,lift:.05,h:.27,kiep:6};
 const HL={id:'huyetluyen',name:'Huyết Luyện',sn:'Huyết Luyện',av:'👹',...baseStats('Quỷ',40,30,6),img:'huyetluyen.png',img2:'huyetluyen_the.png',cp:'50% 14%/240%',slot:0,h:.29,ls:.25};
-const TEAM=[HL,VA,LT];
+// Bạch Dạ (v1.3.0): chưa có tranh thì dùng hình tạm; Codex thả bachda.png vào thư mục game là tự thay.
+const BD={id:'bachda',name:'Bạch Dạ',sn:'Bạch Dạ',av:'🧵',...baseStats('Nhân',25,35,8),img:'bachda-tam.svg',art:'bachda.png',cp:'50% 12%/230%',slot:3,h:.28,ax:.5};
+const ROSTER=[HL,VA,LT,BD], DEFAULT_TEAM=['huyetluyen','voanh','lucthiem'];
+// Đội 3 tướng chọn khi bắt đầu run. Vị trí trong TEAM là chỉ số túi đồ của run, nên chỉ đổi khi đổi run.
+let TEAM=[HL,VA,LT];
+function setTeam(ids){
+  const picked=ROSTER.filter(b=>(ids||DEFAULT_TEAM).includes(b.id));
+  TEAM=picked.length===3?picked:DEFAULT_TEAM.map(id=>ROSTER.find(b=>b.id===id));
+  return TEAM;
+}
 // Chỉ giảm sát thương quái thường và tinh anh. Tính tăng theo tầng trước khi làm tròn.
 function mobStats(tribe,hp,points,spd){
   const moved=points/10;
@@ -584,15 +596,18 @@ const SK={
  qp:{n:'Huyết Quyền',cd:0,d:'Chỉ dùng ngay sau một lượt đánh thường. Đánh một địch 200% Công{qp}, tính như đánh thường ở Thế Công.'},
  bh:{n:'Huyết Quỷ Quyền Thức',cd:0,d:'Đổi giữa Thế Công và Thế Thủ. Không mất lượt, 1 lần mỗi lượt.'},
  tc:{n:'Toái Cốt',cd:3,d:'Tiêu hết Chiến Ý, đánh một địch 100% Công + 2 mỗi điểm Chiến Ý{tc}.\n• Thế Công: +50% sát thương, không Hút máu.\n• Thế Thủ: có Hút máu.'},
+ tt:{n:'Thao Túng',cd:4,d:'Chọn một địch mang Huyết Ti, rồi chọn đích mới cho hành động kế tiếp của nó, trừ chính nó. Tiêu sợi tơ đó. Hành động giữ nguyên sức mạnh. Không dùng lên địch đang Miễn khống chế.'},
+ thdm:{n:'Thiên Hạ Đồng Mệnh',cd:4,d:'Cần hai đầu Huyết Ti, ít nhất một là địch. Không gây sát thương.\n• Đồng minh và địch: đồng minh nối thêm tới tối đa 3 địch.\n• Hai địch: mọi địch nối nhau từng đôi.\nLiên kết thêm mất vào đầu lượt kế của Bạch Dạ.'},
  pl:{n:'Khu Lôi Quyết',cd:0,d:'Tiêu 3 Trống.\n• Lên địch: đánh 300% Công{pl}. Địch mang Kim Lôi Thương thì mọi địch khác nhận Dấu Lôi.\n• Lên đồng đội mang Kim Lôi Giáp: cả đội nhận Kim Lôi Giáp mới.'},
 };
 // Bộ nút của từng tướng; tg: E = chạm 1 quái, E3 = chạm 3 lần, A = chạm 1 đồng minh, none = dùng ngay
 const KIT={voanh:[{k:'sm',ic:'🎯',tg:'E'},{k:'ks',ic:'☠️',tg:'E'},{k:'atk',ic:'🗡️',tg:'E',big:1}],
  huyetluyen:[{k:'bh',ic:'🧘',tg:'free'},{k:'tc',ic:'💥',tg:'E'},{k:'atk',ic:'👊',tg:'E',big:1}],
- lucthiem:[{k:'ag',ic:'🛡️',tg:'A'},{k:'pl',ic:'⚡',tg:'E'},{k:'lk',ic:'ϟ',tg:'E'},{k:'atk',ic:'🥁',tg:'E',big:1}]};
+ lucthiem:[{k:'ag',ic:'🛡️',tg:'A'},{k:'pl',ic:'⚡',tg:'E'},{k:'lk',ic:'ϟ',tg:'E'},{k:'atk',ic:'🥁',tg:'E',big:1}],
+ bachda:[{k:'tt',ic:'🪡',tg:'E2'},{k:'thdm',ic:'🪷',tg:'self'},{k:'atk',ic:'🧵',tg:'any',big:1}]};
 const W=ms=>new Promise(r=>setTimeout(r,(ms||0)/(FAST?1:SET.speed)));
 let forecast=null, inspected=null;
-let S, FAST=false, busy=false, mode=null, picks=[], armed=-1;
+let S, FAST=false, busy=false, mode=null, picks=[], armed=-1, aimNote='';
 
 function mk(b,side){const sl=SLOTS[side][b.slot],bk=b.slot>=3;return {...b,side,pos:sl,h:b.h*(bk?BACK:1),lift:(b.lift||0)*(bk?BACK:1),max:b.hp,rot:0,ch:0,n:0,cd:b.sk&&b.sk.every?b.sk.every-1:0,sh:b.gs||0,shg:b.gs||0,elc:{},expo:0,haste:false,mark:null,cdk:{},drum:0,aeg:null,stance:false,swap:false,rage:0,veil:!!b.vua,t:100/b.spd,stealth:false,emp:false,empNext:false,dead:false,
   an:{dx:0,dy:0,sx:1,sy:1,flash:0,alpha:1,ph:Math.random()*6}}}
@@ -642,6 +657,8 @@ const GLOSS={
   'Chậm':'Lượt kế bị lùi thêm nửa lượt.',
   'Nhanh':'Lượt kế đến sớm gấp đôi.',
   'Choáng':'Mất lượt kế tiếp.',
+  'Huyết Ti':'Tơ của Bạch Dạ. Khi đủ hai đầu: một đầu mất máu (sau Khiên) thì đầu kia nhận 30% lượng đó, là sát thương nếu là địch, là hồi máu nếu là đồng minh. Không truyền tiếp, không kích hiệu ứng khi trúng đòn.',
+  'Miễn khống chế':'Boss sắp tung chiêu mạnh: không bị Thao Túng, Khiêu khích, Choáng hay Chậm cho tới khi tung xong.',
   'Hắc Vụ':'Đầu mỗi lượt của Thôn Thiên: cả đội mất 10% máu tối đa mỗi tầng, đến hết trận.',
   'Nợ':'Sát thương được hoãn lại, trừ thẳng vào máu ở cuối lượt kế của người mang, Khiên không đỡ. Còn nợ thì theo sang trận sau.'
 };
@@ -667,12 +684,75 @@ function unavailable(h,k){
   if(k==='qp')return !hasGear(h,BOOK)||!h.combo;
   if(k==='pl')return !h.kiep||h.drum<PL_COST;
   if(k==='lk')return !h.kiep||h.drum<h.kiep;
+  if(k==='tt')return !S?.units.some(e=>!puppetBlock(e,S));
+  if(k==='thdm')return !S||!weaveWeb(h,S);
   return k==='bh'&&(h.swap||hasGear(h,BOOK));
 }
 // Mãnh Sư khiêu khích mọi địch. Đánh thường ở thế Thủ chỉ khiêu khích con bị đánh (u.tauntBy).
 const taunting=(h,u)=>!!h&&(!!h.lion||!!u&&u.tauntBy===h);
 // Vô Ảnh chỉ giữ tàng hình một lần liền và khi còn đồng đội đứng ngoài.
 const canHoldVeil=(h,state=S)=>h?.id==='voanh'&&h.stealth&&!h.veilHeld&&state.units.some(x=>x.side==='A'&&x!==h&&alive(x));
+// ===== Bạch Dạ · Huyết Ti (v1.3.0, [Thử]) =====
+const THREAD_TURNS=2, THREAD_PCT=30;
+// Miễn khống chế: boss sắp tung chiêu 2 thì miễn mọi khống chế (Thao Túng, Khiêu khích, Choáng, Chậm).
+// Tính thẳng từ trạng thái, không qua targetOf, để Khiêu khích hỏi lại được mà không lặp vô hạn.
+function uncontrollable(u,state=S){
+  if(!u||u.side!=='E'||u.dead)return false;
+  if(u.id==='drake')return u.n%3===1;
+  if(u.id==='mavu'){
+    if(u.stunned||u.air||u.n%4===0||locked(u)||u.cdk?.storm)return false;
+    const prey=state.units.some(h=>h.side==='A'&&alive(h)&&!h.stealth);
+    return !(prey&&!u.cdk?.blade);
+  }
+  return false;
+}
+const weaver=(state=S)=>state.units.find(u=>u.id==='bachda'&&u.side==='A'&&!u.dead);
+const threadOn=(u,state=S)=>!!weaver(state)?.threads?.some(x=>x.uid===u.uid);
+// Các cặp đang nối. any: lấy cả đầu vừa gục để đòn kết liễu vẫn truyền.
+function ties(state=S,any=false){
+  const w=weaver(state);if(!w)return [];
+  const get=id=>state.units.find(x=>x.uid===id&&!x.hidden&&(any||!x.dead));
+  const out=[],seen=new Set();
+  const add=(a,b)=>{
+    if(!a||!b||a===b)return;
+    const key=[a.uid,b.uid].sort().join('|');
+    if(!seen.has(key)){seen.add(key);out.push([a,b])}
+  };
+  const th=w.threads||[];
+  if(th.length===2)add(get(th[0].uid),get(th[1].uid));
+  for(const [x,y] of w.web||[])add(get(x),get(y));
+  return out;
+}
+// Thiên Hạ Đồng Mệnh: mạng liên kết thêm, hoặc null nếu chưa dùng được.
+function weaveWeb(w,state=S){
+  const ends=(w?.threads||[]).map(x=>state.units.find(u=>u.uid===x.uid&&alive(u)&&!u.air)).filter(Boolean);
+  if(ends.length<2)return null;
+  const allies=ends.filter(u=>u.side==='A'),enemies=ends.filter(u=>u.side==='E');
+  if(!enemies.length)return null;
+  const field=state.units.filter(u=>u.side==='E'&&alive(u)&&!u.air).sort((a,b)=>a.slot-b.slot);
+  if(allies.length){
+    const e=enemies[0],list=[e,...field.filter(x=>x!==e)].slice(0,3);
+    return list.map(x=>[allies[0],x]);
+  }
+  const pairs=[];
+  for(let i=0;i<field.length;i++)for(let j=i+1;j<field.length;j++)pairs.push([field[i],field[j]]);
+  return pairs;
+}
+// Thao Túng chỉ đổi đích của hành động có đích. Đòn diện rộng đổi sang phe của đích mới.
+const PUPPET_KINDS=['atk','sk','claw','blade','swallow'];
+function puppetBlock(u,state=S){
+  if(!u||u.side!=='E'||!alive(u))return 'Chọn một địch đang mang Huyết Ti.';
+  if(!threadOn(u,state))return u.name+' chưa mang Huyết Ti.';
+  if(uncontrollable(u,state))return u.name+' đang Miễn khống chế.';
+  if(u.captive&&u.countdown===1)return u.name+' sắp tiêu hóa, không có đích để đổi.';
+  const p=basePlan(u,state.units.filter(x=>x.side==='A'),state);
+  if(!PUPPET_KINDS.includes(p.k))return 'Hành động kế tiếp của '+u.name+' không có đích để đổi.';
+  return '';
+}
+function puppetTargets(u,state=S){
+  const p=basePlan(u,state.units.filter(x=>x.side==='A'),state);
+  return state.units.filter(x=>x!==u&&alive(x)&&!x.air&&x.side!=='P'&&!(x.side==='A'&&x.stealth)&&(p.k!=='swallow'||x.side==='A'));
+}
 function inventory(run){
   const inv=run.inventory??={
     party:TEAM.map(b=>({name:b.sn,gear:[],points:[...b.allocation]})),
@@ -717,7 +797,7 @@ function lootPool(run,inv){
   for(let id=0;id<GEAR.length;id++){
     if(id===PILL||id===BEAST||inv.lastOffer?.includes(id))continue;
     const owned=ownedCount(inv,id);
-    if(OWNER[id]&&(owned||run.dead?.includes(OWNER[id])))continue;
+    if(OWNER[id]&&(owned||run.dead?.includes(OWNER[id])||!TEAM.some(b=>b.id===OWNER[id])))continue;
     pool.push({id,weight:owned?1:4});
   }
   return pool;
@@ -957,7 +1037,14 @@ function ksWill(h,t){
 
 const locked=u=>u.rot>=3; // 3 tầng Thối rữa: chỉ được đánh thường
 
+// Bị Thao Túng: giữ hành động gốc, chỉ thay đích. Đích không còn hợp lệ thì chọn như thường.
 function plan(u,team=heroes(),state=S){
+  const p=basePlan(u,team,state);
+  const t=u.puppet&&state.units.find(x=>x.uid===u.puppet);
+  if(!t||!PUPPET_KINDS.includes(p.k)||!alive(t)||t.air||t===u||(t.side==='A'&&t.stealth)||(p.k==='swallow'&&t.side!=='A'))return p;
+  return {...p,t,puppet:true};
+}
+function basePlan(u,team=heroes(),state=S){
   const special=bossPlan(u,team,state);if(special)return special;
   const t=targetOf(u,team), sk=u.sk&&!locked(u)&&u.cd===0;
   if(u.id==='giaptrung'&&sk)return {k:'sk',ic:'🛡️'};   // tạo khiên không cần mục tiêu
@@ -1134,6 +1221,29 @@ function residual(u,n,label){
   u.hp-=lost;u.dead=u.hp<=0;
   gainGuardCY(u,lost+abs);
   if(!FAST)float(u,label+' −'+lost+(abs?' · Khiên −'+abs:''),'#ff956b');
+  silk(u,lost);
+}
+// Huyết Ti: đầu tơ mất máu thật thì mỗi đầu nối với nó nhận 30%: địch chịu sát thương, đồng minh hồi máu.
+// Không truyền tiếp, không kích hiệu ứng khi trúng đòn, quái không ghi nhớ.
+function silk(u,lost){
+  if(lost<=0)return;
+  for(const [a,b] of ties(S,true)){
+    const p=a===u?b:b===u?a:null;
+    if(!p||!alive(p))continue;
+    const n=Math.round(lost*THREAD_PCT/100);
+    if(!n)continue;
+    if(p.side==='A'){heal(p,n);if(!FAST)FX.push({k:'silk',a:u,b:p,heal:true,t0:NOW(),ms:420});continue}
+    const ab=absorb(p,n),before=p.hp;
+    p.hp=Math.max(0,p.hp-(n-ab));p.dead=p.hp<=0;
+    if(p.captive&&(!p.sh||p.dead))release(p);
+    if(!FAST){float(p,'Huyết Ti −'+(before-p.hp)+(ab?' · Khiên −'+ab:''),'#ff5d73');FX.push({k:'silk',a:u,b:p,t0:NOW(),ms:420})}
+  }
+}
+function tieThread(w,t){
+  w.threads=(w.threads||[]).filter(x=>x.uid!==t.uid);
+  w.threads.push({uid:t.uid,left:THREAD_TURNS,set:S.turn});
+  if(w.threads.length>2)w.threads.shift();
+  if(!FAST)float(t,'Huyết Ti','#ff6b81');
 }
 function release(b){
   const h=heroes().find(x=>x.uid===b.captive);
@@ -1252,7 +1362,7 @@ async function hit(src,tgt,move,aoe,o={}){
   const mirror=o.direct&&tgt.side==='E'&&hasGear(src,MIRROR);
   const targets=[tgt];
   if(mirror||(o.allEnemies&&tgt.side!=='P')){
-    const others=(src.side==='A'?foes():heroes()).filter(x=>x!==tgt&&alive(x)&&!x.air);
+    const others=S.units.filter(x=>x.side===tgt.side&&x!==tgt&&x!==src&&alive(x)&&!x.air);
     if(mirror)others.sort((a,b)=>a.slot-b.slot);
     targets.push(...others);
   }
@@ -1260,6 +1370,7 @@ async function hit(src,tgt,move,aoe,o={}){
   const damage=waveDamage(src,targets,move,m,o,mirror);
   const hits=targets.map((x,i)=>strike(src,x,damage[i],i===0?m:null,o,links[i]));
   // Chốt liên kết khi bắt đầu đợt. Chỉ chuyển sau khi mọi đòn gốc đã xử lý.
+  for(const {target,lost} of hits)silk(target,lost);
   for(const {partner,part} of hits)if(part)residual(partner,part,'Đồng Sinh');
   settleBonds();
   if(tgt.side==='E'&&hits.some(h=>h.d))for(const f of foes())if(alive(f)&&f.sk?.charge)f.ch=Math.min(f.sk.charge,f.ch+1);
@@ -1466,7 +1577,7 @@ function heal(u,n){
   refreshGear(S);if(!FAST&&gain>0)float(u,'+'+gain,'#5fdc7a');return true;
 }
 function gainMark(side,el){const k=S.marks[side];k.push(el);if(k.length>2)k.shift();if(!FAST){const u=(side==='A'?heroes():foes()).find(alive);if(u)float(u,'+Ấn '+ELI[el],'#ffe08a')}}
-function zap(src,t,n,toai){if(t.dead)return 0;n=Math.max(1,Math.floor(n*elemental(t,'Lôi')));const vl=t.veil;if(vl){t.veil=false;n=Math.min(n,SCALE);if(!FAST)mistFx(t)}const ab=absorb(t,n);const prevHP=t.hp;t.hp=Math.max(0,t.hp-afterLamp(t,n-ab));if(SET.god&&t.side==='A'&&(!FAST||trial))t.hp=Math.max(1,t.hp);if(t.captive&&(!t.sh||!t.hp))release(t);credit(src,t,prevHP-t.hp,ab);rememberHit(src,t,prevHP-t.hp);cyGain(src,t,n,ab,{toai});if(t.hp<=0){t.dead=true;onKill(src)}
+function zap(src,t,n,toai){if(t.dead)return 0;n=Math.max(1,Math.floor(n*elemental(t,'Lôi')));const vl=t.veil;if(vl){t.veil=false;n=Math.min(n,SCALE);if(!FAST)mistFx(t)}const ab=absorb(t,n);const prevHP=t.hp;t.hp=Math.max(0,t.hp-afterLamp(t,n-ab));if(SET.god&&t.side==='A'&&(!FAST||trial))t.hp=Math.max(1,t.hp);if(t.captive&&(!t.sh||!t.hp))release(t);credit(src,t,prevHP-t.hp,ab);rememberHit(src,t,prevHP-t.hp);cyGain(src,t,n,ab,{toai});if(t.hp<=0){t.dead=true;onKill(src)}silk(t,prevHP-t.hp);
   return n-ab}
 async function markFx(m,src,tgt,raw,dealt,had,toai){
   if(m==='Lôi'){
@@ -1479,7 +1590,7 @@ async function markFx(m,src,tgt,raw,dealt,had,toai){
     }
   }
   if(m==='Mộc'&&dealt>0&&!src.dead)heal(src,Math.max(1,dealt/4));
-  if(m==='Thuỷ'&&!tgt.dead&&!hasGear(tgt,RING)){tgt.t+=50/tgt.spd;if(!FAST)float(tgt,'Chậm','#8fd0ff')}
+  if(m==='Thuỷ'&&!tgt.dead&&!hasGear(tgt,RING)&&!uncontrollable(tgt,S)){tgt.t+=50/tgt.spd;if(!FAST)float(tgt,'Chậm','#8fd0ff')}
   if(m==='Kim'&&!had&&!tgt.dead){tgt.expo=1;if(!FAST)float(tgt,'Lộ sơ hở','#ffb38a')}
   if(m==='Thổ'&&!src.dead)shield(src,raw/2);
   if(m==='Phong'&&!src.dead&&!hasGear(src,RING)){src.haste=true;if(!FAST)float(src,'Nhanh','#bfe9ff')}
@@ -1501,20 +1612,24 @@ async function enemyTurn(u){
   if(u.gs&&u.shg<u.gs){shield(u,u.gs-u.shg);u.shg=u.gs}  // Giáp sinh mệnh (nội tại, không bị khoá)
   const p=plan(u,heroes()),h=p.t;
   // Xóa sau khi chọn đích để đòn phản lại trong lượt này vẫn được ghi nhớ.
-  if(!FAST)dbg('Lượt '+(S.turn+1)+' · '+u.name+' · '+(SPECIAL[u.aim]||AIM[u.aim]).name+' → '+(h?h.sn+(taunting(h,u)?' (Khiêu khích)':(SPECIAL[u.aim]||AIM[u.aim]).memory&&u.lastAttacker!==h.uid?' (theo ô)':''):p.k==='wait'?'chờ':u.sk.n));
+  if(!FAST)dbg('Lượt '+(S.turn+1)+' · '+u.name+' · '+(SPECIAL[u.aim]||AIM[u.aim]).name+' → '+(h?(h.sn||h.name)+(p.puppet?' (Thao Túng)':taunting(h,u)?' (Khiêu khích)':(SPECIAL[u.aim]||AIM[u.aim]).memory&&u.lastAttacker!==h.uid?' (theo ô)':''):p.k==='wait'?'chờ':u.sk.n));
   if((SPECIAL[u.aim]||AIM[u.aim]).memory)u.lastAttacker=null;
   if(S.marks.E.length&&(p.k==='atk'||(p.k==='sk'&&u.id!=='giaptrung')))u.mark=S.marks.E.shift(); // quái dùng Ấn ngay ở đòn kế tiếp
   if(p.k==='wait'){log(u.name+' không còn mục tiêu, đứng chờ.');if(!FAST)float(u,'?','#c9c0d8')}
-  else if(p.k==='atk'){const d=await hit(u,h,MOVES.normal);log(u.name+' đánh '+h.sn+': '+d+' sát thương.')}
+  else if(p.k==='atk'){const d=await hit(u,h,MOVES.normal);log(u.name+' đánh '+(h.sn||h.name)+': '+d+' sát thương.')}
   else{
-    if(u.id==='lukhach'){const d=await hit(u,h,MOVES.heavy);log('Mê Vụ Lữ Khách vung Đòn nặng vào '+h.sn+': '+d+' sát thương.')}
+    if(u.id==='lukhach'){const d=await hit(u,h,MOVES.heavy);log('Mê Vụ Lữ Khách vung Đòn nặng vào '+(h.sn||h.name)+': '+d+' sát thương.')}
     if(u.id==='phonglinh'){
       u.ch=0;
       const stealth=heroes().some(x=>alive(x)&&x.stealth);
-      const tot=await hitParty(u,MOVES.normal);
-      log('Mê Vụ Phong Linh tung Phong Nhận (diện rộng): tổng '+tot+' sát thương'+(stealth?', tàng hình không né được!':'.'));
+      const tot=h?await hit(u,h,MOVES.normal,true,{allEnemies:true}):await hitParty(u,MOVES.normal);
+      log('Mê Vụ Phong Linh tung Phong Nhận (diện rộng'+(h?', bị Thao Túng vào phe '+(h.sn||h.name):'')+'): tổng '+tot+' sát thương'+(stealth&&!h?', tàng hình không né được!':'.'));
     }
-    if(u.id==='giaptrung'){const al=foes().filter(f=>alive(f)&&f!==u).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+    if(u.id==='giaptrung'&&h){
+      if(!FAST)u.an.fl={t0:NOW(),ms:400};
+      shield(h,Math.floor(h.max*.2));
+      log('Mê Vụ Giáp Trùng bị Thao Túng: Vỏ sương cho '+(h.sn||h.name)+'.');
+    }else if(u.id==='giaptrung'){const al=foes().filter(f=>alive(f)&&f!==u).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
       if(!FAST)u.an.fl={t0:NOW(),ms:400};
       shield(u,Math.floor(u.max*.2));if(al)shield(al,Math.floor(al.max*.2));
       log('Mê Vụ Giáp Trùng dựng Vỏ sương: Khiên cho chính nó'+(al?' và '+al.name:'')+'.')}}
@@ -1530,6 +1645,10 @@ async function resolve(kind,targets,index){
     if(h.cdk.ag||targets.length!==(pair?2:1)||sides.size!==targets.length||
        targets.some(x=>!S.units.includes(x)||!alive(x)||x.air))throw Error('Chọn lại mục tiêu Thần Khí');
   }
+  if(kind==='tt'&&(targets.length!==2||puppetBlock(targets[0],S)||!puppetTargets(targets[0],S).includes(targets[1])))
+    throw Error('Chọn lại mục tiêu Thao Túng');
+  if(kind==='thdm'&&!weaveWeb(h,S))throw Error('Chưa đủ hai đầu Huyết Ti');
+  if(kind==='atk'&&targets[0]?.side==='A'&&(h.id!=='bachda'||!alive(targets[0])))throw Error('Chỉ Bạch Dạ đánh thường lên đồng minh');
   const paying=kind==='burn'||kind==='burnOrder';
   const ordering=kind==='order'||kind==='burnOrder';
   if(ordering&&!canOrder(h,targets[0],S.units))throw Error('Không thể nhường lượt');
@@ -1579,13 +1698,36 @@ async function resolve(kind,targets,index){
     if(canHoldVeil(h)){h.veilHeld=true;h.stT=S.turn;if(e)h.empNext=true;log(h.sn+' nín thở giữ tàng hình.');if(!FAST)float(h,'Giữ tàng hình','#cfd8ff')}
     else log(h.sn+(foes().some(f=>f.air)?' chờ Không Kích.':' bỏ lượt.'));
   }
-  if(kind==='atk'||kind==='qp'){
+  if(kind==='atk'&&h.id==='bachda'&&targets[0].side==='A'){
+    // Se Duyên lên đồng minh (kể cả chính mình): hồi máu 100% Công rồi gắn tơ.
+    const t=targets[0],before=t.hp;
+    if(!FAST){h.an.fl={t0:NOW(),ms:300};FX.push({k:'silk',a:h,b:t,t0:NOW(),ms:420});await W(260)}
+    heal(t,attackStat(h));
+    log(h.sn+' Se Duyên '+t.sn+': hồi '+(t.hp-before)+' máu.');
+  }else if(kind==='atk'||kind==='qp'){
     const t=targets[0],d=await hit(h,t,kind==='qp'?MOVES.heavy:MOVES.normal,false,{direct:true,orb:!!h.kiep,drum:!!h.kiep});
     log(h.sn+(kind==='qp'?' dùng Huyết Quyền lên ':' đánh thường ')+t.name+': '+d+(e?' (chí mạng)':'')+'.');
     // Thế Thủ: đòn thường khiêu khích con bị đánh đến hết lượt kế của nó.
-    if(kind==='atk'&&h.id==='huyetluyen'&&h.stance&&alive(t)&&t.side==='E'){t.tauntBy=h;t.tauntSet=S.turn;if(!FAST)float(t,'Bị khiêu khích','#ff9a7a')}
+    if(kind==='atk'&&h.id==='huyetluyen'&&h.stance&&alive(t)&&t.side==='E'&&uncontrollable(t,S)&&!FAST)float(t,'Miễn khống chế','#ffe08a');
+    if(kind==='atk'&&h.id==='huyetluyen'&&h.stance&&alive(t)&&t.side==='E'&&!uncontrollable(t,S)){t.tauntBy=h;t.tauntSet=S.turn;if(!FAST)float(t,'Bị khiêu khích','#ff9a7a')}
     // Vô Ảnh đánh thường trúng khi đang ẩn: giảm 1 lượt hồi Sát Cơ và Đoạt Mệnh.
     if(hid&&kind==='atk'&&d>0){for(const k of ['sm','ks'])if(h.cdk[k])h.cdk[k]--;if(!FAST)float(h,'Hồi chiêu −1','#cfd8ff')}}
+  if(kind==='atk'&&h.id==='bachda'&&alive(targets[0])&&!targets[0].air&&targets[0].side!=='P'&&alive(h))tieThread(h,targets[0]);
+  if(kind==='tt'){
+    const [x,t]=targets;
+    h.cdk.tt=SK.tt.cd+1;
+    h.threads=(h.threads||[]).filter(v=>v.uid!==x.uid);
+    x.puppet=t.uid;
+    if(!FAST){FX.push({k:'silk',a:h,b:x,t0:NOW(),ms:520});float(x,'Thao Túng → '+(t.sn||t.name),'#ff6b81',true);await W(320)}
+    log(h.sn+' Thao Túng '+x.name+': hành động kế tiếp nhắm '+(t.sn||t.name)+'.');
+  }
+  if(kind==='thdm'){
+    const web=weaveWeb(h,S);
+    h.cdk.thdm=SK.thdm.cd+1;
+    h.web=web.map(([a,b])=>[a.uid,b.uid]);
+    if(!FAST){for(const [a,b] of web)FX.push({k:'silk',a,b,t0:NOW(),ms:620});float(h,'Thiên Hạ Đồng Mệnh','#ff6b81',true);await W(400)}
+    log(h.sn+' dùng Thiên Hạ Đồng Mệnh: '+web.length+' liên kết đến lượt kế.');
+  }
   if(kind==='sm'){h.cdk.sm=SK.sm.cd+1;const t=targets[0];if(h.preyOn)h.preyOn.prey=null;t.prey=h;h.preyOn=t;h.preySet=S.turn;h.stealth=true;h.stT=S.turn;h.empNext=true;
     if(!FAST){float(t,'🎯 Sơ Hở','#ff9a7a');float(h,'Ẩn mình','#cfd8ff');await W(300)}log(h.sn+' dùng Sát Cơ: gây Sơ Hở cho '+t.name+', ẩn mình chờ thời.')}
   if(kind==='ks'){h.cdk.ks=SK.ks.cd+1;const t=targets[0];let tot=0,ex=false;if(!FAST){float(h,'Đoạt Mệnh!','#ff7a6b');await W(120)}
@@ -1668,6 +1810,12 @@ async function endTurn(u){
     if(x.spearBy&&(x.dead||x.spearBy.dead))dropSpear(x);
     if(x.spark&&(x.dead||x.spark.dead))x.spark=null;
   }
+  if(u.puppet&&u.side==='E')delete u.puppet;
+  if(u.threads)u.threads=u.dead?[]:u.threads.filter(x=>x.set===S.turn||--x.left>0);
+  for(const w of S.units)if(w.threads?.length||w.web){
+    if(w.dead){w.threads=[];delete w.web;continue}
+    w.threads=w.threads.filter(x=>S.units.some(v=>v.uid===x.uid&&!v.dead));
+  }
   if(u.side==='A'){for(const k in u.cdk)u.cdk[k]=Math.max(0,u.cdk[k]-1);u.emp=false}
   else{u.n++;if(u.thi&&!u.dead){u.rage++;if(!FAST){float(u,'🩸 Thị Huyết ×'+u.rage,'#ff6b6b');u.an.fl={t0:NOW(),ms:350}}}if(u.sk&&u.sk.every){const e=u.sk.every;u.cd=(e-(u.n+1)%e)%e}}
   if(u.tauntBy&&u.tauntSet!==S.turn)u.tauntBy=null;
@@ -1711,6 +1859,7 @@ function chooseDiscard(){return new Promise(res=>{const k=S.marks.A;
   $('mbox').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.marks.A=[k[i]];closeM();res()});$('modal').style.display='flex'})}
 function startHeroTurn(u){prepareHero(u)}
 function prepareHero(u){
+  if(u.web)delete u.web; // liên kết Thiên Hạ Đồng Mệnh mất vào đầu lượt kế của Bạch Dạ
   if(u.debt)u.due=u.debt;
   u.lion=false;u.swap=false;
   if(u.empNext){u.emp=true;u.empNext=false;u.ambush=false}}
@@ -1738,8 +1887,21 @@ function resize(){
 addEventListener('resize',resize);
 const IMG={};
 function loadImg(){const bg=new Image();bg.onload=()=>{BGK=''};bg.src='bg1.jpg';IMG.bg=bg;
-  for(const f of [HL,VA,LT,DRAKE,DEVOURER,BIRD,{id:"pillar",img:"pillar.svg"},...FOES,...ELITES]){if(f.img2){const m2=new Image();m2.src=f.img2;IMG[f.id+'_the']=m2}if(f.img){const m=new Image();m.src=f.img;m.onload=()=>{if(S)render()};IMG[f.id]=m;continue}const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
+  probeArt();
+  for(const f of [...ROSTER,DRAKE,DEVOURER,BIRD,{id:"pillar",img:"pillar.svg"},...FOES,...ELITES]){if(f.img2){const m2=new Image();m2.src=f.img2;IMG[f.id+'_the']=m2}if(f.img){const m=new Image();m.src=f.img;m.onload=()=>{if(S)render()};IMG[f.id]=m;continue}const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.font='210px serif';g.textAlign='center';g.textBaseline='bottom';g.fillText(f.emo,128,248);IMG[f.id]=c}}
 loadImg();
+// Asset chờ Codex: có file thì dùng ngay, chưa có thì giữ hình tạm và biểu tượng vẽ bằng nét.
+const HAVE={};
+function probeArt(){
+  for(const f of ROSTER)if(f.art){
+    const m=new Image();
+    m.onload=()=>{f.img=f.art;IMG[f.id]=m;if(S){for(const u of S.units)if(u.id===f.id)u.img=f.art;render()}};
+    m.src=f.art;
+  }
+  for(const src of ['icons/bachda_sd.png','icons/bachda_tt.png','icons/bachda_thdm.png']){
+    const m=new Image();m.onload=()=>{HAVE[src]=true;if(S)render()};m.src=src;
+  }
+}
 // vị trí chân và kích thước của từng nhân vật trên màn hình
 function spr(u){
   const alt=(u.stance||u.air)&&IMG[u.id+'_the'];
@@ -1824,6 +1986,44 @@ function impact(src,tgt,d,aoe,ab,bolt,o={}){
   tgt.an.fl={t0:NOW(),ms:260};tgt.an.kb={t0:NOW(),d:(src.side==='A'?1:-1)*14};
   shakeT=NOW();
   float(tgt,(ab?'🛡️-'+ab+' ':'')+(ab&&!d?'':'-'+d),bolt?'#fff38a':src.side==='A'?'#fff1e0':'#ff6b6b',d>=10);
+}
+// Huyết Ti: tơ đỏ từ tay Bạch Dạ tới từng đầu; sợi cũ (sắp bị thay) mờ hơn, có nút thắt.
+// Hai đầu nối nhau bằng dải chấm chạy; liên kết tạm của Thiên Hạ Đồng Mệnh là nét đứt nhạt.
+function silkCurve(a,b,sag){
+  const [x1,y1]=mid(a),[x2,y2]=mid(b);
+  return [x1,y1,(x1+x2)/2,Math.min(y1,y2)-VH*sag,x2,y2];
+}
+function drawThreads(t){
+  const w=weaver();if(!w||!alive(w))return;
+  const ends=(w.threads||[]).map(x=>S.units.find(v=>v.uid===x.uid&&alive(v))).filter(Boolean);
+  cx.save();cx.lineCap='round';
+  ends.forEach((v,i)=>{
+    const old=ends.length===2&&i===0;
+    if(v===w){const [x,y]=mid(w);cx.strokeStyle='#e0203c';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,geo(w).h*.18,0,7);cx.stroke();return}
+    const [x1,y1,qx,qy,x2,y2]=silkCurve(w,v,.1);
+    cx.globalAlpha=old?.45:.85;cx.lineWidth=old?1.2:2;cx.strokeStyle='#e0203c';cx.shadowColor='#ff2a4a';cx.shadowBlur=8;
+    cx.beginPath();cx.moveTo(x1,y1);cx.quadraticCurveTo(qx,qy,x2,y2);cx.stroke();
+    if(old){cx.shadowBlur=0;cx.globalAlpha=.9;cx.fillStyle='#2a0a10';cx.strokeStyle='#ff8a9a';cx.lineWidth=1.5;cx.beginPath();cx.arc(x2,y2,5,0,7);cx.fill();cx.stroke()}
+  });
+  cx.globalAlpha=1;cx.shadowBlur=0;
+  const th=(w.threads||[]).map(x=>x.uid);
+  for(const [a,b] of ties()){
+    const base=th.includes(a.uid)&&th.includes(b.uid)&&th.length===2;
+    const [x1,y1,qx,qy,x2,y2]=silkCurve(a,b,-.06);
+    cx.strokeStyle=base?'#ff5d73':'#ff9aa8';cx.lineWidth=base?1.8:1.2;cx.globalAlpha=base?.8:.6;
+    cx.setLineDash(base?[3,9]:[8,8]);cx.lineDashOffset=-t*30;
+    cx.beginPath();cx.moveTo(x1,y1);cx.quadraticCurveTo(qx,qy,x2,y2);cx.stroke();
+  }
+  cx.restore();
+}
+function drawSilkPulse(f,p){
+  const [x1,y1,qx,qy,x2,y2]=silkCurve(f.a,f.b,.1),q=ease(p),r=1-q;
+  const bx=r*r*x1+2*r*q*qx+q*q*x2,by=r*r*y1+2*r*q*qy+q*q*y2;
+  const col=f.heal?'125,255,168':'255,60,90';
+  cx.save();cx.globalCompositeOperation='lighter';cx.strokeStyle='rgba('+col+','+(1-p)*.8+')';cx.lineWidth=2.5;cx.shadowColor='rgb('+col+')';cx.shadowBlur=12;
+  cx.beginPath();cx.moveTo(x1,y1);cx.quadraticCurveTo(qx,qy,x2,y2);cx.stroke();
+  const gl=cx.createRadialGradient(bx,by,1,bx,by,12);gl.addColorStop(0,'rgba(255,255,255,1)');gl.addColorStop(1,'rgba('+col+',0)');
+  cx.fillStyle=gl;cx.beginPath();cx.arc(bx,by,12,0,7);cx.fill();cx.restore();
 }
 // Vẽ ảnh "sống": cắt thành dải ngang, mỗi dải co giãn/lệch theo thời gian (thở, đung đưa, áo choàng bay)
 function drawLiving(img,x,y,w,h,t,ph,an,kind){
@@ -2085,12 +2285,13 @@ function frame1(now){
       cx.beginPath();cx.moveTo(x,y);cx.quadraticCurveTo((x+x2)/2,(y+y2)/2+VH*.08,x2,y2);cx.stroke();
       cx.setLineDash([4,32]);cx.lineDashOffset=-t*44;cx.strokeStyle='#ffb9c1';cx.stroke();cx.restore();
     }
+    drawThreads(t);
     const order=[...S.units].sort((a,b)=>a.pos[1]-b.pos[1]);
     for(const u of order){if(!alive(u))continue;pose(u,now);const g=geo(u),a=u.an,x=g.x+a.dx,y=g.y+a.dy;
       const gy=y+(u.lift||0)*VH;cx.fillStyle=u.lift?'#0005':'#0008';cx.beginPath();cx.ellipse(x,gy,g.w*(u.lift?.25:.42),g.h*.05,0,0,7);cx.fill();
       const by=u.lift?Math.sin(t*3+a.ph)*VH*.015:0;
       if(u.rot){const rr=g.w*(.4+u.rot*.18);const rg=cx.createRadialGradient(x,y,2,x,y,rr);rg.addColorStop(0,'#b464ffaa');rg.addColorStop(.5,'#7a2fc455');rg.addColorStop(1,'#0000');cx.fillStyle=rg;cx.beginPath();cx.ellipse(x,y,rr,rr*.28,0,0,7);cx.fill()}
-      const sel=mode==='ag'?!u.air:mode==='pl'&&u.side==='A'?u.aeg===cur:(mode&&u.side==='E');
+      const sel=selectable(u,cur);
       const focus=inspected===u.uid||picks.includes(u);
       const ring=focus?'#fff0a2':cur===u?'#f3c94d':sel&&!forecast?'#ac92d3':null;
       if(ring){cx.strokeStyle=ring;cx.lineWidth=3;cx.globalAlpha=sel&&cur!==u&&!focus&&!forecast?0.6:1;cx.beginPath();cx.ellipse(x,y,g.w*.5,g.h*.07,0,0,7);cx.stroke();cx.globalAlpha=1}
@@ -2104,7 +2305,7 @@ function frame1(now){
       cx.save();
       if(cur===u||focus){cx.shadowColor='#ffd785';cx.shadowBlur=10}
       if(inspected&&!focus)cx.globalAlpha*=.65;
-      drawLiving(spr(u),x+(.5-(u.ax||.5))*g.w,y+by,g.w,g.h,t,a.ph,a,u.id==='voanh'||u.id==='lukhach'||u.id==='huyetluyen'?'hero':u.id==='lucthiem'?'beast':u.tribe==='Linh'||u.lift?'float':'beast');
+      drawLiving(spr(u),x+(.5-(u.ax||.5))*g.w,y+by,g.w,g.h,t,a.ph,a,u.id==='voanh'||u.id==='lukhach'||u.id==='huyetluyen'||u.id==='bachda'?'hero':u.id==='lucthiem'?'beast':u.tribe==='Linh'||u.lift?'float':'beast');
       cx.restore();
       if(a.flash>0){cx.globalCompositeOperation='lighter';cx.globalAlpha=a.flash*.6;drawLiving(spr(u),x+(.5-(u.ax||.5))*g.w,y+by,g.w,g.h,t,a.ph,a,'still');cx.globalCompositeOperation='source-over'}
       cx.globalAlpha=1;
@@ -2149,6 +2350,7 @@ function frame1(now){
         cx.beginPath();cx.arc(0,0,len*.91,-.48,.48);cx.stroke();cx.restore();continue;
       }
       if(f.k==='bolt'){drawBolt(f,p);continue}
+      if(f.k==='silk'){drawSilkPulse(f,p);continue}
       if(f.k==='orb'){const q=ease(p),x=f.x1+(f.x2-f.x1)*q,y=f.y1+(f.y2-f.y1)*q-Math.sin(q*Math.PI)*VH*.05;cx.save();cx.globalCompositeOperation='lighter';
         for(let j=4;j>=0;j--){const qq=Math.max(0,q-j*.05),tx=f.x1+(f.x2-f.x1)*qq,ty=f.y1+(f.y2-f.y1)*qq-Math.sin(qq*Math.PI)*VH*.05;cx.fillStyle='rgba(255,225,100,'+(.18*(5-j)/5)+')';cx.beginPath();cx.arc(tx,ty,9-j,0,7);cx.fill()}
         const gl=cx.createRadialGradient(x,y,1,x,y,18);gl.addColorStop(0,'rgba(255,255,240,1)');gl.addColorStop(.35,'rgba(255,230,110,.8)');gl.addColorStop(1,'rgba(255,200,60,0)');cx.fillStyle=gl;cx.beginPath();cx.arc(x,y,18,0,7);cx.fill();
@@ -2212,6 +2414,12 @@ function effects(u,compact=false){
   if(u.pact)add('契','Huyết Khế','Máu còn từ một nửa trở xuống: +20 Công'+(hasGear(u,RING)?'. Tốc do Tiềm Long Giới Chỉ quyết định.':', +2 Tốc.'),'','#ff9888');
   if(u.stance)add(compact?'Thủ':'◈','Thế Thủ',GLOSS['Thế Thủ']);
   else if(!compact&&u.id==='huyetluyen')add('◆','Thế Công',GLOSS['Thế Công']);
+  if(S&&threadOn(u)){const w=weaver(),th=w.threads.find(x=>x.uid===u.uid),old=w.threads.length===2&&w.threads[0]===th;
+    add('⟡','Huyết Ti',GLOSS['Huyết Ti']+' Còn '+th.left+' lượt của Bạch Dạ.'+(old?' Sợi cũ: Bạch Dạ nối người thứ ba thì sợi này mất.':''),th.left,'#ff6b81')}
+  if(S&&weaver()?.web?.some(([a,b])=>a===u.uid||b===u.uid))
+    add('⟡','Đồng Mệnh','Liên kết thêm của Thiên Hạ Đồng Mệnh, mất vào đầu lượt kế của Bạch Dạ. '+GLOSS['Huyết Ti'],'','#ff9aa8');
+  if(u.puppet)add('🪡','Bị Thao Túng','Hành động kế tiếp nhắm '+(S.units.find(v=>v.uid===u.puppet)?who(S.units.find(v=>v.uid===u.puppet)):'đích đã chọn')+'.','','#ff6b81');
+  if(S&&uncontrollable(u))add('✋','Miễn khống chế',GLOSS['Miễn khống chế'],'','#ffe08a');
   if(u.tauntBy&&alive(u.tauntBy))add('怒','Bị khiêu khích','Phải nhắm '+u.tauntBy.sn+' đến hết lượt kế của chính nó.','','#ff9a7a');
   if(u.stealth)add('◐','Ẩn thân',GLOSS['Ẩn thân']+(u.id==='voanh'?(u.veilHeld?' Vừa giữ một lần, lượt này bỏ lượt sẽ không giữ được nữa.':' Bỏ lượt để giữ thêm một lượt, kèm Chí mạng.'):''),'','#d9c4fa');
   if(u.empNext||u.emp)add('✶','Chí mạng',(u.emp?'Lượt này':'Lượt kế')+': mọi nhát đánh gây 150% sát thương.');
@@ -2235,25 +2443,32 @@ function attackPower(u,p,state){
   return incomingDamage(state,u,base);
 }
 function intent(u,detail=false,p=plan(u),state=S){
+  const base=intentText(u,detail,p,state);
+  return (p.puppet?'🪡 ':'')+base+(detail&&uncontrollable(u,state)?' · Miễn khống chế':'');
+}
+const who=u=>u.sn||u.name;
+function intentText(u,detail,p,state){
   const damage=n=>incomingDamage(state,u,n);
   if(u.id==='mavu'){
     if(p.k==='stun')return 'Choáng · Mất lượt';
     if(p.k==='fly')return 'Sắp bay vào sương';
     if(p.k==='dive')return u.cancelled?'Hạ cánh':pillarResult(state.rock)==='blocked'?'Đã chắn · Choáng 1':'Không Kích · '+damage(u.dive);
-    if(p.k==='blade')return 'Phong Nhận '+damage(totalDamage(u,p.t,MOVES.blade))+' → '+p.t.sn;
+    if(p.k==='blade')return 'Phong Nhận '+damage(totalDamage(u,p.t,MOVES.blade))+' → '+who(p.t);
     if(p.k==='storm'){
       const total=totalDamage(u,null,MOVES.storm);
       const parts=Array.from({length:MOVES.storm.hits},(_,i)=>damage(hitShare(total,MOVES.storm.hits,i)));
       return 'Long Quyển Phong · '+(new Set(parts).size===1?parts.length+' × '+parts[0]:parts.join('+'));
     }
   }
-  if(p.k==='swallow')return 'Nuốt → '+p.t.sn;
+  if(p.k==='swallow')return 'Nuốt → '+who(p.t);
   if(p.k==='wave')return 'Cuồng Triều · '+damage(totalDamage(u,null,MOVES.wave))+' + ♨';
-  if(p.k==='claw')return 'Trảo '+damage(totalDamage(u,p.t,MOVES.blade,state.marks.E[0]))+' → '+p.t.sn;
+  if(p.k==='claw')return 'Trảo '+damage(totalDamage(u,p.t,MOVES.blade,state.marks.E[0]))+' → '+who(p.t);
   if(u.captive&&u.countdown===1)return 'Tiêu hóa';
+  if(p.t&&u.id==='giaptrung'&&p.k==='sk')return (detail?'Vỏ Sương · ':'')+'Khiên '+Math.floor(p.t.max*.2)+' → '+who(p.t);
+  if(p.t&&u.id==='phonglinh'&&p.k==='sk')return (detail?'Phong Nhận · ':'')+'≋ '+attackPower(u,p,state)+' cả phe '+who(p.t);
   if(p.t){
     const name=p.k==='atk'?'Đánh thường':u.sk.n;
-    return (detail?name+' · ':p.k==='atk'?'':'⚔ ')+attackPower(u,p,state)+' → '+p.t.sn+(taunting(p.t,u)&&detail?' (Khiêu khích)':'');
+    return (detail?name+' · ':p.k==='atk'?'':'⚔ ')+attackPower(u,p,state)+' → '+who(p.t)+(detail?(p.puppet?' (Thao Túng)':taunting(p.t,u)?' (Khiêu khích)':''):'');
   }
   if(p.k==='wait')return 'Chờ';
   return u.id==='giaptrung'?(detail?'Vỏ Sương · Tạo khiên':'Tạo khiên'):(detail?'Phong Nhận · ':'')+'≋ '+attackPower(u,p,state)+' cả đội';
@@ -2267,7 +2482,7 @@ function readEnemy(u,state){
   const team=state.units.filter(v=>v.side==='A'),p=plan(u,team,state);
   const rule=SPECIAL[u.aim]||AIM[u.aim], victim=team.find(h=>h.uid===u.captive);
   const warning=victim?'Cứu '+victim.sn+' · '+u.sh+' khiên · '+u.countdown+' lượt':u.id==='devourer'&&!u.dead?'Nuốt sau '+((1-u.n%4+4)%4+1)+' lượt':'';
-  return {team,p,rule,warning,forced:taunting(p.t,u)&&p.k!=='swallow',
+  return {team,p,rule,warning,forced:!p.puppet&&taunting(p.t,u)&&p.k!=='swallow',
     action:u.dead?'Sẽ gục':intent(u,true,p,state)};
 }
 function aimHUD(u,future){
@@ -2358,6 +2573,7 @@ function timeline(){
 
 function skillArt(id,k){
   if(k==='qp')return 'gear/cothu.webp';
+  if(id==='bachda'){const src='icons/bachda_'+(k==='atk'?'sd':k)+'.png';return HAVE[src]?src:''}
   return (id==='lucthiem'||id==='huyetluyen')?'icons/'+id+'_'+k+'.png':'';
 }
 async function offerPass(kind='wait'){
@@ -2443,7 +2659,7 @@ function render(){
   const my=!!h&&!busy&&!S.over, kid=(h||cur&&cur.side==='A'&&cur||heroes().find(alive)||{}).id,ho=h||heroes().find(alive),kit=kitOf(ho);
   const btn=(it)=>{const k=it.k,cd=k==='atk'?0:(ho&&ho.cdk[k])||0,off=unavailable(ho,k),lb=k==='bh'?(ho&&ho.stance?'Sang thế Công':'Sang thế Thủ'):skillName(k);
     const art=skillArt(kid,k);
-    const icon=art?'<img src="'+art+'" alt="">':glyph(k);
+    const icon=art?'<img src="'+art+'" alt="">':glyph(kid==='bachda'&&k==='atk'?'sd':k);
     return '<button data-k="'+k+'" class="sk'+(mode===k?' on':'')+(it.big?' big':'')+'" '+(my&&!cd&&!off&&!(it.tg==='none'&&mode)?'':'disabled')+' aria-label="'+lb+'" onclick="pick(\''+k+'\')"><div class="ic">'+icon+(cd?'<div class="cdn">'+cd+'</div>':'')+'</div></button>'};
   controls(my,kit,btn);
   pillarHUD(my);
@@ -2625,18 +2841,31 @@ function controls(my,kit,btn){
     (picks.length?(picks[0].side==='A'?'Chọn thêm địch.':'Chọn thêm đồng minh.'):'Chọn một đồng minh và một địch.'):
     bird?'Chọn đồng minh để tạo Giáp.':'Chọn đồng minh tạo Giáp hoặc địch để đặt Thương.'):
     mode==='pl'&&!forecast?'Chọn địch, hoặc đồng đội mang Giáp để lan Giáp.':
-    mode==='lk'?'Chạm lại Lôi Kiếp để đánh toàn bộ địch.':mode?(forecast?'Chạm lại mục tiêu để thi triển.':mode==='ag'?'Chọn đồng minh để xem trước.':'Chọn địch để xem trước.'):'';
+    mode==='lk'?'Chạm lại Lôi Kiếp để đánh toàn bộ địch.':
+    mode==='thdm'?'Chạm lại Thiên Hạ Đồng Mệnh để nối liên kết.':
+    mode==='tt'?(aimNote||(!picks.length?'Chọn địch đang mang Huyết Ti.':forecast?'Chạm lại '+who(picks[1])+' để Thao Túng.':'Chọn đích mới cho '+who(picks[0])+'.')):
+    mode==='atk'&&h?.id==='bachda'&&!forecast?'Chọn địch để đánh, hoặc đồng minh để hồi máu.':mode?(forecast?'Chạm lại mục tiêu để thi triển.':mode==='ag'?'Chọn đồng minh để xem trước.':'Chọn địch để xem trước.'):'';
   const rockTip=bird&&mode&&canUseMark(mode)?(forecast?'Chạm lại trụ để đánh.':'Chạm trụ để xem trước.'):bird&&!mode?(S.rock&&!pillarResult(S.rock)?'Chọn chiêu rồi chạm trụ. Ấn tùy chọn.':'Chờ lượt hoặc dùng chiêu hỗ trợ.'):'';
   const named=mode?skillName(mode):'';
   $('log').textContent=[[named,rockTip||message].filter(Boolean).join(' · '),mark?(mode&&!canUseMark(mode)?'Chiêu này không dùng Ấn.':'Ấn '+mark+' · '+MARKD[mark]):''].filter(Boolean).join(' ')||resource||S.log;
 }
 function clearAim(){
-  mode=null;picks=[];armed=-1;forecast=null;
+  mode=null;picks=[];armed=-1;forecast=null;aimNote='';
+}
+// Ai sáng viền khi đang chọn mục tiêu.
+function selectable(u,cur){
+  if(!mode)return false;
+  if(mode==='ag')return !u.air;
+  if(mode==='pl'&&u.side==='A')return u.aeg===cur;
+  if(mode==='tt')return picks.length?puppetTargets(picks[0]).includes(u):!puppetBlock(u);
+  if(mode==='thdm')return threadOn(u);
+  if(mode==='atk'&&cur?.id==='bachda')return !u.air;
+  return u.side==='E';
 }
 async function refreshAim(){
   const state=S, target=picks[0],second=picks[1], kind=mode, index=armed;
   forecast=null;
-  if(target&&!(mode==='ag'&&pairedCast(actor())&&!second)){
+  if(target&&!(mode==='ag'&&pairedCast(actor())&&!second)&&!(mode==='tt'&&!second)){
     const result=await predict(state,kind,target,index,second);
     if(S!==state||picks[0]!==target||second!==picks[1]||kind!==mode||armed!==index||busy)return;
     forecast=result;
@@ -2652,14 +2881,15 @@ function pick(k){
   closeInfo();
   const h=actor();
   if(busy||!h||h.cdk[k]||unavailable(h,k))return;
-  if(mode===k&&k==='lk'&&forecast)return heroAct(k,picks);
+  if(mode===k&&(k==='lk'||k==='thdm')&&forecast)return heroAct(k,picks);
   if(mode===k){clearAim();render();return}
   const it=kitOf(h).find(x=>x.k===k);
   if(!it)return;
   forecast=null;picks=[];
   if(it.tg==='free'){toggleStance(h);return}
   if(it.tg==='none')return offerPass(k);
-  mode=k;
+  mode=k;aimNote='';
+  if(it.tg==='self'){picks=[h];return refreshAim()}
   if(k==='lk'){
     const target=foes().find(x=>alive(x)&&!x.air);
     if(!target){clearAim();render();return}
@@ -2693,6 +2923,7 @@ function basicText(h){
   if(h.id==='huyetluyen')return h.stance?'Thế Thủ: đánh một địch '+n+' (100% Công) và Khiêu khích nó đến hết lượt kế của nó.':
     'Thế Công: đánh một địch '+n+' (150% Công), Hút máu và tích Chiến Ý.';
   if(h.id==='lucthiem')return 'Đánh một địch '+n+' (100% Công). +2 Trống: 1 của đòn đánh, 1 của hành động.';
+  if(h.id==='bachda')return 'Đánh một địch '+n+' (100% Công) hoặc hồi máu một đồng minh '+n+' (100% Công, kể cả chính mình), rồi gắn Huyết Ti lên người đó.';
   if(h.id==='voanh')return 'Đánh một địch '+n+' (100% Công). Đang Ẩn thân mà trúng: Sát Cơ và Đoạt Mệnh hồi nhanh 1 lượt.';
   return 'Đánh một địch '+n+' (100% Công).';
 }
@@ -2751,9 +2982,11 @@ function tapUnit(id){
   if(!u||!alive(u))return;
   if(!mode){if(inspected===id)closeInfo();else info(id);return}
   if(u.air)return;
-  if(mode!=='ag'&&u.side==='A'&&!(mode==='pl'&&u.aeg===actor()))return;
+  if(mode==='tt')return aimPuppet(u);
+  if((mode==='lk'||mode==='thdm')&&forecast){closeInfo();return heroAct(mode,picks)}
+  if(mode==='thdm')return;
+  if(mode!=='ag'&&u.side==='A'&&!(mode==='pl'&&u.aeg===actor())&&!(mode==='atk'&&actor()?.id==='bachda'))return;
   closeInfo();
-  if(mode==='lk'&&forecast)return heroAct(mode,picks);
   if(mode==='ag'&&pairedCast(actor())){
     if(picks.includes(u)&&forecast)return heroAct(mode,picks);
     picks=[...picks.filter(x=>x.side!==u.side),u];return refreshAim();
@@ -2764,12 +2997,27 @@ function tapUnit(id){
 addEventListener('keydown',e=>{
   if(VW>VH&&e.key==='Escape'&&!$('inspect').hidden)closeInfo();
 });
+// Thao Túng: chạm địch mang tơ, rồi chạm đích mới; chạm lại đích mới để xác nhận.
+function aimPuppet(u){
+  closeInfo();
+  if(!picks.length){
+    aimNote=puppetBlock(u);
+    if(!aimNote)picks=[u];
+    render();return;
+  }
+  if(u===picks[0]){picks=[];forecast=null;aimNote='';render();return}
+  if(!puppetTargets(picks[0]).includes(u)){aimNote=who(u)+' không thể làm đích mới.';render();return}
+  aimNote='';
+  if(picks[1]===u&&forecast)return heroAct('tt',picks);
+  picks=[picks[0],u];return refreshAim();
+}
 function closeInfo(){inspected=null;tipOpen=false;$('inspect').hidden=true}
 function unitSkills(u){
   if(u.id==='mavu')return [u.pas,u.pas2,{...u.sk,left:u.cdk.blade},{...u.sk2,left:u.cdk.storm}];
   if(u.side==='E')return [u.pas,u.pas2,u.sk,u.sk2].filter(Boolean);
   const passive={
     voanh:{n:'Tập Kích',d:'Hạ gục địch: Ẩn thân, lượt kế Chí mạng.\nKhi đang Ẩn thân:\n• Bỏ lượt: giữ Ẩn thân và Chí mạng thêm một lượt (không hai lần liền, cần còn đồng đội).\n• Đánh thường trúng: Sát Cơ và Đoạt Mệnh hồi nhanh 1 lượt.\nHết trận khi đang Ẩn thân thì giữ sang trận sau.'},
+    bachda:{n:'Se Duyên',art:skillArt('bachda','atk'),d:'Đánh thường lên địch gây 100% Công, lên đồng minh (kể cả chính mình) hồi máu 100% Công. Sau đó gắn Huyết Ti lên người đó, sống 2 lượt của Bạch Dạ. Tối đa hai đầu tơ; nối người thứ ba thì sợi cũ nhất mất. Nối lại người đang có tơ thì làm mới sợi đó.'},
     lucthiem:{n:'Lôi Trống',art:skillArt('lucthiem','atk'),d:'Nhận 1 Trống sau mỗi hành động (bỏ lượt thì không). Thêm 1 Trống khi đánh thường, và mỗi tia sét của Kim Lôi Giáp, Kim Lôi Thương, Dấu Lôi hoặc Ấn Lôi (kể cả đồng đội dùng Ấn).'},
   };
   if(u.id==='huyetluyen'){
@@ -2786,11 +3034,13 @@ function behaviorDetail(u,state){
   const {p,team,rule,forced,action,warning}=readEnemy(u,state);
   let reason='';
   if(u.dead)reason='Nếu xác nhận đòn này, mục tiêu sẽ gục trước khi ra tay.';
+  else if(p.puppet)reason='Bị Thao Túng: hành động kế tiếp nhắm '+who(p.t)+'. Đích này gục trước lượt của nó thì nó chọn đích như thường.';
   else if(forced)reason=p.t.sn+' đang Khiêu khích nên sẽ hứng đòn thay đồng đội.';
   else if(p.k==='wait')reason='Không có mục tiêu hợp lệ cho đòn đơn.';
   else if(p.k==='swallow')reason='Nuốt bỏ qua Khiêu khích.';
   else if(p.k==='sk'&&u.id==='giaptrung')reason='Lượt này địch tạo Khiên thay vì tấn công.';
-  else if(p.k==='wave')reason='Đánh cả đội và kích nổ Thiêu Đốt. Số tầng lửa vẫn giữ nguyên.';
+  else if(p.k==='wave')reason='Đánh cả đội và kích nổ Thiêu Đốt. Số tầng lửa vẫn giữ nguyên. Đang Miễn khống chế.';
+  else if(p.k==='storm')reason='Sắp tung Long Quyển Phong: đang Miễn khống chế.';
   else if(p.k==='dive')reason=u.n===1?u.pas.d:u.pas2.d;
   else if(p.k==='stun')reason='Đã bị chặn bởi trụ đá nên mất lượt này.';
   else if(p.k==='fly')reason=u.pas.d;
@@ -2853,7 +3103,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='1.2.2';
+const VER='1.3.0';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;
@@ -3017,7 +3267,7 @@ function genMap(){
   for(const nd of M[3])if(!nd.to.includes(0))nd.to.push(0);
   for(const nd of M[3])if(nd.to.length===1)nd.to.push(1);
   return M}
-function newRun(){RUN={potions:START_POTIONS,map:genMap(),f:-1,i:-1,jump:null,hp:Object.fromEntries(TEAM.map(b=>[b.id,b.hp])),dead:[],path:[],v:VER,scale:SCALE};CUR=null;saveRun();dbg('== Run mới');showMap()}
+function newRun(team=DEFAULT_TEAM){setTeam(team);RUN={team:TEAM.map(b=>b.id),potions:START_POTIONS,map:genMap(),f:-1,i:-1,jump:null,hp:Object.fromEntries(TEAM.map(b=>[b.id,b.hp])),dead:[],path:[],v:VER,scale:SCALE};CUR=null;saveRun();dbg('== Run mới');showMap()}
 function avail(){if(!RUN)return [];if(RUN.jump!=null)return RUN.map[RUN.jump].map((_,i)=>i);if(RUN.f<0)return RUN.map[0].map((_,i)=>i);if(RUN.f>=FLOORS-1)return [];return RUN.map[RUN.f][RUN.i].to}
 function nextFloor(){return RUN.jump!=null?RUN.jump:RUN.f+1}
 function enterNode(i){
@@ -3056,12 +3306,12 @@ function runEnd(w){
   for(const h of heroes())if(h.originalMax)h.max=h.originalMax;
   const f=CUR.floor,st=heroes().map(x=>x.sn+': '+(x.dead?'gục':x.hp+'/'+x.max)).join(' · ');CUR=null;
   if(!w){RUN=null;saveRun();dbg('== Run thua ở tầng '+(f+1));
-    $('mbox').innerHTML='<h3>Thất bại</h3><p>Đội gục ở tầng <b>'+(f+1)+'/'+FLOORS+'</b> sau '+S.turn+' lượt.</p><p>'+st+'</p><button onclick="closeM();newRun()">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
+    $('mbox').innerHTML='<h3>Thất bại</h3><p>Đội gục ở tầng <b>'+(f+1)+'/'+FLOORS+'</b> sau '+S.turn+' lượt.</p><p>'+st+'</p><button onclick="closeM();pickTeam(newRun,showHome)">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
   discardGear(RUN);
   if(f<FLOORS-1)rollLoot(RUN);
   saveRun();
   if(f>=FLOORS-1){RUN=null;saveRun();dbg('== Run THẮNG');
-    $('mbox').innerHTML='<h3>Vượt quan đạo!</h3><p>Đội đã đi hết '+FLOORS+' tầng.</p><p>'+st+'</p>'+recovered+'<button onclick="closeM();newRun()">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
+    $('mbox').innerHTML='<h3>Vượt quan đạo!</h3><p>Đội đã đi hết '+FLOORS+' tầng.</p><p>'+st+'</p>'+recovered+'<button onclick="closeM();pickTeam(newRun,showHome)">Run mới</button><button onclick="showHome()">Menu chính</button>';$('modal').style.display='flex';return}
   showLoot(st,recovered,S.turn);
 }
 function showLoot(status='',recovered='',turns=0){
@@ -3131,6 +3381,9 @@ function glyph(k){
   const paths={
     sm:'M1 12Q12 0 23 12Q12 24 1 12ZM12 8Q8 12 12 16Q16 12 12 8ZM12 1V4M12 20V23',
     ks:'M2 19Q6 7 21 2Q10 9 2 19ZM6 22Q11 11 22 7Q14 13 6 22Z',
+    tt:'M3 4H21M7 4V12M12 4V9M17 4V14M12 9a2.5 2.5 0 1 1-.01 0M8 15H16M12 11.5V19M12 19 9 23M12 19 15 23',
+    thdm:'M12 21Q6 16 12 5Q18 16 12 21ZM12 21Q3 19 2 11Q9 11 12 21ZM12 21Q21 19 22 11Q15 11 12 21Z',
+    sd:'M2 12Q7 4 12 12T22 12M2 12Q7 20 12 12T22 12M12 12a2 2 0 1 1-.01 0',
     atk:'M7 14L17 4L22 2L20 7L10 17ZM4 12L12 20M8 16L3 21M2 20L4 22',
     wounded:'M12 21 3.5 12.4C-2 6 6 0 12 6 18 0 26 6 20.5 12.4ZM12 6 9 11H15L11 16',
     next:'M5 3H19M5 21H19M7 3V6Q7 9 12 12Q17 15 17 18V21M17 3V6Q17 9 12 12Q7 15 7 18V21M9 7H15M9 18L12 16 15 18',
@@ -3248,7 +3501,7 @@ async function copyRep(){
 }
 function shareRep(){const t=report();if(window.AndroidApp)return AndroidApp.share(t);if(navigator.share)navigator.share({text:t}).catch(()=>{})}
 function boot(){$('aimHelp').innerHTML=glyph('guide')+'Hành vi';$('menu').innerHTML=glyph('gear');dbg('== Mở game v'+VER+' '+innerWidth+'x'+innerHeight);
-  try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}if(RUN&&!RUN.map)RUN=null;upscaleRun(RUN);limitHelmCarry(RUN);showHome()}
+  try{RUN=JSON.parse(localStorage.getItem('tt_run')||'null')}catch(e){RUN=null}if(RUN&&!RUN.map)RUN=null;setTeam(RUN?.team);upscaleRun(RUN);limitHelmCarry(RUN);showHome()}
 // ----- Màn hình chính -----
 function showHome(){
   FIGHT=null;closeInfo();document.querySelectorAll('.flt').forEach(e=>e.remove());
@@ -3267,8 +3520,27 @@ function showHome(){
 }
 function leaveHome(){document.body.classList.remove('onhome')}
 function contRun(){leaveHome();dbg('== Tiếp tục run');if(RUN.fight){CUR={...RUN.fight};newGame()}else{showMap();if(RUN.inventory?.offer)showLoot();else if(RUN.inventory?.drops.some(Boolean))loadout()}}
+// Chọn 3 trong 4 tướng. Nhớ đội lần trước; mặc định Huyết Luyện, Vô Ảnh, Lục Thiểm.
+function pickTeam(done,back){
+  let chosen=[...(RUN?.team||TEAM.map(b=>b.id))];
+  const box=$('mbox');
+  const draw=()=>{
+    box.className='box artifacts teamPick';
+    box.innerHTML='<h3>Chọn đội · '+chosen.length+'/3</h3><p>Ba tướng đi suốt hành trình. Đồ và máu gắn với đội này.</p>'+
+      ROSTER.map(b=>'<button data-hero="'+b.id+'" aria-pressed="'+chosen.includes(b.id)+'"><span><i class="mini" style="'+face(b)+'"></i><b>'+b.sn+'</b></span><small>'+b.tribe+' · Máu '+b.hp+' · Công '+b.dmg+' · Tốc '+b.spd+'</small></button>').join('')+
+      '<div class="pair"><button id="teamBack">Hủy</button><button class="primary" id="teamGo" '+(chosen.length===3?'':'disabled')+'>Lên đường</button></div>';
+    box.querySelectorAll('[data-hero]').forEach(el=>el.onclick=()=>{
+      const id=el.dataset.hero;
+      chosen=chosen.includes(id)?chosen.filter(x=>x!==id):chosen.length<3?[...chosen,id]:chosen;
+      draw();
+    });
+    $('teamBack').onclick=back;
+    $('teamGo').onclick=()=>{if(chosen.length!==3)return;closeM();done(ROSTER.filter(b=>chosen.includes(b.id)).map(b=>b.id))};
+  };
+  draw();$('modal').style.display='flex';
+}
 function startRun(fromSettings=false){
-  const begin=()=>{leaveHome();FIGHT=null;newRun()};
+  const begin=()=>pickTeam(team=>{leaveHome();FIGHT=null;newRun(team)},()=>{closeM();if(fromSettings)openSettings('route')});
   if(!RUN)return begin();
   askGame('Bắt đầu run mới?','Tiến trình của run đang lưu sẽ bị thay thế.','Run mới',begin,fromSettings?()=>openSettings('route'):closeM);
 }
@@ -3297,6 +3569,19 @@ const POL={
       if(!h.cdk.tc&&(cy>=CY_MAX&&fs.length>=2||fs.length===1)){if(h.stance&&!h.swap&&fs.length<=2){h.stance=false;h.swap=true}return ['tc',[fs.length===1?fs[0]:big]]}
       const want=fs.length>=2&&!hasGear(h,BOOK);if(!h.swap&&h.stance!==want){h.stance=want;h.swap=true}
       return ['atk',[fs[0]]]}
+    if(h.id==='bachda'){
+      const low=heroes().filter(alive).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
+      const src=!h.cdk.tt&&foes().find(e=>!puppetBlock(e));
+      if(src){
+        const p=basePlan(src,heroes(),S),opts=puppetTargets(src);
+        const dest=src.id==='giaptrung'?opts.filter(x=>x.side==='A').sort((a,b)=>a.hp/a.max-b.hp/b.max)[0]:
+          p.t?.side==='A'||!p.t?opts.filter(x=>x.side==='E').sort((a,b)=>a.hp-b.hp)[0]:null;
+        if(dest)return ['tt',[src,dest]];
+      }
+      if(!h.cdk.thdm&&!unavailable(h,'thdm')&&fs.length>=2)return ['thdm',[h]];
+      if(low&&low.hp*2<low.max)return ['atk',[low]];
+      return ['atk',[fs[0]]];
+    }
     const al=heroes().filter(x=>alive(x)&&!x.aeg).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
     if(!unavailable(h,'lk')&&fs.length>=3)return ['lk',[fs[0]]];
     if(!h.cdk.ag&&al)return ['ag',hasGear(h,HALO)?[al,fs[0]]:[al]];

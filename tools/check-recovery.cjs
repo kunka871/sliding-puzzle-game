@@ -1,3 +1,4 @@
+const fs=require('fs');
 // Thử trên giao diện chạm và bản lưu WebView, dùng dữ liệu cục bộ.
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
@@ -10,7 +11,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     p.setDefaultTimeout(8000);p.setDefaultNavigationTimeout(30000);
     const errors=[];
     p.on('pageerror',e=>errors.push(e.message));
-    await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));
+    await p.route('https://game.test/**',r=>{const file=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(file)?r.fulfill({path:file}):r.fulfill({status:404,body:''})});
     await p.goto('https://game.test/index.html');
     const tap=sel=>p.locator(sel).first().tap();
     const btn=name=>p.getByRole('button',{name,exact:true}).first().tap();
@@ -23,7 +24,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       }).map(el=>el.outerHTML.slice(0,105)));
       assert.deepEqual(bad,[],sel+' '+p.viewportSize().width);
     };
-    await tap('#home .main');
+    await tap('#home .main');await tap('#teamGo');
     await ev(`RUN.hp={huyetluyen:120,voanh:30,lucthiem:60};
       RUN.carry={marks:['Lôi'],team:{voanh:{cdk:{ks:3,sm:2},ambush:true}}};saveRun();renderMap()`);
     await tap('#carry');

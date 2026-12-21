@@ -1,3 +1,4 @@
+const fs=require('fs');
 // Thử nhặt, kích hoạt và tải lại với đúng các nút của giao diện ngang.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright');
@@ -10,7 +11,7 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     p.setDefaultTimeout(8000);p.setDefaultNavigationTimeout(30000);
     const errors=[];
     p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
-    await p.route('https://game.test/**',r=>r.fulfill({path:path.join(root,new URL(r.request().url()).pathname)}));
+    await p.route('https://game.test/**',r=>{const file=path.join(root,decodeURIComponent(new URL(r.request().url()).pathname));return fs.existsSync(file)?r.fulfill({path:file}):r.fulfill({status:404,body:''})});
     const ev=code=>p.evaluate(code),tap=sel=>p.locator(sel).first().tap();
     const act=op=>tap('[data-do="'+op+'"]');
     const snapshot=async name=>{if(process.env.SHOT_DIR)await p.screenshot({path:path.join(process.env.SHOT_DIR,name+'.jpg')})};
