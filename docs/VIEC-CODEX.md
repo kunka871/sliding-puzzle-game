@@ -26,11 +26,12 @@ Claude và chủ dự án đang làm song song (code game, bàn thiết kế, đ
 | 1 | Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo | Gom | 21/12 |
 | 7 | Kiểm chéo v1.2.0 (bộ chiêu mới ba tướng) theo [báo cáo](https://github.com/kunka871/sliding-puzzle-game/blob/claude/bo-chieu-v1.2/docs/tran-thu/bao-cao/V1.2.0.md), bình luận vào [PR #31](https://github.com/kunka871/sliding-puzzle-game/pull/31) | **Giao** | 21/12 |
 | 3 | Kiểm chéo v1.1.0 (thang ×10) | **Xong** · [review ở PR #19](https://github.com/kunka871/sliding-puzzle-game/pull/19), Claude đã xử lý trong PR #31 | 21/12 |
-| 2 | Lục Thiểm: biểu tượng Khu Lôi Quyết (**Giao**), dấu lan và Giáp lan (Gom) | **Giao** một phần | 21/12 |
-| 4 | Biểu tượng Đánh thường dùng chung cho mọi tướng | **Giao** | 21/12 |
+| 9 | **Hiệu ứng cho mọi sự kiện trong trận** (mục 2 phần dấu lan, Giáp lan gộp vào đây) | **Giao** | 21/12 |
+| 2 | Lục Thiểm: biểu tượng Khu Lôi Quyết | **Xong** · [PR #39](https://github.com/kunka871/sliding-puzzle-game/pull/39), Claude đã lắp ở v1.3.1 | 21/12 |
+| 4 | Biểu tượng Đánh thường dùng chung cho mọi tướng | **Xong** · [PR #36](https://github.com/kunka871/sliding-puzzle-game/pull/36), Claude đã lắp ở v1.3.1 | 21/12 |
 | 5 | Huyết Luyện: hai biểu tượng cho nút đổi thế | **Giao** | 21/12 |
 | 6 | Bảng mô tả khi giữ nút chiêu (bản tạm đã cài ở v1.2.0: thả tay vẫn mở, chạm ngoài đóng) | Gom | 21/12 |
-| 8 | Bạch Dạ: hình nhân vật, ba biểu tượng chiêu, mẫu hiệu ứng tơ | **Giao** | 21/12 |
+| 8 | Bạch Dạ: hình nhân vật, ba biểu tượng chiêu, mẫu hiệu ứng tơ | **Xong** · [PR #43](https://github.com/kunka871/sliding-puzzle-game/pull/43), Claude đã lắp ở v1.3.0 ([PR #45](https://github.com/kunka871/sliding-puzzle-game/pull/45)) | 21/12 |
 
 ## Luật chung cho thanh chiêu (chốt 21/12)
 
@@ -109,6 +110,32 @@ Bộ chiêu: thiết kế của Codex ở [PR #34](https://github.com/kunka871/s
    - Màn hình nhỏ nhất 568 × 320: tơ không che thanh máu và số hiển thị.
 
 **Cách giao:** ảnh AI chỉ vào repo khi chủ dự án đã duyệt. Đưa bản mẫu để chủ dự án chọn trước, kèm prompt viết bằng tiếng Việt. Một nhánh `codex/bach-da-asset`, một PR riêng, không sửa PR #34 trong lúc đang bàn chi tiết.
+
+### 9. Hiệu ứng cho mọi sự kiện trong trận · Giao
+
+- **Vì sao:** chủ dự án chơi thử v1.3.0: "animation hơi cùi nên làm tôi nhìn ko được trực quan lắm" · "Khi LT làm nổ ấn lan sang địch thì ko có hiệu ứng nên ko để ý, nói chung phải có hiệu ứng cho tất cả, bảo con codex làm đi".
+- **Nguyên tắc:** mỗi sự kiện làm đổi trạng thái trận (máu, khiên, hiệu ứng, thứ tự lượt) phải có hình riêng, nhìn là biết **ai làm gì lên ai**, không cần đọc chữ. Chữ nổi hiện tại giữ làm lớp phụ. Màn nhỏ nhất 568 × 320, không che thanh máu và biểu tượng mục tiêu của quái.
+- **Thứ tự và nhịp do Claude lo:** các sự kiện nối nhau sẽ chạy lần lượt (đòn → số máu → hiệu ứng kéo theo). Codex ghi thời lượng đề xuất cho từng hiệu ứng (ms), Claude xếp chuỗi.
+- **Cách giao:** như [`asset/bach-da-hieu-ung.md`](tran-thu/asset/bach-da-hieu-ung.md): mỗi hiệu ứng có mô tả hình, màu (mã hex), thời lượng, điểm bắt đầu và kết thúc (tay, đầu, chân, giữa thân), kèm ảnh mẫu. Có thể chia đợt, **làm đợt 1 trước**.
+
+**Đợt 1 · lan và nổ (chủ dự án nêu trực tiếp)**
+
+| Sự kiện | Hiện có | Cần thấy |
+|---|---|---|
+| Khu Lôi Quyết lan **Dấu Lôi** sang các địch khác | Vòng sáng tạm trên từng con | Sét chạy từ con mang Thương sang từng con, dấu đọng lại trên người |
+| **Dấu Lôi** bị kích (đòn sau chạm con mang dấu) | Chữ "Dấu Lôi" + tia sét thường | Dấu vỡ ra thành tia sét, khác tia sét thường |
+| **Ấn Lôi** nổ lan sang cả phe (25% sát thương) | Tia sét nhỏ + chữ ⚡ | Nổ ở con mang Ấn rồi lan, nhìn rõ con nào trúng |
+| Kim Lôi Giáp lan cả đội | Vòng sáng tạm | Giáp sét phủ lên từng đồng đội |
+| Nổ Ấn các hệ khác: Mộc (hút máu), Thủy (Chậm), Kim (Lộ sơ hở), Thổ (Khiên), Phong (Nhanh) | Chỉ chữ | Một hình riêng cho mỗi hệ, cùng khung với Ấn Lôi |
+| Gắn Ấn lên địch (+Ấn) | Chỉ chữ | Ấn hiện trên người, đọc được hệ |
+
+**Đợt 2 · trạng thái (hiện chỉ có chữ nổi)**
+
+Choáng · Chậm · Nhanh · Lộ sơ hở · Khiên tăng · Khiên vỡ · Hồi máu · Chặn hồi máu · Bị khiêu khích (con nào, bởi ai) · Miễn khống chế · Ẩn mình, hiện hình, giữ tàng hình · Chí mạng · Kết liễu · Hồi chiêu −1 · Thêm lượt (Tiềm Long) · Sĩ khí · Phản đòn (sát thương dội lại).
+
+**Đợt 3 · chiêu riêng còn thiếu**
+
+Huyết Luyện: đổi thế (đang có trống đỏ), Toái Cốt, Đoạt Mệnh, Mãnh Sư khiêu khích cả bầy · Lục Thiểm: trống +1 · Quái: Hắc Vụ, Thị Huyết, Nuốt, Đồng Sinh (nợ máu, trả nợ, đứt liên kết) · Bạch Dạ: xem lại nhịp tơ sau khi chủ dự án chơi thêm.
 
 ### 6. Bảng mô tả khi giữ nút chiêu · Gom
 
