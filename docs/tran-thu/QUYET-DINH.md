@@ -14,12 +14,14 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 | Thước đo giá trị bộ chiêu mỗi tướng (đo được, không cân theo cảm tính) | Đã đo lần đầu, [kết quả](do-luong/BO-CHIEU.md): HL > LT > VA. Bộ chiêu mới v1.2.0 cần đo lại sau khi chốt sức quái | Chat 21/12 |
 | Số lượt tồn tại của từng loại Khiên | Chờ thước đo bộ chiêu | Chat 21/12 |
 | Hiệu ứng đang đếm theo lượt người dùng chiêu (Kim Lôi Giáp, Sơ Hở…) | v1.2.0: Giáp, Thương đã đếm theo lượt người mang. Sơ Hở vẫn đếm theo lượt Vô Ảnh (đếm theo lượt quái thì hết trước khi VA kịp đánh); chờ chủ dự án xác nhận | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#lệch-so-với-sổ-việc) |
-| Sức quái sau bộ chiêu mới | Bot: 26/60 (v1.1.0) → 12/60 (v1.2.0); quái ×0,9 → 32/60. Đề xuất giảm sức quái khoảng ×0,9–0,95, giữ cơ chế HL | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#đo-bằng-bot) |
+| Sức quái sau bộ chiêu mới | Bot: 26/60 (v1.1.0) → 12/60 (v1.2.0); quái ×0,9 → 32/60. Chưa đổi; chờ chủ dự án chơi thử v1.2.0 | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#đo-bằng-bot) |
 
 ## Đã chốt
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Tên tạm Path of Infinity**, đổi khi có tên hay hơn. File APK đặt theo tên game (`path-of-infinity-<phiên bản>.apk`), không theo tên thư mục. Nguyên văn: "Từ giờ tạm gọi tên game là path of infinity, khi nào nghĩ ra tên hay hơn sẽ đổi sau, apk cũng đặt tên như vậy". | Chat với chủ dự án |
+| 21/12 | **Chưa đổi chỉ số quái** sau bộ chiêu mới; chủ dự án chơi thử v1.2.0 rồi cho ý kiến. Nguyên văn: "hiện tại chưa cần thay đổi chỉ số của mob, tôi chơi thử đã rồi cho ý kiến". | Chat với chủ dự án |
 | 21/12 | **Mô tả hai lớp**: dòng chính ngắn kèm số, thuật ngữ định nghĩa một lần trong bảng thuật ngữ bên dưới. Thay cách viết đầy đủ trong từng chiêu (quá dài trên điện thoại). Nguyên văn: "Đồng ý, viết lại theo kiểu hai lớp đi". | Chat với chủ dự án |
 | 21/12 | **Chữ mô tả trong game:** rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì về game. Nguyên văn: "các miêu tả skill cần rõ ràng, đầy đủ, trung tính, phải mặc định người đọc ko có thông tin gì, ko phải viết cho mình tôi đọc". | Chat với chủ dự án |
 | 21/12 | **Thanh chiêu chỉ có hình:** nút chiêu bỏ chữ bên dưới; tên hiện ở dòng hướng dẫn khi chọn, mô tả hiện khi giữ nút. Đánh thường dùng một biểu tượng chung cho mọi tướng; chiêu riêng có biểu tượng riêng tự nói chiêu làm gì. Vô Ảnh giữ biểu tượng hiện tại. Nguyên văn: "tôi nghĩ icon đánh thường cần giống nhau cho mọi tướng, nhìn icon là biết làm gì, còn skill 1 và 2 của tướng cần có icon và có cách hiển thị khác" · "A Là cách chuyên nghiệp nhất". | Chat với chủ dự án, [sổ việc Codex](../VIEC-CODEX.md) |

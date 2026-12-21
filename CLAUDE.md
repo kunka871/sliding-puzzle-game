@@ -42,7 +42,7 @@ Mỗi khi chốt một quyết định: sửa file thiết kế liên quan, thê
 
 ## Kỹ thuật
 
-- Build APK: `bash tools/build-apk.sh games/<tên>` → `dist/<tên>-<VNAME>.apk`. Cấu hình ở `games/<tên>/game.conf` (PKG, LABEL, VCODE, VNAME, BG).
+- Build APK: `bash tools/build-apk.sh games/<tên>` → `dist/<APK hoặc tên thư mục>-<VNAME>.apk` (Path of Infinity: `dist/path-of-infinity-<VNAME>.apk`). Cấu hình ở `games/<tên>/game.conf` (PKG, LABEL, VCODE, VNAME, BG, APK).
 - Keystore `release.keystore` **không bao giờ commit** (đã có trong .gitignore).
 - Kiểm thử: Playwright headless gọi thẳng hàm JS của trang (bot tự đánh, chụp màn hình). Bản chơi thử có nút ⚙ "Hộp cát" cho bot chạy hàng trăm trận.
 - Không đưa tên, email hay thông tin cá nhân của chủ dự án vào repo.

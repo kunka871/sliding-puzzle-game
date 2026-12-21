@@ -6,7 +6,7 @@
 set -e
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 GAME="$(cd "$1" && pwd)"; NAME="$(basename "$GAME")"
-source "$GAME/game.conf"   # PKG, LABEL, VCODE, VNAME, BG, ORIENT (mặc định portrait)
+source "$GAME/game.conf"   # PKG, LABEL, VCODE, VNAME, BG, ORIENT (mặc định portrait), APK (tên file, tùy chọn)
 AJAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 OUT="$ROOT/build/$NAME"; rm -rf "$OUT"; mkdir -p "$OUT"/{gen,classes,res/drawable,assets,src}
 
@@ -31,6 +31,7 @@ KS="${KEYSTORE:-$ROOT/release.keystore}"
 [ -f "$KS" ] || keytool -genkeypair -keystore "$KS" -storepass "${KS_PASS:-changeit}" -keypass "${KS_PASS:-changeit}" \
   -alias game -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Mobile Games" 2>/dev/null
 mkdir -p "$ROOT/dist"
+FILE="${APK:-$NAME}-$VNAME.apk"   # APK trong game.conf: tên file ra, mặc định theo thư mục
 apksigner sign --ks "$KS" --ks-pass "pass:${KS_PASS:-changeit}" --ks-key-alias game \
-  --out "$ROOT/dist/$NAME-$VNAME.apk" "$OUT/aligned.apk"
-apksigner verify "$ROOT/dist/$NAME-$VNAME.apk" && echo "OK -> dist/$NAME-$VNAME.apk ($(du -h "$ROOT/dist/$NAME-$VNAME.apk" | cut -f1))"
+  --out "$ROOT/dist/$FILE" "$OUT/aligned.apk"
+apksigner verify "$ROOT/dist/$FILE" && echo "OK -> dist/$FILE ($(du -h "$ROOT/dist/$FILE" | cut -f1))"

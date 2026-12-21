@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **Tên tạm Path of Infinity** · File APK đổi thành `path-of-infinity-<phiên bản>.apk` (khóa `APK` trong `game.conf`). Chưa đổi chỉ số quái, chờ chủ dự án chơi thử v1.2.0.
 - **Mô tả hai lớp** · Chốt và cài trong v1.2.0: dòng chính ngắn kèm số, bảng thuật ngữ dùng chung (mỗi thuật ngữ định nghĩa một lần). Kim Lôi Thần Khí từ khoảng 150 chữ còn khoảng 25 chữ ở dòng chính. [Giao diện](thiet-ke/GIAO-DIEN.md#4-biểu-tượng-chiêu-chốt-1512).
 - **v1.2.0 (67) · Bộ chiêu mới ba tướng** · Cài sổ việc Claude mục 1–5: VA ẩn thân có lựa chọn, LT Khu Lôi Quyết và trống theo hành động, xóa Lôi Thú, HL khiêu khích từng con và hai thế đảo nhau, giữ nút xem mô tả (thả tay vẫn mở), thanh chiêu chỉ có hình, viết lại mọi mô tả. Bot đội không đồ: 26/60 (v1.1.0) → 12/60; phần tụt do HL, chờ chốt chỉnh sức quái. Sửa theo review Codex ở PR #19. [Báo cáo](bao-cao/V1.2.0.md).
 - **Giao diện thanh chiêu** · Chốt nút chiêu chỉ có hình (tên hiện khi chọn, mô tả khi giữ nút), Đánh thường dùng một biểu tượng chung, chiêu riêng có biểu tượng tự nói chiêu làm gì. Chốt hình Khu Lôi Quyết (kiếm chỉ dẫn sét) và hai hình nút đổi thế Huyết Luyện. Chốt chuẩn viết mô tả: rõ ràng, đầy đủ, trung tính. Giao Codex mục 2 (biểu tượng), 4, 5 trong [sổ việc Codex](../VIEC-CODEX.md).
