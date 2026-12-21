@@ -52,3 +52,20 @@ Nhận xét của Claude:
 Chủ dự án bác đường giữa: "Nhưng ko có map nào chỉ có quái của 1 hệ, hơn nữa cũng chỉ khác tăng dmg ở chỗ là hiệu ứng, ko có giá trị lựa chọn".
 
 Claude đồng ý. Kết luận: hệ cố định trên tướng và quái chỉ tạo lựa chọn lúc chọn đội, không tạo lựa chọn trong trận. Hệ muốn có lựa chọn trong trận thì phải là trạng thái thay đổi được (ví dụ nhiễm hệ), mà hướng đó chủ dự án đã không ưng. Đề xuất: bỏ hệ như một cơ chế chung, chỉ giữ làm màu sắc, hình ảnh. Nội tại riêng của quái (như Địa Hỏa Long không nhận sát thương từ chiêu lửa) viết thẳng vào quái đó.
+
+Chủ dự án: "Từ từ, bỏ cuộc sớm thế, nghĩ kỹ xem". Claude nghĩ lại từ chỗ: lựa chọn trong trận cần thứ **thay đổi theo thời gian** và **nhìn thấy trước**. Game đã có sẵn hai thứ như vậy: ý định của quái (hiện trước đòn sắp đánh) và thanh lượt.
+
+### Hướng A · Phá chiêu theo hệ (Claude nghiêng về hướng này)
+
+- Hệ gắn vào **từng đòn**, không gắn vào con quái. Ý định của quái hiện cả hệ của đòn sắp đánh (ví dụ "Trảo 180 · Hỏa").
+- Trước khi quái ra đòn, đánh nó bằng hệ **khắc** hệ của đòn đó thì **phá chiêu**: đòn yếu đi hoặc mất hiệu ứng (Thủy dập đòn Hỏa).
+- Đánh nó bằng hệ **sinh** hệ của đòn đó thì **nuôi chiêu**: đòn mạnh lên. Phải né.
+- Trận lẫn nhiều hệ chính là chỗ có lựa chọn: lượt ít, nhiều đòn nguy hiểm sắp tới, phải chọn dập đòn nào, bằng ai, trước lượt quái nào; con nào đang nguy hiểm nhưng không ai khắc được thì phải dùng cách khác.
+- Tướng tank có thể đổi hệ của chính mình để khắc đòn đang nhắm vào mình.
+
+### Hướng B · Vòng tương sinh theo thứ tự hành động
+
+- Sân có một trạng thái chung: hành của hành động vừa xong (một biểu tượng duy nhất).
+- Hành động kế tiếp thuộc hành được sinh ra thì được thưởng (Mộc → Hỏa → Thổ → Kim → Thủy → Mộc). Hành khắc thì cắt vòng.
+- Đòn của quái cũng đổi hành của sân, nên phải tính theo thanh lượt.
+- Lựa chọn: đi theo vòng để lấy thưởng, hay cắt vòng để làm việc cần làm.
