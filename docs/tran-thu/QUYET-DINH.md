@@ -20,6 +20,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Hình Bạch Dạ:** áo trắng, tông đêm, tơ đỏ tươi là điểm nhấn duy nhất; gốc sợi chỉ đỏ Nguyệt Lão (bản tà). Tơ luồn ra từ nhẫn trên ngón tay, không dùng thanh điều khiển hay con rối. Biểu tượng Se Duyên (chỉ đỏ thắt nút), Thao Túng (tay đeo nhẫn, tơ kéo hình nhân), Thiên Hạ Đồng Mệnh (sen máu). Giao Codex mục 8. Nguyên văn: "Thao túng thì nên là sợi chỉ nối từ bàn tay luôn. Có thể là tay đeo nhẫn và sợi chỉ từ đó mà luồn ra, còn lại tôi đồng ý". | Chat với chủ dự án |
 | 21/12 | **Địa Hỏa Long Tốc 6 → 5** theo luật chẵn lẻ, 5 điểm Tốc bù vào Máu (2210 → 2260). Cài ở v1.2.2. Nguyên văn: "Đồng ý địa hoả long xuống tốc 5". | Chat với chủ dự án |
 | 21/12 | **Giữ luật chẵn lẻ Tốc** (phe mình chẵn, địch lẻ). Quái lệch luật đổi tạm: **Quỷ Nha 8 → 7, Lữ Khách 4 → 5, Thạch Tâm 2,5 → 3**; điểm Tốc chênh bù vào Máu (510 / 435 / 615 máu), Công giữ nguyên. Cài ở v1.2.1. Nguyên văn: "giữ luật chẵn lẻ" · "Quỷ nha xuống 7, lữ khách lên 5, Thạch lên 3, tạm thời là như thế" · "Nhớ bù stat cho chúng nó nhé". | Chat với chủ dự án |
 | 21/12 | **Tên tạm Path of Infinity**, đổi khi có tên hay hơn. File APK đặt theo tên game (`path-of-infinity-<phiên bản>.apk`), không theo tên thư mục. Nguyên văn: "Từ giờ tạm gọi tên game là path of infinity, khi nào nghĩ ra tên hay hơn sẽ đổi sau, apk cũng đặt tên như vậy". | Chat với chủ dự án |
