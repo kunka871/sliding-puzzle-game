@@ -20,6 +20,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Vô Ảnh · tàng hình có lựa chọn:** bỏ lượt khi tàng hình thì giữ tàng hình (tối đa 1 lần liền, giữ chí mạng lượt sau); đánh thường gây sát thương khi tàng hình giảm 1 lượt hồi Sát Cơ và Đoạt Mệnh. Không làm chiêu đẩy lùi lượt. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md). Nguyên văn: "Không làm chiêu đẩy lùi lượt, chúng ta thêm cái tôi nói và làm theo đề xuất của bạn, tuy nhiên giữ lại việc lượt sau vẫn chí mạng được". | Chat với chủ dự án |
 | 21/12 | **Giá trị tướng = cống hiến cho cả run về dài hạn**, đo bằng tỉ lệ thắng trọn run. Nguyên văn: "giá trị chúng ta cần cũng là khả năng cống hiến cho 1 run về dài hạn". | Chat với chủ dự án, [đo lường](do-luong/BO-CHIEU.md) |
 | 21/12 | **Quy ước lượt:** "N lượt" của một hiệu ứng mặc định là lượt của **đơn vị nhận hiệu ứng**. Ngoại lệ phải ghi rõ. Nguyên văn: "khi nói về lượt thì nên hiểu mặc định là lượt của chủ thể được nhận hiệu ứng". | Chat với chủ dự án |
 | 21/12 | **Khiên có hạn:** Khiên mất sau N lượt của người nhận, N tùy tính chất từng chiêu (chưa định số). Nguyên văn: "khiên mất sau N lượt tùy thuộc tính chất skill sẽ hợp lý hơn". | Chat với chủ dự án |
