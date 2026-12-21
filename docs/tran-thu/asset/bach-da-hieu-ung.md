@@ -1,6 +1,15 @@
 # Bạch Dạ · Bàn giao hướng hình ảnh và hiệu ứng tơ
 
-**Chủ dự án tạm giữ tạo hình thứ ba và để phần hoàn thiện hình ảnh làm sau.** Báo cáo này ghi lại kết quả thử mẫu của [mục 8](../../VIEC-CODEX.md). Các tệp PNG chưa được đưa vào game. Khi triển khai, Claude lấy luật từ [nháp Bạch Dạ](../nhap/BACH-DA-CHOT.md). Những thông số vẽ dưới đây chỉ dùng để thử hiệu ứng.
+**Chủ dự án tạm giữ tạo hình thứ ba và để phần hoàn thiện hình ảnh làm sau.** Báo cáo này ghi lại kết quả thử mẫu của [mục 8](../../VIEC-CODEX.md). Bốn PNG dùng thử đã có trong thư mục game trên nhánh `codex/bach-da-asset`. Khi triển khai, Claude lấy luật từ [nháp Bạch Dạ](../nhap/BACH-DA-CHOT.md). Những thông số vẽ dưới đây chỉ dùng để thử hiệu ứng.
+
+## Tệp dùng thử
+
+| Nhân vật | Se Duyên | Thao Túng | Thiên Hạ Đồng Mệnh |
+|---|---|---|---|
+| [bachda.png](../../../games/tran-thu/bachda.png) | [bachda_sd.png](../../../games/tran-thu/icons/bachda_sd.png) | [bachda_tt.png](../../../games/tran-thu/icons/bachda_tt.png) | [bachda_thdm.png](../../../games/tran-thu/icons/bachda_thdm.png) |
+| 533 × 800 | 160 × 160 | 160 × 160 | 160 × 160 |
+
+Đã thử căn chân dung bằng `51% 0%/480%` trên màn chọn đội. Chỉ áp dụng cho ảnh PNG khi tải thành công.
 
 ## Hướng hình ảnh sau khi xem mẫu
 
@@ -24,6 +33,10 @@ Mẫu ở khung 568 × 320 dùng tơ gốc nét liền đỏ `#FF264F` rộng 1,
 
 Claude lấy thứ tự gắn, danh sách đích, lượng truyền thực tế và thời điểm gỡ tơ từ trạng thái trận đấu. Chỉ phát hạt cho sự kiện truyền thực sự xảy ra. Thời lượng hoạt ảnh không quyết định thời hạn tơ hay thứ tự lượt. Những trường hợp đang bàn trong bản nháp vẫn để ngỏ.
 
-## Phạm vi đã thử
+## Hai cảnh mẫu trên sân 568 × 320
 
-Đã xem sáu cảnh độc lập trên Chromium ở 568 × 320, gồm gắn tơ, truyền sát thương, hồi máu, giật dây, một đồng minh liên kết với ba địch và liên kết toàn bộ địch. Mẫu sân dùng tạo hình thứ hai. Bản thứ ba đã xem riêng khi thu nhỏ. Khi tích hợp cần căn lại điểm phát theo nhẫn của bản thứ ba và thử với đội hình đông, số nổi chồng nhau và mục tiêu đang di chuyển. Chưa thử trong APK.
+![Hạt ngọc rơi theo tơ xuống đồng minh](bach-da-hoi-mau.png)
+
+![Sen đan bằng tơ nở úp trên đội hình địch](bach-da-sen-to.png)
+
+Đây là mẫu hiệu ứng độc lập với tạo hình thứ ba. Bản sao PR #45 tại `d09b901` đã tự nhận đủ bốn PNG trên Chromium, nhưng vẫn vẽ dây nối ngang. Chưa thử trên APK.
