@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
-- **Thang số** · Giữ số nhỏ, bỏ hướng ×10. Hiệu ứng lên Công và sát thương chỉ cộng thẳng hoặc nhân số nguyên; % chỉ trên Máu và Khiên. Lập [danh sách cần chốt](nhap/SO-NGUYEN.md).
+- **Thang số ×10** · Chốt nhân ×10 Máu, Công, Khiên, sát thương để giữ các cơ chế theo %; Tốc giữ nguyên. Trước đó cùng ngày đã cân nhắc giữ số nhỏ nguyên rồi bỏ, vì cộng thẳng làm gãy việc chiêu tăng theo Công. [Phương án](nhap/NHAN-10.md).
 
 ### 2026-12-20
 - **Dọn tài liệu** · Tách DESIGN.md thành tổng quan và sáu file chủ đề trong `thiet-ke/`, gắn nhãn [Chốt] / [Thử] / [Mở]. Phần lỗi thời chuyển vào `luu-tru/` (kèm bản chụp DESIGN.md cũ), bản nháp chờ duyệt vào `nhap/`, đo cân bằng vào `do-luong/`. Thêm [README](README.md) làm mục lục. Bãi đỗ gộp thành một bảng.
