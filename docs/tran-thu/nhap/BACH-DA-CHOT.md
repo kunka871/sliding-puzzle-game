@@ -32,3 +32,12 @@ Gộp danh sách của Claude với mục "Cần bàn" trong thiết kế của 
 ## Ghi chú kèm
 
 - Quái lệch luật chẵn lẻ đã đổi Tốc ở v1.2.1 (nhánh `claude/bo-chieu-v1.2`): Quỷ Nha 7, Lữ Khách 5, Thạch Tâm 3, điểm chênh bù vào Máu. Địa Hỏa Long Tốc 6 → 5 ở v1.2.2.
+
+## Boss chống khống chế (đang bàn)
+
+Chủ dự án bác đề xuất "boss chỉ kháng Thao Túng ở chiêu lớn": "Ko nên là kháng mỗi thao túng, nó hơi nghèo nàn về tư duy".
+
+Hướng Claude đề xuất lại: một luật chung cho **mọi khống chế** (Thao Túng, Khiêu khích, Choáng, Chậm…), không riêng Thao Túng.
+1. **Khống chế boss có giá (phản chế):** boss không miễn, nhưng mỗi boss có một phản ứng riêng khi bị khống chế, hiện trước trong bảng thông tin boss. Ví dụ Địa Hỏa Long bị Thao Túng thì đốt tơ, Bạch Dạ dính Thiêu Đốt; Ma Vũ Điểu bị Choáng thì lượt sau bay lên. Người chơi tự cân: khống chế có đáng cái giá không.
+2. **Ý Chí (chống khóa liên tục):** boss có thanh Ý Chí. Mỗi lần bị khống chế, lần sau yếu đi hoặc ngắn đi; hồi dần theo lượt boss. Tránh cảnh cả đội khóa boss suốt trận.
+3. **Cửa sổ khống chế:** boss chỉ bị khống chế trọn vẹn trong lúc bị hạ thế (ví dụ sau khi trụ đá đổ). Gắn khống chế với các câu đố có sẵn.
