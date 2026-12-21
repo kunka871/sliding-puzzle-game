@@ -6,7 +6,7 @@ Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]*
 
 - **Cơ chế quan trọng hơn con số; game là tổ hợp.** Cân bằng thì ưu tiên sửa cơ chế và cách các mảnh ghép với nhau; chỉnh số chỉ để tinh chỉnh. Chủ dự án tự cân số.
 - **Cân bằng cuốn chiếu** (16/12): làm đến đâu chỉnh đến đấy. Mỗi thay đổi chạy lại bot; con số ghi vào NHAT-KY để lần ngược được. Mốc cho nhân vật gốc: run thắng được nhưng không dễ.
-- **Số nhỏ, mọi thứ là số nguyên** (21/12). Hiệu ứng lên Công và sát thương chỉ cộng thẳng hoặc nhân số nguyên (×2, ×3); % chỉ dùng trên Máu và Khiên. Nội dung cũ đang chuyển theo [danh sách](../nhap/SO-NGUYEN.md).
+- **Thang ×10** (chốt 21/12): Máu, Công, Khiên, sát thương nhân 10 để các hiệu ứng % ra số mịn; Tốc giữ nguyên. Đang chuyển theo [phương án](../nhap/NHAN-10.md); bảng dưới vẫn là số cũ đến khi xong.
 - **Không đặt giới hạn cứng; để địch có cách phá.**
 - Quái dùng **chung bảng giá** với phe mình.
 - Mỗi chiêu có ngân sách riêng tiêu vào hiệu ứng theo bảng giá; combo không tính giá. [Mở] Bảng giá kỹ năng.
