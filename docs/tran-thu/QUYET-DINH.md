@@ -20,6 +20,8 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Lục Thiểm · dựng, lan, nổ:** Thần Khí lên địch gây 100% rồi đặt Thương; Chưởng Tâm Lôi vào con mang Thương làm dấu lan sang mọi địch; Lôi Kiếp kích nổ dấu. Sét phản từ Giáp tính cho người đeo. Xóa Lôi Thú. Cân bằng sao cho mỗi nước là nước đúng ở một tình huống hợp lý. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md). Nguyên văn: "Cần phải cân bằng, cho nó các lựa chọn đúng trong trường hợp hợp lý". | Chat với chủ dự án |
+| 21/12 | **Nguyên tắc lựa chọn:** mỗi tướng có nhiều lựa chọn trong lượt, lựa chọn nào cũng có sức nặng chiến thuật. Nguyên văn: "tôi cũng muốn mỗi tướng có nhiều lựa chọn trong turn của mình mà mỗi lựa chọn đều có sức nặng về chiến thuật". | Chat với chủ dự án |
 | 21/12 | **Vô Ảnh · tàng hình có lựa chọn:** bỏ lượt khi tàng hình thì giữ tàng hình (tối đa 1 lần liền, giữ chí mạng lượt sau); đánh thường gây sát thương khi tàng hình giảm 1 lượt hồi Sát Cơ và Đoạt Mệnh. Không làm chiêu đẩy lùi lượt. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md). Nguyên văn: "Không làm chiêu đẩy lùi lượt, chúng ta thêm cái tôi nói và làm theo đề xuất của bạn, tuy nhiên giữ lại việc lượt sau vẫn chí mạng được". | Chat với chủ dự án |
 | 21/12 | **Giá trị tướng = cống hiến cho cả run về dài hạn**, đo bằng tỉ lệ thắng trọn run. Nguyên văn: "giá trị chúng ta cần cũng là khả năng cống hiến cho 1 run về dài hạn". | Chat với chủ dự án, [đo lường](do-luong/BO-CHIEU.md) |
 | 21/12 | **Quy ước lượt:** "N lượt" của một hiệu ứng mặc định là lượt của **đơn vị nhận hiệu ứng**. Ngoại lệ phải ghi rõ. Nguyên văn: "khi nói về lượt thì nên hiểu mặc định là lượt của chủ thể được nhận hiệu ứng". | Chat với chủ dự án |
