@@ -6,6 +6,7 @@ Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xon
 |---|---|---|---|
 | 1 | Vô Ảnh: tàng hình có lựa chọn | Chờ làm | 21/12 |
 | 2 | Lục Thiểm: Khu Lôi Quyết, trống theo hành động | Chờ làm | 21/12 |
+| 3 | Huyết Luyện: khiêu khích có chọn lọc, hai thế đảo nhau | Chờ làm | 21/12 |
 
 ### 1. Vô Ảnh: tàng hình có lựa chọn
 
@@ -45,3 +46,19 @@ Bản chốt cuối ngày 21/12, thay bản "dựng, lan, nổ" cùng ngày. M�
 | Khu Lôi Quyết lan dấu | Từ 3 địch, đồng đội sắp ra nhiều đòn |
 | Khu Lôi Quyết lan Giáp | Cả đội sắp chịu đòn diện rộng hoặc bị dồn |
 | Lôi Kiếp | Địch còn đông, đủ 6 trống |
+
+### 3. Huyết Luyện: khiêu khích có chọn lọc, hai thế đảo nhau
+
+Mục tiêu: bỏ nút "Giữ thế" không làm gì; ×1,5 của thế Công có nghĩa thật; bảo vệ đồng đội chia cho cả đội thay vì một Khiêu khích che tất cả.
+
+| | Đánh thường | Toái Cốt |
+|---|---|---|
+| **Thế Thủ** | 100%, **khiêu khích con bị đánh** đến hết lượt kế của con đó. Không hút máu, không tích Chiến Ý theo sát thương gây ra | **Hút máu**, không thêm sát thương |
+| **Thế Công** | 150%, hút máu, tích Chiến Ý theo sát thương gây ra | **+50% sát thương**, không hút máu |
+
+- Hút máu và bùng nổ **đảo nhau** giữa hai thế (chủ ý của chủ dự án): thế Công hồi đều qua đánh thường, thế Thủ hồi một lần lớn qua Toái Cốt.
+- Thế Thủ **không còn khiêu khích toàn bộ**. Nhận sát thương ở thế Thủ (kể cả phần Khiên đỡ) vẫn tích Chiến Ý.
+- Bỏ nút "Giữ thế". Đổi thế vẫn miễn phí, mỗi lượt một lần.
+- Sửa mô tả nội tại Huyết Chiến cho khớp (hút máu theo thế và theo chiêu).
+- Xem lại Mãnh Sư Hộ Uyển: sau thay đổi là nguồn khiêu khích toàn bộ duy nhất.
+- Đo sau khi cài: game có thể khó hơn vì hai tướng máu giấy lộ nhiều hơn; chỉnh sức quái nếu cần. Đếm tỉ lệ bot chọn từng ô trong bảng trên theo loại trận.

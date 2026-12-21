@@ -16,6 +16,7 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 ### 1. Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo
 
 - **Vấn đề:** hiện chỉ có avatar nhỏ cho biết quái sắp đánh ai. Khi Huyết Luyện bật Khiêu khích, quái lẽ ra đánh Lục Thiểm sẽ quay sang đánh Huyết Luyện, nhưng người chơi không thấy rõ sự chuyển hướng này.
+- **Cập nhật 21/12:** Khiêu khích của Huyết Luyện sẽ thành **từng con** (đánh thường ở thế Thủ khiêu khích đúng con bị đánh, đến hết lượt kế của con đó). Cần biểu tượng cho biết con nào đang bị khiêu khích và còn bao lâu.
 - **Cần thể hiện:** quái **định** nhắm ai theo cách chọn mục tiêu của nó (Kết Liễu, Quấy Rối, Trả Đũa, Báo Thù…), và **thực tế** sẽ đánh ai vì Khiêu khích. Ví dụ: "định đánh Lục Thiểm → bị Huyết Luyện kéo".
 - **Ràng buộc:** màn hình ngang nhỏ nhất 568×320; không che thanh máu; đọc được trong một liếc mắt.
 - **Giao lại:** bản thiết kế cho cả hai trạng thái (bình thường và bị kéo), kèm ghi chú cho Claude cài.
