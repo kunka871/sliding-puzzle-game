@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **Bạch Dạ · tơ vĩnh viễn** · Tơ không tự hết hạn (thay 2 lượt). Bot: thắng Tinh anh thêm 0–6/100, chủ yếu Thao Túng sẵn hơn. Giao Codex đợt 1a mục 9: hiệu ứng cho mọi tình huống của tơ. Code ở v1.3.1 ([PR #45](https://github.com/kunka871/sliding-puzzle-game/pull/45)).
 - **Hiệu ứng cho mọi sự kiện** · Chủ dự án chơi thử v1.3.0: phải nghĩ nước đi nhiều, Bạch Dạ, Huyết Luyện, Lục Thiểm đều hay, nhưng hiệu ứng chưa đủ để nhìn ra chuyện gì xảy ra. Chốt mọi sự kiện phải có hình; giao Codex mục 9 trong [sổ việc Codex](../VIEC-CODEX.md).
 - **Bạch Dạ · Miễn khống chế** · Boss sắp tung chiêu 2 miễn mọi khống chế. Code Bạch Dạ ngay để chơi thử; các điểm còn bàn dùng mặc định tạm ghi trong [nháp](nhap/BACH-DA-CHOT.md#mặc-định-tạm-khi-code-v130-thử).
 - **Ấn nguyên tố (làm sau)** · Giữ Ấn, tích bằng bình sát thương theo hệ; hệ đến từ vật phẩm; quái kháng vật lý hoặc nguyên tố ~25%. Ghi vào [sổ việc Claude](../VIEC-CLAUDE.md) mục 6. [Nháp](nhap/AN-NGUYEN-TO.md).

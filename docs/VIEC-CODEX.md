@@ -118,7 +118,27 @@ Bộ chiêu: thiết kế của Codex ở [PR #34](https://github.com/kunka871/s
 - **Thứ tự và nhịp do Claude lo:** các sự kiện nối nhau sẽ chạy lần lượt (đòn → số máu → hiệu ứng kéo theo). Codex ghi thời lượng đề xuất cho từng hiệu ứng (ms), Claude xếp chuỗi.
 - **Cách giao:** như [`asset/bach-da-hieu-ung.md`](tran-thu/asset/bach-da-hieu-ung.md): mỗi hiệu ứng có mô tả hình, màu (mã hex), thời lượng, điểm bắt đầu và kết thúc (tay, đầu, chân, giữa thân), kèm ảnh mẫu. Có thể chia đợt, **làm đợt 1 trước**.
 
-**Đợt 1 · lan và nổ (chủ dự án nêu trực tiếp)**
+**Đợt 1a · Bạch Dạ: mọi tình huống của tơ, tơ rõ hơn** (chủ dự án: "Chốt tơ vĩnh viễn đi, nhân tiện ra lệnh codex làm asset rõ ràng các tình huống lên, tơ cũng rõ lên chút")
+
+Tơ hiện vẽ theo [`asset/bach-da-hieu-ung.md`](tran-thu/asset/bach-da-hieu-ung.md) nhưng chủ dự án thấy chưa rõ. **Từ v1.3.1 tơ không tự hết hạn.**
+
+| Tình huống | Luật | Cần thấy |
+|---|---|---|
+| Tơ đang nối | Tối đa 2 đầu (địch hoặc đồng minh), hai đầu nối nhau | Tơ **dày và sáng hơn**, đọc được ở 568 × 320 trên nền tối; nhìn là biết hai đầu nào nối nhau |
+| Sợi cũ và sợi mới | Nối người thứ ba thì sợi cũ nhất mất | Phân biệt ngay sợi nào sẽ mất, không cần mở bảng |
+| Gắn tơ (Se Duyên lên địch hoặc đồng minh) | Đòn hoặc hồi máu xong mới gắn | Tơ bay tới và thắt vào người |
+| Nối lại người đang có tơ | Sợi đó thành sợi mới, sợi kia giữ nguyên | Không có gì mất; sợi đó sáng lên |
+| Sợi thứ ba đẩy sợi cũ | Sợi cũ nhất mất | Sợi cũ đứt rõ ràng |
+| Truyền 30% | Một đầu mất máu thật, đầu kia nhận 30%: địch chịu sát thương, đồng minh hồi | Từ đâu sang đâu, sát thương hay hồi, bao nhiêu |
+| Khiên chặn | Đòn bị Khiên đỡ trọn thì không truyền | Thấy rõ là không truyền |
+| Thao Túng · lúc dùng | Chọn địch mang tơ và đích mới; tiêu sợi tơ đó | Tơ của con đó bị dùng hết, con đó mang dấu "bị điều khiển" |
+| Thao Túng · chờ tới lượt | Hành động kế của nó đổi sang đích mới | Nhìn sân là biết nó sẽ đánh ai thay vì ai |
+| Thao Túng · lúc nó ra đòn | | Thấy đòn này do Bạch Dạ điều khiển |
+| Miễn khống chế | Không Thao Túng được | Khác hẳn trạng thái bình thường |
+| Thiên Hạ Đồng Mệnh | Liên kết thêm, mất vào đầu lượt kế của Bạch Dạ | Phân biệt với tơ gốc; thấy lúc nó mất |
+| Tơ mất vì gục | Người mang gục hoặc Bạch Dạ gục | Tơ rơi hoặc đứt |
+
+**Đợt 1b · lan và nổ (chủ dự án nêu trực tiếp)**
 
 | Sự kiện | Hiện có | Cần thấy |
 |---|---|---|

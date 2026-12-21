@@ -11,7 +11,7 @@ Bản nháp ghi từng điểm chủ dự án chốt khi bàn chi tiết thiết
 | 3 | Chỉ số gốc | **Máu 25 điểm → 250 · Công 35 điểm → 50 · Tốc 40 điểm → 8** (đủ 100 điểm, Nhân tộc không thưởng). [Thử]: đo bot khi code xong, xem lại khi chốt giá Tốc. Lần đầu chốt Tốc 9 (270 / 40 / 9), rồi đổi về Tốc 8 để giữ luật chẵn lẻ; điểm Tốc dôi ra đổi sang Công. Muốn 50 Công cần 35 điểm, nên lấy thêm 2 điểm Máu (270 → 250); để nguyên Máu thì 5 điểm dôi không đủ lên bậc Công nào. | "Tôi muốn tốc 9, còn lại công 40 cũng dc" → "giữ luật chẵn lẻ, vậy thì cho nó tốc 8, đổi điểm về công" |
 | 4 | Luật chẵn lẻ Tốc | **Giữ**: phe mình Tốc chẵn, địch lẻ, đổi Tốc theo bước 2. | "Tôi phản đối, giữ luật chẵn lẻ" |
 | 5 | Hồi chiêu | **Thao Túng 4 lượt, Thiên Hạ Đồng Mệnh 4 lượt.** | "skill 1 hồi 4 turn, skill 2 hồi cũng 4 turn" |
-| 6 | Thời hạn tơ | **Tơ từ nội tại Se Duyên: 2 lượt. Liên kết mở rộng từ Thiên Hạ Đồng Mệnh: 1 lượt.** **Đếm theo lượt của Bạch Dạ** (tơ có hai đầu nên không áp quy ước "lượt của người nhận"); liên kết 1 lượt nghĩa là sống tới lượt kế tiếp của Bạch Dạ. | "thời gian tác dụng của sợi tơ nội tại là 2 turn, của chiêu 2 là 1 turn" · "Đếm theo lượt BD" |
+| 6 | Thời hạn tơ | ~~Tơ từ nội tại Se Duyên: 2 lượt.~~ **Sửa 21/12: tơ từ Se Duyên không tự hết hạn**; chỉ mất khi nối người thứ ba (sợi cũ nhất mất), bị Thao Túng dùng, người mang gục hoặc Bạch Dạ gục ("Chốt tơ vĩnh viễn đi, nhân tiện ra lệnh codex làm asset rõ ràng các tình huống lên, tơ cũng rõ lên chút"). **Liên kết mở rộng từ Thiên Hạ Đồng Mệnh: 1 lượt.** **Đếm theo lượt của Bạch Dạ** (tơ có hai đầu nên không áp quy ước "lượt của người nhận"); liên kết 1 lượt nghĩa là sống tới lượt kế tiếp của Bạch Dạ. | "thời gian tác dụng của sợi tơ nội tại là 2 turn, của chiêu 2 là 1 turn" · "Đếm theo lượt BD" |
 | 7 | Thao Túng không bắt quái tự đánh chính nó | Đích mới phải khác kẻ bị Thao Túng. | "ko thể bắt quái tự đánh chính nó, như vậy là mất dạy :))" |
 | 8 | Boss chống Thao Túng | Boss **được** có cách chống, nhưng phải hợp lý để người chơi không thấy bất công. Cách chống cụ thể còn bàn. | "boss có thể có cách chống thao túng, nhưng cần làm sao cho hợp lý để người chơi ko cảm thấy bất công" |
 
@@ -68,7 +68,7 @@ Chủ dự án cần chơi thử ngay ("code sẵn con bạch dạ chờ codex c
 | Bạch Dạ gục | Mất hết tơ và liên kết. Lệnh Thao Túng đã đặt vẫn chạy. |
 | Thiên Hạ Đồng Mệnh hai đầu đồng minh | Không dùng được (nút mờ). |
 | Hơn ba địch thì ai được nối thêm | Địch ban đầu, rồi thêm theo thứ tự ô. Người chơi chưa chọn. |
-| Nối lại người đang có tơ | Làm mới sợi đó (2 lượt) và thành sợi mới nhất. Đòn tạo sợi thứ hai không truyền ngay (tơ gắn sau đòn). |
+| Nối lại người đang có tơ | Sợi đó thành sợi mới nhất (tơ không tự hết hạn từ v1.3.1). Đòn tạo sợi thứ hai không truyền ngay (tơ gắn sau đòn). |
 | Sát thương truyền gặp Khiên bên nhận | Khiên đỡ trước. Không tích Chiến Ý, không kích Kim Lôi Thương, Giáp phản sét, Dấu Lôi, đốm gió, Địa chấn. Phá Khiên của Thôn Thiên bằng tơ vẫn cứu được tướng bị nuốt. |
 | Nguồn mất máu nào kích tơ | Đòn đánh, sét lan Ấn Lôi, Thiêu Đốt, Hắc Vụ, phần gánh của Đồng Sinh Giáp. Không tính Nợ, kết liễu, mất máu khi đứt Đồng Sinh. |
 | Đồng Sinh Giáp và tơ | Cả hai cùng chạy: phần gánh của Đồng Sinh là máu mất thật nên kích tơ của người gánh. |
