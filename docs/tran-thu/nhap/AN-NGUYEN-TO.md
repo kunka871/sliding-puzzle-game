@@ -1,6 +1,6 @@
-# Bỏ hệ thống Ấn · bản nháp
+# Ấn nguyên tố làm lại · bản nháp
 
-Chưa chốt chi tiết. Bàn xong thì sửa `thiet-ke/CHIEN-DAU.md` mục 4, chuyển phần cũ sang `luu-tru/THIET-KE-CU.md`, rồi Claude mới code.
+**Làm sau** (chủ dự án dặn "Cái này để làm sau, đừng quên nhé", 21/12). Lúc đầu bàn bỏ Ấn, cuối cùng chốt giữ Ấn và đổi cách tích. Chưa chốt chi tiết. Bàn xong thì sửa `thiet-ke/CHIEN-DAU.md` mục 4, chuyển phần cũ sang `luu-tru/THIET-KE-CU.md`, rồi Claude mới code.
 
 ## Đã chốt
 
@@ -8,6 +8,7 @@ Chưa chốt chi tiết. Bàn xong thì sửa `thiet-ke/CHIEN-DAU.md` mục 4, c
 |---|---|---|---|
 | 1 | Giữ Ấn, đổi cách tích | Bỏ "3 đòn cùng hệ trên một mục tiêu". Mỗi hệ một bình của đội; sát thương hệ đó đổ vào bình, đầy bình thì nhận bùa lợi (Ấn) của hệ, gắn vào đòn đánh. Khó tích hơn, thưởng giá trị hơn. | "thay vì 3 đòn 1 hệ thì đổi lại thành sát thương 1 hệ đủ fill 1 bình nguyên tố thì cho bùa lợi của nguyên tố đó" |
 | 2 | Nguồn sát thương có hệ | **Không gán hệ cho chiêu của tướng.** Hệ đến từ **vật phẩm**. Mỗi tướng chỉ dùng được vật phẩm của một số hệ hợp với nó (tránh trường hợp như Huyết Luyện hệ Thủy). | "Ko cần gán, chúng ta sẽ để item lo việc đó, và mỗi tướng sẽ tương thích với 1 số item mang nguyên tố nhất định thôi để tránh xảy ra việc như HL hệ thuỷ (ko phù hợp)" |
+| 3 | Kết hợp và kháng | **Cho kết hợp hết** (chưa xác nhận: bỏ giới hạn hệ theo tướng ở điểm 2, hay mọi tổ hợp tướng × hệ đều có hiệu ứng riêng). Có **một vật phẩm chuyển sát thương thường thành sát thương nguyên tố**. Quái có **kháng sát thương vật lý hoặc nguyên tố**, ảnh hưởng nhỏ, ví dụ 25%. Làm sau. | "Ko, cho kết hợp hết đi, sẽ có 1 item cho phép chuyển đổi sát thương thành sát thương nguyên tố, quái cũng nên có khắc chế sát thương vật lý hoặc sát thương nguyên tốt nhưng nên ảnh hưởng nhỏ thôi, ví dụ 25%. Cái này để làm sau, đừng quên nhé" |
 
 ## Hướng của chủ dự án (21/12)
 
@@ -115,7 +116,7 @@ Nhận xét của Claude:
 - Chưa sửa: chỉ Lục Thiểm gây sát thương có hệ (Lôi), nên thực tế chỉ bình Lôi đầy. Sáu bình kia không đầy, hệ vẫn vô dụng như trước.
 - Cần chốt thêm: dung tích bình; bùa lợi mạnh lên bao nhiêu khi khó tích hơn; quái có bình không; sát thương từ Ấn có đổ vào bình không (cũ: không, để Ấn không tự đẻ Ấn); lưu bình qua trận; hiện 7 bình trên màn hình nhỏ thế nào.
 
-### Bảng hệ hợp với từng tướng (đề xuất, chờ chốt)
+### Bảng hệ hợp với từng tướng (đề xuất, chủ dự án không chốt; xem điểm 3)
 
 | Tướng | Hệ hợp | Lý do |
 |---|---|---|
@@ -126,7 +127,7 @@ Nhận xét của Claude:
 
 Đủ 7 hệ, Phong dùng chung cho hai tướng.
 
-### Hiệu ứng riêng theo tướng (đang bàn)
+### Hiệu ứng riêng theo tướng (đề xuất hai lớp, chủ dự án không chốt; xem điểm 3)
 
 Chủ dự án: "Nếu chi tiết hơn thì có thể có hiệu ứng riêng nữa, nhưng khối lượng là khổng lồ vì quá nhiều tổ hợp".
 

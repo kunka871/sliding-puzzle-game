@@ -9,6 +9,7 @@ Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xon
 | 3 | Huyết Luyện: khiêu khích có chọn lọc, hai thế đảo nhau | Chờ làm | 21/12 |
 | 4 | Giữ nút chiêu để xem mô tả đầy đủ | Chờ làm | 21/12 |
 | 5 | Thanh chiêu chỉ có hình; viết lại mọi mô tả chiêu theo chuẩn mới | Chờ làm | 21/12 |
+| 6 | Ấn nguyên tố làm lại: tích bằng bình sát thương theo hệ, hệ đến từ vật phẩm, vật phẩm chuyển sát thương thành nguyên tố, quái kháng vật lý hoặc nguyên tố ~25%. [Nháp](tran-thu/nhap/AN-NGUYEN-TO.md) | **Làm sau** (chủ dự án dặn đừng quên) | 21/12 |
 
 ### 1. Vô Ảnh: tàng hình có lựa chọn
 
