@@ -10,6 +10,8 @@ Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xon
 | 4 | Giữ nút chiêu để xem mô tả đầy đủ | Chờ làm | 21/12 |
 | 5 | Thanh chiêu chỉ có hình; viết lại mọi mô tả chiêu theo chuẩn mới | Chờ làm | 21/12 |
 
+**Tiếp theo** · [Bạch Dạ, tướng thứ tư](tran-thu/thiet-ke/BACH-DA.md) đang chờ triển khai (mục 6).
+
 ### 1. Vô Ảnh: tàng hình có lựa chọn
 
 Mục tiêu: mỗi lượt đang hồi chiêu, VA có từ hai lựa chọn trở lên. Không thêm chiêu mới.
@@ -79,3 +81,7 @@ Mục tiêu: bỏ nút "Giữ thế" không làm gì; ×1,5 của thế Công c�
 - **Nút đổi thế Huyết Luyện** dùng hai hình theo thế sắp chuyển sang khi Codex giao (sổ Codex mục 5). Trước đó vẫn dùng hình hiện tại.
 - **Đánh thường** dùng một biểu tượng chung cho mọi tướng khi Codex giao (sổ Codex mục 4).
 - **Viết lại mọi mô tả chiêu, nội tại, trạng thái và trang bị** theo chuẩn chốt 21/12: rõ ràng, đầy đủ, trung tính, mặc định người đọc chưa biết gì về game. Cụ thể: mỗi mô tả nói chiêu làm gì, lên ai, tốn gì, kéo dài bao lâu (tính theo lượt của ai), tương tác đặc biệt; không dùng từ tắt hay tên gọi nội bộ; mỗi thuật ngữ riêng (Khiêu khích, Chiến Ý, Trống, Ấn…) có một câu giải thích ở nơi xuất hiện đầu tiên hoặc trong bảng thuật ngữ.
+
+### 6. Bạch Dạ · Tướng thứ tư
+
+Xem [thiết kế và tình huống kiểm tra](tran-thu/thiet-ke/BACH-DA.md). Bám theo phần [Chốt] ngày 21/12 khi triển khai Huyết Ti và ba kỹ năng. Các mục [Mở] cần bàn với chủ dự án. Kiểm tra riêng từng kiểu nối tơ, đổi mục tiêu hành động của quái và xử lý đòn diện rộng.

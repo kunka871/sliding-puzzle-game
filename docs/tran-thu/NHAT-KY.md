@@ -6,6 +6,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 
 ### 2026-12-21
 - **Giao diện thanh chiêu** · Chốt nút chiêu chỉ có hình (tên hiện khi chọn, mô tả khi giữ nút), Đánh thường dùng một biểu tượng chung, chiêu riêng có biểu tượng tự nói chiêu làm gì. Chốt hình Khu Lôi Quyết (kiếm chỉ dẫn sét) và hai hình nút đổi thế Huyết Luyện. Chốt chuẩn viết mô tả: rõ ràng, đầy đủ, trung tính. Giao Codex mục 2 (biểu tượng), 4, 5 trong [sổ việc Codex](../VIEC-CODEX.md).
+- **[Bạch Dạ](thiet-ke/BACH-DA.md)** · Chốt tướng thứ tư thuộc Nhân tộc, chỉ số 250 Máu, 30 Công, 10 Tốc và cơ chế Se Duyên, Thao Túng, Thiên Hạ Đồng Mệnh. Đã ghi vào [sổ việc Claude](../VIEC-CLAUDE.md). Chưa cài.
 - **Giao diện** · Giữ nút chiêu để xem mô tả đầy đủ. Chưa cài.
 - **Huyết Luyện** · Chốt khiêu khích có chọn lọc (đánh thường ở thế Thủ), hút máu và bùng nổ đảo nhau giữa hai thế, bỏ Giữ thế. Chưa cài.
 - **Lục Thiểm bản cuối** · Khu Lôi Quyết (thay Chưởng Tâm Lôi, 3 trống, lan dấu hoặc lan Giáp), Thần Khí lên địch gây 100%, trống +1 mỗi hành động, Lôi Kiếp giữ nguyên. Thay bản "dựng, lan, nổ" cùng ngày. Chưa cài.
