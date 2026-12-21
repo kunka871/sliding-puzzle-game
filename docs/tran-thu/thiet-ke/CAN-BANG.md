@@ -34,10 +34,10 @@ Theo code v1.1.0 (thang ×10, [phương án](../nhap/NHAN-10.md)). Máu quái ch
 | Mê Vụ Phong Linh | Linh | 52,5 / 22,5 / 25 | 525 | 30 | 5 |
 | Thạch Tâm (tinh anh) | Linh | 61,5 / 36 / 15 | 615 | 60 | 3 |
 | Mê Vụ Liệp Khuyển (tinh anh) | Yêu | 42,5 / 22,5 / 25 | 510 | 30 | 5 |
-| Địa Hỏa Long (miniboss) | Linh | 221 / 49 / 30 | 2210 | 80 | 6 |
+| Địa Hỏa Long (miniboss) | Linh | 226 / 49 / 25 | 2260 | 80 | 5 |
 | Ma Vũ Điểu (boss) | Yêu | đặt tay | 4050 | 100 | 5 |
 
-- **Tốc theo luật chẵn lẻ [Chốt 21/12, tạm]:** Quỷ Nha 8 → 7, Lữ Khách 4 → 5, Thạch Tâm 2,5 → 3. Điểm Tốc chênh bù vào Máu để giữ tổng điểm và giữ nguyên Công: Quỷ Nha +5 điểm (450 → 510 máu), Lữ Khách −5 (485 → 435), Thạch Tâm −2,5 (640 → 615). Địa Hỏa Long Tốc 6 vẫn chẵn, chờ chốt.
+- **Tốc theo luật chẵn lẻ [Chốt 21/12, tạm]:** Quỷ Nha 8 → 7, Lữ Khách 4 → 5, Thạch Tâm 2,5 → 3. Điểm Tốc chênh bù vào Máu để giữ tổng điểm và giữ nguyên Công: Quỷ Nha +5 điểm (450 → 510 máu), Lữ Khách −5 (485 → 435), Thạch Tâm −2,5 (640 → 615). Địa Hỏa Long 6 → 5, +5 điểm Máu (2210 → 2260), ở v1.2.2.
 
 ## 4. Run thử 10 tầng [Thử v1.0.2]
 

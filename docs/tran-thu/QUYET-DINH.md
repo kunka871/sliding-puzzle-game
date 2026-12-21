@@ -8,7 +8,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
-| Giá Tốc; Tiềm Long −0,5; Địa Hỏa Long Tốc 6 (chẵn) | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md), [Cân bằng](thiet-ke/CAN-BANG.md) |
+| Giá Tốc; Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md), [Cân bằng](thiet-ke/CAN-BANG.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
 | Thước đo giá trị bộ chiêu mỗi tướng (đo được, không cân theo cảm tính) | Đã đo lần đầu, [kết quả](do-luong/BO-CHIEU.md): HL > LT > VA. Bộ chiêu mới v1.2.0 cần đo lại sau khi chốt sức quái | Chat 21/12 |
@@ -20,6 +20,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Địa Hỏa Long Tốc 6 → 5** theo luật chẵn lẻ, 5 điểm Tốc bù vào Máu (2210 → 2260). Cài ở v1.2.2. Nguyên văn: "Đồng ý địa hoả long xuống tốc 5". | Chat với chủ dự án |
 | 21/12 | **Giữ luật chẵn lẻ Tốc** (phe mình chẵn, địch lẻ). Quái lệch luật đổi tạm: **Quỷ Nha 8 → 7, Lữ Khách 4 → 5, Thạch Tâm 2,5 → 3**; điểm Tốc chênh bù vào Máu (510 / 435 / 615 máu), Công giữ nguyên. Cài ở v1.2.1. Nguyên văn: "giữ luật chẵn lẻ" · "Quỷ nha xuống 7, lữ khách lên 5, Thạch lên 3, tạm thời là như thế" · "Nhớ bù stat cho chúng nó nhé". | Chat với chủ dự án |
 | 21/12 | **Tên tạm Path of Infinity**, đổi khi có tên hay hơn. File APK đặt theo tên game (`path-of-infinity-<phiên bản>.apk`), không theo tên thư mục. Nguyên văn: "Từ giờ tạm gọi tên game là path of infinity, khi nào nghĩ ra tên hay hơn sẽ đổi sau, apk cũng đặt tên như vậy". | Chat với chủ dự án |
 | 21/12 | **Chưa đổi chỉ số quái** sau bộ chiêu mới; chủ dự án chơi thử v1.2.0 rồi cho ý kiến. Nguyên văn: "hiện tại chưa cần thay đổi chỉ số của mob, tôi chơi thử đã rồi cho ý kiến". | Chat với chủ dự án |

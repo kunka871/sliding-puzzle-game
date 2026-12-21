@@ -440,7 +440,7 @@ function rollAim(id,r=Math.random()){
   return 'avenge';
 }
 const DRAKE={id:'drake',name:'Địa Hỏa Long',img:'drake.png',cp:'16% 17%/260%',el:'Hoả',aim:'balance',
-  ...baseStats('Linh',221,49,6),slot:1,h:.43,
+  ...baseStats('Linh',226,49,5),slot:1,h:.43,
   pas:{n:'Hỏa Long Cương Giáp',art:'icons/scales.png',d:'Không nhận sát thương Hỏa. Nhận đủ sát thương không hệ và Thủy; các hệ khác chỉ gây 50%.'},
   sk:{n:'Địa Nham Trảo',art:'icons/claw.png',d:'Đánh một tướng 150% Công, gắn 2 tầng Thiêu Đốt.'},
   sk2:{n:'Địa Hỏa Cuồng Triều',art:'icons/deluge.png',d:'Đánh cả đội 75% Công và kích nổ Thiêu Đốt trên mọi tướng. Lượt sau đánh thường.'}};
@@ -2853,7 +2853,7 @@ function showEnd(){
 }
 
 // ===== Run thử 10 trận, bản đồ, cài đặt, nhật ký (0.78, DESIGN mục 2) =====
-const VER='1.2.1';
+const VER='1.2.2';
 const SET=Object.assign({speed:1,volume:.65,shake:true,god:false,smoke:false},(()=>{try{return JSON.parse(localStorage.getItem('tt_set')||'{}')}catch(e){return {}}})());
 // WebView chỉ mở loa sau thao tác đầu tiên. Giải mã bản thu sấm một lần, dùng chung cho cả run.
 let soundBus=null;

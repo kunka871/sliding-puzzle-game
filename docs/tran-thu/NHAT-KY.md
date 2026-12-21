@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **v1.2.2 (69) · Địa Hỏa Long Tốc 5** · Theo luật chẵn lẻ; 5 điểm Tốc bù vào Máu (2210 → 2260).
 - **v1.2.1 (68) · Tốc quái theo luật chẵn lẻ** · Giữ luật phe mình chẵn, địch lẻ. Quỷ Nha 8 → 7, Lữ Khách 4 → 5, Thạch Tâm 2,5 → 3 (tạm); điểm chênh bù vào Máu: 450 → 510, 485 → 435, 640 → 615. [Cân bằng](thiet-ke/CAN-BANG.md). [Sổ chốt](QUYET-DINH.md).
 - **Tên tạm Path of Infinity** · File APK đổi thành `path-of-infinity-<phiên bản>.apk` (khóa `APK` trong `game.conf`). Chưa đổi chỉ số quái, chờ chủ dự án chơi thử v1.2.0.
 - **Mô tả hai lớp** · Chốt và cài trong v1.2.0: dòng chính ngắn kèm số, bảng thuật ngữ dùng chung (mỗi thuật ngữ định nghĩa một lần). Kim Lôi Thần Khí từ khoảng 150 chữ còn khoảng 25 chữ ở dòng chính. [Giao diện](thiet-ke/GIAO-DIEN.md#4-biểu-tượng-chiêu-chốt-1512).
