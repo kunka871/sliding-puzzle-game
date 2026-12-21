@@ -49,3 +49,5 @@ Claude làm rõ để chốt:
 - Miễn gì là tùy từng chiêu, ghi sẵn trong bảng thông tin boss. Nút khống chế bị miễn mờ đi kèm lý do.
 - Lựa chọn của người chơi: khống chế trước khi boss vào gồng, dùng loại khống chế không bị miễn, hoặc chuẩn bị đỡ chiêu.
 - Đề xuất thêm: **phá gồng**. Gây đủ sát thương trong lúc gồng thì chiêu yếu đi (giống ngưỡng trụ đá).
+
+Chốt (21/12): boss có trạng thái "sắp tung chiêu mạnh" (tên chưa chốt, không gọi là "gồng"), trong lúc đó miễn một số loại khống chế. **Tạm thời áp cho Địa Hỏa Long khi tung chiêu 2 (Địa Hỏa Cuồng Triều) và Ma Vũ Điểu khi tung chiêu 2 (Long Quyển Phong).** Phá gồng để sau. Nguyên văn: "Ko nên gọi là gồng mà gọi là gì đó, kiểu như sắp tung chiêu mạnh ấy, phá gồng thì để sau, tạm thời địa hoả long sẽ gồng khi tung chiêu 2, con chim kia cũng thế". Còn chốt: tên gọi, danh sách khống chế bị miễn.
