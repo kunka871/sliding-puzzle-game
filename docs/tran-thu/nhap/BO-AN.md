@@ -76,3 +76,5 @@ Ba nguồn hệ Claude đưa ra:
 1. **Bộ chiêu nhiều hệ:** mỗi tướng có 2–3 hệ trên các chiêu. Đội vẫn hổng, và bó tay thiết kế tướng.
 2. **Đồ cho hệ:** đồ đổi hệ đòn thường. Chọn đồ để phủ hệ thành lựa chọn của run. Trong trận vẫn có thể không có hệ cần.
 3. **Ngũ hành luân chuyển (Claude nghiêng về):** mỗi tướng mang một hành hiện tại, mỗi lần hành động chuyển sang hành kế tiếp theo vòng tương sinh (Mộc → Hỏa → Thổ → Kim → Thủy → Mộc). Hành lượt này và lượt sau hiện trên đầu tướng. Ai cũng có đủ 5 hành, chỉ khác lúc nào, nên bài toán thành **canh thời điểm trên thanh lượt**: tướng nào tới lượt mang đúng hành khắc đòn quái sắp đánh. Tướng riêng (như tank) có thể nhảy hành hoặc giữ hành.
+
+Chủ dự án: "Ý tưởng này ko wow lắm". Claude dừng đề cơ chế mới, hỏi lại cảm giác đích trước: "wow" là kiểu nào (lật ngược sức mạnh của địch, phản ứng dây chuyền, hay tự khám phá ra combo).
