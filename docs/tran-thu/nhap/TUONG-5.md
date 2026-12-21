@@ -62,3 +62,16 @@ Chủ dự án hỏi: "Có con gì thích ăn đòn ko nhỉ? Ý là có cơ ch�
 | Tắc kè hoa | Đổi màu theo môi trường | Ăn đòn hệ nào thì kháng hệ đó, đánh bằng hệ đó |
 
 Cơ chế chung: phản đòn; cộng dồn rồi tiêu; cứng dần theo hệ hoặc kẻ đánh; hồi máu theo số đòn; mỗi đòn tạo Khiên cho đồng đội; đánh dấu kẻ đánh cho đồng đội trả thù; học đòn vừa ăn rồi tung lại; tích đủ thì đổi dạng.
+
+## Hành vi quái có đủ để dựa vào không (đang bàn)
+
+Chủ dự án: "Tôi cảm giác hành vi của quái chưa đủ hay để tạo 1 con tướng hoàn toàn dựa vào hành vi phản đòn ấy".
+
+Claude đồng ý. Lý do:
+- Chỉ 4 tính cách thường, trong đó Trả Đũa và Báo Thù cùng là "nhớ kẻ vừa đánh". Mồi hai loại này gần như chỉ là "đánh con nào", đánh thường đã làm được.
+- Kết Liễu cần tank có % máu thấp nhất. Tank máu dày hiếm khi thấp nhất, muốn mồi phải tự hạ máu, gượng.
+- Boss có tính cách riêng (Truy Sát, Điều Tiết) và đánh một mình, nên bộ chiêu dễ chết đúng ở trận quan trọng nhất.
+- Mỗi loại quái có tính cách cố định. Người chơi học xong là hết bài, không đủ sâu cho run 30 trận.
+- Thiết kế quái mới sẽ bị trói theo tướng: con nào cũng phải mồi được.
+
+Đề xuất: giữ lõi "ăn đòn là có lời", nhưng tank phải có cách **tự chủ động nhận đòn** không phụ thuộc tính cách quái (ví dụ đỡ thay một đồng đội). Mồi theo tính cách quái chỉ là lớp thưởng thêm. Làm hành vi quái phong phú hơn là việc riêng, gắn với mở rộng run 30 trận.
