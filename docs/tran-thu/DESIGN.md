@@ -68,7 +68,7 @@ GDD trình bày cho người đọc (Claude Doc): https://claude.ai/artifact/2xP
 
 Mỗi mục có ghi chi tiết ở file chủ đề tương ứng. Các câu hỏi đang bàn ba bên nằm ở [sổ chốt](QUYET-DINH.md).
 
-- Thang số nhỏ hay nhân ×10; giá Tốc; bảng giá kỹ năng ([Cân bằng](thiet-ke/CAN-BANG.md)).
+- Chuyển nội dung cũ sang số nhỏ nguyên ([danh sách](nhap/SO-NGUYEN.md)); giá Tốc; bảng giá kỹ năng ([Cân bằng](thiet-ke/CAN-BANG.md)).
 - Nhân vật thứ tư trở đi; lên cấp (đề xuất 3 cấp, mỗi cấp chọn 1 trong 2 nâng cấp); con đường phát triển của từng tộc.
 - Vòng phần thưởng đầy đủ, vàng, cửa hàng, sự kiện, tuyển quân; đồ đặc biệt của Vô Ảnh ([Vật phẩm](thiet-ke/VAT-PHAM.md)).
 - Tinh anh thứ ba, miniboss và boss còn lại của chương 1 ([Quái](thiet-ke/QUAI.md)).

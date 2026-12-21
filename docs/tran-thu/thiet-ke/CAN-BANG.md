@@ -6,6 +6,7 @@ Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]*
 
 - **Cơ chế quan trọng hơn con số; game là tổ hợp.** Cân bằng thì ưu tiên sửa cơ chế và cách các mảnh ghép với nhau; chỉnh số chỉ để tinh chỉnh. Chủ dự án tự cân số.
 - **Cân bằng cuốn chiếu** (16/12): làm đến đâu chỉnh đến đấy. Mỗi thay đổi chạy lại bot; con số ghi vào NHAT-KY để lần ngược được. Mốc cho nhân vật gốc: run thắng được nhưng không dễ.
+- **Số nhỏ, mọi thứ là số nguyên** (21/12). Hiệu ứng lên Công và sát thương chỉ cộng thẳng hoặc nhân số nguyên (×2, ×3); % chỉ dùng trên Máu và Khiên. Nội dung cũ đang chuyển theo [danh sách](../nhap/SO-NGUYEN.md).
 - **Không đặt giới hạn cứng; để địch có cách phá.**
 - Quái dùng **chung bảng giá** với phe mình.
 - Mỗi chiêu có ngân sách riêng tiêu vào hiệu ứng theo bảng giá; combo không tính giá. [Mở] Bảng giá kỹ năng.
@@ -16,7 +17,7 @@ Một phần của [thiết kế hiện hành](../DESIGN.md). Nhãn: **[Chốt]*
 - Tính thưởng tộc trên điểm gốc: Công = phần nguyên của (điểm Công × 1,2 nếu Yêu/Linh) ÷ 7, lấy đúng một lần. Yêu nhân Máu ×1,2. Công từ trang bị và hiệu ứng cộng sau. Giữ bảng điểm trong bản lưu; không suy ngược ngân sách từ Công hiển thị.
 - **Quy đổi 0.103.0:** bốn lính và hai tinh anh chuyển 10% điểm Công sang Máu trước thưởng tộc.
 - Miniboss và boss dùng ngân sách lớn hơn: Địa Hỏa Long 300 điểm, Thôn Thiên 500 điểm.
-- [Mở] Thang số nhỏ hay nhân ×10; giá Tốc (10 hay 12 điểm cho 2 Tốc). Hai AI thống nhất Tốc đang rẻ ([kết luận đo](../do-luong/NGAN-SACH.md#kết-luận-hai-ai-đã-thống-nhất-2012-chưa-phải-quyết-định-của-chủ-dự-án)).
+- [Mở] Giá Tốc (10 hay 12 điểm cho 2 Tốc). Hai AI thống nhất Tốc đang rẻ ([kết luận đo](../do-luong/NGAN-SACH.md#kết-luận-hai-ai-đã-thống-nhất-2012-chưa-phải-quyết-định-của-chủ-dự-án)).
 
 ## 3. Chỉ số hiện hành
 

@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 
 ## Quyết định thiết kế
 
+### 2026-12-21
+- **Thang số** · Giữ số nhỏ, bỏ hướng ×10. Hiệu ứng lên Công và sát thương chỉ cộng thẳng hoặc nhân số nguyên; % chỉ trên Máu và Khiên. Lập [danh sách cần chốt](nhap/SO-NGUYEN.md).
+
 ### 2026-12-20
 - **Dọn tài liệu** · Tách DESIGN.md thành tổng quan và sáu file chủ đề trong `thiet-ke/`, gắn nhãn [Chốt] / [Thử] / [Mở]. Phần lỗi thời chuyển vào `luu-tru/` (kèm bản chụp DESIGN.md cũ), bản nháp chờ duyệt vào `nhap/`, đo cân bằng vào `do-luong/`. Thêm [README](README.md) làm mục lục. Bãi đỗ gộp thành một bảng.
 - **Trang bị 18/12** · Ghi đầy đủ ba loại vật phẩm, luật ô đồ, sáu trang bị chung, Hoán Cốt Đan và các chỉnh sửa 19/12 vào [Vật phẩm](thiet-ke/VAT-PHAM.md).
