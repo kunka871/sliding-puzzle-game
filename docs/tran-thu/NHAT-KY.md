@@ -5,6 +5,15 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **Giao diện** · Giữ nút chiêu để xem mô tả đầy đủ. Chưa cài.
+- **Huyết Luyện** · Chốt khiêu khích có chọn lọc (đánh thường ở thế Thủ), hút máu và bùng nổ đảo nhau giữa hai thế, bỏ Giữ thế. Chưa cài.
+- **Lục Thiểm bản cuối** · Khu Lôi Quyết (thay Chưởng Tâm Lôi, 3 trống, lan dấu hoặc lan Giáp), Thần Khí lên địch gây 100%, trống +1 mỗi hành động, Lôi Kiếp giữ nguyên. Thay bản "dựng, lan, nổ" cùng ngày. Chưa cài.
+- **Lục Thiểm** · Chốt hướng khắc chế đám đông: dựng Thương, Chưởng Tâm Lôi lan dấu, Lôi Kiếp kích nổ; sét phản từ Giáp tính cho người đeo; xóa Lôi Thú. Chốt nguyên tắc mỗi lựa chọn có sức nặng chiến thuật. Chưa cài, xem [sổ việc](../VIEC-CLAUDE.md).
+- **Vô Ảnh** · Chốt hướng nâng bằng cơ chế: tàng hình có lựa chọn (bỏ lượt giữ tàng hình, đánh thường khi tàng hình giảm hồi chiêu). Chưa cài. Mở [sổ việc của Claude](../VIEC-CLAUDE.md).
+- **Đo bộ chiêu** · Thêm bot tự tìm nước đi (`tools/budget/search`). Giá trị bộ chiêu quy ra điểm: VA ~30–35, LT ~77, HL trên 100; giá trị HL chủ yếu là giữ đồng đội sống. Chốt nguyên tắc đo theo cống hiến cho cả run. [Kết quả](do-luong/BO-CHIEU.md).
+- **Quy ước lượt và Khiên có hạn** · "N lượt" mặc định tính theo lượt của đơn vị nhận hiệu ứng. Khiên mất sau N lượt người nhận, N tùy chiêu. Mở thêm: thước đo bộ chiêu, cân lại Chiến Khôi. [Sổ chốt](QUYET-DINH.md).
+- **Tốc mốc 5** · Mọi đơn vị, cả quái, chỉ trả điểm cho phần Tốc chênh so với 5; điểm dư tạm đẩy sang Máu hoặc Công. Giá mỗi Tốc chênh còn mở. [Sổ chốt](QUYET-DINH.md).
+- **Sổ việc Codex** · Mở [VIEC-CODEX.md](../VIEC-CODEX.md), mục đầu: hiện rõ mục tiêu quái khi bị Khiêu khích kéo.
 - **v1.1.0 (66) · Thang ×10 trong code** · Máu, Công, Khiên, sát thương và số cộng thẳng nhân 10; Tốc, %, lượt, trống giữ nguyên. Chiến Ý trần 150. Run cũ tự chuyển thang. Bot: đội đeo đồ thắng nhiều hơn (98 → 118 / 300) vì hồi máu không còn mất phần lẻ; để chỉnh khi chuẩn hóa chỉ số. [Chi tiết](nhap/NHAN-10.md#kết-quả-trong-code-v110).
 - **Thang số ×10** · Chốt nhân ×10 Máu, Công, Khiên, sát thương để giữ các cơ chế theo %; Tốc giữ nguyên. Trước đó cùng ngày đã cân nhắc giữ số nhỏ nguyên rồi bỏ, vì cộng thẳng làm gãy việc chiêu tăng theo Công. [Phương án](nhap/NHAN-10.md).
 

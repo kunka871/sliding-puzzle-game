@@ -18,6 +18,8 @@ Mục lục cho người và AI. Mỗi loại thông tin chỉ có **một chỗ
 | [NHAT-KY.md](NHAT-KY.md) | Nhật ký theo ngày: quyết định và từng bản chơi thử | Mỗi lần chốt hoặc ra bản |
 | [KE-HOACH.md](KE-HOACH.md) | Tầm nhìn, giai đoạn, kho hạng mục | Khi đổi giai đoạn hoặc thứ tự việc |
 | [BAI-DO.md](BAI-DO.md) | Ý tưởng hay nhưng chưa làm, kèm lý do cất | Khi có ý tưởng ngoài phạm vi đang bàn |
+| [../VIEC-CLAUDE.md](../VIEC-CLAUDE.md) | Việc đã chốt, chờ Claude cài vào game | Khi chốt một thay đổi chưa làm ngay |
+| [../VIEC-CODEX.md](../VIEC-CODEX.md) | Sổ việc Claude giao Codex (giao diện, hình, âm thanh) | Khi bàn ra việc thuộc làn Codex |
 | [nhap/](nhap/) | Bản nháp **chờ duyệt**: lời dẫn trang bị, ý tưởng vật phẩm khiêu chiến | Khi đang bàn; chốt xong chuyển nội dung vào `thiet-ke/` |
 | [do-luong/](do-luong/) | Phương pháp đo cân bằng và số liệu bot | Khi chạy phép đo mới |
 | [art/](art/) | Ảnh gốc đã duyệt và prompt tạo ảnh | Khi chủ dự án duyệt ảnh mới |
