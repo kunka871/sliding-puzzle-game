@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-21
+- **Quy ước lượt và Khiên có hạn** · "N lượt" mặc định tính theo lượt của đơn vị nhận hiệu ứng. Khiên mất sau N lượt người nhận, N tùy chiêu. Mở thêm: thước đo bộ chiêu, cân lại Chiến Khôi. [Sổ chốt](QUYET-DINH.md).
 - **Tốc mốc 5** · Mọi đơn vị, cả quái, chỉ trả điểm cho phần Tốc chênh so với 5; điểm dư tạm đẩy sang Máu hoặc Công. Giá mỗi Tốc chênh còn mở. [Sổ chốt](QUYET-DINH.md).
 - **Sổ việc Codex** · Mở [VIEC-CODEX.md](../VIEC-CODEX.md), mục đầu: hiện rõ mục tiêu quái khi bị Khiêu khích kéo.
 - **Thang số ×10** · Chốt nhân ×10 Máu, Công, Khiên, sát thương để giữ các cơ chế theo %; Tốc giữ nguyên. Trước đó cùng ngày đã cân nhắc giữ số nhỏ nguyên rồi bỏ, vì cộng thẳng làm gãy việc chiêu tăng theo Công. [Phương án](nhap/NHAN-10.md).

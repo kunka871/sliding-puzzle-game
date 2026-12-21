@@ -11,10 +11,17 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 | Giá Tốc; Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
 
+| Thước đo giá trị bộ chiêu mỗi tướng (đo được, không cân theo cảm tính) | Đang bàn, ưu tiên cao nhất | Chat 21/12 |
+| Số lượt tồn tại của từng loại Khiên | Chờ thước đo bộ chiêu | Chat 21/12 |
+| Cân lại Huyết Quỷ Chiến Khôi | Chờ thước đo bộ chiêu | Chat 21/12 |
+| Hiệu ứng đang đếm theo lượt người dùng chiêu (Kim Lôi Giáp, Sơ Hở…) | Rà lại theo quy ước lượt | Chat 21/12 |
+
 ## Đã chốt
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 21/12 | **Quy ước lượt:** "N lượt" của một hiệu ứng mặc định là lượt của **đơn vị nhận hiệu ứng**. Ngoại lệ phải ghi rõ. Nguyên văn: "khi nói về lượt thì nên hiểu mặc định là lượt của chủ thể được nhận hiệu ứng". | Chat với chủ dự án |
+| 21/12 | **Khiên có hạn:** Khiên mất sau N lượt của người nhận, N tùy tính chất từng chiêu (chưa định số). Nguyên văn: "khiên mất sau N lượt tùy thuộc tính chất skill sẽ hợp lý hơn". | Chat với chủ dự án |
 | 21/12 | **Tốc mốc 5** cho mọi đơn vị, cả quái: chỉ tính điểm phần Tốc chênh so với 5. Trước mắt điểm dư đẩy sang Máu hoặc Công. Giá mỗi Tốc chênh chưa chốt. Nguyên văn: "Tôi đồng ý tốc 5 là mốc mặc định, trước mắt chỉ số dư thừa đẩy sang máu hoặc công". | Chat với chủ dự án |
 | 21/12 | Việc giao Codex ghi vào [sổ việc](../VIEC-CODEX.md); gom đủ rồi chủ dự án bảo Codex làm theo. | Chat với chủ dự án |
 | 21/12 | ×10 · Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 giữ nguyên, xem lại khi cân Tốc. | Chat với chủ dự án |
