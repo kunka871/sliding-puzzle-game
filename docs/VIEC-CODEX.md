@@ -11,11 +11,12 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 | # | Việc | Trạng thái | Ngày ghi |
 |---|---|---|---|
 | 1 | Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo | Gom | 21/12 |
-| 3 | Kiểm chéo v1.1.0 (thang ×10) theo [báo cáo](tran-thu/bao-cao/V1.1.0.md) | **Giao** | 21/12 |
+| 7 | Kiểm chéo v1.2.0 (bộ chiêu mới ba tướng) theo [báo cáo](https://github.com/kunka871/sliding-puzzle-game/blob/claude/bo-chieu-v1.2/docs/tran-thu/bao-cao/V1.2.0.md), bình luận vào [PR #31](https://github.com/kunka871/sliding-puzzle-game/pull/31) | **Giao** | 21/12 |
+| 3 | Kiểm chéo v1.1.0 (thang ×10) | **Xong** · [review ở PR #19](https://github.com/kunka871/sliding-puzzle-game/pull/19), Claude đã xử lý trong PR #31 | 21/12 |
 | 2 | Lục Thiểm: biểu tượng Khu Lôi Quyết (**Giao**), dấu lan và Giáp lan (Gom) | **Giao** một phần | 21/12 |
 | 4 | Biểu tượng Đánh thường dùng chung cho mọi tướng | **Giao** | 21/12 |
 | 5 | Huyết Luyện: hai biểu tượng cho nút đổi thế | **Giao** | 21/12 |
-| 6 | Bảng mô tả khi giữ nút chiêu | Gom | 21/12 |
+| 6 | Bảng mô tả khi giữ nút chiêu (bản tạm đã cài ở v1.2.0: thả tay vẫn mở, chạm ngoài đóng) | Gom | 21/12 |
 
 ## Luật chung cho thanh chiêu (chốt 21/12)
 
