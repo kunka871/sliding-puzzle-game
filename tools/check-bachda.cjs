@@ -35,6 +35,11 @@ const shots=process.argv[3]||'';
     await inside('#mbox button');await shot('1-chon-doi');
     await tap('#teamGo');
     assert.deepEqual(await ev('RUN.team'),['huyetluyen','voanh','bachda']);
+    // Hành trang lấy chân dung theo tướng trong đội, không theo vị trí.
+    await ev('loadout()');
+    assert.deepEqual(await ev("[...document.getElementById('gearPanel').firstElementChild.shadowRoot.querySelectorAll('.face')].map(x=>x.className)"),['face f-huyetluyen','face f-voanh','face f-bachda']);
+    await shot('6-hanh-trang');
+    await ev("document.getElementById('gearPanel').firstElementChild.shadowRoot.getElementById('exit').click()");
     await ev("RUN.map[0][0].k='linh';FIGHT=null");
     await tap('#map .ok');await p.waitForFunction(()=>!busy&&!!actor());
     // Cho Bạch Dạ tới lượt ngay.
@@ -77,6 +82,16 @@ const shots=process.argv[3]||'';
     assert.ok(await ev("showSkillTip('tt')"));
     assert.match(await ev("$('inspect').innerHTML"),/Huyết Ti/);
     await shot('5-mo-ta-thao-tung');
+    // Thử trang bị riêng khi đội không có Lục Thiểm: dùng đội mẫu, giữ đội của run.
+    await ev('practiceRelic()');
+    assert.deepEqual(await ev('heroes().map(h=>h.id)'),['huyetluyen','voanh','lucthiem']);
+    assert.deepEqual(await ev('TEAM.map(b=>b.id)'),['huyetluyen','voanh','bachda']);
+    // Chim bay khi chưa có trụ: Bạch Dạ chọn hồi máu thì hướng dẫn chạm lại đồng minh, không nhắc trụ.
+    await ev("FIGHT='bird';CUR=null;newGame();for(const f of foes())if(f.id==='mavu')f.air=true;S.rock=null;"+mine.replace(/heroes\(\)/g,'heroes()'));
+    if(await ev("heroes().some(h=>h.id==='bachda')")){
+      await ev("clearAim();pick('atk');tapUnit(heroes()[0].uid)");await p.waitForFunction(()=>!!forecast);
+      assert.match(await ev("$('log').textContent"),/Chạm lại .* để hồi máu/);
+    }
     assert.deepEqual(errors,[]);
     console.log('OK · Bạch Dạ: chọn đội, Se Duyên, Thao Túng, Thiên Hạ Đồng Mệnh');
   }finally{await browser.close()}

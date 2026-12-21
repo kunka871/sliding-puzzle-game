@@ -25,9 +25,10 @@ main{min-height:0;display:grid;grid-template-columns:40% minmax(0,1fr);gap:var(-
 .hero.active:after{left:100%;bottom:50%}
 .who{height:100%;width:53%;text-align:left;gap:3%}
 .face{width:42%;height:100%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,#000 70%,transparent);border-radius:.55em 0 0 .55em}
-.p0{background:url(../huyetluyen.png) 53% 4%/cover}
-.p1{background:url(../voanh.png) 91% 43%/auto 164%}
-.p2{background:url(../rokusen.png) 49% 38%/auto 154%}
+.f-huyetluyen{background:url(../huyetluyen.png) 53% 4%/cover}
+.f-voanh{background:url(../voanh.png) 91% 43%/auto 164%}
+.f-lucthiem{background:url(../rokusen.png) 49% 38%/auto 154%}
+.f-bachda{background:url(../bachda.png) 52% 2%/auto 260%}
 .who strong{font-size:.96em;white-space:nowrap}
 .hp{display:block;font-size:.79em;margin-top:.4em;color:#b8ecda}
 .hp:after{display:block;content:"";margin-top:.24em;border-radius:2px;height:3px;background:linear-gradient(90deg,#54d5ad var(--hp),#303945 var(--hp))}

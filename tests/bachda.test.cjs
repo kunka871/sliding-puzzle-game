@@ -168,3 +168,31 @@ test('Chọn đội · 3 trong 4 tướng, lưu theo run, đồ riêng của tư
   setTeam(undefined);assert.deepEqual(TEAM.map(b=>b.id),DEFAULT_TEAM);
   newRun();assert.deepEqual(RUN.team,DEFAULT_TEAM);
 `));
+
+test('Thử trang bị riêng khi đội không có Lục Thiểm · dùng đội mẫu, giữ đội của run',()=>run(`
+  CUR=null;FIGHT='relic';newGame();
+  assert.deepEqual(heroes().map(h=>h.id),['huyetluyen','voanh','lucthiem']);
+  assert.equal(heroes().find(h=>h.kiep).t,0);
+  assert.deepEqual(TEAM.map(b=>b.id),['huyetluyen','voanh','bachda']);
+`));
+
+test('Gương: đòn chia chừa 1 Khiên, Huyết Ti lấy nốt thì không kích Địa chấn; đòn chia phá Khiên thì kích một lần',()=>run(`
+  const st=mk(ELITES.find(e=>e.id==='thachtam'),'E');st.uid='u9';st.hp=st.max=1000;S.units.push(st);
+  va.gear=[MIRROR];
+  const keep=S.units.map(u=>[u,u.hp,u.sh]),reset=()=>keep.forEach(([u,hp,sh])=>{u.hp=hp;u.sh=sh});
+  // Đo phần Gương chia cho Thạch Tâm.
+  st.sh=1000;turn(va);await heroAct('atk',[a]);const share=1000-st.sh;reset();
+  assert.ok(share>0);
+  // Đòn chia chừa đúng 1 Khiên, tơ từ Giáp Trùng lấy nốt.
+  st.sh=share+1;bd.threads=[{uid:a.uid},{uid:st.uid}];
+  const hp0=heroes().map(h=>h.hp);
+  turn(va);await heroAct('atk',[a]);
+  assert.equal(st.sh,0);assert.ok(st.hp<1000);
+  assert.deepEqual(heroes().map(h=>h.hp),hp0,'không được Địa chấn');
+  // Đối chứng: đòn chia phá Khiên thì Địa chấn đánh cả đội đúng một lần.
+  reset();bd.threads=[];st.sh=share-1;
+  turn(va);await heroAct('atk',[a]);
+  const lost=heroes().map((h,i)=>hp0[i]-h.hp);
+  assert.ok(lost.every(x=>x>0),'Địa chấn phải đánh cả đội: '+lost);
+  assert.ok(lost.every(x=>x<=Math.ceil(st.dmg*0.45*1.3)),'chỉ một lần: '+lost);
+`));

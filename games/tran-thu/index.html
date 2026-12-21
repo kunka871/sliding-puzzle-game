@@ -966,7 +966,7 @@ function askDuelStart(){
   $('modal').style.display='flex';
   $('beginDuel').onclick=()=>{if(state!==S)return;closeM();busy=false;loop()};
 }
-function newGame(){forecast=inspected=null;const team=CUR?TEAM.filter(b=>!RUN.dead.includes(b.id)&&b.id!==CUR.recovery):TEAM;
+function newGame(){forecast=inspected=null;const team=CUR?TEAM.filter(b=>!RUN.dead.includes(b.id)&&b.id!==CUR.recovery):FIGHT==='relic'?DEFAULT_TEAM.map(id=>ROSTER.find(b=>b.id===id)):TEAM; // Thử trang bị riêng luôn dùng đội mẫu có Huyết Luyện và Lục Thiểm
   S={units:[...team.map(spawnHero),...buildEncounter().map(f=>mk(scaledEnemy(f,CUR?.floor||0),'E'))],turn:0,over:null,marks:{A:CUR&&RUN.carry?[...RUN.carry.marks]:[],E:[]},log:'Trận bắt đầu.'};document.body.classList.remove('onmap','onhome');if(!FAST)dbg('== Trận '+(CUR?'tầng '+(CUR.floor+1)+' ('+CUR.kind+')':'tự do')+': '+S.units.map(u=>u.sn||u.name).join(', ')+' | máu đội '+heroes().map(h=>h.hp+'/'+h.max).join(' '));armed=-1;S.units.forEach((u,i)=>u.uid='u'+i);
   // Mỗi trận giữ bản sao riêng. Đánh lại khôi phục tài nguyên đầu trận.
   refreshGear(S,true);
@@ -1410,8 +1410,8 @@ async function hit(src,tgt,move,aoe,o={}){
   }
   const first=hits[0];
   if(m&&first.d)await markFx(m,src,tgt,first.d,first.lost,first.had,o.toai);
-  for(const {target,had} of hits){
-    if(had&&target.sh===0&&!target.dead&&target.sk?.quake&&!locked(target))await quake(target);
+  for(const {target,broke} of hits){
+    if(broke&&target.sh===0&&!target.dead&&target.sk?.quake&&!locked(target))await quake(target);
   }
   // Huyết Luyện: thế Công hút máu bằng đòn thường, thế Thủ hút máu bằng Toái Cốt.
   if(src.ls&&!src.dead&&tgt.side!=='P'&&(src.id!=='huyetluyen'||(src.stance?!!o.toai:!o.toai))){
@@ -1469,7 +1469,7 @@ function strike(src,tgt,d,m,o,partner){
   if(src.el&&!o.nocount){tgt.elc[src.el]=(tgt.elc[src.el]||0)+1;if(tgt.elc[src.el]>=3){tgt.elc[src.el]=0;gainMark(src.side,src.el)}} // đủ 3 đòn cùng hệ: phe gây đòn nhận Ấn
   credit(src,tgt,before-tgt.hp,ab);
   rememberHit(o.reflect&&o.from?o.from:src,tgt,before-tgt.hp); // sét phản tính cho người đeo Giáp
-  return {target:tgt,d,ab,had,aeg,veil,lost:before-tgt.hp,partner,part};
+  return {target:tgt,d,ab,had,aeg,veil,lost:before-tgt.hp,partner,part,broke:had&&tgt.sh===0}; // phá Khiên bằng chính đòn này, chốt trước khi tơ truyền
 }
 function gainGuardCY(tgt,damage){
   if(tgt.id==='huyetluyen'&&tgt.stance&&tgt.hp>0&&damage>0)tgt.cy=Math.min(CY_MAX,(tgt.cy||0)+damage);
@@ -2910,8 +2910,9 @@ function controls(my,kit,btn){
     mode==='lk'?'Chạm lại Lôi Kiếp để đánh toàn bộ địch.':
     mode==='thdm'?'Chạm lại Thiên Hạ Đồng Mệnh để nối liên kết.':
     mode==='tt'?(aimNote||(!picks.length?'Chọn địch đang mang Huyết Ti.':forecast?'Chạm lại '+who(picks[1])+' để Thao Túng.':'Chọn đích mới cho '+who(picks[0])+'.')):
-    mode==='atk'&&h?.id==='bachda'&&!forecast?'Chọn địch để đánh, hoặc đồng minh để hồi máu.':mode?(forecast?'Chạm lại mục tiêu để thi triển.':mode==='ag'?'Chọn đồng minh để xem trước.':'Chọn địch để xem trước.'):'';
-  const rockTip=bird&&mode&&canUseMark(mode)?(forecast?'Chạm lại trụ để đánh.':'Chạm trụ để xem trước.'):bird&&!mode?(S.rock&&!pillarResult(S.rock)?'Chọn chiêu rồi chạm trụ. Ấn tùy chọn.':'Chờ lượt hoặc dùng chiêu hỗ trợ.'):'';
+    mode==='atk'&&h?.id==='bachda'&&!forecast?'Chọn địch để đánh, hoặc đồng minh để hồi máu.':mode==='atk'&&h?.id==='bachda'&&forecast&&picks[0]?.side==='A'?'Chạm lại '+who(picks[0])+' để hồi máu.':mode?(forecast?'Chạm lại mục tiêu để thi triển.':mode==='ag'?'Chọn đồng minh để xem trước.':'Chọn địch để xem trước.'):'';
+  const rockOk=S.rock&&!pillarResult(S.rock),allyPicked=picks.some(x=>x?.side==='A');
+  const rockTip=bird&&mode&&canUseMark(mode)&&rockOk&&!allyPicked?(forecast?'Chạm lại trụ để đánh.':'Chạm trụ để xem trước.'):bird&&!mode?(S.rock&&!pillarResult(S.rock)?'Chọn chiêu rồi chạm trụ. Ấn tùy chọn.':'Chờ lượt hoặc dùng chiêu hỗ trợ.'):'';
   const named=mode?skillName(mode):'';
   $('log').textContent=[[named,rockTip||message].filter(Boolean).join(' · '),mark?(mode&&!canUseMark(mode)?'Chiêu này không dùng Ấn.':'Ấn '+mark+' · '+MARKD[mark]):''].filter(Boolean).join(' ')||resource||S.log;
 }

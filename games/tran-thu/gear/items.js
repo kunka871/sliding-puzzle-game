@@ -45,7 +45,7 @@ function tile(id,action,selected,qty){
 function partyRow(p,i){
   const max=maxHp(i);
   const slots=p.dead?'Đã gục':[0,1,2].map(k=>tile(p.gear[k],'slot:'+i+':'+k,i===source&&p.gear[k]===item)).join('');
-  return '<div class="hero '+(p.dead?'down':i===hero?'active':'')+'"><button class="who" '+(p.dead?'disabled':'')+' data-do="hero:'+i+'" aria-pressed="'+(i===hero)+'"><i class="face p'+i+'"></i><span><strong>'+p.name+'</strong><span class="hp" style="--hp:'+100*p.hp/max+'%">'+p.hp+' / '+max+'</span></span></button><div class="slots">'+slots+'</div></div>';
+  return '<div class="hero '+(p.dead?'down':i===hero?'active':'')+'"><button class="who" '+(p.dead?'disabled':'')+' data-do="hero:'+i+'" aria-pressed="'+(i===hero)+'"><i class="face f-'+TEAM[i].id+'"></i><span><strong>'+p.name+'</strong><span class="hp" style="--hp:'+100*p.hp/max+'%">'+p.hp+' / '+max+'</span></span></button><div class="slots">'+slots+'</div></div>';
 }
 function describe(){
   const p=party[hero],own=hero===source;
@@ -75,9 +75,9 @@ function describe(){
     case 0:{
       const cap=maxHp(hero,own?p.gear.filter(x=>x!==0):p.gear.concat(0));
       return ['+50% hút máu. Cộng với Huyết Chiến trước khi làm tròn.','−30% máu tối đa. Tháo ra không hồi máu.',
-        own?'Tháo ra còn '+p.hp+'/'+cap+' máu.':'Đeo vào còn '+Math.min(p.hp,cap)+'/'+cap+' máu.'+(hero===0?' Tổng hút máu '+(lifeSteal(HL,p.gear.concat(GU))*100)+'% trước thưởng tộc Quỷ.':'')];
+        own?'Tháo ra còn '+p.hp+'/'+cap+' máu.':'Đeo vào còn '+Math.min(p.hp,cap)+'/'+cap+' máu.'+(TEAM[hero].id==='huyetluyen'?' Tổng hút máu '+(lifeSteal(HL,p.gear.concat(GU))*100)+'% trước thưởng tộc Quỷ.':'')];
     }
-    case 1:return ['Gây trên 120 sát thương trong lượt mình → cuối lượt nhận '+(hero===0?'72 Khiên (60 gốc + thưởng tộc Quỷ).':'60 Khiên.'),
+    case 1:return ['Gây trên 120 sát thương trong lượt mình → cuối lượt nhận '+(TEAM[hero].tribe==='Quỷ'?'72 Khiên (60 gốc + thưởng tộc Quỷ).':'60 Khiên.'),
       'Khiêu khích tới đầu lượt kế. Tàng hình được ưu tiên.',
       'Cộng mọi đích, kể cả Khiên địch. Bỏ qua trụ đá. Khiên cộng dồn đến khi vỡ.'];
     case 2:return ['Chia đều đòn đơn chủ động cho mọi địch hợp lệ. Xét kết liễu từng đích.',
