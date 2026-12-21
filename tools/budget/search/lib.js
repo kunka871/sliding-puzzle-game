@@ -7,11 +7,14 @@ SB.cands=function(st,u){
   const out=[],E=SB.E(st),A=SB.A(st);
   if(globalThis.NOSK===u.id){for(const t of E)out.push({flip:false,k:'atk',t:[t]});if(st.potions&&!potionBlock(st,u))out.push({flip:false,k:'potion',t:[u]});if(u.stance&&!u.swap)out.forEach(c=>c.flip=true);return out}
   const stances=KIT[u.id]?.some(it=>it.k==='bh')&&!unavailable(u,'bh')?[false,true]:[false];
+  const legacy=kitOf(u).some(it=>it.k==='hold');
   for(const flip of stances)for(const it of kitOf(u)){
     const k=it.k;if(k==='bh')continue;
     if(k!=='atk'&&u.cdk[k])continue;
     if(unavailable(u,k))continue;
     if(k==='lk'&&!E.length)continue;
+    // Bản cũ (còn nút Giữ thế): thế Thủ không được đánh thường. Chỉ dùng khi so A/B với bản trước v1.2.
+    if(legacy&&k==='atk'&&(flip?!u.stance:u.stance))continue;
     if(it.tg==='E'){
       for(const t of E)out.push({flip,k,t:[t]});
       // Khu Lôi Quyết còn dùng được lên đồng đội đang mang Giáp của chính Lục Thiểm.
