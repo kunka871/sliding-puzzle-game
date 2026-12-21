@@ -52,4 +52,26 @@ Claude làm rõ để chốt:
 
 Chốt (21/12): boss có trạng thái "sắp tung chiêu mạnh" (tên chưa chốt, không gọi là "gồng"), trong lúc đó miễn một số loại khống chế. **Tạm thời áp cho Địa Hỏa Long khi tung chiêu 2 (Địa Hỏa Cuồng Triều) và Ma Vũ Điểu khi tung chiêu 2 (Long Quyển Phong).** Phá gồng để sau. Nguyên văn: "Ko nên gọi là gồng mà gọi là gì đó, kiểu như sắp tung chiêu mạnh ấy, phá gồng thì để sau, tạm thời địa hoả long sẽ gồng khi tung chiêu 2, con chim kia cũng thế". Còn chốt: tên gọi, danh sách khống chế bị miễn.
 
-Tên tạm: **Miễn khống chế** ("Tạm gọi là miễn khống chế, sửa sau"). Còn chốt: danh sách khống chế bị miễn.
+Tên tạm: **Miễn khống chế** ("Tạm gọi là miễn khống chế, sửa sau").
+
+Chốt (21/12): **miễn mọi khống chế** (Thao Túng, Khiêu khích, Choáng, Chậm), cân đối lại sau. Nguyên văn: "Ko, miễn hết đi, chúng ta sẽ cân đối lại sau".
+
+## Mặc định tạm khi code (v1.3.0, [Thử])
+
+Chủ dự án cần chơi thử ngay ("code sẵn con bạch dạ chờ codex có asset thì lăp vào luôn, tôi cần chơi tuhwr"). Các điểm còn bàn ở trên được Claude chọn mặc định để code; chơi thử xong thì bàn lại từng điểm.
+
+| Điểm còn bàn | Mặc định trong v1.3.0 |
+|---|---|
+| Đích mới gục hoặc không hợp lệ (bay, Ẩn thân) trước lượt quái | Lệnh Thao Túng bỏ, quái chọn đích như thường. Lệnh chỉ sống tới hết lượt kế của quái. |
+| Thao Túng so với Khiêu khích, quái ghi nhớ | Thao Túng thắng Khiêu khích. Quái đánh đồng đội của nó thì không ai bị ghi nhớ (Trả Đũa, Báo Thù chỉ nhớ đòn từ phe kia). |
+| Hành động nào đổi được đích | Đánh thường, chiêu đơn (Đòn nặng, Trảo, Phong Nhận của Ma Vũ Điểu), Nuốt (chỉ sang tướng khác). Đòn diện rộng của Phong Linh đổi sang cả phe của đích mới. Vỏ sương của Giáp Trùng thành Khiên 20% máu tối đa cho riêng đích mới. Bay, bổ, choáng, tiêu hóa, Cuồng Triều, Long Quyển Phong: không đổi được. |
+| Bạch Dạ gục | Mất hết tơ và liên kết. Lệnh Thao Túng đã đặt vẫn chạy. |
+| Thiên Hạ Đồng Mệnh hai đầu đồng minh | Không dùng được (nút mờ). |
+| Hơn ba địch thì ai được nối thêm | Địch ban đầu, rồi thêm theo thứ tự ô. Người chơi chưa chọn. |
+| Nối lại người đang có tơ | Làm mới sợi đó (2 lượt) và thành sợi mới nhất. Đòn tạo sợi thứ hai không truyền ngay (tơ gắn sau đòn). |
+| Sát thương truyền gặp Khiên bên nhận | Khiên đỡ trước. Không tích Chiến Ý, không kích Kim Lôi Thương, Giáp phản sét, Dấu Lôi, đốm gió, Địa chấn. Phá Khiên của Thôn Thiên bằng tơ vẫn cứu được tướng bị nuốt. |
+| Nguồn mất máu nào kích tơ | Đòn đánh, sét lan Ấn Lôi, Thiêu Đốt, Hắc Vụ, phần gánh của Đồng Sinh Giáp. Không tính Nợ, kết liễu, mất máu khi đứt Đồng Sinh. |
+| Đồng Sinh Giáp và tơ | Cả hai cùng chạy: phần gánh của Đồng Sinh là máu mất thật nên kích tơ của người gánh. |
+| Vị trí | Hàng sau ô 3. |
+| Tên "Huyết Ti" | Giữ tạm. |
+
