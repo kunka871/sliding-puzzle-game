@@ -27,12 +27,12 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 3. **Mỗi chiêu riêng của tướng có biểu tượng riêng**, khác hẳn biểu tượng Đánh thường và các chiêu khác của chính tướng đó.
 4. **Kỹ thuật:** PNG nền trong suốt, 160 × 160 px, hình tròn đặt giữa (như các file trong `games/tran-thu/icons/`). Phải đọc được khi thu nhỏ còn 44 px, kích thước nút nhỏ nhất trên màn 568 × 320. Giữ phong cách các biểu tượng hiện có: vẽ tay kiểu tranh, nền tối, ánh sáng theo hệ (Lôi màu vàng, Huyết màu đỏ).
 5. **Vô Ảnh** giữ nguyên biểu tượng hiện tại (quyết định của chủ dự án).
-6. Mọi chữ mô tả trong game do Claude viết lại theo chuẩn: rõ ràng, đầy đủ, trung tính, viết cho người chưa biết gì về game.
+6. Mọi chữ mô tả trong game do Claude viết theo kiểu **hai lớp** (chốt 21/12): dòng chính ngắn kèm số thực tế; thuật ngữ in đậm, định nghĩa một lần trong bảng thuật ngữ bên dưới. Thiết kế bảng giữ nút (mục 6) phải chứa được cả hai lớp.
 
 ### 1. Hiện rõ mục tiêu thật của quái khi bị Khiêu khích kéo
 
 - **Vấn đề:** hiện chỉ có avatar nhỏ cho biết quái sắp đánh ai. Khi Huyết Luyện bật Khiêu khích, quái lẽ ra đánh Lục Thiểm sẽ quay sang đánh Huyết Luyện, nhưng người chơi không thấy rõ sự chuyển hướng này.
-- **Cập nhật 21/12:** Khiêu khích của Huyết Luyện sẽ thành **từng con** (đánh thường ở thế Thủ khiêu khích đúng con bị đánh, đến hết lượt kế của con đó). Cần biểu tượng cho biết con nào đang bị khiêu khích và còn bao lâu.
+- **Đã cài ở v1.2.0 ([PR #31](https://github.com/kunka871/sliding-puzzle-game/pull/31)):** Khiêu khích của Huyết Luyện là **từng con** (đánh thường ở thế Thủ khiêu khích đúng con bị đánh, đến hết lượt kế của con đó). Hiện game chỉ ghi chữ "怒 Khiêu khích" trên thanh máu con bị kéo; cần biểu tượng cho biết con nào đang bị khiêu khích, bởi ai, và còn bao lâu. Mãnh Sư Hộ Uyển vẫn khiêu khích mọi địch.
 - **Cần thể hiện:** quái **định** nhắm ai theo cách chọn mục tiêu của nó (Kết Liễu, Quấy Rối, Trả Đũa, Báo Thù…), và **thực tế** sẽ đánh ai vì Khiêu khích. Ví dụ: "định đánh Lục Thiểm → bị Huyết Luyện kéo".
 - **Ràng buộc:** màn hình ngang nhỏ nhất 568×320; không che thanh máu; đọc được trong một liếc mắt.
 - **Giao lại:** bản thiết kế cho cả hai trạng thái (bình thường và bị kéo), kèm ghi chú cho Claude cài.
@@ -47,10 +47,10 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 - **Phải khác:** biểu tượng Lôi Kiếp (sét từ trời đánh xuống), Kim Lôi Thần Khí (hình người khổng lồ bằng sét) và hình cũ (bàn tay xòe).
 - **Màu và phong cách:** sét vàng trên nền tối như các biểu tượng Lục Thiểm khác.
 
-**Dấu lan và Giáp lan · Gom** (chưa bàn hình cụ thể, chưa làm):
+**Dấu Lôi và Giáp lan · Gom** (chưa bàn hình cụ thể, chưa làm):
 
-- **Bối cảnh:** Chưởng Tâm Lôi đổi tên **Khu Lôi Quyết**: đánh con mang Thương thì mọi địch khác nhận dấu dùng một lần; dùng lên đồng đội mang Giáp thì Giáp lan cả đội ([sổ việc của Claude](VIEC-CLAUDE.md), mục 2).
-- **Cần:** biểu tượng chiêu mới thay hình bàn tay chưởng, mang ý "dẫn sét"; biểu tượng dấu dùng một lần trên đầu quái, phân biệt với Thương gốc; hiệu ứng lúc dấu lan và lúc Giáp lan.
+- **Đã cài ở v1.2.0:** Khu Lôi Quyết đánh con mang Thương thì mọi địch khác nhận **Dấu Lôi** (dùng một lần); dùng lên đồng đội mang Giáp thì cả đội nhận Kim Lôi Giáp. Hiện Dấu Lôi chỉ hiện chữ "ϟ Dấu" trên thanh máu, lúc lan chỉ có vòng sáng tạm.
+- **Cần:** biểu tượng Dấu Lôi trên quái, phân biệt với Kim Lôi Thương; hiệu ứng lúc dấu lan và lúc Giáp lan.
 - **Ràng buộc:** 568×320; không che thanh máu và biểu tượng mục tiêu của quái (mục 1).
 
 ### 4. Biểu tượng Đánh thường dùng chung cho mọi tướng · Giao
@@ -73,4 +73,4 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 
 ### 6. Bảng mô tả khi giữ nút chiêu · Gom
 
-- Đã có trong game (v1.2.0, chưa phát hành): giữ nút chiêu khoảng 0,4 giây thì hiện bảng mô tả ở bên trái, thả tay thì đóng. Kiểu dáng tạm mượn bảng thông tin tướng. Chưa bàn thiết kế lại.
+- Đã có trong game (v1.2.0, PR #31): giữ nút chiêu khoảng 0,4 giây thì hiện bảng mô tả ở bên trái. Thả tay bảng **vẫn mở** để đọc và cuộn; chạm ra ngoài hoặc nút × thì đóng. Nội dung hai lớp: dòng chính, rồi bảng thuật ngữ (gạch đứt phân cách). Kiểu dáng tạm mượn bảng thông tin tướng. Chưa bàn thiết kế lại.
