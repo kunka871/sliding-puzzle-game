@@ -69,3 +69,10 @@ Chủ dự án: "Từ từ, bỏ cuộc sớm thế, nghĩ kỹ xem". Claude ngh
 - Hành động kế tiếp thuộc hành được sinh ra thì được thưởng (Mộc → Hỏa → Thổ → Kim → Thủy → Mộc). Hành khắc thì cắt vòng.
 - Đòn của quái cũng đổi hành của sân, nên phải tính theo thanh lượt.
 - Lựa chọn: đi theo vòng để lấy thưởng, hay cắt vòng để làm việc cần làm.
+
+Chủ dự án hỏi: "Phá chiêu thì lấy đâu ra hệ tương khắc mà phá". Đội 3–4 tướng, mỗi tướng hệ cố định, thì nhiều đòn không ai khắc được.
+
+Ba nguồn hệ Claude đưa ra:
+1. **Bộ chiêu nhiều hệ:** mỗi tướng có 2–3 hệ trên các chiêu. Đội vẫn hổng, và bó tay thiết kế tướng.
+2. **Đồ cho hệ:** đồ đổi hệ đòn thường. Chọn đồ để phủ hệ thành lựa chọn của run. Trong trận vẫn có thể không có hệ cần.
+3. **Ngũ hành luân chuyển (Claude nghiêng về):** mỗi tướng mang một hành hiện tại, mỗi lần hành động chuyển sang hành kế tiếp theo vòng tương sinh (Mộc → Hỏa → Thổ → Kim → Thủy → Mộc). Hành lượt này và lượt sau hiện trên đầu tướng. Ai cũng có đủ 5 hành, chỉ khác lúc nào, nên bài toán thành **canh thời điểm trên thanh lượt**: tướng nào tới lượt mang đúng hành khắc đòn quái sắp đánh. Tướng riêng (như tank) có thể nhảy hành hoặc giữ hành.
