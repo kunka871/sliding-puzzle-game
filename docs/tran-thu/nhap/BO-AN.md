@@ -125,3 +125,12 @@ Nhận xét của Claude:
 | Bạch Dạ | Thủy, Mộc | Tơ mềm, ma mị, sinh khí |
 
 Đủ 7 hệ, Phong dùng chung cho hai tướng.
+
+### Hiệu ứng riêng theo tướng (đang bàn)
+
+Chủ dự án: "Nếu chi tiết hơn thì có thể có hiệu ứng riêng nữa, nhưng khối lượng là khổng lồ vì quá nhiều tổ hợp".
+
+Đề xuất của Claude để giữ khối lượng tăng tuyến tính, không bùng tổ hợp:
+- Lớp 1, làm trước: mỗi hệ một hiệu ứng chung (bảng Ấn cũ), dùng cho mọi tướng.
+- Lớp 2, làm sau khi lớp 1 chơi ổn: mỗi tướng chỉ có hiệu ứng riêng với **2 hệ hợp** của nó. 4 tướng thành 8 hiệu ứng riêng; mỗi tướng mới thêm 2.
+- Không làm hiệu ứng riêng cho từng món đồ ghép với từng tướng.
