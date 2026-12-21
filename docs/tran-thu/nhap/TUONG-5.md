@@ -10,8 +10,23 @@ Bản nháp. Chưa có tên, chưa chốt gì.
 
 Nguyên văn: "tôi muốn nó là 1 con tướng thể hiện được khả năng xử lý tình huống để cản sát thương cho đồng đội, tôi đang nghĩ về những minigame có thể có trong turn based giống như cái cột đá môi trường".
 
-## Các hướng Claude đề xuất (chờ bàn)
+## Các hướng Claude đề xuất lần 1 (chủ dự án không ưng)
 
 1. **Mai vỡ gọn:** đưa bài toán trụ đá vào chiêu của tướng. Mai đặt lên một đồng đội, có vạch vỡ. Đòn làm Mai vỡ mà phần dư nằm trong vạch thì vỡ gọn (không lọt sát thương, mảnh Mai phản lại kẻ đánh). Mai quá dày thì không vỡ, hết hạn thì phí. Mai quá mỏng thì lọt sát thương. Độ dày Mai đến từ các nguồn rời (máu tướng, đồ, cộng dồn) và đồng đội có thể đánh vào Mai để chỉnh, như đánh trụ đá.
 2. **Dựng vật cản:** dựng đá trước một đồng đội, đá tồn tại nhiều lượt, đỡ đòn đơn nhắm người sau nó, đòn lan đánh cả đá. Có thể đẩy đá vào địch, gây sát thương bằng máu đá còn lại. Bài toán là đặt đá ở đâu cho mấy lượt tới.
 3. **Chia giáp theo đòn báo trước** (ý gốc): có một kho giáp hữu hạn, chia lên đồng đội trước các đòn đã báo. Chỉ hay khi kho thiếu so với số đòn sắp tới; nếu đủ thì chỉ là phép trừ.
+
+Chủ dự án không ưng cả ba. Nguyên văn: "Các hướng bạn nói tôi đều ko ưng, làm sao để 1 con tank thú vị? Tôi nghĩ là cho nó quyền lựa chọn cách chơi, nhưng điều gì làm việc chơi 1 con tank có nhiều lựa chọn? Lúc đó phải xem tank có những tài nguyên gì và nên được sử dụng như thế nào".
+
+## Tài nguyên một tank có thể dùng (đang bàn)
+
+| # | Tài nguyên | Có từ đâu | Tiêu thế nào | Lựa chọn tạo ra | Tướng đã dùng |
+|---|---|---|---|---|---|
+| 1 | Máu của chính tank | Chỉ số, hồi máu | Hứng đòn thay; đổi máu lấy Khiên hay sát thương | Tiêu máu bây giờ hay giữ cho trận sau (máu mang qua trận) | HL (hút máu) |
+| 2 | Sự chú ý của địch | Khiêu khích, luật chọn đích của quái (Kết Liễu, Trả Đũa, Báo Thù…) | Kéo đòn về mình | Kéo con nào, chịu giá gì | HL (khiêu khích), BD (Thao Túng) |
+| 3 | Nhịp lượt (Tốc, thời điểm) | Tốc, chờ lượt | Hiệu ứng "tới lượt sau của tank" kéo dài theo Tốc | Chậm thì che lâu, nhanh thì nhiều hành động | Chưa ai |
+| 4 | Khiên | Chiêu, đồ | Đặt lên mình hoặc đồng đội | Đặt sớm (có thể phí) hay đặt muộn (có thể trễ) | HL (Chiến Khôi), LT (Giáp) |
+| 5 | Sát thương đã hứng | Bị đánh | Quy ra tài nguyên: phản đòn, nổ, hồi | Hứng thêm để tích hay tiêu ngay | HL (Chiến Ý ở thế Thủ) |
+| 6 | Chặn tại nguồn | Choáng, giảm Công, Chậm lên địch | Làm đòn yếu đi trước khi tới | Chặn con mạnh nhất hay con sắp đánh | Một phần (đồ, Ấn) |
+| 7 | Máu đồng đội | — | Chấp nhận để đồng đội ăn đòn | Ai được bỏ, ai phải giữ | Cả đội |
+| 8 | Tài nguyên của run | Thuốc, đồ, máu mang qua trận | Dùng trong trận hay để dành | Tiêu bây giờ hay để cho boss | Cả đội |
