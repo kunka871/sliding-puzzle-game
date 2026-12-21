@@ -6,6 +6,19 @@ Claude ghi việc vào đây khi bàn với chủ dự án. Khi đủ nhiều, c
 - Trạng thái: **Gom** (đang ghi, chưa làm) · **Giao** (Codex làm được) · **Xong** (ghi link PR).
 - Chưa rõ ý thì hỏi qua [phòng họp](PHONG-HOP.md), không tự đoán luật chơi.
 
+## Không cản luồng việc của Claude (chốt 21/12)
+
+Claude và chủ dự án đang làm song song (code game, bàn thiết kế, đo bot). Khi làm việc trong sổ này:
+
+1. **Chỉ sửa file thuộc việc được giao.** Asset để ở file mới (ví dụ `games/tran-thu/icons/<tên>.png`), bản thiết kế giao diện để ở `docs/tran-thu/asset/`. Không ghi đè file asset game đang dùng, trừ khi mục việc ghi rõ.
+2. **Không sửa** `games/tran-thu/index.html`, `game.conf`, `tests/`, `tools/`. Claude cài asset vào game.
+3. **Không sửa** sổ chốt (`QUYET-DINH.md`), nhật ký (`NHAT-KY.md`), `VIEC-CLAUDE.md`, `thiet-ke/`, `nhap/`, `bao-cao/`. Các file này Claude ghi theo lời chủ dự án.
+4. **Mỗi việc một nhánh `codex/<việc>` từ `main`, một PR riêng.** Không đẩy commit, không mở PR sửa thay lên nhánh `claude/*`. Kiểm chéo thì chỉ bình luận trên PR.
+5. **Không tự đổi luật chơi hay con số.** Có ý khác về cơ chế thì ghi vào bình luận PR, gắn chữ "đề xuất", không gắn [Chốt].
+6. **Tướng mới (như Bạch Dạ, [PR #34](https://github.com/kunka871/sliding-puzzle-game/pull/34)):** Codex viết hướng chung. Chi tiết và số do Claude bàn với chủ dự án trong `nhap/`. Trong lúc đang bàn, không sửa thêm PR đó; bàn xong Claude gộp vào thiết kế.
+7. Ảnh AI chỉ đưa vào repo khi chủ dự án đã duyệt.
+8. Làm xong một mục thì báo link PR trong bình luận; Claude đổi trạng thái trong sổ này.
+
 ## Danh sách
 
 | # | Việc | Trạng thái | Ngày ghi |
