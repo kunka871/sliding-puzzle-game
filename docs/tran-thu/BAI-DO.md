@@ -18,7 +18,7 @@
 | **Cameo cuối game:** con mèo của chủ dự án xuất hiện thoáng qua, như dấu ấn cá nhân | Làm khi viết phần kết câu chuyện | 14/12 |
 | **Sương che** (khi còn sống, đồng đội nhận ít hơn 30% sát thương) | Bỏ khỏi lính 1 cho đơn giản; dùng cho quái khác sau | 14/12 |
 | **Bầy quạ:** hiệu ứng bầy đàn cho quạ (đi đông thì mạnh hơn) | Lính 3 giữ đơn giản trước; thêm khi làm bản nâng cấp hoặc quái chương sau | 14/12 |
-| **Đồng hồ đếm lượt:** sống đến lượt 7 thì tích tụ đòn 300% vào 1 mục tiêu ngẫu nhiên | Bỏ khỏi golem (tinh anh chỉ 1 cơ chế); dùng cho miniboss, nên báo trước mục tiêu cho dễ đọc | 14/12 |
+| **Đồng hồ đếm lượt:** sống đến lượt 7 thì tích tụ đòn 300% vào 1 mục tiêu ngẫu nhiên | Bỏ khỏi golem (tinh anh chỉ 1 cơ chế); dùng cho miniboss, nên báo trước mục tiêu cho dễ đọc. **22/12: mở lại** trong [quái có cá tính](nhap/QUAI-CA-TINH.md) | 14/12 |
 | **Tương sinh** (vd Mộc sinh Hoả) | Ấn hệ đã cho combo đồng đội; chỉ mở lại nếu cần thêm chiều sâu khi có nhiều nhân vật | 14/12 |
 | **Quái Thanh tẩy theo nhịp** · cứ 2 lượt xoá 1 tầng hiệu ứng xấu và bộ đếm hệ trên mọi đồng đội. Khắc chế lối tích tầng; để dành cho quái sau. | Để dành | 14/12 |
 | **Hình tượng để dành cho Miniboss/Boss** · **vượn khổng lồ** (cảm hứng khí thế Sơn Nhạc Cự Viên, chỉ lấy tinh thần, tên và thiết kế phải riêng) và **bọ ngựa yêu** (càng đao, đỡ đòn). | Để dành | 14/12 |

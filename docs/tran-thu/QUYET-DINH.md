@@ -8,6 +8,9 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
+| Quái có cá tính: khung giải đòn, số quái mỗi trận, từng quái | **Đang bàn**, câu 1: khung chung hay mỗi quái một kiểu | [Nháp](nhap/QUAI-CA-TINH.md) |
+| Cân Bạch Dạ (hồi mạnh, trận kéo dài) | Chờ quái mới. Đề xuất: Se Duyên hồi 60%, đánh 150% Công | [Nháp](nhap/QUAI-CA-TINH.md#phụ-lục-số-đo-bot-2112) |
+| Vô Ảnh mờ nhạt | Nghi do Tiềm Long Giới Chỉ (Tốc 8 → 2,5). Chơi lại không đeo nhẫn rồi mới kết luận | Chat 22/12 |
 | Ấn nguyên tố làm lại: dung tích bình, mức bùa lợi, quái có bình không, lưu bình qua trận, hiện 7 bình; mức Cộng hưởng của Linh tộc | **Làm sau**, chủ dự án dặn đừng quên | [Nháp](nhap/AN-NGUYEN-TO.md) |
 | Giá Tốc; Thạch Tâm Tốc 2,5 và Tiềm Long −0,5 | Xem khi cân Tốc | [Phương án ×10](nhap/NHAN-10.md) |
 | Định giá sức mạnh: phương pháp đo, giá Tốc, giá Máu | Đang bàn | [PR #10](https://github.com/kunka871/sliding-puzzle-game/pull/10), [#11](https://github.com/kunka871/sliding-puzzle-game/pull/11), [#12](https://github.com/kunka871/sliding-puzzle-game/pull/12) |
@@ -20,6 +23,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 22/12 | **Quái có cá tính, đòn mạnh báo trước:** tăng áp lực từ phía quái bằng đòn mạnh có chỉ báo; người chơi giải bằng điều kiện trong luật trận (không minigame thao tác tay) để giảm hoặc hủy đòn. Không sửa quái để hợp riêng một tướng. Được làm lại màn, giảm số quái mỗi trận nếu tăng chất lượng, rồi tăng độ khó lại bằng cách thêm quái. Nguyên văn: "buff quái mạnh lên, nhưng buff theo kiểu cho chúng nó những đòn mạnh có chỉ báo, người chơi phải giải nó theo những cách khác nhau" · "có thể sẽ thiết kế màn chơi lại để mỗi con quái có cá tính hơn, ít quái đi cũng đc nếu nó tăng chất lượng game lên, sau đó lại tăng độ khó bằng cách thêm lại quái". | Chat sau khi chơi trọn run v1.3.1, [nháp](nhap/QUAI-CA-TINH.md) |
 | 21/12 | **Tơ Huyết Ti không tự hết hạn**: chỉ mất khi Bạch Dạ nối người thứ ba (sợi cũ nhất mất), bị Thao Túng dùng, người mang gục hoặc Bạch Dạ gục. Thay mốc 2 lượt. Liên kết Thiên Hạ Đồng Mệnh giữ 1 lượt. Codex làm hiệu ứng rõ cho mọi tình huống của tơ, tơ rõ hơn. Nguyên văn: "Chốt tơ vĩnh viễn đi, nhân tiện ra lệnh codex làm asset rõ ràng các tình huống lên, tơ cũng rõ lên chút". | Chat sau khi chơi v1.3.0, [nháp](nhap/BACH-DA-CHOT.md), [sổ việc Codex](../VIEC-CODEX.md) mục 9 đợt 1a |
 | 21/12 | **Mọi sự kiện trong trận phải có hiệu ứng hình**, Codex thiết kế, Claude cài và xếp nhịp. Đợt 1 là lan và nổ (Dấu Lôi, Ấn, Giáp lan). Nguyên văn: "Khi LT làm nổ ấn lan sang địch thì ko có hiệu ứng nên ko để ý, nói chung phải có hiệu ứng cho tất cả, bảo con codex làm đi". | Chat sau khi chơi v1.3.0, [sổ việc Codex](../VIEC-CODEX.md) mục 9 |
 | 21/12 | **Miễn khống chế miễn hết:** boss trong trạng thái Miễn khống chế (Địa Hỏa Long sắp Cuồng Triều, Ma Vũ Điểu sắp Long Quyển Phong) không bị Thao Túng, Khiêu khích, Choáng hay Chậm; cân đối lại sau. Code Bạch Dạ ngay với hình tạm, có asset của Codex thì lắp vào. Nguyên văn: "Ko, miễn hết đi, chúng ta sẽ cân đối lại sau, code sẵn con bạch dạ chờ codex có asset thì lăp vào luôn, tôi cần chơi tuhwr". | [Nháp](nhap/BACH-DA-CHOT.md) |
