@@ -4,6 +4,10 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 
 ## Quyết định thiết kế
 
+### 2026-12-22
+- **Quái có cá tính** · Chủ dự án chơi trọn run v1.3.1 (BD, HL, VA): trận kéo dài vì đội hồi nhiều mà giết chậm, Thao Túng thiếu đích vì quái ít chiêu ra hồn, Vô Ảnh mờ nhạt (nghi do Tiềm Long). Bot đo năm hướng (giảm hồi, đổi chỉ số quái, tăng sát thương hai phe, quái nổi giận dần, đổi hồi lấy sát thương cho BD), chưa chọn. Chốt hướng: quái có đòn mạnh báo trước, giải bằng điều kiện trong luật trận, có thể làm lại màn và giảm số quái. [Nháp](nhap/QUAI-CA-TINH.md).
+- **v1.3.1 (71)** · Hiệu ứng mục 9 của Codex (65/72 cảnh, chưa có dự báo 66–72), sửa review Codex (Huyết Ti truyền cả khi trả Nợ, Kết liễu, Đứt Đồng Sinh). [PR #45](https://github.com/kunka871/sliding-puzzle-game/pull/45).
+
 ### 2026-12-21
 - **Bạch Dạ · tơ vĩnh viễn** · Tơ không tự hết hạn (thay 2 lượt). Bot: thắng Tinh anh thêm 0–6/100, chủ yếu Thao Túng sẵn hơn. Giao Codex đợt 1a mục 9: hiệu ứng cho mọi tình huống của tơ. Code ở v1.3.1 ([PR #45](https://github.com/kunka871/sliding-puzzle-game/pull/45)).
 - **Hiệu ứng cho mọi sự kiện** · Chủ dự án chơi thử v1.3.0: phải nghĩ nước đi nhiều, Bạch Dạ, Huyết Luyện, Lục Thiểm đều hay, nhưng hiệu ứng chưa đủ để nhìn ra chuyện gì xảy ra. Chốt mọi sự kiện phải có hình; giao Codex mục 9 trong [sổ việc Codex](../VIEC-CODEX.md).

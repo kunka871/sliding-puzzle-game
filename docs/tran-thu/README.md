@@ -20,7 +20,7 @@ Mục lục cho người và AI. Mỗi loại thông tin chỉ có **một chỗ
 | [BAI-DO.md](BAI-DO.md) | Ý tưởng hay nhưng chưa làm, kèm lý do cất | Khi có ý tưởng ngoài phạm vi đang bàn |
 | [../VIEC-CLAUDE.md](../VIEC-CLAUDE.md) | Việc đã chốt, chờ Claude cài vào game | Khi chốt một thay đổi chưa làm ngay |
 | [../VIEC-CODEX.md](../VIEC-CODEX.md) | Sổ việc Claude giao Codex (giao diện, hình, âm thanh) | Khi bàn ra việc thuộc làn Codex |
-| [nhap/](nhap/) | Bản nháp **chờ duyệt**: lời dẫn trang bị, ý tưởng vật phẩm khiêu chiến | Khi đang bàn; chốt xong chuyển nội dung vào `thiet-ke/` |
+| [nhap/](nhap/) | Bản nháp **chờ duyệt**: lời dẫn trang bị, ý tưởng vật phẩm khiêu chiến, quái có cá tính | Khi đang bàn; chốt xong chuyển nội dung vào `thiet-ke/` |
 | [bao-cao/](bao-cao/) | Báo cáo thay đổi từng bản code, kèm nguyên nhân, cho Codex kiểm chéo | Khi gộp một bản code |
 | [do-luong/](do-luong/) | Phương pháp đo cân bằng và số liệu bot | Khi chạy phép đo mới |
 | [art/](art/) | Ảnh gốc đã duyệt và prompt tạo ảnh | Khi chủ dự án duyệt ảnh mới |
