@@ -66,7 +66,7 @@ Quái dùng **chung bảng giá** với phe mình. Ngân sách nháp: Lính ~60,
 
 ### Miniboss · Địa Hỏa Long / Infernal Drake [Thử 0.99.6]
 
-Linh tộc hệ Hỏa, dùng **Điều Tiết**. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Gặp ở nhánh tầng 5. Ngân sách 300 điểm (221 + 7 × 7 + 6 × 5). Khi thời điểm và Tốc bằng nhau, tướng đi trước rồng.
+Linh tộc hệ Hỏa, dùng **Điều Tiết**. Mạch địa hỏa ngầm sinh linh tính, hình thuồng luồng đứng hai chân. Gặp ở nhánh tầng 5. Ngân sách 300 điểm (226 + 7 × 7 + 5 × 5). Tốc 5 theo luật chẵn lẻ (trước 21/12 là Tốc 6, 2210 máu).
 
 | Tên | Quy tắc |
 |---|---|

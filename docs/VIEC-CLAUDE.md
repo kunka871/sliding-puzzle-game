@@ -1,14 +1,14 @@
 # Sổ việc của Claude
 
-Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xong thì ghi phiên bản và chuyển sang **Xong**. Việc giao Codex nằm ở [sổ việc Codex](VIEC-CODEX.md).
+Việc đã chốt nhưng chưa cài vào game. Claude làm theo thứ tự, xong thì ghi phiên bản và chuyển sang **Xong**. Báo cáo v1.2.0: [bao-cao/V1.2.0.md](tran-thu/bao-cao/V1.2.0.md). Việc giao Codex nằm ở [sổ việc Codex](VIEC-CODEX.md).
 
 | # | Việc | Trạng thái | Chốt ngày |
 |---|---|---|---|
-| 1 | Vô Ảnh: tàng hình có lựa chọn | Chờ làm | 21/12 |
-| 2 | Lục Thiểm: Khu Lôi Quyết, trống theo hành động | Chờ làm | 21/12 |
-| 3 | Huyết Luyện: khiêu khích có chọn lọc, hai thế đảo nhau | Chờ làm | 21/12 |
-| 4 | Giữ nút chiêu để xem mô tả đầy đủ | Chờ làm | 21/12 |
-| 5 | Thanh chiêu chỉ có hình; viết lại mọi mô tả chiêu theo chuẩn mới | Chờ làm | 21/12 |
+| 1 | Vô Ảnh: tàng hình có lựa chọn | Xong v1.2.0, chờ Codex kiểm | 21/12 |
+| 2 | Lục Thiểm: Khu Lôi Quyết, trống theo hành động | Xong v1.2.0, chờ Codex kiểm | 21/12 |
+| 3 | Huyết Luyện: khiêu khích có chọn lọc, hai thế đảo nhau | Xong v1.2.0, chờ Codex kiểm | 21/12 |
+| 4 | Giữ nút chiêu để xem mô tả đầy đủ | Xong v1.2.0, chờ Codex kiểm | 21/12 |
+| 5 | Thanh chiêu chỉ có hình; viết lại mọi mô tả chiêu theo chuẩn mới | Xong v1.2.0, chờ Codex kiểm | 21/12 |
 | 6 | Ấn nguyên tố làm lại: tích bằng bình sát thương theo hệ, hệ đến từ vật phẩm, vật phẩm chuyển sát thương thành nguyên tố, quái kháng vật lý hoặc nguyên tố ~25%. [Nháp](tran-thu/nhap/AN-NGUYEN-TO.md) | **Làm sau** (chủ dự án dặn đừng quên) | 21/12 |
 
 ### 1. Vô Ảnh: tàng hình có lựa chọn
@@ -69,7 +69,8 @@ Mục tiêu: bỏ nút "Giữ thế" không làm gì; ×1,5 của thế Công c�
 
 ### 4. Giữ nút chiêu để xem mô tả đầy đủ
 
-- Giữ một nút chiêu khoảng 0,4 giây thì hiện mô tả đầy đủ của chiêu đó; thả tay thì đóng. Chạm nhanh vẫn là chọn chiêu như cũ.
+- Giữ một nút chiêu khoảng 0,4 giây thì hiện mô tả đầy đủ của chiêu đó. Chạm nhanh vẫn là chọn chiêu như cũ.
+- Cài v1.2.0: thả tay bảng **vẫn mở** để đọc và cuộn (mô tả đầy đủ dài hơn khung); chạm ra ngoài hoặc nút × thì đóng, cú chạm đó không chọn chiêu.
 - Dùng được cả với chiêu đang hồi hoặc chưa đủ điều kiện (nút đang mờ).
 - Mô tả kèm số thực tế lúc đó (ví dụ sát thương Toái Cốt với Chiến Ý hiện tại, số trống), dùng lại phần tính số của bảng thông tin tướng.
 - Kiểu dáng tạm theo bảng thông tin tướng hiện có; Codex có thể thiết kế lại sau.

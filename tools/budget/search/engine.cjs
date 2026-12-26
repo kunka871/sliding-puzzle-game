@@ -78,17 +78,41 @@ function experiment(){
     record.heal+=h.hp-hp;
     record.shield+=(h.helmShield||0)-shield;
   }
+  // Đếm nước bot chọn theo loại trận (tiêu chí cân bằng: không nước nào gần 0% hay 100% ở mọi loại trận).
+  function moveLabel(u,c){
+    const t=c.t[0];
+    if(c.k==='potion')return 'Thuốc';
+    if(c.k==='wait')return u.id==='voanh'&&typeof canHoldVeil==='function'&&canHoldVeil(u)?'Chờ giữ ẩn':'Bỏ lượt';
+    if(u.id==='lucthiem'){
+      if(c.k==='ag')return c.t.length>1?'Thần Khí đôi':t.side==='A'?'Thần Khí · Giáp':'Thần Khí · Thương';
+      if(c.k==='pl')return t.side==='A'?'Khu Lôi · lan Giáp':t.spearBy===u?'Khu Lôi · lan Dấu':'Khu Lôi · đánh thẳng';
+      return c.k==='lk'?'Lôi Kiếp':'Đánh thường';
+    }
+    if(u.id==='huyetluyen')return (c.k==='tc'?'Toái Cốt':'Đánh thường')+' · '+((c.flip?!u.stance:u.stance)?'Thủ':'Công');
+    if(c.k==='atk')return u.stealth?'Đánh thường (ẩn)':'Đánh thường';
+    return SK[c.k]?.n||c.k;
+  }
+  function logMove(u,c){
+    const kind=CUR?.kind||'?',book=(globalThis.MOVELOG[kind]??={}),hero=(book[u.sn]??={});
+    const label=moveLabel(u,c);hero[label]=(hero[label]||0)+1;
+  }
   async function sbPlay(){
     const pol=SB.look(globalThis.SBH);
     while(!S.over&&S.turn<300){const u=nextActor();
       if(u.side==='A'){startHeroTurn(u);
-        if(u.hunt){await battleEngine(S,FAST).beginHunt(u);if(S.over||u.dead)continue}
         if(foes().some(f=>f.air)){const move=S.solution?.shift();await heroAct(move?.k||'wait',[S.rock]);continue}
         const s0=seed;seed=(s0^0x5bd1e995)>>>0;
         const c=await pol(S,u);
         seed=s0;
+        if(globalThis.MOVELOG)logMove(u,c);
         await SB.act(S,u,c);
-      }else{await enemyTurn(u);await endTurn(u)}}
+      }else{
+        if(globalThis.MOVELOG&&u.id==='mavu'&&plan(u,heroes()).k==='dive'){
+          const d=(globalThis.MOVELOG.dive??={blocked:0,broken:0,miss:0,cancel:0,nosol:0});
+          const r=pillarResult(S.rock);d[u.cancelled?'cancel':r==='blocked'?'blocked':r==='broken'?'broken':'miss']++;
+        }
+        if(globalThis.MOVELOG&&u.id==='mavu'&&u.air&&S.rock&&!S.solution?.length&&pillarResult(S.rock)!=='blocked')(globalThis.MOVELOG.dive??={}).nosol=(globalThis.MOVELOG.dive.nosol||0)+1;
+        await enemyTurn(u);await endTurn(u)}}
     return S.over;
   }
   const builds={
@@ -124,7 +148,9 @@ function experiment(){
           if(f===FLOORS-1)record.reach=1;
         }
         if(globalThis.DIFF)for(const f of foes()){f.hp=f.max=Math.round(f.max*globalThis.DIFF);f.dmg=Math.round(f.dmg*globalThis.DIFF)}
+        const boss=f===FLOORS-1&&foes()[0]?.id;
         const outcome=await (globalThis.SBH?sbPlay():botPlay(POL.smart));
+        if(boss&&globalThis.MOVELOG){const b=((globalThis.MOVELOG.boss??={})[boss]??={win:0,lose:0,turns:0});b[outcome==='win'?'win':'lose']++;b.turns+=S.turn}
         if(!outcome)throw Error('Vượt giới hạn lượt ở bản đồ '+(i+cfg.seed));
         if(outcome!=='win')break;
         if(f===FLOORS-1){
@@ -134,6 +160,7 @@ function experiment(){
           break;
         }
         runEnd(true);
+        if(globalThis.MOVELOG)(globalThis.MOVELOG.helm??=[]).push(RUN.carry?.team?.huyetluyen?.helmShield||0);
         // Không nhận đồ rơi. Cùng trang bị từ tầng đầu tới hết run.
         delete inventory(RUN).offer;
       }

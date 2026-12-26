@@ -66,6 +66,7 @@ test('Ngân sách gốc trước các hệ số và 4 tổ hợp trận thườn
   const units=[...stats.heroes,...stats.mobs,...stats.elites];
   for (const [i,u] of units.entries()) {
     const [hp,power,speed]=u.allocation;
+    // 21/12: Quỷ Nha, Lữ Khách, Thạch Tâm đổi Tốc theo luật chẵn lẻ, phần điểm chênh bù vào Máu.
     assert.equal(hp+power+speed,[100,100,100,100,100,100,100,112.5,90][i],u.id);
     assert.equal(speed,u.spd*5);
     assert.equal(u.hp,Math.round(hp*(u.tribe==='Yêu'?1.2:1)*stats.scale));

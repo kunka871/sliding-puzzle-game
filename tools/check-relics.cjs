@@ -18,7 +18,23 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
     await tap('#home button[onclick="openSettings()"]');
     await tap('button[onclick="practiceRelic()"]');
     await ev('SET.speed=3;S.marks.A=["Hoả"];render()');
-    assert.deepEqual(await ev('heroes().map(h=>h.gear||[])'),[[9,10],[],[7,8]]);
+    assert.deepEqual(await ev('heroes().map(h=>h.gear||[])'),[[9,10],[],[7]]);
+    // Giữ nút chiêu đang hồi (nút mờ) hiện mô tả, thả tay thì đóng và không chọn chiêu.
+    await ev('actor().cdk.ag=2;render()');
+    const box=await p.locator('#acts button[data-k="ag"]').boundingBox();
+    await p.mouse.move(box.x+box.width/2,box.y+box.height/2);await p.mouse.down();
+    await p.waitForTimeout(600);
+    assert.ok(await ev('!$("inspect").hidden&&/Kim Lôi Thần Khí/.test($("inspect").innerHTML)&&/Còn 2 lượt/.test($("inspect").innerHTML)'));
+    if(process.env.HOLD_SHOT)await p.screenshot({path:process.env.HOLD_SHOT});
+    await p.mouse.up();
+    // Thả tay: bảng vẫn mở để đọc và cuộn, chưa chọn chiêu.
+    assert.ok(await ev('!$("inspect").hidden&&!mode'));
+    assert.ok(await ev('(s=>s.scrollHeight>=s.clientHeight)($("inspect").querySelector("section"))'));
+    // Chạm ra ngoài: chỉ đóng bảng, cú chạm không chọn chiêu nào.
+    await p.waitForTimeout(450);
+    await tap('#acts button[data-k="atk"]');
+    assert.ok(await ev('$("inspect").hidden&&!mode'));
+    await ev('actor().cdk.ag=0;render()');
     for(const [width,height] of [[480,320],[568,320],[1920,540],[826,402]]){
       await p.setViewportSize({width,height});
       await ev('resize()');
@@ -29,19 +45,17 @@ const root=process.argv[2]||path.join(__dirname,'../games/tran-thu');
       }).map(el=>el.outerHTML.slice(0,120)));
       assert.deepEqual(clipped,[],width+'×'+height);
     }
-    await skill('thu');await tap('#h_u5 .bar');await tap('#h_u5 .bar');
-    assert.ok(await ev('actor().hunt===foes()[2]&&S.turn===0&&spr(actor())===IMG.loithu&&IMG.loithu.naturalWidth'));
     if(process.env.RELIC_SHOT)await p.screenshot({path:process.env.RELIC_SHOT});
     await skill('ag');await tap('#h_u0 .bar');await tap('#h_u4 .bar');
-    assert.ok(await ev('forecast.after.units[2].drum===4&&actor().drum===6'));
+    assert.ok(await ev('forecast.after.units[2].drum===6&&actor().drum===6&&forecast.after.units[4].hp<foes()[1].hp'));
     await tap('#h_u4 .bar');
     await p.waitForFunction(()=>S.turn>0&&!busy);
     assert.ok(await ev('heroes()[0].aeg===heroes()[2]&&foes()[1].spearBy===heroes()[2]'));
     await ev('practiceRelic();for(const x of foes()){x.hp=x.max=2000;x.sh=0;x.veil=false}render()');
     await skill('lk');await p.waitForFunction(()=>!!forecast);
     await skill('lk');await p.waitForFunction(()=>S.turn>0);
-    assert.ok(await ev('foes().every(f=>f.hp===1860)&&heroes()[2].drum===0'));
+    assert.ok(await ev('foes().every(f=>f.hp===1860)&&heroes()[2].drum===1'));
     assert.deepEqual(errors,[]);
-    console.log('OK · Bốn cỡ màn hình, hóa thú, Giáp và Thương, sáu đợt sét');
+    console.log('OK · Giữ xem chiêu (thả tay vẫn mở, chạm ngoài đóng), bốn cỡ màn hình, Giáp và Thương, sáu đợt sét');
   }finally{await browser.close()}
 })();

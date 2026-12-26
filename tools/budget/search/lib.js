@@ -7,19 +7,26 @@ SB.cands=function(st,u){
   const out=[],E=SB.E(st),A=SB.A(st);
   if(globalThis.NOSK===u.id){for(const t of E)out.push({flip:false,k:'atk',t:[t]});if(st.potions&&!potionBlock(st,u))out.push({flip:false,k:'potion',t:[u]});if(u.stance&&!u.swap)out.forEach(c=>c.flip=true);return out}
   const stances=KIT[u.id]?.some(it=>it.k==='bh')&&!unavailable(u,'bh')?[false,true]:[false];
+  const legacy=kitOf(u).some(it=>it.k==='hold');
   for(const flip of stances)for(const it of kitOf(u)){
-    const k=it.k;if(k==='bh'||k==='thu')continue;
-    if(k!=='atk'&&k!=='hold'&&u.cdk[k])continue;
+    const k=it.k;if(k==='bh')continue;
+    if(k!=='atk'&&u.cdk[k])continue;
     if(unavailable(u,k))continue;
     if(k==='lk'&&!E.length)continue;
-    if(k==='hold'&&!(flip?!u.stance:u.stance))continue; // giữ thế chỉ có nghĩa ở thế Thủ
-    if(it.tg==='E')for(const t of E)out.push({flip,k,t:[t]});
-    else if(it.tg==='A'){
+    // Bản cũ (còn nút Giữ thế): thế Thủ không được đánh thường. Chỉ dùng khi so A/B với bản trước v1.2.
+    if(legacy&&k==='atk'&&(flip?!u.stance:u.stance))continue;
+    if(it.tg==='E'){
+      for(const t of E)out.push({flip,k,t:[t]});
+      // Khu Lôi Quyết còn dùng được lên đồng đội đang mang Giáp của chính Lục Thiểm.
+      if(k==='pl')for(const a of A)if(a.aeg===u)out.push({flip,k,t:[a]});
+    }else if(it.tg==='A'){
       const paired=hasGear(u,HALO)&&E.length;
       for(const a of A){if(a.aeg&&k==='ag')continue;
         if(paired)for(const e of E)out.push({flip,k,t:[a,e]});else out.push({flip,k,t:[a]});}
+      if(k==='ag'&&!paired)for(const e of E)out.push({flip,k,t:[e]});
     }else out.push({flip,k,t:[]});
   }
+  out.push({flip:false,k:'wait',t:[]});
   if(st.potions&&!potionBlock(st,u))out.push({flip:false,k:'potion',t:[u]});
   return out;
 };
@@ -44,7 +51,6 @@ SB.step=async function(st,heroPolicy){
   const u=nextActor(st);const eng=battleEngine(st,true,{after:st});
   if(u.side==='A'){
     prepareHero(u);
-    if(u.hunt){await eng.beginHunt(u);if(st.over||u.dead)return}
     if(st.units.some(f=>f.side==='E'&&SB.alive(f)&&f.air)){await eng.resolve('wait',[st.rock],-1);return}
     const c=await heroPolicy(st,u);await SB.act(st,u,c);
   }else{await eng.enemyTurn(u);await eng.endTurn(u)}
