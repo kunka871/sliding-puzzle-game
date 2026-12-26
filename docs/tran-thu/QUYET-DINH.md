@@ -16,13 +16,13 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 | Số lượt tồn tại của từng loại Khiên | Chờ thước đo bộ chiêu | Chat 21/12 |
 | Hiệu ứng đang đếm theo lượt người dùng chiêu (Kim Lôi Giáp, Sơ Hở…) | v1.2.0: Giáp, Thương đã đếm theo lượt người mang. Sơ Hở vẫn đếm theo lượt Vô Ảnh (đếm theo lượt quái thì hết trước khi VA kịp đánh); chờ chủ dự án xác nhận | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#lệch-so-với-sổ-việc) |
 | Sức quái sau bộ chiêu mới | Bot: 26/60 (v1.1.0) → 12/60 (v1.2.0); quái ×0,9 → 32/60; v1.2.1 (Tốc chẵn lẻ, bù Máu) 6/60. Chưa đổi; chờ chủ dự án chơi thử v1.2.0 | [Báo cáo v1.2.0](bao-cao/V1.2.0.md#đo-bằng-bot) |
-| Quỷ Ảnh: Như Ảnh cùng một mục tiêu thì lần hai còn bao nhiêu | Đang thử 50%, chờ chủ dự án chốt | Chat 26/12 |
 | Quỷ Ảnh: Tốc 8, hồi chiêu 3/3, thời hạn giảm 50%, giảm 50% vĩnh viễn khi còn một đồng minh | Đang thử, chờ chủ dự án chơi | [Báo cáo v1.4.0](bao-cao/V1.4.0.md) |
 
 ## Đã chốt
 
 | Ngày | Quyết định | Nguồn |
 |---|---|---|
+| 26/12 | **Quỷ Ảnh · Như Ảnh dồn cùng một mục tiêu thì lần hai còn 50%**; hai mục tiêu khác nhau thì đủ cả hai. Nguyên văn: "Chốt" (trả lời câu hỏi chốt mức 50%). | Chat với chủ dự án |
 | 26/12 | **Quỷ Ảnh · Như Ảnh được chọn cùng một mục tiêu**, thay luật cũ "đích thứ hai phải khác". Nguyên văn: "Như Ảnh có thể đổi thành cho phép target cùng mục tiêu với vật chủ". | Chat với chủ dự án |
 | 26/12 | **Cài Quỷ Ảnh vào game** theo bàn giao của Codex, số liệu còn để thử. Nguyên văn: "Nó commit rồi, đánh giá trước rồi code". | Chat với chủ dự án, [bàn giao](asset/quy-anh/README.md) |
 | 21/12 | **Ấn nguyên tố · Linh tộc (làm sau):** tướng nào cũng mang được đồ có hệ. Linh tộc có hệ sẵn, không đổi được (đặc thù tộc). Linh mang đồ trùng hệ thì bình hệ đó đầy nhanh hơn; mang đồ khác hệ thì không đổi hệ nhưng các tác dụng khác của đồ vẫn có. Nguyên văn: "con nào cũng mang item có hệ được, nhưng ví dụ linh tộc có sẵn hệ rồi thì ko thể đổi được" · "Bình đầy nhanh hơn, và mang đồ khác hệ thì chỉ ko đổi hệ của linh tộc nhưng đồ vẫn có tác dụng nếu có". | [Nháp](nhap/AN-NGUYEN-TO.md) |

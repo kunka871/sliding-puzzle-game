@@ -5,7 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-26
-- **v1.4.0 (72) · Quỷ Ảnh** · Tướng thứ năm chơi được: bám đồng minh, không có thân thể; ba cách đánh thường, Như Ảnh, Tuỳ Hình; 4 ô đồ mỗi thân thể và một ô theo bóng. Chọn 3 trong 5 tướng. Như Ảnh được dồn vào một mục tiêu (chủ dự án đổi), lần hai còn 50% [Thử]. [Nhân vật](thiet-ke/NHAN-VAT.md), [báo cáo](bao-cao/V1.4.0.md).
+- **v1.4.0 (72) · Quỷ Ảnh** · Tướng thứ năm chơi được: bám đồng minh, không có thân thể; ba cách đánh thường, Như Ảnh, Tuỳ Hình; 4 ô đồ mỗi thân thể và một ô theo bóng. Chọn 3 trong 5 tướng. Như Ảnh được dồn vào một mục tiêu (chủ dự án đổi), lần hai còn 50% (chốt cùng ngày). [Nhân vật](thiet-ke/NHAN-VAT.md), [báo cáo](bao-cao/V1.4.0.md).
 
 ### 2026-12-21
 - **v1.3.0 (70) · Bạch Dạ** · Tướng thứ tư chơi được với hình tạm: Se Duyên (đánh hoặc hồi 100% Công, gắn Huyết Ti truyền 30%), Thao Túng, Thiên Hạ Đồng Mệnh. Chọn 3 trong 4 tướng khi bắt đầu run. Boss sắp tung chiêu 2 Miễn khống chế. Bot đội cũ giữ 6/60. [Báo cáo](bao-cao/V1.3.0.md).

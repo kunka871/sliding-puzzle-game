@@ -108,7 +108,7 @@ Chiếm một suất đội, có lượt riêng, **không có thân thể**: kh�
   - Địch: bóng của nó đánh chính nó bằng 100% Công hiện tại của nó, không mang hệ [Thử].
 - **Như Ảnh** (hồi 3 lượt [Thử]): chiêu đơn mục tiêu kế tiếp của vật chủ đánh hai lần, trả chi phí và hồi chiêu một lần.
   - Được chọn hai đích khác nhau hoặc **cùng một đích** [chủ dự án đổi 26/12].
-  - Cùng một đích: lần hai còn 50% [Thử, chờ chốt]. Đeo Nguyệt Hoa Bảo Giám thì lần hai luôn 50%, vì đòn nào cũng lan cả sân.
+  - Cùng một đích: lần hai còn 50% [Chốt 26/12]. Đeo Nguyệt Hoa Bảo Giám thì lần hai luôn 50%, vì đòn nào cũng lan cả sân.
   - Dùng cho: Đánh thường, Huyết Quyền, Toái Cốt, Đoạt Mệnh, Sát Cơ (phải hai đích khác nhau), Khu Lôi Quyết lên địch. Chiêu khác thì Như Ảnh chờ tiếp.
 - **Tuỳ Hình** (hồi 3 lượt [Thử]): chọn một địch, một chiêu của nó, thi triển ngay cho phe mình bằng Công của nó. Không đụng lượt, ý định hay hồi chiêu của nó. Hiệu ứng cho người ra chiêu thì vật chủ nhận.
   - Mượn được: Vỏ Sương, Đòn nặng, Phong Nhận, Địa chấn, hai chiêu của Địa Hỏa Long, Phong Nhận và Long Quyển Phong của Ma Vũ Điểu.

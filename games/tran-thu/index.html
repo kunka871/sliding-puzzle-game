@@ -811,7 +811,7 @@ function moveShade(state,h,cover=false,opening=false){
   if(!sh||!h)return;
   doffShadow(state);sh.host=h.uid;sh.cover=cover;wearShadow(state,h);refreshGear(state,opening);
 }
-// Lần đánh thứ hai của Như Ảnh vào cùng đích chỉ còn ECHO% [Thử], để chia hai đích vẫn đáng chọn.
+// Lần đánh thứ hai của Như Ảnh vào cùng đích chỉ còn ECHO% (chốt 26/12), để chia hai đích vẫn đáng chọn.
 // Đeo Nguyệt Hoa thì mọi đòn đều lan cả sân, nên chọn đích nào cũng là đánh trùng.
 const ECHO=50;
 const echoes=(h,targets,i)=>i>0&&(targets[i]===targets[0]||(targets[i].side==='E'&&targets[0].side==='E'&&hasGear(h,MIRROR)));
