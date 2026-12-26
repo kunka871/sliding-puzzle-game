@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Tướng quân chiến trường** · ra lệnh cho đồng đội hành động như thống soái, cũng trực tiếp đánh được như tướng quân. [Ghi chú](#tướng-quân-chiến-trường) | Đang làm lại quái Mê Vụ. Thiết kế sau khi quái xong. | 26/12 |
 | **Tướng ký sinh trùng** · bám vào đồng đội và tăng sức mạnh cho người đó, gợi ý từ Yuumi (LoL). [Ghi chú](#tướng-ký-sinh-trùng) | Đang làm lại quái Mê Vụ. Giá trị của tướng hỗ trợ phụ thuộc sức ép từ quái, nên thiết kế sau. | 26/12 |
 | **Custom** · Chơi thử các tổ hợp tướng và trang bị theo ý muốn. Kết quả không tính vào tiến trình chính. | Dành cho giai đoạn sau. Người chơi có thể thử lại một tổ hợp hiếm gặp trong run ngẫu nhiên. | 19/12 |
 | **Huyết Sát Kỳ** · Trận pháp cho boss tương lai. Xem [bốn hướng hiệu ứng](#huyết-sát-kỳ). | Tác động quá mạnh lên cả chiến trường nếu dùng làm vật phẩm thông thường. Chưa chọn boss hay Act. | 19/12 |
@@ -62,3 +63,16 @@ Tên tạm cho cơ chế boss về sau. Cờ dựng giữa sân. Mỗi khi một
 - **Bám được cả địch** để rút máu. Không điều khiển địch, vì đó là phần của Bạch Dạ.
 - Vật chủ gục thì nó rơi ra ngoài, máu giấy.
 - **Rủi ro:** bám rồi chỉ ngồi cộng chỉ số thì lượt của nó không có quyết định; luôn bám Vô Ảnh là đúng nhất; Huyết Luyện tự hút máu nên có thể nuôi nó vô hạn, trận lại kéo dài.
+
+## Tướng quân chiến trường
+
+**[Mở · 26/12]** Chưa có tên, chưa chốt gì.
+
+**Ý của chủ dự án.** "1 con dạng tướng quân chiến trường: nó ra lệnh cho đồng đội thực hiện hành động như thống soái, nhưng sẽ có thể trực tiếp tham gia như tướng quân".
+
+**Gợi ý của Claude, chủ dự án chưa trả lời.**
+
+- **Hai vai nuôi nhau.** Tự đánh thì tích Quân Lệnh, ra lệnh thì tiêu Quân Lệnh. Mỗi lượt chọn đích thân đánh hay để đồng đội ra tay.
+- **Lệnh gọi đúng cơ chế của từng người.** Đánh thường theo lệnh vẫn cho Huyết Luyện (thế Công) Chiến Ý, Lục Thiểm trống, Bạch Dạ gắn tơ. Tướng này không cần tự cộng chỉ số.
+- **Nhân tộc**, nghề chính là giống. Đối xứng với Bạch Dạ: một người điều khiển địch, một người điều khiển đồng đội.
+- **Rủi ro:** ra lệnh luôn lợi hơn tự đánh thì vai tướng quân chết; lệnh gọi được chiêu lớn bỏ qua hồi chiêu thì quá mạnh, nên thử với đánh thường trước; cần luật tính đòn theo lệnh thuộc lượt của ai (Kim Lôi Thần Khí, nổ ngược của Thiết Giáp Trùng).
