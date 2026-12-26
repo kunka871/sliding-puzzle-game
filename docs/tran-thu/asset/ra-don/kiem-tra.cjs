@@ -69,6 +69,17 @@ async function inBattle(p){
    body=body.replace(a,()=>b)
   }
   patch('boot();requestAnimationFrame(frame);','boot();');
+  patch('function battleEngine(S,FAST,trial=null){','function battleEngine(S,FAST,trial=null){window.sampleHit=hit;');
+  const legacy='if(!FAST&&!o.storm&&!o.nofx){if(bolt)await boltFx(o.from||src,tgt,!!o.from,o);else if(!o.diving)await lunge(src,tgt,aoe)}';
+  patch(legacy,`if(window.withMotion&&!FAST){
+    const clip=mot.hit(src,tgt,move,aoe,o,MOVES);
+    if(clip){
+     window.lastClip=clip.key;
+     testTime+=clip.impact;
+     frame1(testTime);
+     await W(clip.impact)
+    }else ${legacy}
+   }else ${legacy}`);
   patch('    drawThreads(t);','    drawThreads(t); mot.before(cx,now);');
   patch('      drawLiving(spr(u),','      if(!mot.body(cx,u,now))drawLiving(spr(u),');
   patch('function drawPhantom(p,t,now){','function drawPhantom(p,t,now){if(mot.body(cx,p,now))return;');
@@ -125,8 +136,22 @@ async function inBattle(p){
   mot.play('bachda.atk',bd,[x]);
   S={...state};mot.before(cx,testTime);
   check(!mot.body(cx,bd,testTime),'scene leaked');
-  FAST=true;check(!mot.play('bachda.atk',bd,[x]),'FAST')
+  FAST=true;check(!mot.play('bachda.atk',bd,[x]),'FAST');
+  FAST=false;SET.speed=3;
+  for(const [b,move,o,code] of [[HL,MOVES.normal,{},'huyetluyen.atk'],
+      [VA,MOVES.ks,{cut:0,index:0,finish:{extra:0}},'voanh.ks1'],
+      [LT,MOVES.normal,{orb:true},'lucthiem.atk'],[BD,MOVES.normal,{},'bachda.atk']]){
+   const tryHit=async enabled=>{
+    window.withMotion=enabled;window.lastClip=null;
+    const src=spawnHero(b),tgt=foe(FOES[2]);
+    S={...state,units:[src,tgt]};FX.length=0;buildHud();
+    battleEngine(S,false);const d=await sampleHit(src,tgt,move,false,{...o});
+    if(enabled)check(lastClip===code,code+' did not start');
+    return [d,src.hp,src.sh,tgt.hp,tgt.sh,tgt.dead,S.turn].join()
+   };
+   check(await tryHit(false)===await tryHit(true),code+' changed combat')
+  }
  });
- console.log('frame1, geo, spr, phantoms and hit keys OK')
+ console.log('frame1, geo, spr, phantoms, hit keys and four before/after hits OK')
 }
 main().catch(e=>{console.error(String(e.stack).slice(0,1300));process.exitCode=1});

@@ -29,7 +29,12 @@ api.track=function track({box,now,scene,skip=()=>false}){
   if(!a)return false;
   const ts=e.list.map(v=>v===e.actor?a:box(v)).filter(Boolean);
   if(e.list.length&&!ts.length)return false;
-  return api.draw(c,e.key,a,ts,t-e.start,{...e.opts,pass})
+  // Keep targets readable underneath overlapping waves in the live HUD.
+  const alpha=c.globalAlpha;
+  try{
+   if(pass==='fx')c.globalAlpha*=e.opts.opacity??(ts.length>1?.73:1);
+   return api.draw(c,e.key,a,ts,t-e.start,{...e.opts,pass})
+  }finally{c.globalAlpha=alpha}
  }
  // Call before() once per frame even if no behind-the-body FX are needed.
  function before(c,t){
@@ -49,7 +54,7 @@ api.track=function track({box,now,scene,skip=()=>false}){
 
 // v1.4.0 — the game owns all these callbacks. No access to saves or RNG.
 PoIMotion.battle58=function({geo,spr,now,scene,skip}){
- return PoIMotion.track({
+ const track=PoIMotion.track({
   scene,now,skip,
   box(u){
    const img=spr(u);
@@ -59,5 +64,12 @@ PoIMotion.battle58=function({geo,spr,now,scene,skip}){
    return {img,rig,ghost:u.ghost,flip,eye:PoIMotion.eyes[u.id],
     x:g.x+(.5-(u.ax||.5))*g.w*(flip?-1:1),y:g.y,w:g.w,h:g.h}
   }
- })
+ });
+ track.hit=(src,tgt,move,aoe,o,moves,targets=[tgt])=>{
+  const key=PoIMotion.hitKey(src,move,aoe,o,moves);
+  if(!key)return null;
+  const source=o?.from||src;
+  return track.play(key,source,targets,{until:()=>!source.dead&&(!source.ghost||scene()?.phantom===source)})
+ };
+ return track
 };
