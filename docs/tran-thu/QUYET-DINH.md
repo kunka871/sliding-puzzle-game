@@ -9,7 +9,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
 | Map Act 1 · chọn hai điểm, để lại một quân tiếp viện | Đề xuất, chưa đổi game | [Bản đồ Mê Vụ](nhap/BAN-DO-ME-VU.md) |
-| Quái có cá tính: khung giải đòn, số quái mỗi trận, từng quái | **Đang bàn**, câu 1: khung chung hay mỗi quái một kiểu | [Nháp](nhap/QUAI-CA-TINH.md) |
+| Quái có cá tính: bản thường và bản tiến hóa của quái Mê Vụ, số quái mỗi trận | **Đang bàn.** Tạm ghi Thiết Giáp Trùng và Lữ Khách tiến hóa, hướng xếp trận thủ công, còn có thể đổi. Tiếp theo: Phong Linh | [Nháp](nhap/QUAI-CA-TINH.md) |
 | Cân Bạch Dạ (hồi mạnh, trận kéo dài) | Chờ quái mới. Đề xuất: Se Duyên hồi 60%, đánh 150% Công | [Nháp](nhap/QUAI-CA-TINH.md#phụ-lục-số-đo-bot-2112) |
 | Vô Ảnh mờ nhạt | Nghi do Tiềm Long Giới Chỉ (Tốc 8 → 2,5). Chơi lại không đeo nhẫn rồi mới kết luận | Chat 22/12 |
 | Ấn nguyên tố làm lại: dung tích bình, mức bùa lợi, quái có bình không, lưu bình qua trận, hiện 7 bình; mức Cộng hưởng của Linh tộc | **Làm sau**, chủ dự án dặn đừng quên | [Nháp](nhap/AN-NGUYEN-TO.md) |
