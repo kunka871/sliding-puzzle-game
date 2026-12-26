@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Công thức nghĩ tướng mới và các chỗ còn trống** · thứ tự lượt, hiệu ứng đang có, kẻ đã gục chưa tướng nào khai thác. [Ghi chú](#công-thức-nghĩ-tướng-mới) | Tạm dừng ở sáu tướng. Mở ra khi cần ý tưởng | 27/12 |
 | **Tướng quân chiến trường** · ra lệnh cho đồng đội hành động như thống soái, cũng trực tiếp đánh được như tướng quân. [Ghi chú](#tướng-quân-chiến-trường) | Đang làm lại quái Mê Vụ. Thiết kế sau khi quái xong. | 26/12 |
 | **Tướng ký sinh trùng** · bám vào đồng đội và tăng sức mạnh cho người đó, gợi ý từ Yuumi (LoL). [Ghi chú](#tướng-ký-sinh-trùng) | Đang làm lại quái Mê Vụ. Giá trị của tướng hỗ trợ phụ thuộc sức ép từ quái, nên thiết kế sau. | 26/12 |
 | **Custom** · Chơi thử các tổ hợp tướng và trang bị theo ý muốn. Kết quả không tính vào tiến trình chính. | Dành cho giai đoạn sau. Người chơi có thể thử lại một tổ hợp hiếm gặp trong run ngẫu nhiên. | 19/12 |
@@ -76,3 +77,21 @@ Tên tạm cho cơ chế boss về sau. Cờ dựng giữa sân. Mỗi khi một
 - **Lệnh gọi đúng cơ chế của từng người.** Đánh thường theo lệnh vẫn cho Huyết Luyện (thế Công) Chiến Ý, Lục Thiểm trống, Bạch Dạ gắn tơ. Tướng này không cần tự cộng chỉ số.
 - **Nhân tộc**, nghề chính là giống. Đối xứng với Bạch Dạ: một người điều khiển địch, một người điều khiển đồng đội.
 - **Rủi ro:** ra lệnh luôn lợi hơn tự đánh thì vai tướng quân chết; lệnh gọi được chiêu lớn bỏ qua hồi chiêu thì quá mạnh, nên thử với đánh thường trước; cần luật tính đòn theo lệnh thuộc lượt của ai (Kim Lôi Thần Khí, nổ ngược của Thiết Giáp Trùng).
+
+## Công thức nghĩ tướng mới
+
+**[Để dành · 27/12]**
+
+**Ý của chủ dự án.** Ba tướng gần đây (Bạch Dạ, Quỷ Ảnh, Hổ Khanh) có điểm chung là cho người chơi nhiều lựa chọn: "công thức là liệt kê ra những thứ có thể tác động và tác động vào những thứ đó?"
+
+**Claude bổ sung: mỗi tác động phải có giá.** Tác động vào cái gì tạo ra lựa chọn, phải trả giá gì làm lựa chọn đáng nghĩ. Ví dụ: Hổ Khanh đổi vũ khí miễn phí thì cứ thế mà đổi, thêm luật "vừa cất thì chưa lấy lại được" mới phải tính.
+
+| Thứ có thể tác động | Tướng lấy đó làm trò chính |
+|---|---|
+| Địch nhắm vào ai | Huyết Luyện, Bạch Dạ |
+| Quan hệ giữa hai người | Bạch Dạ |
+| Hành động của đồng đội, chiêu của địch | Quỷ Ảnh |
+| Khiên và điểm yếu của địch | Hổ Khanh (bản nháp) |
+| **Thứ tự lượt** | Chưa ai. Đáng làm nhất, vì cả trận chạy trên thanh lượt |
+| **Hiệu ứng đang có** (chuyển, gom, kích nổ) | Chưa ai |
+| **Kẻ đã gục** | Chưa ai |
