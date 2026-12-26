@@ -5,6 +5,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 ## Quyết định thiết kế
 
 ### 2026-12-26
+- **Tạm dừng ở sáu tướng** · Hổ Khanh là tướng thứ sáu, còn ở [bản nháp](nhap/HO-KHANH.md). [Sổ chốt](QUYET-DINH.md).
 - **Quái Mê Vụ tiến hóa (tạm ghi)** · Quái Mê Vụ có bản thường để làm quen và bản tiến hóa hung hăng hơn về sau. Thiết Giáp Trùng chỉ dựng Khiên cho mình, không phá kịp thì nổ cả đội, một tướng phá trọn trong một lượt thì nổ ngược. Còn có thể đổi, chưa cài. [Nháp](nhap/QUAI-CA-TINH.md#tạm-ghi-2612-còn-có-thể-đổi).
 - **Lữ Khách tiến hóa (tạm ghi)** · Vận sức một lượt rồi chém, luân phiên nhát đơn 350% Công bỏ qua khiêu khích và nhát chém cả đội. Về sau xếp tổ hợp quái thủ công, ví dụ Giáp Trùng thường che cho nó. Chưa cài. Sửa hai chỗ sai trong nháp: Thao Túng đã bẻ được Vỏ Sương; ô thời gian của phương án giảm hồi 30% chưa từng đo.
 
