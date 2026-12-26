@@ -2,6 +2,16 @@
 
 **[Mở · 26/12]** Đề xuất của Codex để thử [hướng hành trình](../thiet-ke/HANH-TRINH.md). Giữ nguyên bản game hiện hành. [Mẫu tương tác](../asset/ME-VU.html) dùng tranh và phông có sẵn trong repo. Mở tệp HTML từ bản sao repo, đặt ngang điện thoại. Mẫu giả lập thắng, chỉ cho chọn đường, xem quân và đếm phần thưởng.
 
+[Lúc vào vùng](../asset/ME-VU-MO-DAU.png) · [Quân về giữ ải](../asset/ME-VU-GIU-AI.png) · [Nhật ký đường đi](../asset/ME-VU-HANH-TRINH.png)
+
+![Vừa lấy Huyết Cổ tại Miếu hoang, đang cân nhắc Cầu gỗ và Tháp canh](../asset/ME-VU-CHON-DUONG.png)
+
+Có thể đóng gói bản tương tác kèm toàn bộ ảnh và phông thành một tệp để mở trên điện thoại. Chạy từ thư mục gốc của repo với Node.js.
+
+```sh
+node docs/tran-thu/asset/dong-goi-me-vu.cjs > Me-Vu-Act-1.html
+```
+
 ## Đánh ai trước, để ai về giữ ải?
 
 Trong mỗi vùng có ba nơi và một cửa ải. **Chọn hai nơi để đánh theo thứ tự bất kỳ. Quái đứng đầu ở nơi bỏ qua sẽ về giữ ải.** Đồ tại nơi bỏ qua cũng mất. Không có đồng hồ đếm ngược. Xem thông tin bao nhiêu lần cũng được.
@@ -32,7 +42,7 @@ Trước khi chọn, thấy đội hình địch, món nổi bật, quân ban đ
 
 ## Giới hạn và cách kiểm tra
 
-- **Mẫu cố định** để hai đội thử cùng một bài. Ba vùng dùng lại bố cục, tên địa điểm là tên tạm. Trong game thật, nếu duyệt, bốc đội hình và đồ khi mở vùng, ghi vào lần lưu. Giữ ba thủ lĩnh khác nhau và khác lính đang giữ ải. So ngân sách cả ba khả năng tiếp viện trước khi nhận bản đồ. Tránh để một món luôn đi cùng một loại quái.
+- **Mẫu cố định** để hai đội thử cùng một bài. Ba vùng dùng lại bố cục, tên địa điểm là tên tạm. Theo [hướng xếp trận thủ công](QUAI-CA-TINH.md#xếp-trận-thủ-công), soạn sẵn đội ở mỗi điểm và cả ba phương án giữ ải. Việc bốc giữa các bộ trận đã soạn còn mở. Nếu áp dụng, ghi bộ trận và đồ vào lần lưu khi mở vùng. Giữ ba thủ lĩnh khác nhau và khác lính đang giữ ải. So ngân sách cả ba khả năng tiếp viện trước khi nhận bản đồ. Tránh để một món luôn đi cùng một loại quái.
 - **Bàn giao nếu duyệt.** Lưu vùng, ba điểm đã bốc, thứ tự các điểm thắng, quân tiếp viện và thưởng đang chờ. Chỉ xác nhận thắng, trao đồ và mở ải một lần. Lưu rồi mở lại cho đúng quân đã xem. Giữ luật tử trận, tài nguyên và hồi chiêu giữa các trận. Xử lý riêng lần lưu của map cũ. Nút lùi và giả lập thắng chỉ để so sánh phương án trên mẫu.
 - **Độ đa dạng.** Mỗi vùng có 3 × 2 thứ tự. Ba vùng có 216 thứ tự và 27 tổ hợp quân giữ ải. Đây là đếm đường, chưa đo được bao nhiêu lựa chọn thật sự có giá trị.
 - **Chơi thử.** Đổi giữa đội dồn sát thương, đội đánh nhiều nhát và đội có Bạch Dạ. Ghi vì sao người chơi đổi ý, còn nhớ ai sẽ về ải không, lúc nào thấy đội đủ mạnh và liệu có muốn chơi lại. Nếu mọi đội chọn cùng hai nơi, thử hoán đổi phần thưởng để tìm nguyên nhân. Nếu người chơi không đoán được đội giữ ải thì sửa dự báo trước khi thêm quy luật.
