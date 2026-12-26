@@ -93,3 +93,28 @@ Nhân, Yêu, Quỷ, Linh. Không dùng trục sao đánh giá. Quái chia tộc 
 - **Chiến Ý** trần 150, đầu run bằng 0, không tự giảm. Toái Cốt không tự tích Chiến Ý.
 - Toái Cốt là đòn đơn chủ động: Bảo Giám chia được, Ấn Lôi vẫn tạo sét lan.
 - [Mở] Câu giờ cuối trận ở thế Thủ: theo dõi khi chơi thử.
+
+## 7. 👤 Quỷ Ảnh · bóng ký sinh [Cơ chế từ bàn giao của Codex, cài v1.4.0; số liệu Thử]
+
+Chiếm một suất đội, có lượt riêng, **không có thân thể**: không bao giờ là mục tiêu, không có Máu và Công. Đội đủ người chỉ có hai thân thể. Bàn giao gốc: [asset/quy-anh](../asset/quy-anh/README.md). Riêng Như Ảnh đã đổi so với bàn giao, bản dưới đây là bản đúng.
+
+- **Dạ Hành (nội tại):** bám một đồng minh (vật chủ) và mang hình người đó. Vật chủ gục thì tự chuyển sang người còn lại. Hết đồng minh thì thua.
+  - Đổi vật chủ: người mới giảm 50% sát thương từ đòn đánh đến đầu lượt kế của bóng [Thử], không cộng dồn.
+  - Còn một đồng minh: người đó luôn được giảm 50%. Người gục trong một đợt đánh lan không làm đồng đội được giảm ngay trong đợt đó.
+  - Không giảm Thiêu Đốt, Nợ, Hắc Vụ và phần gánh của Đồng Sinh Giáp [Thử].
+- **Đánh thường**, tùy người được chọn:
+  - Vật chủ: đánh thường ngay lên đích được chọn (Bạch Dạ hồi máu được), vẫn giữ lượt của mình, không chạy đầu lượt hay cuối lượt.
+  - Đồng minh khác: đổi vật chủ, hết lượt.
+  - Địch: bóng của nó đánh chính nó bằng 100% Công hiện tại của nó, không mang hệ [Thử].
+- **Như Ảnh** (hồi 3 lượt [Thử]): chiêu đơn mục tiêu kế tiếp của vật chủ đánh hai lần, trả chi phí và hồi chiêu một lần.
+  - Được chọn hai đích khác nhau hoặc **cùng một đích** [chủ dự án đổi 26/12].
+  - Cùng một đích: lần hai còn 50% [Chốt 26/12]. Đeo Nguyệt Hoa Bảo Giám thì lần hai luôn 50%, vì đòn nào cũng lan cả sân.
+  - Dùng cho: Đánh thường, Huyết Quyền, Toái Cốt, Đoạt Mệnh, Sát Cơ (phải hai đích khác nhau), Khu Lôi Quyết lên địch. Chiêu khác thì Như Ảnh chờ tiếp.
+- **Tuỳ Hình** (hồi 3 lượt [Thử]): chọn một địch, một chiêu của nó, thi triển ngay cho phe mình bằng Công của nó. Không đụng lượt, ý định hay hồi chiêu của nó. Hiệu ứng cho người ra chiêu thì vật chủ nhận.
+  - Mượn được: Vỏ Sương, Đòn nặng, Phong Nhận, Địa chấn, hai chiêu của Địa Hỏa Long, Phong Nhận và Long Quyển Phong của Ma Vũ Điểu.
+  - Không mượn được: Không Kích, Thôn Thiên Phệ Địa (cần thân thể). Quỷ Nha và Liệp Khuyển không có chiêu.
+- **Tốc 8** [Thử]. Tộc Quỷ, chưa có tác dụng số.
+- **Vào trận:** người chơi chọn vật chủ trước lượt đầu, mặc định là vật chủ trận trước. Lần chọn này không được giảm 50% [Thử].
+- **Ô đồ:** xem [Vật phẩm](VAT-PHAM.md).
+
+**Theo dõi khi chơi thử:** Như Ảnh cùng Toái Cốt đầy Chiến Ý; một đồng minh được giảm 50% mãi (dễ câu giờ); Tuỳ Hình ít việc ở trận quái thường.

@@ -15,6 +15,7 @@ Game hiện có 15 món (0.103.0): 6 trang bị chung, Hoán Cốt Đan, 4 trang
 ## 2. Luật ô đồ (Hành trang) [Chốt 18/12, cài 0.100.0]
 
 - Mỗi tướng **3 ô dùng chung**, đeo món gì cũng được. Tinh thần: tổ hợp càng dị càng hay.
+- **Đội có Quỷ Ảnh (v1.4.0):** mỗi thân thể 4 ô, bóng mang 1 ô, tổng vẫn 9. Chỉ vật chủ hưởng món ở ô bóng, món đi theo khi đổi vật chủ, kể cả hồi của Lệnh và Sa Lậu. Vật chủ đã đeo cùng món thì món ở ô bóng tạm nghỉ. Ô bóng không nhận đồ riêng của tướng và Hoán Cốt Đan [Thử].
 - Nhặt được thì chọn người đeo ngay; tướng đủ 3 ô được thay 1 món, món bị thay vào túi chung. Không đeo thì món mới vào túi.
 - Mọi tháo, đổi, chuyển khác phải đợi **Nghỉ chân**. Trong trận khoá đồ (chạm tướng rồi mở Đồ để xem).
 - Tướng gục thì mất đồ đang đeo.
