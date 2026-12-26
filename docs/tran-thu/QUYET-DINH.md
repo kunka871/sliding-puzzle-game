@@ -8,6 +8,7 @@ Quyết định trước ngày 20/12/2026 nằm trong thiết kế (nhãn [Chố
 
 | Đề tài | Trạng thái | Nguồn |
 |---|---|---|
+| Hổ Khanh, tướng chuyên gia vũ khí | **Mới là ý tưởng**, chưa code. Đã đồng ý: vũ khí vừa cất chưa lấy lại được ở lần đổi kế; Lộ Sơ Hở đủ lâu cho trọn combo | [Nháp](nhap/HO-KHANH.md) |
 | Quái có cá tính: bản thường và bản tiến hóa của quái Mê Vụ, số quái mỗi trận | **Đang bàn.** Tạm ghi Thiết Giáp Trùng và Lữ Khách tiến hóa, hướng xếp trận thủ công, còn có thể đổi. Tiếp theo: Phong Linh | [Nháp](nhap/QUAI-CA-TINH.md) |
 | Cân Bạch Dạ (hồi mạnh, trận kéo dài) | Chờ quái mới. Đề xuất: Se Duyên hồi 60%, đánh 150% Công | [Nháp](nhap/QUAI-CA-TINH.md#phụ-lục-số-đo-bot-2112) |
 | Vô Ảnh mờ nhạt | Nghi do Tiềm Long Giới Chỉ (Tốc 8 → 2,5). Chơi lại không đeo nhẫn rồi mới kết luận | Chat 22/12 |
