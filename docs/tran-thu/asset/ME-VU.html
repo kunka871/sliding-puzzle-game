@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mê Vụ · Chọn đường qua ải</title>
+<link rel="stylesheet" href="../../../games/tran-thu/fonts/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050f16;color:#f5ead5;font:600 20px 'Be Vietnam Pro',sans-serif}
+#wrap{position:relative;margin:auto}main{width:1024px;height:568px;transform-origin:top left;position:absolute;background:#101e23;overflow:hidden}
+button{color:inherit;font:inherit;cursor:pointer;border:none;background:none}button:focus-visible{outline:3px solid #ffedaa;outline-offset:2px}
+button:hover:enabled{filter:brightness(1.18)}button:active:enabled{translate:0 1px}button:disabled{opacity:.35;cursor:default}
+#terrain{position:absolute;top:0;left:0;width:704px;height:568px}
+#world{position:absolute;inset:0 338px 0 0;background:linear-gradient(180deg,#08151ff5 0%,#091a24db 12%,transparent 27%,transparent 71%,#07161ef5 89%),linear-gradient(90deg,transparent 90%,#07141e99)}
+header{position:absolute;top:18px;left:24px;right:20px;display:flex;align-items:center;justify-content:space-between}
+h1,h2{font:700 36px/1.12 'Cormorant SC',serif;margin:0;color:#ffe6af;text-shadow:0 1px 3px #000}
+.small{font-size:14px;letter-spacing:2.1px;color:#d5b681;text-transform:uppercase}
+#steps{display:flex;align-items:center;gap:11px;margin-right:5px}
+#steps b{font:700 23px Georgia;border:1px solid #9d9b89;width:35px;height:35px;line-height:33px;transform:rotate(45deg);text-align:center;background:#0c222c;color:#9aafb0}
+#steps i{display:block;transform:rotate(-45deg);font-style:normal}
+#steps b.here{color:#ffda8d;border-color:#fed897;box-shadow:0 0 18px #e2b35b55;background:#3a2e1f}
+#steps b.past{background:#20494a;color:#a1edce}#steps span{width:20px;height:1px;background:#b8ab87}
+#nodes{position:absolute;inset:0;pointer-events:none}
+.node{pointer-events:auto;width:184px;position:absolute;transform:translate(-50%,-50%);padding:0;display:flex;flex-direction:column;align-items:center}
+.node svg{width:105px;height:92px;overflow:visible;filter:drop-shadow(0 3px 3px #00101a)}
+.node .mark{fill:#f6d68e;stroke:#241d14;stroke-width:2}
+.node span{font:600 18px 'Be Vietnam Pro';position:relative;min-width:132px;padding:5px 12px;white-space:nowrap;background:#0d2028ef;box-shadow:0 3px 6px #00131f90;border:1px solid #bbac88;color:#fff0ca}
+.node.selected span{background:linear-gradient(105deg,#ead398,#ffefbd);border-color:#ffe6ab;color:#291b0c;font-weight:800}
+.node.selected svg{filter:drop-shadow(0 0 14px #d99b40)}
+.node.done svg{opacity:.64}.node.done span{color:#9ce4cb;border-color:#73bda4}
+.node.closed span{color:#cbd8db;border-color:#68818a}.node.left span{color:#ffcba4;border-color:#d68559}
+#instructions{position:absolute;bottom:19px;width:100%;text-align:center;padding:0 16px;font-size:19px;line-height:1.5;color:#d8e6e6}
+#instructions strong{color:#ffdda2;font-weight:800;display:block}
+aside{position:absolute;right:0;top:0;bottom:0;width:338px;border-left:1px solid #ae9064;box-shadow:-8px 0 35px #01101e50;background:radial-gradient(ellipse at top,#203945,#10212c 51%,#0a1922);padding:21px 21px 14px}
+#info h2{margin:6px 0 12px;font-size:33px}
+#info .small{font-size:15px;letter-spacing:1.5px}
+#enemy{display:flex;justify-content:space-evenly;align-items:flex-end;background:radial-gradient(ellipse at bottom,#4a61658c,transparent 69%);margin-bottom:12px;min-height:121px}
+#enemy div{text-align:center;flex:1;font-size:16px;color:#dee9e8}
+#enemy img{display:block;margin:0 auto 6px;max-width:98px;height:91px;object-fit:contain;filter:drop-shadow(2px 4px 3px #030b11)}
+#enemy.solo img{max-width:205px;height:111px}
+article{border-top:1px solid #b7a58151;padding:12px 0;line-height:1.42;color:#dae3e1;font-size:18px}
+article b{display:block;font-size:19px;color:#f8d29a;margin:0 0 3px}
+article:last-of-type b{color:#9ed5cb}
+footer{position:absolute;left:21px;right:21px;bottom:9px;text-align:center;background:#0b1b25}
+#next,#close{display:block;width:100%;height:53px;background:linear-gradient(#ffe9b6,#d4aa64);color:#302310;font-weight:800;font-size:20px;clip-path:polygon(0 10px,10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px))}
+.tools{display:flex;align-items:center;justify-content:space-between;padding-top:5px}
+.tools button{font-size:16px;padding:7px 3px;color:#d0dfdf}
+#journal{position:absolute;inset:0;background:#020e19bf;display:grid;place-items:center;z-index:4}
+#journal[hidden]{display:none}section{width:755px;max-height:544px;color:#d3e1df;font-size:18px;padding:24px 30px;border:1px solid #bca170;background:#102632;box-shadow:0 0 0 4px #0b1b26}
+section p{line-height:1.5;margin:12px 0}
+#log{display:grid;gap:10px;margin:16px 0}
+#log div{border-top:1px solid #ffffff30;padding-top:8px;font-size:17px}
+#log b{color:#f6d9a3}
+#close{margin-left:auto;width:195px}
+#portrait{display:none}
+@media(orientation:portrait){#portrait{display:block;margin:18px auto;width:92vw;font-size:16px;line-height:1.6;color:#c0d5d4}}
+</style>
+<div id="wrap"><main>
+<svg id="terrain" viewBox="0 0 704 568" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="land"><stop stop-color="#55716c"/><stop offset="1" stop-color="#1a3941"/></radialGradient>
+ <linearGradient id="peak" x2=".4" y2="1"><stop stop-color="#aebdaf"/><stop offset=".43" stop-color="#627f7a"/><stop offset="1" stop-color="#243f45"/></linearGradient>
+ <linearGradient id="water" x2="1" y2="0"><stop stop-color="#143b4a"/><stop offset=".6" stop-color="#347284"/><stop offset="1" stop-color="#133e52"/></linearGradient>
+ <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".54" numOctaves="3" stitchTiles="stitch"/></filter>
+ <filter id="mist"><feGaussianBlur stdDeviation="12"/></filter>
+ <path id="stream" d="M400 -10Q503 77 410 114T382 201Q417 229 466 233C547 239 571 328 492 356S411 396 414 445Q417 534 250 581"/>
+ <g id="fir"><path d="M0 0V-17M-6 -4L0 -19 6 -4 1 -6 8 -1 -8 -1 -2 -6" stroke="#162d32" stroke-width="1.3" fill="#12363a"/><path d="M-6 -4L0 -18 -1 -9 -4 -8 -1 -7 -5 -4 -3 -4 -8 -1" fill="#547468"/></g>
+</defs>
+<path fill="url(#land)" d="M0 0H704V568H0Z"/>
+<g id="hills"></g>
+<g stroke-linecap="round" fill="none"><use href="#stream" stroke="#273f40" stroke-width="46"/><use href="#stream" stroke="#88a297" stroke-width="38"/><use href="#stream" stroke="url(#water)" stroke-width="35"/><use href="#stream" stroke="#9ecbcc" stroke-width="1.2" stroke-dasharray="8 16 3 7"/></g>
+<g id="forest"></g><g filter="url(#mist)" fill="#c1d3cd" opacity=".29">
+<path d="M-40 240 Q109 190 375 236L125 242 208 272Z M334 372Q454 349 760 342L560 368 583 394Z M30 109Q260 83 360 135L170 116Z"/></g>
+<rect width="704" height="568" filter="url(#noise)" opacity=".135" style="mix-blend-mode:overlay"/>
+<g id="roads"></g></svg>
+<div id="world">
+<header><div><div class="small" id="kicker"></div><h1 id="title"></h1></div><div id="steps"></div></header>
+<div id="nodes"></div>
+<div id="instructions" aria-live="polite"></div>
+</div>
+<aside><div id="info" aria-live="polite"></div>
+<footer><button id="next"></button><div class="tools"><button id="back">Lùi 1 bước</button><button id="summary">Hành trình</button><button id="reset">Làm lại</button></div></footer>
+</aside>
+<div id="journal" hidden><section role="dialog" aria-modal="true" aria-labelledby="logtitle"><h2 id="logtitle">Hành trình qua Mê Vụ</h2><p id="intro"></p><div id="log"></div><button id="close">Xem bản đồ</button></section></div>
+</main></div>
+<div id="portrait">Xoay ngang để xem rõ. Chạm từng nơi để so sánh, rồi xác nhận lối đi. Mẫu này giả định đội thắng trận.</div>
+<script>
+const $=id=>document.getElementById(id);
+const gfx='../../../games/tran-thu/';
+const mobs={
+ g:['Giáp Trùng','shellbug.png'],q:['Quỷ Nha','duskwing.png'],l:['Lữ Khách','wanderer.png'],p:['Phong Linh','razor.png'],t:['Thạch Tâm','stoneheart.png'],h:['Liệp Khuyển','misthound.png'],b:['Ma Vũ Điểu','mavu.webp']
+};
+const regions=[
+ {name:'Quan đạo sương mù',gate:'Cổng đá',guard:'l',sites:[
+ ['Miếu hoang','gq','Huyết Cổ','Hút máu, giảm máu tối đa.'],
+ ['Cầu gỗ','pl','Nguyệt Hoa Bảo Giám','Chia sát thương đòn đơn cho nhiều địch.'],
+ ['Tháp canh','ql','Mãnh Sư Hộ Uyển','Đánh mạnh để nhận khiên và hút đòn.']]},
+ {name:'Đèo gió rét',gate:'Đèo đá',guard:'tp',sites:[
+ ['Am cổ','lqg','Tiềm Long Giới Chỉ','Đổi tốc độ lấy lượt sau khi hạ địch.'],
+ ['Cầu gãy','gpl','Đồng Sinh Giáp','Chia sát thương với một đồng đội.'],
+ ['Đồn cũ','qgp','Huyết Khế','Tăng tốc và công khi còn nửa máu trở xuống.']]},
+ {name:'Hồ tĩnh lặng',gate:'Bờ hồ',guard:'hg',sites:[
+ ['Điện thờ','plq','Huyết Cổ','Hút máu, giảm máu tối đa.'],
+ ['Bến lau','qgl','Huyết Khế','Tăng tốc và công khi còn nửa máu trở xuống.'],
+ ['Lầu chuông','lpg','Đồng Sinh Giáp','Chia sát thương với một đồng đội.']]}
+];
+const nameOf=id=>mobs[id][0];
+const labels=str=>[...str].map(nameOf).join(' · ');
+const places=[[136,172],[325,371],[408,142],[573,276]];
+function landscape(){
+ let seed=19;
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ let hills='',forest='';
+ for(const [x,y,r] of [[100,40,160],[565,103,125],[30,400,175],[580,515,142],[291,248,85]]){
+  for(let k=0;k<9;k++){
+   const pts=Array.from({length:80},(_,i)=>{
+    const t=i*Math.PI/40,d=(r-k*9)*(1+.11*Math.cos(t*4+x)+.06*Math.sin(t*7+y)+.012*rand());
+    return (x+d*Math.cos(t)).toFixed(1)+','+(y+d*.7*Math.sin(t)).toFixed(1)
+   });
+   hills+='<path d="M'+pts.join(' ')+'Z" stroke="#a5c3ac" opacity=".16" fill="none"/>';
+  }
+ }
+ for(const [x,y,s] of [[19,191,1.15],[191,115,.8],[247,142,1.12],[293,148,.75],[500,119,.86],[553,146,1.6],[624,151,1.2],[668,186,1.4],[40,430,1.34],[88,424,1],[122,473,1.2],[31,484,1.4],[618,460,1.32],[540,478,.73],[683,431,1.05]]){
+  hills+='<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-61 0 -37 -34 -26 -38 -4 -88 7 -69 14 -64 24 -43 33 -39 57 0" fill="url(#peak)" stroke="#16353b" stroke-width="2"/><path d="M-4 -88 7 -69 14 -64 24 -43 33 -39 57 0 16 -15 23 -11 4 -44 4 -36 -11 -15 0 -50 -7 -53Z" fill="#203c43"/><path d="M-4 -86 -15 -50 -13 -65 -28 -35 -37 -31 -18 -60Z" fill="#c6c8aa"/><path d="M-16 -47 -25 -25 -35 -16M-27 -32 -49 -7M6 -59 18 -32M9 -31 24 -10" stroke="#162d34" stroke-width="1.6" fill="none"/></g>';
+ }
+ for(let [x,y,r] of [[102,295,71],[216,202,49],[281,311,53],[360,235,37],[623,186,55],[597,410,51],[179,460,75],[503,130,38],[72,124,36],[13,265,72],[663,362,42]]){
+  let trees=[];
+  for(let i=0;i<r*.94;i++){
+   const a=rand()*Math.PI*2,b=r*Math.sqrt(rand()),u=x+b*Math.cos(a),v=y+b*Math.sin(a)*.78;
+   trees.push([v,'<use href="#fir" transform="translate('+u+' '+v+') scale('+(rand()*.7+.47)+')"/>']);
+  }
+  forest+=trees.sort((a,b)=>a[0]-b[0]).map(t=>t[1]).join('');
+ }
+ $('hills').innerHTML=hills;$('forest').innerHTML=forest;
+}
+landscape();
+function illustration(i,selected,active){
+ const roof='<path d="M-41 2Q-18 3 0 -15Q18 3 41 2L33 9H-33Z" fill="#163038"/><path d="M-40 1Q-12 0 0 -15Q12 0 40 1M-36 7H36" fill="none" stroke="#e7c790" stroke-width="2"/><path d="M0 -12V3M-5 -9 -18 3M5 -9 18 3" stroke="#64817b" stroke-width="1.5"/>';
+ const building='<rect x="-27" y="0" width="54" height="28" fill="#83543c"/><path d="M-24 2V26M24 2V26M-10 1V27M10 1V27" stroke="#d1ad71" stroke-width="3"/><path d="M-6 26V13Q0 3 6 13V26Z" fill="#15272d"/><path d="M-20 10H-14V19H-20ZM14 10H20V19H14Z" fill="#ffda7b"/>';
+ const fort='<path d="M-53 24V-3H-45V2H-38V-4H-31V2H32V-4H38V2H45V-3H52V24Z" fill="#788b84"/><path d="M-52 9H-26M26 9H52M-52 17H-26M26 17H52M-41 9V17M41 9V17" stroke="#374b4d"/>';
+ const art=[building+roof+'<g transform="translate(0,-15) scale(.6)">'+roof+'</g>',
+  '<path d="M-47 26V9Q0 -28 47 9V26H31Q0 -12 -31 26Z" fill="#c19f72"/><path d="M-48 9Q0 -28 48 9M-48 2Q0 -35 48 2" stroke="#ffdd9d" stroke-width="2.6" fill="none"/><path d="M-35 11V-25M35 11V-25M-18 -5V-18M18 -5V-18"/><path d="M-41 -22H-29V-11H-41ZM29 -22H41V-11H29Z" fill="#ffab4c"/>',
+  '<g transform="scale(.75 1)">'+building+roof+'<g transform="translate(0,-18) scale(.74)">'+building+roof+'</g></g>',
+  fort+building+roof+'<path d="M-12 28V16Q0 -4 12 16V28Z" fill="#0e212b"/>'][i];
+ const halo=selected?'<ellipse cy="17" rx="54" ry="20" fill="#f6c76355" stroke="#ffe5a1" stroke-width="1.75"/>':'';
+ return '<svg viewBox="-56 -52 112 90" aria-hidden="true">'+halo+'<g stroke="#10252b" stroke-linejoin="round" stroke-width="2.5"><ellipse cy="25" rx="47" ry="8" fill="#172c32"/>'+art+'</g>'+(active?'<path class="mark" d="M0 -55 8 -45 0 -35 -8 -45Z"/>':'')+'</svg>';
+}
+const segment=['M136 162Q221 144 285 241','M325 357Q258 334 285 241','M408 132Q404 219 285 241','M285 241C350 279 390 206 456 260S539 252 573 269'];
+let path=[],selected=0;
+function countLoot(count){
+ const rewards=[2,2,1,2,2,1,1,1,1,0];
+ return rewards.slice(0,count).reduce((sum,n)=>sum+n,0);
+}
+function status(){
+ const count=path.length,z=Math.min(2,Math.floor(count/3)),visited=path.slice(z*3,z*3+2);
+ const region=regions[z],stage=count>=9?3:count%3;
+ const left=[0,1,2].filter(i=>!visited.includes(i));
+ const leader=i=>region.sites[i][1][0];
+ const guard=region.guard+(left.length===1?leader(left[0]):'');
+ return {count,z,visited,region,stage,left,leader,guard};
+}
+function draw(){
+ const {count,z,visited,region,stage,left,leader,guard}=status();
+ const gate=selected===3,boss=count===9,end=count===10;
+ const gear=countLoot(count);
+ $('title').textContent=stage===3?'Ma Vũ Điểu':region.name;
+ $('kicker').textContent='Mê Vụ   /   '+(stage===3?'Cuối Act 1':'Vùng '+(z+1)+' trên 3');
+ $('steps').innerHTML=['I','II','III'].map((n,i)=>'<b class="'+(i<z||stage===3?'past':i===z?'here':'')+'"><i>'+n+'</i></b>').join('<span></span>');
+ $('roads').innerHTML=segment.map((d,i)=>{
+ const c=i===selected?'#ffde92':visited.includes(i)?'#8ed6bf':'#decb9d';
+ return '<path d="'+d+'" fill="none" stroke="#182f35" opacity=".54" stroke-width="9"/><path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+(i===selected?4:2.5)+'" stroke-dasharray="'+(i===selected?'none':'5 6')+'"/>';
+ }).join('')+'<path d="m285 230 11 11-11 11-11-11Z" fill="#f3dd9b" stroke="#304242" stroke-width="3"/>';
+ $('nodes').innerHTML=places.map(([x,y],i)=>{
+ const done=visited.includes(i),locked=i===3&&stage<2,passed=stage>=2&&left.includes(i),active=!done&&!locked&&!passed&&stage<3;
+ let name=i===3?(stage===3?'Ma Vũ Điểu':region.gate):region.sites[i][0];
+ if(done)name='✓ '+name;
+ if(passed)name='Đã rút về ải';
+ return '<button class="node '+(i===selected?'selected ':'')+(done?'done':passed?'left':locked?'closed':'')+'" data-i="'+i+'" style="left:'+x+'px;top:'+y+'px" aria-pressed="'+(i===selected)+'">'+illustration(i,i===selected,active)+'<span>'+name+'</span></button>';
+ }).join('');
+ const first=stage===0,second=stage===1;
+ const preview=second&&!gate&&!visited.includes(selected)?left.find(i=>i!==selected):null;
+ let prompt=first?['Chọn 2 trong 3 nơi để giao chiến.','Quái đứng đầu ở nơi còn lại sẽ về giữ ải.']:
+ second?['Chọn điểm thứ hai.',preview!=null?'Bỏ '+region.sites[preview][0]+', mất '+region.sites[preview][2]+'.':'Chạm vào một nơi chưa đánh để xem ai sẽ giữ ải.']:
+ stage===2?['Đã mở đường tới '+region.gate+'.',nameOf(leader(left[0]))+' từ '+region.sites[left[0]][0]+' đã về giữ ải.']:
+ end?['Đã vượt Mê Vụ.','Xem lại hành trình hoặc thử một đường khác.']:['Trước trận cuối','Nghỉ chân và sắp xếp trang bị trước khi gặp Ma Vũ Điểu.'];
+ $('instructions').innerHTML='<strong>'+prompt[0]+'</strong>'+prompt[1];
+ let title,units,heading,explain,other,detail,call,action;
+ const backToPath=stage>=2?3:left[0];
+ const regionDone=stage===3;
+ if(end){
+  title='Qua ải';units='b';heading='10 trận · 3 vùng';explain='Đã qua 9 trận trước trùm và nhận '+gear+' món ở mẫu này.';
+  other='Thử lối khác';detail='Đổi nơi thứ hai để gặp một đội giữ ải khác.';call='Xem hành trình';action=openJournal;
+ }else if(boss){
+  title='Ma Vũ Điểu';units='b';heading='Trận 10 · Trùm cuối';explain='Đội đã có dịp thử bộ đồ ở hai trận lính và một cửa ải.';
+  other='Hồ tĩnh lặng';detail='Những kẻ lui về giữ ải đã bị hạ. Trùm xuất trận một mình.';call='Giả lập thắng trùm';
+ }else if(gate){
+  title=region.gate;units=guard;heading=stage===2?'Giữ ải · Thêm 1 món':'Đội giữ ải ban đầu';
+  explain=stage===2?'Thắng trận được nghỉ chân, đổi đồ rồi rời vùng này.':'Quân giữ ải sẽ có thêm một kẻ tiếp viện.';
+  other=stage===2?'Tiếp viện':'Có thể tiếp viện';
+  detail=stage===2?nameOf(leader(left[0]))+' từ '+region.sites[left[0]][0]+' đã nhập đội.':left.map(i=>nameOf(leader(i))).join(' / ')+'.';
+  call=stage===2?'Giả lập vượt ải':'Chọn điểm đến';
+  if(stage<2)action=()=>select(backToPath);
+ }else{
+  const [site,squad,item,desc]=region.sites[selected];
+  title=site;units=squad;heading=item;explain=desc;
+  if(visited.includes(selected)||stage===2){
+   const won=visited.includes(selected);
+   other=won?'Đã lấy đồ':'Đã bỏ qua';detail=won?'Đã thắng trận tại đây.':nameOf(leader(selected))+' đã về giữ ải.';
+   call=stage===2?'Xem cửa ải':'Chọn điểm tiếp';action=()=>select(backToPath);
+  }else{
+   other=first?'Nếu bỏ qua nơi này':'Đội giữ ải nếu chọn';
+   detail=first?nameOf(leader(selected))+' sẽ về giữ ải cùng '+labels(guard)+'.':labels(guard+leader(preview))+'.';
+   call='Chọn nơi này · +'+(countLoot(count+1)-gear)+' món';
+  }
+ }
+ $('info').innerHTML='<div class="small">Trận '+Math.min(10,count+1)+'/10　·　Đã nhận '+gear+' món</div><h2>'+title+'</h2><div id="enemy" class="'+(units.length===1?'solo':'')+'">'+[...units].map(m=>'<div><img alt="">'+nameOf(m)+'</div>').join('')+'</div><article><b>'+heading+'</b>'+explain+'</article><article><b>'+other+'</b>'+detail+'</article>';
+ $('enemy').querySelectorAll('img').forEach((im,i)=>im.src=gfx+mobs[units[i]][1]);
+ $('next').textContent=call;$('next').onclick=action||advance;
+ $('back').disabled=count===0;
+ for(const b of $('nodes').children)b.onclick=()=>{if(!regionDone)select(+b.dataset.i);else openJournal()};
+}
+function select(i){selected=i;draw()}
+function advance(){
+ path.push(selected);
+ const s=status();select(s.stage>=2?3:s.left[0]);
+}
+$('back').onclick=()=>{if(path.length)select(path.pop())};
+$('reset').onclick=()=>{path=[];select(0)};
+function openJournal(){
+ $('intro').textContent='Mẫu chọn đường, giả định thắng mọi trận. Hai vùng đầu cho 1 món ghi trên bản đồ và 1 món chọn trong 2 mỗi điểm. Vùng cuối và mỗi cửa ải cho 1 món mỗi trận. Số đã nhận gồm cả đồ trong túi.';
+ $('log').innerHTML=regions.map((r,i)=>{
+  const visit=path.slice(i*3,i*3+2),miss=[0,1,2].find(x=>!visit.includes(x));
+  const choices=visit.map(j=>r.sites[j][0]+' ('+r.sites[j][2]+')').join(' → ');
+  return '<div><b>'+(i+1)+' · '+r.name+'</b>　'+(visit.length===2?nameOf(r.sites[miss][1][0])+' về '+r.gate:'')+'<br>'+(choices||'Chưa vào vùng')+'</div>';
+ }).join('');
+ $('journal').hidden=false;$('close').focus();
+}
+$('summary').onclick=openJournal;
+$('close').onclick=()=>{$('journal').hidden=true;$('summary').focus()};
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('journal').hidden)$('close').click()};
+function fit(){
+ let f=Math.min(innerWidth/1024,innerHeight/568);
+ $('wrap').style.cssText='width:'+1024*f+'px;height:'+568*f+'px;margin-top:'+Math.max(0,(innerHeight-568*f)*(innerWidth>innerHeight?.5:0))+'px';
+ document.querySelector('main').style.transform='scale('+f+')';
+}
+window.onresize=fit;fit();draw();
+</script></html>

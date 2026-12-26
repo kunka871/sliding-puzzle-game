@@ -4,6 +4,10 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Ma Vũ Điểu · xem lại lựa chọn khi boss bay và sức ép hai chiêu** · [Phản hồi chơi thử](#ma-vũ-điểu) | Chủ dự án yêu cầu lưu để xử lý sau. Cần phân biệt tình huống không còn hành động hợp lệ với tình huống còn nút bấm nhưng không có nước đi đáng giá. | 26/12 |
+| **Đi tiếp sau khi thắng Act, dùng lại đội thắng cho thử thách riêng** | Cần kiểm tra trước xem một Act độc lập có đáng chơi lại. Tránh biến thành cách cày thưởng bắt buộc. | 26/12 |
+| **Quản lý 5–7 tướng và thay đội trước mỗi trận** | Quá nhiều thao tác đổi người, đồ và hồi chiêu khi chưa thử xong vòng chơi ba tướng. Tuyển người thay tướng đã gục vẫn thuộc thiết kế đích. | 26/12 |
+| **Khám phá tự do từng ô, thời gian làm sương dày lên** | Chi phí làm và cân bản đồ lớn. Cơ chế đuổi theo bước đi còn xung đột với hướng khám phá thong thả. | 26/12 |
 | **Custom** · Chơi thử các tổ hợp tướng và trang bị theo ý muốn. Kết quả không tính vào tiến trình chính. | Dành cho giai đoạn sau. Người chơi có thể thử lại một tổ hợp hiếm gặp trong run ngẫu nhiên. | 19/12 |
 | **Huyết Sát Kỳ** · Trận pháp cho boss tương lai. Xem [bốn hướng hiệu ứng](#huyết-sát-kỳ). | Tác động quá mạnh lên cả chiến trường nếu dùng làm vật phẩm thông thường. Chưa chọn boss hay Act. | 19/12 |
 | **Quy Nhất Châu** (歸一珠) · Hội tụ sát thương vào một đích. Giữ ba hướng chưa chốt — gộp đòn diện rộng hoặc nhiều nhát thành một đòn, đánh thường đánh dấu cho chiêu diện rộng kế của đồng minh, hoặc kích hoạt để chuyển một phần sát thương từ các địch khác sang đích đã chọn tới đầu lượt kế. | Mới có ba tướng, ít người tận dụng được. Xem lại khi có thêm tướng với bộ kỹ năng đa dạng hơn. | 19/12 |
@@ -47,3 +51,13 @@ Tên tạm cho cơ chế boss về sau. Cờ dựng giữa sân. Mỗi khi một
 - **Huyết Tế** — Khi trận pháp hoàn thành, đơn vị có tỷ lệ máu thấp nhất bị hiến tế. Những người còn sống được hồi máu.
 - **Nghịch Mệnh** — Khi trận pháp hoàn thành, hai đơn vị có tỷ lệ máu cao nhất và thấp nhất đổi tỷ lệ máu cho nhau.
 - **Huyết Chiến** — Càng nhiều lần đổ máu, cả hai phe càng gây nhiều sát thương và hồi máu kém đi.
+
+## Ma Vũ Điểu
+
+**[Mở · 26/12]** Chủ dự án thấy trận cuối Act 1 hơi chán. Lưu để bàn khi quay lại thiết kế boss. [Kỹ năng và cơ chế trụ đá](thiet-ke/QUAI.md#boss-cuối-act-1--ma-vũ-điểu-thử-095).
+
+- **Trụ đá và Không Kích.** Bài toán đánh trụ khá dễ giải. Đòn diện rộng của nội tại gây áp lực lớn, nhưng khi boss bay và không có trụ để đánh, người chơi thấy chỉ còn cách chịu trận. Đặc biệt cần xem lại những lần bay sau khi hết cả hai trụ.
+- **Chưa xác nhận lỗi.** Chủ dự án nhớ có lúc cả đội dường như không còn hành động hợp lệ. Khi xem lại, ghi đội hình, hồi chiêu, lượt bay, số trụ còn lại và các mục tiêu có thể chọn. Phân biệt không có lệnh hợp lệ, chỉ còn chờ, hay vẫn dùng được chiêu hỗ trợ nhưng không có cách đối phó hiệu quả.
+- **Phong Nhận (chiêu 1)** đánh đơn rất đau. **Long Quyển Phong (chiêu 2)** đánh cả đội nhưng khá yếu, ít tạo áp lực dù đây lại là chiêu có Miễn khống chế. Dự báo của [bản v1.3.1 trong PR #45](https://github.com/kunka871/sliding-puzzle-game/blob/8740b7e59c79b6360ad936440f09743b6f4bd187/games/tran-thu/index.html) ghi rõ Ma Vũ Điểu đang Miễn khống chế khi sắp tung chiêu này.
+
+Chưa chốt cách sửa, sát thương hoặc thay đổi miễn khống chế. Giữ việc này tách khỏi thử nghiệm bản đồ.

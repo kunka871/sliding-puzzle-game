@@ -13,6 +13,7 @@
 
 | File | Nội dung |
 |---|---|
+| [thiet-ke/HANH-TRINH.md](thiet-ke/HANH-TRINH.md) | Trải nghiệm từ run đầu đến run thứ 100, nhiệm vụ đội hình và mở khóa |
 | [thiet-ke/CHIEN-DAU.md](thiet-ke/CHIEN-DAU.md) | Luật nền, dòng thời gian, công thức sát thương, trạng thái, Ấn hệ, quái chọn mục tiêu, giữa các trận, bỏ lượt, Dưỡng thương |
 | [thiet-ke/NHAN-VAT.md](thiet-ke/NHAN-VAT.md) | Khung nhân vật, bốn tộc, đặt tên, Vô Ảnh, Lục Thiểm, Huyết Luyện |
 | [thiet-ke/QUAI.md](thiet-ke/QUAI.md) | Nguyên tắc quái, lính và tinh anh chương 1, Địa Hỏa Long, Ma Vũ Điểu và trụ đá |
@@ -24,6 +25,7 @@ GDD trình bày cho người đọc (Claude Doc): https://claude.ai/artifact/2xP
 
 ## 1. Giá trị cốt lõi [Chốt 08–15/12]
 
+- **Chiến đấu là trọng tâm** [Chốt 26/12]. Đường đi bổ trợ cách đánh. Tăng số lựa chọn có ý nghĩa trong từng tình huống, giảm số luật người chơi phải nhớ. Xem [hành trình người chơi](thiet-ke/HANH-TRINH.md).
 - **Tổ hợp là cái hay.** Không run nào giống run nào, mỗi trận một điều kiện thắng, người chơi tự do sáng tạo lối đánh.
 - **Random đầu vào, kết quả cố định.** Random quân, Ấn, địch, mục tiêu màn. Sát thương không trượt, không xúc xắc.
 - **Không có gì đi kèm.** Ấn và đồ đều là phần thưởng ngẫu nhiên. Run không có Ấn vẫn phải thắng được.
@@ -45,7 +47,8 @@ GDD trình bày cho người đọc (Claude Doc): https://claude.ai/artifact/2xP
 - **Bản đồ rẽ nhánh:** trận thường, trận khó, shop, hồi máu, sự kiện, trùm. Có vàng để mua ở shop.
 - **Phần thưởng nhiều loại:** buff, giảm sức địch, hồi máu, hồi sinh, đồ, Ấn, quân mới.
 - **Mỗi run chơi một Act**, lưu sau mỗi nút. Mỗi Act có bộ địch và trùm riêng. Qua Act mới, build lại từ đầu; chỉ số gốc giữ nguyên.
-- **Viện trợ giữa các Act** [Mở, chưa cài]: lưu đội hình và build khi hoàn thành Act. Từ mốc 50% Act sau, mượn một tướng từ đội đã lưu để thay một tướng trong đúng một trận; tướng mượn gục vẫn còn nguyên trong bản lưu. Còn mở giới hạn số lần mượn, cách tính mốc 50% và phạm vi chọn đội cũ.
+- **Sau khi thắng Act** [Chốt hướng 26/12] · Lưu dấu đội và bộ trang bị. Nhiệm vụ theo tổ hợp đội mở phần thưởng đặc biệt. Ưu tiên mở thêm cách chơi.
+- **Viện trợ giữa các Act** [Mở, chưa cài] · Từ mốc 50% Act sau, mượn một tướng từ đội đã lưu để thay một tướng trong đúng một trận; tướng mượn gục vẫn còn nguyên trong bản lưu. Còn mở giới hạn số lần mượn, cách tính mốc 50% và phạm vi chọn đội cũ.
 
 **Bản chơi thử hiện tại** [Thử v1.0.2]
 - Đội cố định 3 tướng (chưa có màn chọn 5 lấy 3). Bản đồ 10 tầng sinh ngẫu nhiên, đi trái sang phải, mỗi tầng 2–3 nút nối rẽ nhánh không cắt chéo.
