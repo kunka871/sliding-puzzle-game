@@ -20,12 +20,45 @@ Chủ dự án chơi trọn một run với Bạch Dạ, Huyết Luyện, Vô �
 | 2 | Cách giải | **Điều kiện trong luật trận**, dùng công cụ sẵn có (sát thương, khống chế, đổi hướng, Khiên…). Không dùng minigame thao tác tay. | "Đúng" (trả lời câu hỏi minigame thao tác tay hay điều kiện trong luật trận) |
 | 3 | Đội hình | **Làm lại màn để mỗi quái có cá tính.** Được giảm số quái mỗi trận nếu tăng chất lượng; độ khó tăng lại sau bằng cách thêm quái. | "có thể sẽ thiết kế màn chơi lại để mỗi con quái có cá tính hơn, ít quái đi cũng đc nếu nó tăng chất lượng game lên, sau đó lại tăng độ khó bằng cách thêm lại quái" |
 
-## Đề xuất chưa chốt (Claude)
+## Tạm ghi 26/12 (còn có thể đổi)
 
-- Báo trước qua ô ý định có sẵn, ít nhất một lượt, hiện điều kiện giải và tiến độ.
-- Mỗi đòn mạnh giải được bằng 2–3 cách để tướng nào cũng có vai: dồn sát thương (Lục Thiểm, Vô Ảnh), khiêu khích (Huyết Luyện), Thao Túng hoặc tơ (Bạch Dạ), Khiên.
-- Giải một phần thì giảm đòn, giải trọn thì hủy đòn và có thưởng nhỏ (ví dụ quái lộ sơ hở). Không giải thì đau nhưng không chết ngay.
-- Tiền lệ trong game: Ma Vũ Điểu (đánh trụ đá đúng khoảng → chặn cú bổ, chim choáng), Thôn Thiên (phá Khiên trong 3 lượt → cứu người bị nuốt). Bãi đỗ có ý "Đồng hồ đếm lượt" (đòn 300% báo trước mục tiêu), mở lại theo hướng này.
+Chủ dự án: "Tạm ghi lại như thế, có thể còn có thay đổi". Chưa giao code.
+
+### Quái Mê Vụ có hai bản
+
+- **Bản thường** là quái hiện có, gặp đầu run để làm quen. **Bản tiến hóa** do màn sương ảnh hưởng sâu hơn, gặp về sau. Nguyên văn: "những con có chữ Mê Vụ có thể tiến hoá trong màn sương, mấy con cơ bản sẽ xuất hiện đầu game theo diện làm quen, sau này nó mạnh hơn thì cũng phù hợp bối cảnh".
+- **Tính cách:** bản tiến hóa hung hăng hơn. Nguyên văn: "thiết giáp trùng là phiên bản hung hăng hơn của giáp trùng".
+- **Mỗi quái một luật riêng**, dùng chung cách báo trước. Claude bỏ đề xuất thanh "đánh trúng 3 đòn" cho mọi quái; chủ dự án bàn tiếp theo hướng này, chưa nói chốt.
+- Bốn ý tưởng gốc cho bản tiến hóa: [PR #51](https://github.com/kunka871/sliding-puzzle-game/pull/51).
+
+Đề xuất của Claude, chủ dự án chưa trả lời riêng:
+
+- Tiến hóa thay cho phần tăng máu theo tầng (hiện tối đa 30%), để game khó lên mà trận không dài ra.
+- Tầng 1–3 toàn bản thường, tầng 4–6 mỗi trận một con tiến hóa, tầng 7–9 hai con.
+- Bản tiến hóa đổi cách đánh, không chỉ tăng số. Nhìn dáng hoặc màu là phân biệt được.
+
+### Thiết Giáp Trùng (Giáp Trùng tiến hóa)
+
+| | Giáp Trùng | Thiết Giáp Trùng |
+|---|---|---|
+| Vai | Bảo vệ đồng đội | Quả bom hẹn giờ |
+| Khiên | Cho mình và đồng đội ít máu nhất, 20% máu tối đa mỗi con | Chỉ cho mình, 150 (20% máu tối đa) |
+| Đến lượt kế mà Khiên còn | Không có gì thêm | Nổ lên cả đội người chơi, sát thương mỗi tướng bằng nửa Khiên còn lại (tối đa 75) |
+
+- **Phá hết Khiên** trước lượt kế của nó thì không nổ.
+- **Nổ ngược:** một tướng phá trọn Khiên trong một lượt của mình thì vụ nổ dội về phe quái, 75 mỗi con, tính cả nó. Khiên phải còn nguyên lúc bắt đầu lượt đó.
+- **Thao Túng:** đến lượt nó, phần Khiên còn lại chuyển sang người được chọn, không nổ. Cần thêm luật, vì hiện Thao Túng không bẻ được Vỏ Sương.
+- **Cách khác:** dựng Khiên hoặc Giáp để đỡ, chịu đòn rồi hồi lại, bào bớt cho nổ nhẹ đi.
+- **Vì sao chỉ một Khiên:** hai Khiên khó nhớ cái nào nổ và thêm khoảng 90–105 điểm phải đánh mỗi lần, làm trận dài ra. Chủ dự án: "nếu nó buff cho 2 con thì khá phiền phức nhỉ?".
+
+Sát thương trong một lượt lên Khiên (v1.3.1 `8740b7e`, không trang bị, không Ấn). Mốc 150 để chiêu lớn vừa đủ phá trọn, đánh thường thì không:
+
+| Tướng | Đánh thường | Chiêu lớn |
+|---|---|---|
+| Huyết Luyện | 60 | Toái Cốt 60 / 240 / 510 khi có 0 / 60 / 150 Chiến Ý; đủ 150 từ 30 Chiến Ý |
+| Vô Ảnh | 70, chí mạng 105 | Đoạt Mệnh 175, chí mạng 263 |
+| Lục Thiểm | 70 | Khu Lôi Quyết 210 với 3 trống; Lôi Kiếp (6 trống) 140 lên mỗi quái |
+| Bạch Dạ | 50 | Không có, dùng Thao Túng |
 
 ## Hiện trạng quái thường và Tinh anh
 
@@ -40,9 +73,9 @@ Chủ dự án chơi trọn một run với Bạch Dạ, Huyết Luyện, Vô �
 
 ## Câu hỏi mở (bàn lần lượt)
 
-1. Khung chung cho mọi quái (một cơ chế giải chung, mỗi quái thêm cách riêng) hay mỗi quái một kiểu riêng hoàn toàn.
-2. Số quái mỗi trận thường và Tinh anh sau khi làm lại.
-3. Từng quái: đòn mạnh, thời điểm báo, các cách giải, thưởng khi giải.
+1. Bản tiến hóa của Lữ Khách, rồi Phong Linh, Quỷ Nha.
+2. Bản tiến hóa xuất hiện ở tầng nào, có thay phần tăng máu theo tầng không, quan hệ với bậc Tinh anh.
+3. Số quái mỗi trận thường và Tinh anh sau khi làm lại.
 4. Cân lại Bạch Dạ sau khi có quái mới (đề xuất đang chờ: Se Duyên hồi 60%, đánh 150% Công).
 
 ## Phụ lục · số đo bot 21/12

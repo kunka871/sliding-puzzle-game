@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 
 ## Quyết định thiết kế
 
+### 2026-12-26
+- **Quái Mê Vụ tiến hóa (tạm ghi)** · Quái Mê Vụ có bản thường để làm quen và bản tiến hóa hung hăng hơn về sau. Thiết Giáp Trùng chỉ dựng Khiên cho mình, không phá kịp thì nổ cả đội, một tướng phá trọn trong một lượt thì nổ ngược. Còn có thể đổi, chưa cài. [Nháp](nhap/QUAI-CA-TINH.md#tạm-ghi-2612-còn-có-thể-đổi).
+
 ### 2026-12-22
 - **Quái có cá tính** · Chủ dự án chơi trọn run v1.3.1 (BD, HL, VA): trận kéo dài vì đội hồi nhiều mà giết chậm, Thao Túng thiếu đích vì quái ít chiêu ra hồn, Vô Ảnh mờ nhạt (nghi do Tiềm Long). Bot đo năm hướng (giảm hồi, đổi chỉ số quái, tăng sát thương hai phe, quái nổi giận dần, đổi hồi lấy sát thương cho BD), chưa chọn. Chốt hướng: quái có đòn mạnh báo trước, giải bằng điều kiện trong luật trận, có thể làm lại màn và giảm số quái. [Nháp](nhap/QUAI-CA-TINH.md).
 - **v1.3.1 (71)** · Hiệu ứng mục 9 của Codex (65/72 cảnh, chưa có dự báo 66–72), sửa review Codex (Huyết Ti truyền cả khi trả Nợ, Kết liễu, Đứt Đồng Sinh). [PR #45](https://github.com/kunka871/sliding-puzzle-game/pull/45).
