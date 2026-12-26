@@ -1,0 +1,14 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Quỷ Ảnh • Như hình với bóng</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@import url("../../../../games/tran-thu/fonts/fonts.css");
+*{box-sizing:border-box}body{margin:0;display:grid;min-height:100svh;place-items:center;background:#06070e;color:#e1dcf9;font:600 14px 'Be Vietnam Pro',sans-serif}
+main{width:min(100vw,1280px,calc((100svh - 62px)*1.77777))}canvas{display:block;width:100%;cursor:pointer;touch-action:manipulation}
+nav{display:flex;align-items:center;justify-content:center;padding:8px 0;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer;background:#161627;border:1px solid #3a3a54;border-radius:6px;min-height:41px;padding:3px 10px;touch-action:manipulation}button:hover,button[aria-pressed=true]{background:#2d2645;border-color:#9586ce}
+#again{background:#d2c4ff;color:#20172f}p{display:none}
+@media(orientation:portrait){p{display:block;text-align:center;font-size:13px}}@media(max-width:790px){button{font-size:12px;padding:2px 5px}}
+</style>
+<main><canvas width="1280" height="720" id="stage" aria-label="Quỷ Ảnh chuyển giữa Vô Ảnh và Huyết Luyện"></canvas><nav>
+<button id="rise" aria-pressed="true">Lơ lửng</button><button id="stand" aria-pressed="false">Chạm đất</button><button id="again">Đổi chủ</button><button id="auto" aria-pressed="true">Tự chạy</button><button id="speed" aria-pressed="false">×0,35</button><button id="wide" aria-pressed="false">Toàn sân</button><button id="pause">Tạm dừng</button>
+</nav><p>Xoay ngang để xem rõ hơn. Chạm vào tướng để đổi vật chủ.</p></main>
+<script src="da-hanh.js"></script></html>
