@@ -4,6 +4,9 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Đi tiếp sau khi thắng Act, dùng lại đội thắng cho thử thách riêng** | Cần kiểm tra trước xem một Act độc lập có đáng chơi lại. Tránh biến thành cách cày thưởng bắt buộc. | 26/12 |
+| **Quản lý 5–7 tướng và thay đội trước mỗi trận** | Quá nhiều thao tác đổi người, đồ và hồi chiêu khi chưa thử xong vòng chơi ba tướng. Tuyển người thay tướng đã gục vẫn thuộc thiết kế đích. | 26/12 |
+| **Khám phá tự do từng ô, thời gian làm sương dày lên** | Chi phí làm và cân bản đồ lớn. Cơ chế đuổi theo bước đi còn xung đột với hướng khám phá thong thả. | 26/12 |
 | **Custom** · Chơi thử các tổ hợp tướng và trang bị theo ý muốn. Kết quả không tính vào tiến trình chính. | Dành cho giai đoạn sau. Người chơi có thể thử lại một tổ hợp hiếm gặp trong run ngẫu nhiên. | 19/12 |
 | **Huyết Sát Kỳ** · Trận pháp cho boss tương lai. Xem [bốn hướng hiệu ứng](#huyết-sát-kỳ). | Tác động quá mạnh lên cả chiến trường nếu dùng làm vật phẩm thông thường. Chưa chọn boss hay Act. | 19/12 |
 | **Quy Nhất Châu** (歸一珠) · Hội tụ sát thương vào một đích. Giữ ba hướng chưa chốt — gộp đòn diện rộng hoặc nhiều nhát thành một đòn, đánh thường đánh dấu cho chiêu diện rộng kế của đồng minh, hoặc kích hoạt để chuyển một phần sát thương từ các địch khác sang đích đã chọn tới đầu lượt kế. | Mới có ba tướng, ít người tận dụng được. Xem lại khi có thêm tướng với bộ kỹ năng đa dạng hơn. | 19/12 |

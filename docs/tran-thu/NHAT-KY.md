@@ -4,6 +4,9 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 
 ## Quyết định thiết kế
 
+### 2026-12-26
+- **[Hành trình người chơi](thiet-ke/HANH-TRINH.md)** · Giữ một Act mỗi run, đi đường để chuẩn bị chiến đấu, dành thời gian dùng bộ đồ trước trùm. Ghi nhận đội thắng và mở thưởng theo tổ hợp để người chơi muốn thử đội khác. Chưa đổi bản chơi thử.
+
 ### 2026-12-22
 - **Quái có cá tính** · Chủ dự án chơi trọn run v1.3.1 (BD, HL, VA): trận kéo dài vì đội hồi nhiều mà giết chậm, Thao Túng thiếu đích vì quái ít chiêu ra hồn, Vô Ảnh mờ nhạt (nghi do Tiềm Long). Bot đo năm hướng (giảm hồi, đổi chỉ số quái, tăng sát thương hai phe, quái nổi giận dần, đổi hồi lấy sát thương cho BD), chưa chọn. Chốt hướng: quái có đòn mạnh báo trước, giải bằng điều kiện trong luật trận, có thể làm lại màn và giảm số quái. [Nháp](nhap/QUAI-CA-TINH.md).
 - **v1.3.1 (71)** · Hiệu ứng mục 9 của Codex (65/72 cảnh, chưa có dự báo 66–72), sửa review Codex (Huyết Ti truyền cả khi trả Nợ, Kết liễu, Đứt Đồng Sinh). [PR #45](https://github.com/kunka871/sliding-puzzle-game/pull/45).
