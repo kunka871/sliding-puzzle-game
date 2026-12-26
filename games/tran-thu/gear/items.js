@@ -25,6 +25,10 @@ function button(label,action,primary=false,disabled=false){
   return '<button class="btn '+(primary?'primary':'')+'" data-do="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 }
 let party,bag,drops,mode,hero,item,source,awake,timer;
+// Đội có Quỷ Ảnh: mỗi thân thể thêm một ô, bóng mang một ô đi theo vật chủ.
+const shade=i=>!!TEAM[i].shade;
+const cap=i=>shade(i)?1:TEAM.some(b=>b.shade)?4:3;
+const mates=i=>party.filter((p,k)=>k!==i&&!p.dead&&!shade(k)).length;
 function maxHp(i,gear=party[i].gear,points=party[i].points){
   return gearCap(i,gear,points);
 }
@@ -44,11 +48,14 @@ function tile(id,action,selected,qty){
 }
 function partyRow(p,i){
   const max=maxHp(i);
-  const slots=p.dead?'Đã gục':[0,1,2].map(k=>tile(p.gear[k],'slot:'+i+':'+k,i===source&&p.gear[k]===item)).join('');
-  return '<div class="hero '+(p.dead?'down':i===hero?'active':'')+'"><button class="who" '+(p.dead?'disabled':'')+' data-do="hero:'+i+'" aria-pressed="'+(i===hero)+'"><i class="face f-'+TEAM[i].id+'"></i><span><strong>'+p.name+'</strong><span class="hp" style="--hp:'+100*p.hp/max+'%">'+p.hp+' / '+max+'</span></span></button><div class="slots">'+slots+'</div></div>';
+  const slots=p.dead?'Đã gục':Array.from({length:cap(i)},(_,k)=>k).map(k=>tile(p.gear[k],'slot:'+i+':'+k,i===source&&p.gear[k]===item)).join('');
+  return '<div class="hero '+(p.dead?'down':i===hero?'active':'')+(cap(i)===4?' four':'')+'"><button class="who" '+(p.dead?'disabled':'')+' data-do="hero:'+i+'" aria-pressed="'+(i===hero)+'"><i class="face f-'+TEAM[i].id+'"></i><span><strong>'+p.name+'</strong>'+(shade(i)?'<span class="hp bare">Ô theo vật chủ</span>':'<span class="hp" style="--hp:'+100*p.hp/max+'%">'+p.hp+' / '+max+'</span>')+'</span></button><div class="slots">'+slots+'</div></div>';
 }
 function describe(){
   const p=party[hero],own=hero===source;
+  if(shade(hero)&&item!==PILL&&!OWNER[item]&&item!==LETTER)return [GEAR_DESC[item],
+    'Chỉ người đang được bóng bám hưởng món này. Người đó đã đeo cùng món thì món ở ô bóng tạm nghỉ.',
+    item===BOND?'Người gánh là đồng minh còn lại.':'Đổi vật chủ trong trận thì món này đi theo.'];
   if(OWNER[item])return [GEAR_DESC[item],[
     'Mỗi hiệu ứng chỉ kích hoạt một lần mỗi lượt.',
     'Không thể dùng Lôi Kiếp trong dạng thú. Con Mồi gục hoặc cạn trống thì hoàn hình.',
@@ -100,16 +107,17 @@ function actions(){
   const p=party[hero],own=hero===source;
   if(item===LETTER)return mode===0?button('Cất thư','stash',true):'<span class="note">Có thể gửi thư ngay trước trận.</span>';
   if(mode===2&&item!==PILL)return '<span class="note">Đổi đồ tại Nghỉ chân · Tướng gục sẽ mất đồ đang đeo.</span>';
-  if(item===BOND&&!own&&party.filter(v=>!v.dead).length<2)return '<span class="note">Cần một đồng đội còn sống.</span>'+(mode===0?button('Cất túi','stash'):'');
+  if(item===BOND&&!own&&!mates(shade(hero)?-1:hero))return '<span class="note">Cần một đồng đội còn sống.</span>'+(mode===0?button('Cất túi','stash'):'');
   if(mode===0&&source!==null)return '<span class="note">Chỉ đổi đồ đang đeo tại Nghỉ chân.</span>';
   const stash=mode===0?button('Cất túi','stash'):'';
   if(OWNER[item]&&hero!==ownerOf(item))return '<span class="cost">Chỉ '+party[ownerOf(item)].name+' có thể đeo.</span>'+stash;
   if(own&&OWNER[item])return button('Tháo về túi','remove',true);
+  if(item===6&&shade(hero))return '<span class="note">Quỷ Ảnh không có chỉ số để đổi.</span>'+stash;
   if(item===6)return stash+button('Dùng cho '+p.name,'pill',true);
-  if(own)return button('Chuyển','transfer',false,party.filter(v=>!v.dead).length<2)+(item===5?button('Đổi liên kết','relink',false,party.filter(v=>!v.dead).length<2):'')+button('Tháo về túi','remove',true);
+  if(own)return button('Chuyển','transfer',false,party.filter(v=>!v.dead).length<2)+(item===5&&!shade(hero)?button('Đổi liên kết','relink',false,!mates(hero)):'')+button('Tháo về túi','remove',true);
   if(p.gear.includes(item))return '<span class="cost">'+p.name+' đã đeo món này.</span>'+stash;
   return (source!==null?button('Hủy chuyển','cancelMove'):stash||'<span class="note">Chọn tướng bên trái</span>')+
-    button((p.gear.length===3?'Thay đồ · ':source!==null?'Chuyển cho ':'Đeo cho ')+p.name,'equip',true);
+    button((p.gear.length>=cap(hero)?'Thay đồ · ':source!==null?'Chuyển cho ':'Đeo cho ')+p.name,'equip',true);
 }
 function selectFirst(){
   const available=mode===0?drops:bag;
@@ -150,12 +158,12 @@ function takeOff(i,id){
 function equip(replace=-1,link=-1){
   const p=party[hero];
   if(item===LETTER||mode===2||p.dead||p.gear.includes(item)||(OWNER[item]&&hero!==ownerOf(item)))return;
-  if(p.gear.length===3&&replace<0){
-    dialog('Thay món nào?', '<p>'+p.name+' đã đủ 3 ô. Món bị thay sẽ về túi chung.</p>'+
+  if(p.gear.length>=cap(hero)&&replace<0){
+    dialog('Thay món nào?', '<p>'+p.name+' đã đủ '+cap(hero)+' ô. Món bị thay sẽ về túi chung.</p>'+
       p.gear.map((id,i)=>'<button class="choice" data-do="replace:'+i+'">'+art(id)+names[id]+'</button>').join(''));
     return;
   }
-  if(item===5&&link<0){chooseLink(replace);return}
+  if(item===5&&link<0&&!shade(hero)){chooseLink(replace);return}
   modal.close();
   if(source!==null)takeOff(source,item);
   else (mode===0?drops:bag)[item]--;
@@ -164,14 +172,14 @@ function equip(replace=-1,link=-1){
     if(old===5)delete p.link;
     p.gear[replace]=item;
   }else p.gear.push(item);
-  if(item===5)p.link=link;
+  if(item===5&&!shade(hero))p.link=link;
   limit(hero);
   notice(p.name+' đã đeo '+names[item]);
   source=hero;commit();render();
 }
 function chooseLink(slot){
   dialog('Ai gánh đòn cho '+party[hero].name+'?', '<p class="cost">Nếu một người gục, người còn lại mất nửa máu tối đa.</p>'+
-    party.map((p,i)=>i===hero||p.dead?'':'<button class="choice" data-do="link:'+slot+':'+i+'">'+p.name+' · '+p.hp+'/'+maxHp(i)+' máu</button>').join(''));
+    party.map((p,i)=>i===hero||p.dead||shade(i)?'':'<button class="choice" data-do="link:'+slot+':'+i+'">'+p.name+' · '+p.hp+'/'+maxHp(i)+' máu</button>').join(''));
 }
 // Hoán Cốt Đan đổi điểm gốc, sau đó áp thưởng tộc và trần từ trang bị.
 function trade(){
@@ -218,7 +226,7 @@ root.addEventListener('click',e=>{
       if(mode!==1&&source!==null)selectFirst();
       break;
     case 'transfer':
-      dialog('Chuyển cho ai?',party.map((p,k)=>k===hero||p.dead?'':'<button class="choice" data-do="give:'+k+'" '+(p.gear.includes(item)?'disabled':'')+'>'+p.name+' · '+(p.gear.includes(item)?'Đã đeo món này':p.gear.length+'/3 ô')+'</button>').join(''));
+      dialog('Chuyển cho ai?',party.map((p,k)=>k===hero||p.dead?'':'<button class="choice" data-do="give:'+k+'" '+(p.gear.includes(item)?'disabled':'')+'>'+p.name+' · '+(p.gear.includes(item)?'Đã đeo món này':p.gear.length+'/'+cap(k)+' ô')+'</button>').join(''));
       return;
     case 'give':modal.close();hero=i;break;
     case 'cancelMove':hero=source;break;
@@ -260,7 +268,7 @@ return function openLoadout(){
   party=inv.party;bag=inv.bag;drops=inv.drops;
   party.forEach((p,i)=>{p.hp=RUN.hp[TEAM[i].id];p.dead=RUN.dead.includes(TEAM[i].id)});
   mode=drops.some(Boolean)?0:RUN.map[RUN.f]?.[RUN.i]?.k==='nghi'?1:2;
-  hero=party.findIndex(p=>!p.dead);if(hero<0)return;
+  hero=party.findIndex((p,i)=>!p.dead&&!shade(i));if(hero<0)return;
   awake=false;$('#toast').textContent='';selectFirst();render();host.showModal();
 };
 })();
