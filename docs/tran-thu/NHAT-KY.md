@@ -6,6 +6,7 @@ Mới nhất ở trên. Mỗi quyết định chốt hoặc bản chơi thử m�
 
 ### 2026-12-26
 - **Quái Mê Vụ tiến hóa (tạm ghi)** · Quái Mê Vụ có bản thường để làm quen và bản tiến hóa hung hăng hơn về sau. Thiết Giáp Trùng chỉ dựng Khiên cho mình, không phá kịp thì nổ cả đội, một tướng phá trọn trong một lượt thì nổ ngược. Còn có thể đổi, chưa cài. [Nháp](nhap/QUAI-CA-TINH.md#tạm-ghi-2612-còn-có-thể-đổi).
+- **Lữ Khách tiến hóa (tạm ghi)** · Vận sức một lượt rồi chém, luân phiên nhát đơn 350% Công bỏ qua khiêu khích và nhát chém cả đội. Về sau xếp tổ hợp quái thủ công, ví dụ Giáp Trùng thường che cho nó. Chưa cài. Sửa hai chỗ sai trong nháp: Thao Túng đã bẻ được Vỏ Sương; ô thời gian của phương án giảm hồi 30% chưa từng đo.
 
 ### 2026-12-22
 - **Quái có cá tính** · Chủ dự án chơi trọn run v1.3.1 (BD, HL, VA): trận kéo dài vì đội hồi nhiều mà giết chậm, Thao Túng thiếu đích vì quái ít chiêu ra hồn, Vô Ảnh mờ nhạt (nghi do Tiềm Long). Bot đo năm hướng (giảm hồi, đổi chỉ số quái, tăng sát thương hai phe, quái nổi giận dần, đổi hồi lấy sát thương cho BD), chưa chọn. Chốt hướng: quái có đòn mạnh báo trước, giải bằng điều kiện trong luật trận, có thể làm lại màn và giảm số quái. [Nháp](nhap/QUAI-CA-TINH.md).
