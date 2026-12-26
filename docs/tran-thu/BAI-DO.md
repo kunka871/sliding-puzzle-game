@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Tướng ký sinh trùng** · bám vào đồng đội và tăng sức mạnh cho người đó, gợi ý từ Yuumi (LoL). [Ghi chú](#tướng-ký-sinh-trùng) | Đang làm lại quái Mê Vụ. Giá trị của tướng hỗ trợ phụ thuộc sức ép từ quái, nên thiết kế sau. | 26/12 |
 | **Custom** · Chơi thử các tổ hợp tướng và trang bị theo ý muốn. Kết quả không tính vào tiến trình chính. | Dành cho giai đoạn sau. Người chơi có thể thử lại một tổ hợp hiếm gặp trong run ngẫu nhiên. | 19/12 |
 | **Huyết Sát Kỳ** · Trận pháp cho boss tương lai. Xem [bốn hướng hiệu ứng](#huyết-sát-kỳ). | Tác động quá mạnh lên cả chiến trường nếu dùng làm vật phẩm thông thường. Chưa chọn boss hay Act. | 19/12 |
 | **Quy Nhất Châu** (歸一珠) · Hội tụ sát thương vào một đích. Giữ ba hướng chưa chốt — gộp đòn diện rộng hoặc nhiều nhát thành một đòn, đánh thường đánh dấu cho chiêu diện rộng kế của đồng minh, hoặc kích hoạt để chuyển một phần sát thương từ các địch khác sang đích đã chọn tới đầu lượt kế. | Mới có ba tướng, ít người tận dụng được. Xem lại khi có thêm tướng với bộ kỹ năng đa dạng hơn. | 19/12 |
@@ -47,3 +48,17 @@ Tên tạm cho cơ chế boss về sau. Cờ dựng giữa sân. Mỗi khi một
 - **Huyết Tế** — Khi trận pháp hoàn thành, đơn vị có tỷ lệ máu thấp nhất bị hiến tế. Những người còn sống được hồi máu.
 - **Nghịch Mệnh** — Khi trận pháp hoàn thành, hai đơn vị có tỷ lệ máu cao nhất và thấp nhất đổi tỷ lệ máu cho nhau.
 - **Huyết Chiến** — Càng nhiều lần đổ máu, cả hai phe càng gây nhiều sát thương và hồi máu kém đi.
+
+## Tướng ký sinh trùng
+
+**[Mở · 26/12]** Chưa có tên, chưa chốt gì. Tách khỏi [tướng thứ 5](nhap/TUONG-5.md) là tank Yêu tộc.
+
+**Ý của chủ dự án.** "nó sẽ bám vào đồng đội và tăng sức mạnh, điểm yếu rất rõ ràng: nó ko tank dc dmg cho 2 người, nhưng nó sẽ là 1 dạng ký sinh trùng chứ ko phải con mèo dễ thương".
+
+**Gợi ý của Claude, chủ dự án chưa trả lời.**
+
+- **Hút máu vật chủ để đổi lấy sức mạnh.** Máu vật chủ là tài nguyên hữu hạn, mỗi lượt chọn hút tiếp, ngừng hay đổi vật chủ. Đây là điểm khác Yuumi.
+- **Tộc Quỷ** hợp với sở trường hấp thụ sinh khí.
+- **Bám được cả địch** để rút máu. Không điều khiển địch, vì đó là phần của Bạch Dạ.
+- Vật chủ gục thì nó rơi ra ngoài, máu giấy.
+- **Rủi ro:** bám rồi chỉ ngồi cộng chỉ số thì lượt của nó không có quyết định; luôn bám Vô Ảnh là đúng nhất; Huyết Luyện tự hút máu nên có thể nuôi nó vô hạn, trận lại kéo dài.
