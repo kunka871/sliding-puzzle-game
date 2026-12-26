@@ -4,6 +4,7 @@
 
 | Ý tưởng | Lý do cất | Ngày |
 |---|---|---|
+| **Ma Vũ Điểu · xem lại lựa chọn khi boss bay và sức ép hai chiêu** · [Phản hồi chơi thử](#ma-vũ-điểu) | Chủ dự án yêu cầu lưu để xử lý sau. Cần phân biệt tình huống không còn hành động hợp lệ với tình huống còn nút bấm nhưng không có nước đi đáng giá. | 26/12 |
 | **Đi tiếp sau khi thắng Act, dùng lại đội thắng cho thử thách riêng** | Cần kiểm tra trước xem một Act độc lập có đáng chơi lại. Tránh biến thành cách cày thưởng bắt buộc. | 26/12 |
 | **Quản lý 5–7 tướng và thay đội trước mỗi trận** | Quá nhiều thao tác đổi người, đồ và hồi chiêu khi chưa thử xong vòng chơi ba tướng. Tuyển người thay tướng đã gục vẫn thuộc thiết kế đích. | 26/12 |
 | **Khám phá tự do từng ô, thời gian làm sương dày lên** | Chi phí làm và cân bản đồ lớn. Cơ chế đuổi theo bước đi còn xung đột với hướng khám phá thong thả. | 26/12 |
@@ -50,3 +51,13 @@ Tên tạm cho cơ chế boss về sau. Cờ dựng giữa sân. Mỗi khi một
 - **Huyết Tế** — Khi trận pháp hoàn thành, đơn vị có tỷ lệ máu thấp nhất bị hiến tế. Những người còn sống được hồi máu.
 - **Nghịch Mệnh** — Khi trận pháp hoàn thành, hai đơn vị có tỷ lệ máu cao nhất và thấp nhất đổi tỷ lệ máu cho nhau.
 - **Huyết Chiến** — Càng nhiều lần đổ máu, cả hai phe càng gây nhiều sát thương và hồi máu kém đi.
+
+## Ma Vũ Điểu
+
+**[Mở · 26/12]** Chủ dự án thấy trận cuối Act 1 hơi chán. Lưu để bàn khi quay lại thiết kế boss. [Kỹ năng và cơ chế trụ đá](thiet-ke/QUAI.md#boss-cuối-act-1--ma-vũ-điểu-thử-095).
+
+- **Trụ đá và Không Kích.** Bài toán đánh trụ khá dễ giải. Đòn diện rộng của nội tại gây áp lực lớn, nhưng khi boss bay và không có trụ để đánh, người chơi thấy chỉ còn cách chịu trận. Đặc biệt cần xem lại những lần bay sau khi hết cả hai trụ.
+- **Chưa xác nhận lỗi.** Chủ dự án nhớ có lúc cả đội dường như không còn hành động hợp lệ. Khi xem lại, ghi đội hình, hồi chiêu, lượt bay, số trụ còn lại và các mục tiêu có thể chọn. Phân biệt không có lệnh hợp lệ, chỉ còn chờ, hay vẫn dùng được chiêu hỗ trợ nhưng không có cách đối phó hiệu quả.
+- **Phong Nhận (chiêu 1)** đánh đơn rất đau. **Long Quyển Phong (chiêu 2)** đánh cả đội nhưng khá yếu, ít tạo áp lực dù theo trải nghiệm người chơi đây lại là chiêu được miễn khống chế. Đối chiếu thời điểm và phạm vi miễn khống chế trên đúng bản chơi thử khi kiểm tra.
+
+Chưa chốt cách sửa, sát thương hoặc thay đổi miễn khống chế. Giữ việc này tách khỏi thử nghiệm bản đồ.
