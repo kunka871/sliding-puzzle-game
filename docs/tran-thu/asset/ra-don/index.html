@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Path of Infinity · Võ đài</title>
+<style>
+@import url("../../../../games/tran-thu/fonts/fonts.css");
+[hidden]{display:none!important}*{box-sizing:border-box}body{background:radial-gradient(ellipse at 44% 14%,#252338,#0d0c15 68%);margin:0;color:#f3e9d8;font:600 14px "Be Vietnam Pro",sans-serif;min-height:100svh;display:grid;place-items:center}
+button,select{font:inherit;color:inherit;cursor:pointer;background:#1c1b29;border:1px solid #393747;border-radius:6px;min-height:42px;padding:0 13px;touch-action:manipulation}button:hover,select:hover{border-color:#c6a571}button[aria-pressed=true]{color:#fedba1;border-color:#947348;background:linear-gradient(150deg,#44311e,#211e24)}
+button:focus-visible,select:focus-visible{outline:2px solid #e9c798}select{max-width:100%;min-width:0;flex:1}option{color:#fff;background:#171621}
+main{width:min(100%,1400px);padding:20px 26px}header{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#dcc393;letter-spacing:3px;font-size:11px;text-transform:uppercase}
+header b{font:700 25px "Cormorant SC",serif;color:#f6e2be;letter-spacing:1px;text-transform:none}
+header i{flex:1;height:1px;background:linear-gradient(90deg,#b68d5380,#b68d531c)}#sum{letter-spacing:1px}
+section{display:grid;grid-template-columns:minmax(0,1fr) min(25vw,300px);gap:16px}
+article{min-width:0}aside{display:flex;flex-direction:column;min-height:0;position:relative}
+#buttons{position:absolute;inset:0;display:flex;flex-direction:column;gap:6px;overflow:auto;scrollbar-width:thin;scrollbar-color:#76634e #15141f;padding-right:6px}
+#buttons button{display:flex;align-items:center;text-align:left;font-size:13px;padding:7px 9px;gap:11px;flex:none;min-height:50px}
+#buttons span{font-size:10px;color:#b69b74;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#100f18;border-radius:8px;outline:1px solid #88745488;cursor:pointer}
+nav{display:flex;gap:6px;align-items:center;margin-top:10px}
+#seek{width:100%;height:24px;margin:3px 0 0;display:block;accent-color:#edc183;cursor:pointer}
+#play{background:#edcc99;color:#231810;min-width:80px}#mobile{display:none}#who{color:#ffe2ba}
+#status{color:#e8cb93;text-align:center}
+@media(max-width:940px){main{padding:10px}button,select{font-size:12px;padding:0 7px}header{margin-bottom:10px}#buttons button{padding:6px;font-size:12px}}
+@media(max-width:740px),(max-height:540px){
+ body{display:block}header,aside{display:none}main{padding:4px 6px}section{display:block}#mobile{display:block}
+ canvas{width:min(100%,calc((100svh - 76px)*1.7777));height:auto;margin:auto}
+ nav{margin:0;gap:4px}button,select{font-size:11px;min-height:37px;padding:0 5px}#play{min-width:64px}#seek{margin:0;height:24px}
+}
+@media(orientation:portrait) and (max-width:740px){
+ body{display:grid}main{width:100vw;padding:9px}header{display:flex;letter-spacing:1px;font-size:9px}header b{font-size:17px}aside{display:block;height:39svh;margin-top:15px}#mobile{display:none}nav{flex-wrap:wrap}#who{min-width:100%}#buttons{padding:0}#buttons button{min-height:45px}
+}
+</style>
+<main>
+<header><b>Path of Infinity</b><i></i>Võ đài <span id="sum"></span></header>
+<div id="status" role="status">Đang chuẩn bị sân đấu…</div>
+<section hidden id="app">
+<article>
+<canvas width="1280" height="720" id="arena" aria-label="Xem lại hoạt ảnh chiến đấu"></canvas>
+<input id="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Tua chuyển động">
+<nav>
+<select id="who" aria-label="Nhân vật"></select>
+<select id="mobile" aria-label="Đòn đánh"></select>
+<button id="prev" aria-label="Đòn trước">◀</button>
+<button id="play">Dừng</button>
+<button id="next" aria-label="Đòn kế">▶</button>
+<button id="rate">×1</button>
+<button id="wide" aria-pressed="false">Toàn sân</button>
+<button id="loop" aria-pressed="false">Lặp</button>
+</nav>
+</article>
+<aside><div id="buttons"></div></aside>
+</section></main>
+<script src="ra-don.js"></script>
+<script src="vo-dai.js"></script>
+</html>
